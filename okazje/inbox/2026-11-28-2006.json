@@ -1,0 +1,361 @@
+{
+ "run": "2026-11-28T20:06:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Baseus, powerbank 20800 mAh, 145 W",
+   "url": "https://spidersweb.pl/black-week-black-friday-cyber-monday-2026-live-blog#baseus-20800",
+   "price": "100 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://cdn-sw.spidersweb.pl/2026/11/Zrzut-ekranu-2026-11-27-o-12.16.44.webp",
+   "notes": "Powerbank z mocą wystarczającą do ładowania laptopa przez USB-C. Spider's Web podaje obniżkę o 100 zł w Media Expert. Ceny nie sprawdzono na stronie sklepu, a wpis jest z 27.11.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN Nexode 65 W, ładowarka 4-portowa",
+   "url": "https://spidersweb.pl/black-week-black-friday-cyber-monday-2026-live-blog#ugreen-nexode-65",
+   "price": "70 zł",
+   "original_price": "100 zł",
+   "shop": null,
+   "promo_end": null,
+   "image_url": "https://cdn-sw.spidersweb.pl/2026/11/Zrzut-ekranu-2026-11-27-o-12.23.40.webp",
+   "notes": "Mała ładowarka do laptopa i telefonów. 26.11 była tu za 79 zł, teraz Spider's Web podaje 70 zł. Artykuł nie nazywa wprost sklepu, więc przed zakupem trzeba sprawdzić cenę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "CANYON Shadder GKW-11, bezprzewodowa klawiatura mechaniczna",
+   "url": "https://spidersweb.pl/black-week-black-friday-cyber-monday-2026-live-blog#canyon-gkw-11",
+   "price": "99 zł",
+   "original_price": null,
+   "shop": "x-kom (wg streszczenia artykułu)",
+   "promo_end": null,
+   "image_url": "https://cdn-sw.spidersweb.pl/2026/11/pr_2025_7_18_15_44_12_16_00.webp",
+   "notes": "Cena z kodem black-weeks139 wpisanym w koszyku, według artykułu o 220 zł mniej. Sklep i działanie kodu nie są potwierdzone na stronie sprzedawcy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Acer Nitro V17 AI, Ryzen 5 240, 16 GB RAM, 512 GB SSD, RTX 5060",
+   "url": "https://spidersweb.pl/black-week-black-friday-cyber-monday-2026-live-blog#acer-nitro-v17",
+   "price": "4799 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": "https://cdn-sw.spidersweb.pl/2026/11/laptop-acer-nitro-v17-black-friday-2026.webp",
+   "notes": "17-calowy laptop do gier z RTX 5060. Spider's Web podaje obniżkę o 2700 zł. Dane pochodzą ze streszczenia artykułu, a karty w Neonecie nie udało się otworzyć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirTag 2. generacji, 1 szt.",
+   "url": "https://thinkapple.pl/2026/11/28/apple-airtag-2-za-99-zl-w-promocji-black-friday-weekend/",
+   "price": "99 zł",
+   "original_price": "149 zł",
+   "shop": "RTV Euro AGD",
+   "promo_end": "Black Friday Weekend",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/04/61Qd9Z9caRL._AC_SL1500_.jpg",
+   "notes": "Pojedynczy lokalizator o 50 zł taniej. Czteropak w Media Expert kosztuje 339 zł, czyli około 85 zł za sztukę. Artykuł nie podaje godziny końca promocji.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M6 (12 CPU, 12 GPU), 24 GB RAM, 512 GB SSD",
+   "url": "https://mediamarkt.pl/pl/product/_mini-pc-apple-mac-mini-2026-m6-12c-24-gb-ram-512-gb-ssd-12c-gpu-macos-mhqm4zea-1507241.html",
+   "price": "6199 zł",
+   "original_price": "6499 zł",
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_182605707/fee_786_587_png",
+   "notes": "Wariant Maca mini z większą pamięcią, 300 zł poniżej najniższej ceny z 30 dni. Rabat jest niewielki. Strona sklepu niejasno opisuje koszt dostawy.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods 5 z ANC",
+   "url": "https://thinkapple.pl/2026/11/28/apple-airpods-5-anc-promocja-amazon/",
+   "price": "496 zł",
+   "original_price": "599 zł",
+   "shop": "Amazon.pl",
+   "promo_end": "Black Friday Weekend",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/Apple-AirPods-5-hero-260909_big.jpg.large_2x.jpg",
+   "notes": "Słuchawki z redukcją hałasu, wcześniej widziane po 499-544 zł. Artykuł sam sobie przeczy: w nagłówku jest 496 zł, niżej 544 zł. Cenę trzeba sprawdzić w koszyku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Neo 13, 8 GB RAM, 512 GB, Touch ID, subtelny róż",
+   "url": "https://thinkapple.pl/2026/11/28/black-friday-najlepsze-promocje-na-apple/#macbook-neo-512-roz",
+   "price": "3499 zł",
+   "original_price": "4199 zł",
+   "shop": "x-kom",
+   "promo_end": "Black Friday Weekend",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61MxIxzYvUL._AC_SL1500_-4.jpg",
+   "notes": "Wariant z 512 GB i Touch ID o 700 zł taniej. Cena pochodzi ze streszczenia zestawienia ThinkApple, bez sprawdzenia na karcie sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Pro 16 PROLED XDR, M5 Pro, 24 GB RAM, 1 TB, srebrny",
+   "url": "https://clk.tradedoubler.com/click?p=288386&a=3021109&url=https%3A%2F%2Fallegro.pl%2Fprodukt%2Fmacbook-pro-16-proled-xdr-m5-pro-18-20-24-1tb-srebrny-892a8a98-2707-43bc-b778-0b20b8d34b21%3FofferId%3D19088381844",
+   "price": "16562 zł",
+   "original_price": "17999 zł",
+   "shop": "Allegro",
+   "promo_end": "Black Friday Weekend",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/apple-macbook-pro-14-16-cali-2026-proled-xdr-e1795480680205.jpg",
+   "notes": "16-calowy MacBook Pro o 1437 zł poniżej ceny wyjściowej i 437 zł taniej niż czarny w Media Expert. Link jest partnerski, cena według ThinkApple.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro Max 1 TB, błękit lodowca",
+   "url": "https://clk.tradedoubler.com/click?p=288386&a=3021109&url=https%3A%2F%2Fallegro.pl%2Fprodukt%2Fsmartfon-apple-iphone-18-pro-max-12-gb-1-tb-5g-niebieski-96cf9e73-4330-425b-bd91-f638afe65153%3FofferId%3D19062345601",
+   "price": "9309 zł",
+   "original_price": "9799 zł",
+   "shop": "Lantre (Allegro)",
+   "promo_end": "Black Friday Weekend",
+   "image_url": null,
+   "notes": "Najnowszy iPhone o 490 zł taniej, ten kolor jest o około 200 zł tańszy od czarnego 1 TB. Procentowo to mały rabat. Link partnerski z artykułu ThinkApple.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Mac Allister, szlifierka mimośrodowa 125 mm, 300 W",
+   "url": "https://www.castorama.pl/black-weeks/black-weeks-narzedzia-i-warsztat.cat#mac-allister-mimosrodowa",
+   "price": "79,98 zł",
+   "original_price": "128 zł",
+   "shop": "Castorama",
+   "promo_end": "01.12.2026",
+   "image_url": null,
+   "notes": "Prosta szlifierka sieciowa do drewna, o około 38% taniej w ramach Black Weeks. To marka własna sklepu, do lekkich prac.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Mac Allister, ukośnica z posuwem 210 mm, 1500 W",
+   "url": "https://www.castorama.pl/black-weeks/black-weeks-narzedzia-i-warsztat.cat#mac-allister-ukosnica",
+   "price": "398 zł",
+   "original_price": "568 zł",
+   "shop": "Castorama",
+   "promo_end": "01.12.2026",
+   "image_url": null,
+   "notes": "Ukośnica do cięcia desek i listew, 170 zł taniej. Narzędzie sieciowe, potrzebuje prądu na działce.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Erbauer, młotowiertarka SDS 1500 W",
+   "url": "https://www.castorama.pl/black-weeks/black-weeks-narzedzia-i-warsztat.cat#erbauer-sds",
+   "price": "298 zł",
+   "original_price": "348 zł",
+   "shop": "Castorama",
+   "promo_end": "01.12.2026",
+   "image_url": null,
+   "notes": "Cięższa, 6-kilogramowa młotowiertarka do kucia i wiercenia w betonie. Rabat 50 zł, czyli umiarkowany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Hohem iSteady X3 SE, gimbal do telefonu, czarny",
+   "url": "https://flystore.pl/black-week#hohem-isteady-x3-se",
+   "price": "231 zł",
+   "original_price": "299 zł",
+   "shop": "FlyStore.pl",
+   "promo_end": "30.11.2026",
+   "image_url": "https://flystore.pl/environment/cache/images/productGfx_62017_500_500/Gimbal-Hohem-iSteady-X3-SE-czarny-z-telefonem%2C-statywem-i-akcesoriami-z-zestawu.webp",
+   "notes": "Tani gimbal ze statywem do nagrywania telefonem. Cena i termin pochodzą ze streszczenia strony Black Week, termin jest wywnioskowany. Karty produktu nie udało się otworzyć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Hohem iSteady V3 Ultra, gimbal do telefonu, czarny",
+   "url": "https://flystore.pl/black-week#hohem-isteady-v3-ultra",
+   "price": "509 zł",
+   "original_price": "599 zł",
+   "shop": "FlyStore.pl",
+   "promo_end": "30.11.2026",
+   "image_url": "https://flystore.pl/environment/cache/images/productGfx_43909_500_500/gimbal-stabilizator-hohem-isteady-v3-ultra-z-pilotem.jpg",
+   "notes": "Wyższy model Hohem z pilotem, 90 zł taniej. Dane ze streszczenia strony sklepu, termin wywnioskowany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "DJI RS 4, gimbal do aparatu",
+   "url": "https://spidersweb.pl/black-week-black-friday-cyber-monday-2026-live-blog#gimbal-dji-rs-4",
+   "price": "1499 zł",
+   "original_price": null,
+   "shop": null,
+   "promo_end": null,
+   "image_url": "https://cdn-sw.spidersweb.pl/2026/11/gimbal-dji-rs-4-black-friday-2026.webp",
+   "notes": "Gimbal do aparatów o udźwigu do 3 kg, według Spider's Web 240 zł taniej. Artykuł nie wskazuje sklepu, więc cenę trzeba potwierdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06U, koordynator Zigbee LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06u",
+   "price": "173,85 zł",
+   "original_price": "222,20 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/a/4/a4847153e3b8d495185a9f2bebde9ef2-s5780d9abf8ab4363be70bacc74a78e88d-png-960x960-png.png",
+   "notes": "Koordynator na CC2652P, w magazynie. Działa z ZHA i Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06p7U, koordynator Zigbee LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06p7u",
+   "price": "194,70 zł",
+   "original_price": "229 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/9/e/9eb080a72e43f4530956bb83cd02705e-see6ca6f09e4648bb88991f68aa3d7b7f8-png-960x960-png.png",
+   "notes": "Wersja z mocniejszym układem CC2652P7, w magazynie. Zgodna z ZHA i Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06Mg24U, koordynator Zigbee/Thread LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06mg24u",
+   "price": "210,10 zł",
+   "original_price": "241,50 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/1/9/191624abafe3c96df23da3aec9fadd41-slzb-06mg24u-render-01.webp",
+   "notes": "W magazynie, zgodny z ZHA i Zigbee2MQTT. Wpis Pepper z innego źródła podawał ok. 141 zł, ale bez nazwy sklepu.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-05P z przewodem WLDC200, czujnik zalania",
+   "url": "https://www.morele.net/sonoff-zestaw-czujnik-zalania-wycieku-wody-zigbee-sonoff-snzb-05p-kabel-wldc200-14800396/",
+   "price": "66,77 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14800396_0_i1064.jpg",
+   "notes": "Cena katalogowa, trochę niższa niż 67,50 zł z 25.11. IP67, według strony sklepu działa z ZHA i Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-04P, czujnik otwarcia drzwi i okien",
+   "url": "https://www.morele.net/sonoff-czujnik-otwarcia-drzwi-i-okien-zigbee-snzb-04p-bateria-14394941/",
+   "price": "49,90 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14394941_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez promocji (26.11 w innym sklepie było 47,90 zł). Działa z Zigbee2MQTT i Home Assistant.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "Kinderkraft Junior Fix2 Plus, fotelik 15-36 kg, Isofix",
+   "url": "https://www.pepper.pl/promocje/fotelik-samochodowy-15-36-isofix-dla-dziecka-kinderkraft-junior-fix2-plus-1392229",
+   "price": "239 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/oqyl9/1392229_1/re/768x768/qt/60/1392229_1.jpg",
+   "notes": "Fotelik dla starszego dziecka. Cena pochodzi tylko z tytułu wpisu Pepper, dostępność i cena wcześniejsza są nieznane.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO DUPLO 10941 Urodzinowy pociąg myszek Miki i Minnie",
+   "url": "https://www.pepper.pl/promocje/lego-10941-duplo-disney-urodzinowy-pociag-myszek-miki-i-minnie-1392940",
+   "price": "84,99 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/JimDE/1392940_1/re/768x768/qt/60/1392940_1.jpg",
+   "notes": "Zestaw dla małych dzieci. Cena tylko z tytułu wpisu Pepper, bez ceny wcześniejszej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Aparat cyfrowy dla dzieci Vision, 12 MP",
+   "url": "https://www.pepper.pl/promocje/aparat-cyfrowy-dla-dzieci-vision-1373472",
+   "price": "39,95 zł",
+   "original_price": null,
+   "shop": "Action",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/fs7kr/1373472_1/re/768x768/qt/60/1373472_1.jpg",
+   "notes": "Prosty aparat z grami, USB-C i kartą SD. Cena z listy Pepper, na stronie wpisu jej nie ma, a sam wpis nie jest nowy.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.x-kom.pl/p/1362333-sluchawki-bezprzewodowe-apple-airpods-pro-3-anc.html?sm=Q9WeVlD3",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/11/71jlZMp1NuL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/akcesoria-do-telefonow/lokalizatory/lokalizator-apple-airtag-2-gen-4-szt",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/03/611DjYhflAL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://link.amazon/B05OgrDNK",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_161495438/fee_786_587_png"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartfony/smartfon-apple-iphone-16-5g-white-128gb",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/iPhone_16_White_PDP_Image_Position_1__pl-PL.jpg"
+  },
+  {
+   "url": "https://link.amazon/B04DNr7nI",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_181620190/fee_786_587_png"
+  },
+  {
+   "url": "https://link.amazon/B0f6SQAlp",
+   "image_url": "https://images.morele.net/i1064/13113490_0_i1064.jpg"
+  },
+  {
+   "url": "https://www.x-kom.pl/p/1239936-pamiec-ram-ddr5-kingston-fury-32gb-2x16gb-6000mt-s-cl30-beast-black-rgb.html?sm=spidersweb&utm_tag=sw5099255",
+   "image_url": "https://images.morele.net/i1064/13204746_0_i1064.jpg"
+  },
+  {
+   "url": "https://www.x-kom.pl/p/1331365-pad-8bitdo-ultimate-2-wireless-24g-white.html?sm=spidersweb&utm_tag=sw5099255",
+   "image_url": "https://www.8bitdo.com/images/2025/ultimate-2-wireless/ultimate-2-wireless-white.png?00"
+  },
+  {
+   "url": "https://www.x-kom.pl/p/1362865-desktop-smx-battlestation-m3a-i5-12400f-32gb-1tb-rtx5050-w11x.html?sm=spidersweb&utm_tag=sw5099255",
+   "image_url": "https://cdn-prod.neonet.pl/i/produkt/product-new-big,{SEO},2024/11/pr_2024_11_14_9_41_53_165_00.jpg"
+  },
+  {
+   "url": "https://www.x-kom.pl/p/1505867-laptop-133-i-mniejsze-apple-macbook-air-m5-16gb-512-mac-os-blekitny-8r-gpu.html",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/71GTOBzI-mL._AC_SL1500_-5.jpg"
+  }
+ ],
+ "searched_products": [
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299",
+  "pb76f729c",
+  "p1d42c0ae",
+  "p69990b0b"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, chusteczki nawilżane wodą, 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-woda-60-szt-9674175/",
+   "price": "22,13 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/9674175_0_i1064.jpg",
+   "notes": "Jedno opakowanie, 0,37 zł za chusteczkę, sprzedawca Wizaż24, dostępne; koszt dostawy nieznany. To cena bez promocji.",
+   "confidence": "high"
+  }
+ ]
+}
