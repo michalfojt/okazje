@@ -202,7 +202,7 @@
    "shop": "Morele",
    "promo_end": null,
    "image_url": "https://images.morele.net/i1064/14800396_0_i1064.jpg",
-   "notes": "Czujnik z przewodem wykrywającym wodę, według strony działa z ZHA i Zigbee2MQTT. Cena katalogowa, sprzedaje firma zewnętrzna na Morele.",
+   "notes": "Czujnik z przewodem wykrywającym wodę, według strony działa z ZHA i Zigbee2MQTT. Cena katalogowa, sprzedaje firma zewnętrzna na Morele. Wraca w tej samej cenie co 28.11.",
    "confidence": "high"
   },
   {
@@ -214,7 +214,7 @@
    "shop": "MediaMarkt",
    "promo_end": null,
    "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_171830200/fee_786_587_png",
-   "notes": "Moduł dopuszkowy, strona wymienia Zigbee2MQTT, o ZHA nie wspomina. Cena katalogowa, sprzedawca zewnętrzny (Digit PL), dostawa od 3.12.",
+   "notes": "Moduł dopuszkowy, strona wymienia Zigbee2MQTT, o ZHA nie wspomina. Cena katalogowa, sprzedawca zewnętrzny (Digit PL), dostawa od 3.12. Wraca w tej samej cenie co 29.11.",
    "confidence": "medium"
   },
   {
