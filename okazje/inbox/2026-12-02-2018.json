@@ -1,0 +1,67 @@
+{
+ "run": "2026-12-02T20:18:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 13 M2, 8 CPU, 10 GPU, srebrny (Apple Refurbished)",
+   "url": "https://www.apple.com/pl/shop/product/g16u3ze/a/Refurbished-13-inch-MacBook-Pro-Apple-M2-Chip-with-8‑Core-CPU-and-10‑Core-GPU-Silver",
+   "price": "6 909 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp13-m2-silver-202208?wid=1144&hei=1144&fmt=jpeg&qlt=90",
+   "notes": "Odnowiony przez Apple, z roczną gwarancją Apple. Cena ze strony sklepu, bez ceny sprzed obniżki. Sztuki są ograniczone, a to starsza generacja (M2) w obudowie z Touch Barem.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Pro 14 M5, 16 GB RAM, 2 TB SSD, gwiezdna czerń",
+   "url": "https://www.x-kom.pl/p/1370432-laptop-14-apple-macbook-pro-m5-16gb-2tb-mac-os-gwiezdna-czern-10r-gpu.html?sm=thinkapple",
+   "price": "9 999 zł",
+   "original_price": "11 999 zł",
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z zestawienia Black Weeks 2026 na ThinkApple (04.11.2026), na stronie x-kom nie potwierdzona. Data końca promocji nieznana, przed zakupem sprawdź cenę w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone Air 256 GB, czarny (space black)",
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartfony/smartfon-apple-iphone-air-5g-space-black-256gb",
+   "price": "3 495 zł",
+   "original_price": "5 799 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z zestawienia Black Weeks 2026 na ThinkApple, na stronie Media Expert nie potwierdzona. Obniżka ok. 40% względem ceny katalogowej, termin nieznany. Przed zakupem sprawdź dostępność.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p2484fa55",
+  "p5b3d3585",
+  "p5511f016",
+  "pfeb3c614",
+  "p4ab37d75",
+  "pc3632600",
+  "paec81324",
+  "p162963a5",
+  "p5f9689ce",
+  "p410b43d6"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p410b43d6",
+   "title": "ALCALIA woda mineralna niegazowana 500 ml",
+   "url": "https://www.frisco.pl/pid,131540/stn,product",
+   "price": "2,89 zł",
+   "original_price": null,
+   "shop": "Frisco.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena regularna z karty produktu (plus 0,50 zł kaucji), bez promocji. Konkretna marka, nie dokładnie ta woda z paragonu.",
+   "confidence": "medium"
+  }
+ ]
+}
