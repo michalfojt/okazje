@@ -1,0 +1,137 @@
+{
+ "run": "2026-12-02T06:18:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "UGREEN NASync DXP4800 Plus, 4-zatokowy NAS, Pentium Gold 8505, 10GbE",
+   "url": "https://www.pepper.pl/promocje/ugreen-dxp4800-plus-4-zatokowy-nas-z-intel-pentium-gold-8505-10gbe-i-obsluga-dyskow-nvme-53547-1389810",
+   "price": "2138,03 zł",
+   "original_price": null,
+   "shop": "AliExpress",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Czterozatokowy NAS z portem 10GbE i obsługą dysków NVMe. Cena z wpisu Pepper z okresu Black Friday, bez daty końca i bez ceny wyjściowej. Przed zakupem sprawdź, czy oferta jest aktywna i jaki jest koszt dostawy oraz cła.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 13 M5, błękitny - Apple Certified Refurbished",
+   "url": "https://www.apple.com/pl/shop/refurbished/mac/macbook-air",
+   "price": "5799 zł",
+   "original_price": "6799 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony MacBook Air 13 z M5 prosto z apple.com/pl, o 1000 zł taniej niż nowy. Lista nie podaje RAM ani dysku, a link prowadzi do kategorii, więc konfigurację trzeba sprawdzić na stronie.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M6, 16 GB RAM, 256 GB SSD",
+   "url": "https://thinkapple.pl/2026/11/26/lantre-black-weeks-czyli-naprawde-spektakularne-znizki-na-apple/#mac-mini-m6",
+   "price": "3799 zł",
+   "original_price": "4499 zł",
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z zestawienia Lantre Black Weeks na ThinkApple z 26.11. Termin promocji nie jest podany, a ceny nie sprawdzono w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 13 M5, 16 GB RAM, 512 GB SSD, księżycowa poświata",
+   "url": "https://thinkapple.pl/2026/11/26/lantre-black-weeks-czyli-naprawde-spektakularne-znizki-na-apple/#macbook-air-13-m5",
+   "price": "5599 zł",
+   "original_price": "6799 zł",
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wersja z 16 GB RAM i 512 GB dysku, 1200 zł taniej. Źródłem jest artykuł zbiorczy z 26.11, bez terminu promocji; cenę potwierdź w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Series 11, 46 mm, tytan naturalny z bransoletą mediolańską",
+   "url": "https://thinkapple.pl/2026/11/26/lantre-black-weeks-czyli-naprawde-spektakularne-znizki-na-apple/#watch-series-11",
+   "price": "2499 zł",
+   "original_price": "3299 zł",
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wersja tytanowa 46 mm, 800 zł poniżej ceny wyjściowej. Dane z artykułu zbiorczego, bez terminu promocji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac Studio M4 Max, 64 GB RAM, 1 TB SSD",
+   "url": "https://thinkapple.pl/2026/11/26/lantre-black-weeks-czyli-naprawde-spektakularne-znizki-na-apple/#mac-studio-m4-max",
+   "price": "16299 zł",
+   "original_price": "18999 zł",
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mac Studio z M4 Max i 64 GB RAM, 2700 zł taniej. Cena z artykułu zbiorczego z 26.11, aktualność do sprawdzenia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Minecraft 21266, Bitwa na moście Netheru",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-lego-2-1-gratis-funko-pop-od-39-99-zl-empik-rusza-z-promocja,nId,23581785#lego-minecraft-21266",
+   "price": "29,99 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": "2026-12-31",
+   "image_url": null,
+   "notes": "Mały zestaw w akcji LEGO do 40% taniej w Empiku, ważnej do 31.12. Cena z artykułu Taniomam, bez ceny sprzed obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Duplo 10454, Pociąg z cyferkami",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-lego-2-1-gratis-funko-pop-od-39-99-zl-empik-rusza-z-promocja,nId,23581785#lego-duplo-10454",
+   "price": "59,99 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": "2026-12-31",
+   "image_url": null,
+   "notes": "Zestaw Duplo z pociągiem do nauki liczenia, z tej samej akcji Empiku. Cena z artykułu Taniomam, bez ceny wyjściowej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Hot Wheels, pięciopak Ferrari",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-lego-2-1-gratis-funko-pop-od-39-99-zl-empik-rusza-z-promocja,nId,23581785#hot-wheels-ferrari",
+   "price": "34,99 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Pięć samochodzików Hot Wheels w barwach Ferrari, z sekcji zabawek do 40% taniej. Dla tej pozycji nie podano terminu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Classic 10713, Kreatywna walizka",
+   "url": "https://www.smyk.com/promocje/zabawki/promocja-lego.html#lego-classic-10713",
+   "price": "54,99 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Walizka z klockami do swobodnego budowania, cena ze strony promocji LEGO w Smyku. Brak ceny przekreślonej i daty końca.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pb76f729c",
+  "p1d42c0ae",
+  "p69990b0b",
+  "p70458bd7",
+  "pc8901b65",
+  "pe2150c38",
+  "pfaee46ba",
+  "p8d116323",
+  "pe3e12692",
+  "p9ef5d82c"
+ ]
+}
