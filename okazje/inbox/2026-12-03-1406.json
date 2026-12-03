@@ -1,0 +1,213 @@
+{
+ "run": "2026-12-03T14:06:00+01:00",
+ "offers": [
+  {
+   "category": "zigbee",
+   "title": "SONOFF S60ZBTPF, 4 gniazdka Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentne-gniazdko-s60zbtpf-zigbee-4pak-15877556/",
+   "price": "228,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15877556_4_i1064.jpg",
+   "notes": "Czteropak wychodzi po ok. 57 zł za sztukę, mniej niż pojedyncze gniazdko (63,99 zł). Cena katalogowa, strona pisze o ostatnich sztukach. Zgodności z ZHA / Zigbee2MQTT karta nie potwierdza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02P, czujnik temperatury i wilgotności",
+   "url": "https://www.morele.net/sonoff-inteligentny-czujnik-temperatury-i-wilgotnosci-zigbee-snzb-02p-okragly-13166990/",
+   "price": "54,43 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13166990_0_i1064.jpg",
+   "notes": "Mały okrągły czujnik Zigbee. To cena katalogowa, bez obniżki; zgodności z ZHA / Zigbee2MQTT karta nie potwierdza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBMINIL2, przełącznik dopuszkowy Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentny-przelacznik-dopuszkowy-zigbee-zbminil2-12923230/",
+   "price": "54,49 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/12923230_0_i1064.jpg",
+   "notes": "Moduł do puszki, cena katalogowa. Zgodności z ZHA / Zigbee2MQTT karta nie potwierdza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF TRVZB, głowica termostatyczna Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentna-glowica-termostatyczna-trvzb-zigbee-3-0-13166988/",
+   "price": "129,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Głowica na grzejnik z harmonogramem i wykrywaniem otwartego okna. Cena katalogowa; u innych sprzedawców na tej stronie od 126,35 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Smart Plug EU (SP-EUC01), gniazdko Zigbee z pomiarem energii",
+   "url": "https://www.morele.net/aqara-aqara-smart-plug-zigbee-inteligentne-gniazdo-eu-6662208/",
+   "price": "85,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Gniazdko z pomiarem zużycia prądu. Cena katalogowa, została 1 sztuka.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Lexar Gold microSDXC 256 GB UHS-II (280 MB/s) z adapterem",
+   "url": "https://fotoplus.pl/karta-pamieci-lexar-microsdxc-256gb-gold-uhs-ii-280mb-s-adapter-sd",
+   "price": "599 zł",
+   "original_price": "649 zł",
+   "shop": "Foto-Plus",
+   "promo_end": null,
+   "image_url": "https://fotoplus.pl/www/images/produkty/large/Lexar%20microSDXC%20256GB%20Gold%20UHS-II%20%28280MB%3As%29%20%2B%20adapter%20SD%2000004.jpg",
+   "notes": "Szybka karta UHS-II do aparatu lub kamery. Obniżka skromna (50 zł), do wyczerpania zapasów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Kinder Niespodzianka 20 g, 2+2 gratis w Lidlu",
+   "url": "https://biznes.o2.pl/biznes/oferta-na-mikolajki-w-lidlu-czekolada-za-jeden-grosz-oto-haczyk-7357564657379584a",
+   "price": "2 szt. po 5,99 zł, 2 gratis",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": "06.12",
+   "image_url": null,
+   "notes": "Jajka na Mikołajki: przy dwóch kupionych dwa kolejne są gratis. Trzeba aktywować kupon w Lidl Plus, limit 6 darmowych na kupon.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Kalendarze adwentowe z zabawkami 1+1 gratis (także LEGO)",
+   "url": "https://www.pepper.pl/promocje/kalendarze-adwentowe-z-zabawkami-i-art-przemyslowymi-11-gratis-1407473",
+   "price": "1+1 gratis",
+   "original_price": null,
+   "shop": "Biedronka",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Według wpisu na Pepper akcja obejmuje kalendarze z zabawkami i artykułami przemysłowymi. Brak cen i daty końca, więc sprawdź na półce.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p8f54cb88",
+  "pda4c83ac",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21",
+  "pafc81027",
+  "p1d42cfbf",
+  "p7dac764b",
+  "p945ead8f",
+  "pb2c47f5f"
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl oferta od czwartku 3.12.2026",
+   "url": "https://www.iulotka.pl/lidl/lidl-oferta-od-czwartku-3-12-2026",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-06",
+   "items": [
+    {
+     "name": "Awokado zielone, szt.",
+     "price": null,
+     "old_price": null,
+     "valid_from": "2026-12-03",
+     "valid_to": null,
+     "page": null,
+     "notes": "1+1 gratis. Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12."
+    },
+    {
+     "name": "Kiwi, szt.",
+     "price": null,
+     "old_price": null,
+     "valid_from": "2026-12-03",
+     "valid_to": null,
+     "page": null,
+     "notes": "1+1 gratis. Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12."
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "pf30de667",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.iulotka.pl/lidl/lidl-oferta-od-czwartku-3-12-2026",
+   "leaflet_title": "Lidl oferta od czwartku 3.12.2026",
+   "item_name": "Awokado zielone, szt.",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-03",
+   "valid_to": null,
+   "page": null,
+   "notes": "Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12.",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.iulotka.pl/lidl/lidl-oferta-od-czwartku-3-12-2026",
+   "leaflet_title": "Lidl oferta od czwartku 3.12.2026",
+   "item_name": "Awokado zielone, szt.",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "awokado",
+   "match": "keyword",
+   "valid_from": "2026-12-03",
+   "valid_to": null,
+   "page": null,
+   "notes": "Wersja bio niepotwierdzona. Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12.",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.iulotka.pl/lidl/lidl-oferta-od-czwartku-3-12-2026",
+   "leaflet_title": "Lidl oferta od czwartku 3.12.2026",
+   "item_name": "Awokado zielone, szt.",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "awokado",
+   "match": "keyword",
+   "valid_from": "2026-12-03",
+   "valid_to": null,
+   "page": null,
+   "notes": "Inny wariant niż Hass. Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12.",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.iulotka.pl/lidl/lidl-oferta-od-czwartku-3-12-2026",
+   "leaflet_title": "Lidl oferta od czwartku 3.12.2026",
+   "item_name": "Kiwi, szt.",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "kiwi",
+   "match": "keyword",
+   "valid_from": "2026-12-03",
+   "valid_to": null,
+   "page": null,
+   "notes": "Odmiana Gold niepotwierdzona. Bez podanej daty końca (RMF FM, 3.12); gazetka trwa 3-6.12.",
+   "alerted": true
+  }
+ ]
+}
