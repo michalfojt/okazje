@@ -1,0 +1,169 @@
+{
+ "run": "2026-12-03T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony iMac 24 cale M4 (10 CPU, 10 GPU, Gigabit Ethernet), niebieski",
+   "url": "https://www.apple.com/pl/shop/product/fwv13ze/a/odnowiony-24%E2%80%91calowy-iMac-z%C2%A0czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-10%E2%80%91rdzeniowym-GPU-i-portem-Gigabit-Ethernet-niebieski",
+   "price": "7 199 zł",
+   "original_price": "8 469 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Komputer all-in-one odnowiony przez Apple, o 1270 zł taniej niż przekreślona cena. Lista nie podaje pamięci ani dysku, sprawdź je na karcie produktu.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony iMac 24 cale M4 (10 CPU, 10 GPU, Gigabit Ethernet), srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fwuv3ze/a/odnowiony-24%E2%80%91calowy-iMac-z%C2%A0czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-10%E2%80%91rdzeniowym-GPU-i-portem-Gigabit-Ethernet-srebrny",
+   "price": "8 099 zł",
+   "original_price": "9 469 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wyższy wariant odnowionego iMaca M4, 1370 zł poniżej przekreślonej ceny. Pamięć i dysk trzeba sprawdzić na karcie, lista ich nie pokazuje.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13 M4 (10 CPU, 10 GPU), błękitny",
+   "url": "https://www.apple.com/pl/shop/product/fc6u4ze/a/Odnowiony-13-calowy-MacBook-Air-z-czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-i-10%E2%80%91rdzeniowym-GPU-b%C5%82%C4%99kitny",
+   "price": "5 099 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Jeden z tańszych MacBooków Air w sklepie z odnowionym sprzętem Apple. Bez przekreślonej ceny, pamięć i dysk do sprawdzenia na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15 M4 (10 CPU, 10 GPU), błękitny",
+   "url": "https://www.apple.com/pl/shop/product/fc7c4ze/a/Odnowiony-15-calowy-MacBook-Air-z-czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-i-10%E2%80%91rdzeniowym-GPU-b%C5%82%C4%99kitny",
+   "price": "5 899 zł",
+   "original_price": "5 999 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Większy MacBook Air z M4. Obniżka to tylko 100 zł, ale to 800 zł więcej od wersji 13-calowej. Pamięć i dysk sprawdź na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF Dongle Max, bramka Zigbee i Thread",
+   "url": "https://mediamarkt.pl/pl/product/_inteligentna-bramka-sonoff-dongle-max-zigbee-thread-173230825.html",
+   "price": "261,23 zł",
+   "original_price": "290,26 zł",
+   "shop": "MediaMarkt Marketplace (Morele)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_173230879/fee_786_587_png",
+   "notes": "Koordynator Zigbee/Thread, 10% poniżej najniższej ceny z 30 dni. Dostawa 11-15.12; zgodności z ZHA i Zigbee2MQTT strona nie potwierdza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara T1, pilot zdalnego sterowania Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_pilot-zdalnego-sterowania-aqara-t1-bialy-155154573.html",
+   "price": "87,97 zł",
+   "original_price": "97,74 zł",
+   "shop": "MediaMarkt Marketplace (Morele)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_155154574/fee_786_587_png",
+   "notes": "Pilot Aqara 9% poniżej najniższej ceny z 30 dni. Zgodność z ZHA / Zigbee2MQTT sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Motion Sensor P1, czujnik ruchu i światła",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-ruchu-i-swiatla-aqara-aqara-motion-sensor-p1-bialy-1490933.html",
+   "price": "70,99 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_151769433/fee_786_587_png",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Czujnik ruchu z pomiarem światła; strona nie opisuje zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02WD, czujnik temperatury i wilgotności z LCD, IP65",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-temperatury-i-wilgotnosci-sonoff-snzb-02wd-zigbee-lcd-bialy-172048346.html",
+   "price": "84,57 zł",
+   "original_price": null,
+   "shop": "MediaMarkt (sprzedawca Digit PL)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena katalogowa, dostawa 9,90 zł. Obudowa IP65 pozwala użyć go na działce lub w szklarni; Zigbee 3.0.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Smoke Detector EU, czujnik dymu Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-dymu-aqara-smoke-detector-eu-offline-bialy-1490971.html",
+   "price": "147,99 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_151479545/fee_786_587_png",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Czujnik na baterię CR17450, wysyłka następnego dnia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Creator 31134, Prom kosmiczny",
+   "url": "https://www.smyk.com/pl/pl/p/lego-creator-prom-kosmiczny-31134-i7405485",
+   "price": "29,99 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mały zestaw na prezent mikołajkowy za około 30 zł. Smyk nie podaje ceny sprzed obniżki ani daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO DUPLO 10954, Pociąg z cyferkami",
+   "url": "https://www.smyk.com/pl/pl/p/lego-duplo-pociag-z-cyferkami---nauka-liczenia-zabawka-10954-i6949200",
+   "price": "51,99 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zestaw dla maluchów do nauki liczenia, ze strony promocji LEGO w Smyku. Brak ceny regularnej i terminu.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pd4c4c2fd",
+  "p0333b995",
+  "pd559fa95",
+  "pf8796dfa",
+  "p2d787a89",
+  "pc8cbc0a6",
+  "p4b41ea4d",
+  "p6704a513",
+  "p3d587938",
+  "pdbe132aa"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p3d587938",
+   "title": "Wedel Delicje Szampańskie pomarańczowe 147 g",
+   "url": "https://www.morele.net/wedel-ciastka-delicje-szampanskie-pomarancza-147g-10090492/",
+   "price": "5,79 zł",
+   "shop": "Morele (sprzedawca Emaja24)",
+   "notes": "Bez ceny sprzed promocji, koszt dostawy nieznany.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pf8796dfa",
+   "title": "E.Wedel Pawełek Toffi, 24 x 45 g",
+   "url": "https://allegro.pl/oferta/baton-pawelek-toffi-e-wedel-w-mlecznej-czekoladzie-zestaw-24-sztuki-12270193331",
+   "price": "83,76 zł",
+   "shop": "Allegro (sklep E.Wedel)",
+   "notes": "Około 3,49 zł za sztukę, dostawa 10,49 zł lub 0 zł ze Smart; aktualność niepewna.",
+   "confidence": "medium"
+  }
+ ]
+}
