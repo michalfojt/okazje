@@ -1,0 +1,211 @@
+{
+ "run": "2026-12-04T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad T15 Gen 1, i5-10310U, 32 GB RAM, 512 GB SSD (poleasingowy)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-t15-gen-1-i5-10310u-32-gb-512-ssd-15-6-fhd-w11pro-a-99701.html",
+   "price": "2 549 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Używany laptop poleasingowy w klasie A-, 15,6 cala FHD, z 32 GB RAM. To nie X1 Carbon: te, które były na pierwszej stronie listy rnew.pl, mają 16 GB. Gwarancji i typu RAM nie sprawdziłem, karty produktu nie otwierałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Kingston Renegade G5 2 TB, M.2 NVMe PCIe Gen5",
+   "url": "https://lp.morele.net/strefa-okazji/#kingston-renegade-g5-2tb",
+   "price": "1 399 zł",
+   "original_price": "1 945 zł",
+   "shop": "Morele",
+   "promo_end": "04.12.2026",
+   "image_url": null,
+   "notes": "Szybki dysk Gen5, około 28% taniej od podanej ceny wyjściowej. Cena i przypisanie do produktu pochodzą z tekstu strony Strefy okazji, więc sprawdź je w koszyku. Promocja kończy się dziś, 4.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lexar NQ790 4 TB, M.2 NVMe PCIe Gen4",
+   "url": "https://lp.morele.net/strefa-okazji/#lexar-nq790-4tb",
+   "price": "1 749 zł",
+   "original_price": "1 999 zł",
+   "shop": "Morele",
+   "promo_end": "04.12.2026",
+   "image_url": null,
+   "notes": "Duży dysk Gen4 do mini PC lub laptopa, 250 zł taniej. Cena i przypisanie do produktu pochodzą z tekstu strony Strefy okazji, więc sprawdź je w koszyku. Promocja kończy się dziś, 4.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Crucial T700 4 TB, M.2 NVMe PCIe Gen5",
+   "url": "https://lp.morele.net/strefa-okazji/#crucial-t700-4tb",
+   "price": "1 999 zł",
+   "original_price": "2 695 zł",
+   "shop": "Morele",
+   "promo_end": "04.12.2026",
+   "image_url": null,
+   "notes": "4 TB w standardzie Gen5, około 26% taniej. Dyski tej klasy mocno się grzeją i potrzebują radiatora. Cena i przypisanie do produktu pochodzą z tekstu strony Strefy okazji, więc sprawdź je w koszyku. Promocja kończy się dziś, 4.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Ugreen NASync DH4300 Plus, serwer NAS",
+   "url": "https://lp.morele.net/strefa-okazji/#ugreen-dh4300-plus",
+   "price": "1 797,83 zł",
+   "original_price": "1 849 zł",
+   "shop": "Morele",
+   "promo_end": "04.12.2026",
+   "image_url": null,
+   "notes": "4-zatokowy NAS Ugreen. Obniżka jest mała, około 3%. Cena i przypisanie do produktu pochodzą z tekstu strony Strefy okazji, więc sprawdź je w koszyku. Promocja kończy się dziś, 4.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M3 Pro, 18 GB RAM, 1 TB SSD, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/frx73ze/a/odnowiony-14%E2%80%91calowy-macbook-pro-z-czipem-apple-m3-pro-12%E2%80%91rdzeniowym-cpu-i-18%E2%80%91rdzeniowym-gpu-srebrny",
+   "price": "9 999 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-max-pro-silver-202402?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1709076244098",
+   "notes": "Sprzęt odnowiony przez Apple, z roczną gwarancją i zasilaczem 96 W. To model z 2023 roku, więc przed zakupem porównaj go z nowszymi.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M4 Pro, 24 GB RAM, 1 TB SSD, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fx2f3ze/a/Odnowiony-14%E2%80%91calowy-MacBook-Pro-z-czipem-Apple-M4-Pro-14%E2%80%91rdzeniowym-CPU-i-20%E2%80%91rdzeniowym-GPU-srebrny",
+   "price": "10 999 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m4-silver-202502?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1737391457758",
+   "notes": "Odnowiony przez Apple: M4 Pro 14/20 rdzeni, Thunderbolt 5, roczna gwarancja. Za 1000 zł więcej od wersji M3 Pro dostajesz nowszy układ i 6 GB RAM więcej.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara H1 EU bez N, jednoprzyciskowy przełącznik ścienny (WS-EUK01)",
+   "url": "https://inteligentnydom.co/bezpieczenstwo/przelaczniki-bezpieczenstwo/aqara-przelacznik-swiatel-h1-eu-bez-n-jeden-przycisk-ws-euk01/",
+   "price": "135,15 zł",
+   "original_price": "185 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Przełącznik Zigbee do puszki bez przewodu neutralnego. Licznik promocji pokazywał 2 dni. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBDongle-E, koordynator Zigbee USB (EFR32MG21)",
+   "url": "https://www.homebrainz.pl/p/sonoff-zigbee-3-0-dongle-usb-e",
+   "price": "92,25 zł",
+   "original_price": "144,25 zł",
+   "shop": "homebrainz.pl",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/8/d8c7e6c8767cda204e2701b40ba99e47-94-1248-sonoff-usb-dongle-e-2.png",
+   "notes": "Działa z ZHA i Zigbee2MQTT. Morele ma go taniej, za 79 zł w cenie katalogowej. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-03P, czujnik ruchu PIR",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-03p-czujnik-ruchu-zigbee-pir",
+   "price": "51,85 zł",
+   "original_price": "67,25 zł",
+   "shop": "homebrainz.pl",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/6/26f506f2e1e75f49de34cd2546a92aa5-vyr-465-snzb-03p-05.webp",
+   "notes": "Czujnik ruchu Zigbee, wraca z ceną o 20 gr niższą niż 30.11. Zgodności z ZHA i Zigbee2MQTT dziś nie sprawdzałem. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sterownik LED Zigbee 3.0 RGBCCT do taśm 5-24 V",
+   "url": "https://www.homebrainz.pl/p/kontroler-led-zigbee-3-0",
+   "price": "69,15 zł",
+   "original_price": "86,50 zł",
+   "shop": "homebrainz.pl",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/7/27a8d9aad4e915f70c8d24189b2b5800-image-11.jpg",
+   "notes": "Sterownik taśm RGB i CCT. Zgodność z ZHA i Zigbee2MQTT niepotwierdzona. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Tuya, bezprzewodowy czujnik zalania Zigbee",
+   "url": "https://www.homebrainz.pl/p/onenuo-bezprzewodowy-czujnik-powodzi-zigbee",
+   "price": "63,40 zł",
+   "original_price": "76,85 zł",
+   "shop": "homebrainz.pl",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/6/9/69eb4dff5a2dd6839f169126116c48ea-82-6-sf3bf5d7a308843d0bca3723fcc659a94f.png",
+   "notes": "Czujnik zalania w wersji Zigbee. Zgodność z ZHA i Zigbee2MQTT niepotwierdzona. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "MOES, pilot scen Zigbee z 4 przyciskami",
+   "url": "https://www.homebrainz.pl/p/zigbee-smart-scene-switch-przenosny-bezprzewodowy-kontroler-do-12-scen",
+   "price": "71,10 zł",
+   "original_price": "76,85 zł",
+   "shop": "homebrainz.pl",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/5/c/5ca0e11b12a2623eb53a0c66fb0acec7-zigbee-smart-scene-switch-portable-wireless-12-scenario-remote-control-666948.webp",
+   "notes": "Magnetyczny pilot, 4 przyciski i 12 scen. Zgodność z ZHA i Zigbee2MQTT niepotwierdzona. Cena z listy promocji sklepu, karty produktu nie udało się sprawdzić.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8",
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6 (15+ kg), 19 szt.",
+   "url": "https://allegro.pl/produkt/pieluchomajtki-na-noc-pampers-night-pants-maxi-rozmiar-6-15-kg-19-sztuk-efb808b4-2b64-4106-acc0-1006818c17e8",
+   "price": "37,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "EAN zgodny na karcie, ok. 2 zł za sztukę. Dostawa 10,49 zł, czasem darmowa po spełnieniu warunku.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6 (15+ kg), 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "42,79 zł",
+   "original_price": null,
+   "shop": "DOZ",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Dopasowanie po nazwie i liczbie sztuk, strona nie podaje EAN.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, chusteczki wodne 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-woda-60-szt-9674175/",
+   "price": "22,13 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Jedno opakowanie, ok. 0,37 zł za sztukę. Koszt dostawy nieznany.",
+   "confidence": "medium"
+  }
+ ]
+}
