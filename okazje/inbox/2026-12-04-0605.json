@@ -1,0 +1,420 @@
+{
+ "run": "2026-12-04T06:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony Mac mini M4, 16 GB RAM, 256 GB SSD, Ethernet 10 Gb/s",
+   "url": "https://www.apple.com/pl/shop/product/g1cf4ze/a/Odnowiony-Mac-mini-z-czipem-Apple-M4-10-rdzeniowym-CPU-10%E2%80%91rdzeniowym-GPU-i-portem-Ethernet-10-Gb-s",
+   "price": "3 819 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mac-mini-202501?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1737054815256",
+   "notes": "Sprzęt odnowiony przez Apple, wersja z kartą 10 Gb/s, która przydaje się przy NAS. Apple pisze o ograniczonej liczbie sztuk. Strona nie podaje ceny wyjściowej.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15 M5, 32 GB RAM, 1 TB SSD, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/g1ls2ze/a",
+   "price": "9 349 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba15-m5-silver-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416775840",
+   "notes": "Odnowiona 15-calowa konfiguracja z 32 GB pamięci i dyskiem 1 TB. Cena nowego odpowiednika nie jest podana, więc skali oszczędności nie potwierdzam.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15 M5 (10 CPU, 10 GPU), księżycowa poświata",
+   "url": "https://www.apple.com/pl/shop/product/fdvd4ze/a",
+   "price": "6 599 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony 15-calowy Air z czipem M5. Cena z listy sprzętu odnowionego Apple; RAM i dysk sprawdź na stronie produktu, bo lista ich nie pokazuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Neo, A18 Pro, indygo",
+   "url": "https://www.apple.com/pl/shop/product/fhff4ze/a",
+   "price": "3 199 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Tańszy MacBook w wersji odnowionej, bez Touch ID. Srebrny w listopadzie kosztował chwilowo 2 999 zł, więc to nie jest najniższa widziana cena.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 Ace Pro, kamera sportowa",
+   "url": "https://fotoplus.pl/insta360-ace-pro",
+   "price": "999 zł",
+   "original_price": "1 519 zł",
+   "shop": "Foto-Plus",
+   "promo_end": null,
+   "image_url": "https://fotoplus.pl/www/images/produkty/normal/insta360acepro1.jpeg",
+   "notes": "Kamera 8K z matrycą 48 MP, przeceniona o 520 zł. Cena ze strony akcji Black Friday, która 4.12 nadal ją pokazywała; terminu końca brak.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 Ace Pro 2, zestaw z dwiema bateriami",
+   "url": "https://fotoplus.pl/insta360-ace-pro-2-filmowanie-8k-z-podwojna-bateria",
+   "price": "1 499 zł",
+   "original_price": "2 149 zł",
+   "shop": "Foto-Plus",
+   "promo_end": null,
+   "image_url": "https://fotoplus.pl/www/images/produkty/normal/pol_pl_Kamera-Insta360-Ace-Pro-2-47907_1.jpeg",
+   "notes": "Nowszy model z nagrywaniem 8K, o 650 zł taniej. Cena ze strony akcji Black Friday bez podanego terminu, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 X3 All-Purpose Kit, kamera 360 stopni",
+   "url": "https://fotoplus.pl/zestaw-insta360-x3-all-purpose-kit",
+   "price": "1 599 zł",
+   "original_price": "1 799 zł",
+   "shop": "Foto-Plus",
+   "promo_end": null,
+   "image_url": "https://fotoplus.pl/www/images/produkty/normal/insta360x3allpurpose.jpg",
+   "notes": "Starsza generacja kamery 360 stopni z dodatkową baterią, kijkiem 114 cm i osłonami. Obniżka 200 zł, termin nieznany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "RTX ZP3, gniazdko Zigbee z pomiarem energii i repeaterem",
+   "url": "https://allegro.pl/produkt/gniazdko-rtx-zigbee-z-pomiarem-energii-i-funkcja-repeatera-0a448ec8-7e40-4fed-b121-0a095cb860dd",
+   "price": "48,44 zł",
+   "original_price": "50,99 zł",
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Działa z Zigbee2MQTT, o ZHA strona nie pisze. Najniższa cena z 30 dni to 50,99 zł; dostawa 10,49 zł lub 0 zł ze Smart.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-04P, czujnik otwarcia drzwi i okien",
+   "url": "https://www.morele.net/sonoff-czujnik-otwarcia-drzwi-i-okien-zigbee-snzb-04p-bateria-14394941/",
+   "price": "46 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wraca z lepszą ceną (wcześniej 47,90-49,90 zł). Zgodny z Zigbee2MQTT i Home Assistant, ostatnie sztuki.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF Dongle Lite MG21, koordynator Zigbee USB",
+   "url": "https://www.morele.net/sonoff-viedas-domowy-zigbee-dongle-lite-mg21-usb-mqtt-sonoff-lmg21-6920075743456-15844094/",
+   "price": "99,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Zgodny z Home Assistant i Zigbee2MQTT, zostało kilka sztuk.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02D, czujniki temperatury i wilgotności, 4 szt.",
+   "url": "https://www.morele.net/sonoff-czujnik-temperatury-i-wilgotnosci-zigbee-snzb-02d-4szt-600150547/",
+   "price": "216,18 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Około 54 zł za sztukę, cena katalogowa. Czujniki z ekranem LCD, Zigbee 3.0; do Home Assistant strona wskazuje drogę przez eWeLink lub bramkę ZBDongle.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "ExtraLink Smart Life, czujnik ruchu Zigbee",
+   "url": "https://www.morele.net/extralink-smart-life-motion-sensor-13422994/",
+   "price": "71 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13422994_0_i1064.jpg",
+   "notes": "Cena katalogowa. Strona wymienia tylko bramkę Extralink i aplikację Tuya, zgodność z ZHA i Zigbee2MQTT niepotwierdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Zabawki i książki w Biedronce, -50% przy zakupie dwóch",
+   "url": "https://www.rmf.fm/styl-zycia/news,n1028912,dzisiaj-w-biedronce-za-5-zl-regularnie-kosztuja-1999-zl.html",
+   "price": "-50% przy 2 szt.",
+   "original_price": null,
+   "shop": "Biedronka",
+   "promo_end": "06.12.2026",
+   "image_url": null,
+   "notes": "Promocja weekendowa przed Mikołajkami, od piątku 4.12 do niedzieli 6.12. Warunki z artykułu RMF; mogą wymagać karty lub aplikacji.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p5b4380b3",
+  "p5737c12f",
+  "p51661d8c",
+  "pc9386191",
+  "p334ba01a",
+  "p0c8910e8",
+  "p73867935",
+  "ped1b3ee1",
+  "p9682bec8",
+  "pd3e14cb4"
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - promocje weekendowe 4-6.12",
+   "url": "https://www.rmf.fm/styl-zycia/news,n1028912,dzisiaj-w-biedronce-za-5-zl-regularnie-kosztuja-1999-zl.html",
+   "valid_from": "2026-12-04",
+   "valid_to": "2026-12-06",
+   "items": [
+    {
+     "name": "Chusteczki Dada Everyday 3x72 szt. - 2+2 gratis",
+     "price": null,
+     "old_price": null,
+     "deal": "2+2 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Dla klientów z kontem Moja Biedronka.",
+     "scope": "category",
+     "applies_to": "chusteczki Dada Everyday"
+    },
+    {
+     "name": "Zabawki i książki - 50% przy 2 szt.",
+     "price": null,
+     "old_price": null,
+     "deal": "-50% przy zakupie 2 szt.",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "",
+     "scope": "category",
+     "applies_to": "zabawki i książki"
+    },
+    {
+     "name": "Perwoll - drugi produkt za 1 zł",
+     "price": null,
+     "old_price": null,
+     "deal": "drugi za 1 zł",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "",
+     "scope": "brand",
+     "applies_to": "Perwoll"
+    },
+    {
+     "name": "Ludwik - drugi produkt za 1 zł",
+     "price": null,
+     "old_price": null,
+     "deal": "drugi za 1 zł",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "",
+     "scope": "brand",
+     "applies_to": "Ludwik"
+    },
+    {
+     "name": "Milka - wszystkie ciastka 2+2",
+     "price": null,
+     "old_price": null,
+     "deal": "2+2 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Konto Moja Biedronka; dotyczy ciastek.",
+     "scope": "brand",
+     "applies_to": "Milka"
+    },
+    {
+     "name": "Zestawy kosmetyczne - 1+1",
+     "price": null,
+     "old_price": null,
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Wymaga karty lub aplikacji.",
+     "scope": "category",
+     "applies_to": "zestawy kosmetyczne"
+    },
+    {
+     "name": "Napoje Hellena - 3+3",
+     "price": null,
+     "old_price": null,
+     "deal": "3+3 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Program lojalnościowy.",
+     "scope": "category",
+     "applies_to": "napoje Hellena"
+    },
+    {
+     "name": "Paluszki z fileta dorsza Marinero 300 g",
+     "price": null,
+     "old_price": "19,99 zł",
+     "deal": "drugie opakowanie za 5 zł",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "",
+     "brand": "Marinero",
+     "size": "300 g"
+    },
+    {
+     "name": "Kiełbasa śląska Morliny",
+     "price": "1,19 zł",
+     "old_price": "2,69 zł",
+     "deal": "-55%",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Cena za 100 g.",
+     "brand": "Morliny",
+     "unit_price": "11,90 zł/kg"
+    },
+    {
+     "name": "Mandarynki na wagę",
+     "price": "4,99 zł",
+     "old_price": "9,99 zł",
+     "deal": "-50%",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Cena za kg, wymaga aplikacji.",
+     "unit_price": "4,99 zł/kg"
+    },
+    {
+     "name": "Szynka konserwowa Kraina Wędlin 200 g",
+     "price": null,
+     "old_price": null,
+     "deal": "drugie opakowanie -90%",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "",
+     "brand": "Kraina Wędlin",
+     "size": "200 g"
+    },
+    {
+     "name": "Majonez Madero delikatesowy 400-830 ml",
+     "price": null,
+     "old_price": null,
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Karta lub aplikacja.",
+     "brand": "Madero"
+    },
+    {
+     "name": "Praliny Raffaello",
+     "price": null,
+     "old_price": null,
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-04",
+     "valid_to": "2026-12-06",
+     "notes": "Karta lub aplikacja.",
+     "brand": "Raffaello"
+    }
+   ]
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Katalog od 7.12",
+   "url": "https://blix.pl/sklep/lidl/gazetka/540216/",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-13",
+   "items": [
+    {
+     "name": "Akumulatorowy klucz udarowy Parkside Performance",
+     "price": "299 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Akumulatorowa szlifierka kątowa Parkside Performance",
+     "price": "149 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Akumulatorowe narzędzie wielofunkcyjne Parkside Performance",
+     "price": "199 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Akumulatorowy reflektor roboczy LED Parkside Performance 20 V",
+     "price": "499 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Odkurzacz piorący Parkside Performance",
+     "price": "899 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Powerbank magnetyczny Tronic",
+     "price": "89,99 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Gofrownica Silvercrest 1750 W",
+     "price": "189 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Podwójna frytkownica beztłuszczowa Silvercrest",
+     "price": "299 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Robot kuchenny Silvercrest KM 900 A1",
+     "price": "239 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Zestaw patelni Thermocoat Gerlach",
+     "price": "169 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Domek Gabby's Dollhouse",
+     "price": "229 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-13"
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "pc8cbc0a6",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.rmf.fm/styl-zycia/news,n1028912,dzisiaj-w-biedronce-za-5-zl-regularnie-kosztuja-1999-zl.html",
+   "leaflet_title": "Biedronka - promocje weekendowe 4-6.12",
+   "item_name": "Chusteczki Dada Everyday 3x72 szt. - 2+2 gratis",
+   "price": null,
+   "old_price": null,
+   "deal": "2+2 gratis",
+   "applies_to": "chusteczki Dada Everyday",
+   "match": "keyword",
+   "valid_from": "2026-12-04",
+   "valid_to": "2026-12-06",
+   "page": null,
+   "notes": "Dla klientów z kontem Moja Biedronka.",
+   "alerted": true
+  }
+ ]
+}
