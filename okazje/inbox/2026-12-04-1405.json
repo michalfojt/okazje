@@ -1,0 +1,187 @@
+{
+ "run": "2026-12-04T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13 M5 (10 CPU, 10 GPU), północ",
+   "url": "https://www.apple.com/pl/shop/product/fdhf4ze/a",
+   "price": "7 099 zł",
+   "original_price": "8 299 zł",
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Laptop odnowiony przez Apple, na liście sklepu tańszy o 1 200 zł od ceny przekreślonej. Pojemności RAM i SSD nie potwierdziłem, sprawdź je na karcie przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M5 (10 CPU, 10 GPU), gwiezdna czerń",
+   "url": "https://www.apple.com/pl/shop/product/fde34ze/a/Odnowiony-14%E2%80%91calowy-MacBook-Pro-z-czipem-Apple-M5-10%E2%80%91rdzeniowym-CPU-i-10%E2%80%91rdzeniowym-GPU-gwiezdna-czer%C5%84",
+   "price": "9 299 zł",
+   "original_price": "10 979 zł",
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony, 1 680 zł poniżej ceny przekreślonej. To jedna z kilku konfiguracji M5, więc przed zakupem porównaj RAM i dysk (nie potwierdziłem ich).",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15 M4 (10 CPU, 10 GPU), północ",
+   "url": "https://www.apple.com/pl/shop/product/fw1m3ze/a/Odnowiony-15-calowy-MacBook-Air-z-czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-i-10%E2%80%91rdzeniowym-GPU-p%C3%B3%C5%82noc",
+   "price": "5 899 zł",
+   "original_price": "5 999 zł",
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony 15-calowy Air ze starszym czipem M4. Obniżka to tylko 100 zł, ale cena jest o 700 zł niższa niż odnowionego Aira 15 M5 (6 599 zł). RAM i SSD do sprawdzenia na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M4 z ekranem nanostrukturalnym, gwiezdna czerń",
+   "url": "https://www.apple.com/pl/shop/product/g1dt1ze/a/odnowiony%2014-calowy-macbook-pro-z-czipem-apple-m4-%2010-rdzeniowym-cpu-10-rdzeniowym-gpu-i-wy%C5%9Bwietlaczem%20nanostrukturalnym-gwiezdna-czer%C5%84",
+   "price": "8 639 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony MacBook Pro z matowym ekranem nanostrukturalnym. Sklep nie podaje ceny przed obniżką, więc to propozycja dla kogoś, kto chce właśnie ten ekran. RAM i SSD niepotwierdzone.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Wireless Mini Switch T1, przycisk Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_przelacznik-bezprzewodowy-aqara-wireless-mini-switch-t1-wb-r02d-bialy-1490937.html",
+   "price": "89,15 zł",
+   "original_price": "99,06 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_155154574/fee_786_587_png",
+   "notes": "Bezprzewodowy przycisk, 10% poniżej najniższej ceny z 30 dni, darmowa dostawa. Strona sklepu nie mówi o ZHA ani Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Wireless Remote Switch H1, przełącznik ścienny Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_przelacznik-scienny-bezprzewodowy-aqara-wireless-remote-switch-h1-bialy-1490941.html",
+   "price": "168 zł",
+   "original_price": "186,67 zł",
+   "shop": "Media Markt (sprzedaje Morele)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_178250277/fee_786_587_png",
+   "notes": "Bateryjny przełącznik na ścianę (Zigbee 3.0), ok. 10% taniej niż najniższa cena z 30 dni. Zgodności z ZHA/Zigbee2MQTT strona nie podaje.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-03PR2, czujnik ruchu i natężenia światła",
+   "url": "https://www.morele.net/sonoff-czujnik-ruchu-i-natezenia-swiatla-zigbee-snzb-03pr2-600383770/",
+   "price": "78,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/600383770_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Nowsza wersja SNZB-03P z pomiarem światła; zgodność z ZHA/Zigbee2MQTT sprawdź osobno.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02LD, czujnik temperatury z LCD i sondą",
+   "url": "https://www.morele.net/sonoff-czujnik-temperatury-zigbee-lcd-snzb-02ld-z-sonda-15652964/",
+   "price": "79,80 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca OurSmartHome)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15652964_0_i1064.jpg",
+   "notes": "Cena katalogowa od sprzedawcy z marketplace. Sonda pozwala mierzyć np. w lodówce lub akwarium; zgodności z ZHA/Zigbee2MQTT nie potwierdziłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBMINIR2, mini przełącznik dopuszkowy Zigbee",
+   "url": "https://morele.net/sonoff-inteligentny-mini-przelacznik-zigbee-sonoff-zbminir2-15790348",
+   "price": "53,89 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15790348_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez promocji. W marketplace były oferty od 52,14 zł; zgodność z ZHA/Zigbee2MQTT do sprawdzenia.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "COBI, klocki Dino market",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-zabawki-na-mikolajki-w-dino-lego-od-24-99-zl-klocki-cobi-i-h,nId,23578186#cobi-dino",
+   "price": "129,99 zł",
+   "original_price": null,
+   "shop": "Dino",
+   "promo_end": "2026-12-06",
+   "image_url": null,
+   "notes": "Zestaw klocków COBI od 7 lat z oferty mikołajkowej Dino. Ceny wcześniejszej nie podano. Do 6.12 lub wyczerpania zapasów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pojazd zdalnie sterowany",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-zabawki-na-mikolajki-w-dino-lego-od-24-99-zl-klocki-cobi-i-h,nId,23578186#pojazd-rc",
+   "price": "29,99 zł",
+   "original_price": "39,99 zł",
+   "shop": "Dino",
+   "promo_end": "2026-12-06",
+   "image_url": null,
+   "notes": "Prosty prezent mikołajkowy, 10 zł taniej. Artykuł nie podaje modelu ani marki. Do 6.12 lub wyczerpania zapasów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Puzzle Trefl, 3 układanki po 80 elementów",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-zabawki-na-mikolajki-w-dino-lego-od-24-99-zl-klocki-cobi-i-h,nId,23578186#puzzle-trefl",
+   "price": "19,99 zł",
+   "original_price": null,
+   "shop": "Dino",
+   "promo_end": "2026-12-06",
+   "image_url": null,
+   "notes": "Trzy układanki w jednym opakowaniu. Ceny wcześniejszej nie podano. Do 6.12 lub wyczerpania zapasów.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p9edffea9",
+  "p5c9b10bf",
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667",
+  "pd8b00188",
+  "pb3c97f09",
+  "p764e1cbe",
+  "p3f63dbfb"
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.rmf.fm/styl-zycia/news,n1028912,dzisiaj-w-biedronce-za-5-zl-regularnie-kosztuja-1999-zl.html",
+   "leaflet_title": "Biedronka - promocje weekendowe 4-6.12",
+   "item_name": "Szynka konserwowa Kraina Wędlin 200 g",
+   "deal": "drugie opakowanie -90%",
+   "match": "keyword",
+   "valid_from": "2026-12-04",
+   "valid_to": "2026-12-06",
+   "alerted": true
+  },
+  {
+   "product_id": "pe2150c38",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.rmf.fm/styl-zycia/news,n1028912,dzisiaj-w-biedronce-za-5-zl-regularnie-kosztuja-1999-zl.html",
+   "leaflet_title": "Biedronka - promocje weekendowe 4-6.12",
+   "item_name": "Szynka konserwowa Kraina Wędlin 200 g",
+   "deal": "drugie opakowanie -90%",
+   "match": "keyword",
+   "valid_from": "2026-12-04",
+   "valid_to": "2026-12-06",
+   "alerted": true
+  }
+ ]
+}
