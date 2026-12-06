@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-06T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13\" M5 (10 CPU/10 GPU), 16 GB RAM, 512 GB SSD, północ",
+   "url": "https://www.apple.com/pl/shop/product/g1l60ze/a",
+   "price": "6219 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba13-m5-midnight-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416775554",
+   "notes": "Odnowiony MacBook Air z oficjalnego sklepu Apple z gwarancją Apple. Nowy model z 16 GB i 512 GB kosztuje w sklepach około 7100 zł z dyskiem 1 TB, więc wersja odnowiona wypada korzystnie. Uwaga: cenę i dostępność odczytano z zapisanej kopii strony z 23.11, sztuk jest ograniczona liczba - sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pieluchy Babydream Premium, 60 szt.",
+   "url": "https://www.pepper.pl/promocje/pieluchy-babydream-premium-60-szt-1407897",
+   "shop": "Rossmann",
+   "price": "26,49 zł",
+   "original_price": null,
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Trjps/1407897_1/re/768x768/qt/60/1407897_1.jpg",
+   "notes": "Cena z tytułu wpisu na Pepper. Brak rozmiaru, ceny regularnej i daty końca, więc aktualność trzeba sprawdzić w Rossmannie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Klocki LEGO 41695 i 43282",
+   "url": "https://www.pepper.pl/promocje/klocki-lego-41695-43282-morelenet-1406770",
+   "shop": "Morele.net",
+   "price": "49 zł",
+   "original_price": null,
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/ufrAd/1406770_1/re/768x768/qt/60/1406770_1.jpg",
+   "notes": "Cena z tytułu wpisu na Pepper; nie wiadomo, który z dwóch zestawów kosztuje 49 zł. Brak ceny regularnej i daty końca.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pb126e443",
+  "p1144047a",
+  "pecc8bc6a",
+  "p3d13b79d",
+  "p460c27bd",
+  "p73ba6507",
+  "p96373fae",
+  "p162963a5",
+  "p5f9689ce",
+  "p410b43d6"
+ ]
+}
