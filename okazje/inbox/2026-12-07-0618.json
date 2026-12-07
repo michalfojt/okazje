@@ -1,0 +1,70 @@
+{
+ "run": "2026-12-07T06:25:00+01:00",
+ "offers": [
+  {
+   "category": "dzialka",
+   "title": "Latarka czołowa LED 350 lm USB-C Lexman",
+   "url": "https://www.leroymerlin.pl/produkty/latarka-czolowa-led-350-lm-usb-c-lexman-96417729.html",
+   "price": "29,08 zł",
+   "original_price": null,
+   "shop": "Leroy Merlin",
+   "promo_end": null,
+   "image_url": "https://media.adeo.com/media/5224740/media.png",
+   "notes": "Czołówka z ładowaniem USB-C, 350 lm. To cena bieżąca w sklepie, bez potwierdzonej obniżki i daty końca, ale wartość jest niska jak na akumulatorową latarkę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Latarka LED aluminiowa 1200 lm USB-C Lexman",
+   "url": "https://www.leroymerlin.pl/produkty/latarka-ledowa-aluminiowa-1200-lm-usb-c-lexman-96417724.html",
+   "price": "41,99 zł",
+   "original_price": null,
+   "shop": "Leroy Merlin",
+   "promo_end": null,
+   "image_url": "https://media.adeo.com/media/5224704/media.png",
+   "notes": "Aluminiowa latarka 1200 lm z ładowaniem USB-C. Cena bieżąca, obniżka niepotwierdzona, brak daty końca.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pb6b6fa37",
+  "p0580a7f0",
+  "p8b2aec4b",
+  "p9f9b998b",
+  "p60b051a0",
+  "p533c970e",
+  "p8f54cb88",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21"
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Gazetka 3.12 (kw49)",
+   "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-03-12-czw-kw49/ar/0?_ab=1",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-09",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Gazetka 7.12 (kw50)",
+   "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-07-12-pon-kw50/ar/0?_ab=1",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-13",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Katalog 7.12 (kw50)",
+   "url": "https://www.lidl.pl/l/pl/gazetki/gazetka-07-12-katalog-kw50/ar/0?_ab=1",
+   "valid_from": "2026-12-07",
+   "valid_to": null,
+   "items": []
+  }
+ ]
+}
