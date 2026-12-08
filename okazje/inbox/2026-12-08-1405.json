@@ -1,0 +1,103 @@
+{
+ "run": "2026-12-08T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Apple MacBook Air 15\" M5, srebrny, odnowiony (10-rdzeniowe CPU i GPU)",
+   "url": "https://www.apple.com/pl/shop/product/g1ls2ze/a",
+   "price": "9649 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba15-m5-silver-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416775840",
+   "notes": "Sprzęt odnowiony przez Apple. Strona nie podaje ceny nowego odpowiednika, więc nie wiadomo, ile realnie się oszczędza. Przed zakupem porównaj konfigurację RAM i dysku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff TRV Gen2 (TRV-ZBT), głowica termostatyczna Zigbee",
+   "url": "https://www.pepper.pl/promocje/glowica-thermostat-sonoff-trv-gen2-smart-zigbee-trv-zbt-1406363",
+   "price": "118,40 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/zG4wV/1406363_1/re/768x768/qt/60/1406363_1.jpg",
+   "notes": "Cena z tytułu wpisu na Pepper, bez daty i ceny wyjściowej, więc sprawdź ją na Allegro. Zgodności z ZHA i Zigbee2MQTT wpis nie potwierdza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Einhell, wiertarko-wkrętarka udarowa bezszczotkowa 18 V 60 Nm, 2 x 2,0 Ah i ładowarka",
+   "url": "https://www.leroymerlin.pl/produkty/wiertarko-wkretarka-akumulatorowa-z-udarem-bezszczotkowa-18v-60nm-2-baterie-li-ion-2-0ah-i-ladowarka-einhell-81926417.html",
+   "price": "398 zł",
+   "original_price": null,
+   "shop": "Leroy Merlin",
+   "promo_end": null,
+   "image_url": "https://media.adeo.com/media/4655667/media.png",
+   "notes": "Komplet z dwoma akumulatorami i ładowarką. To zwykła cena sklepu, bez widocznej obniżki, odczytana z kopii strony z 6.12.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299",
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8",
+  "p1d42c0ae"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-woda-60-szt-9674175/",
+   "price": "11,84 zł",
+   "original_price": "24,99 zł",
+   "shop": "Morele",
+   "image_url": "https://images.morele.net/i1064/9674175_0_i1064.jpg",
+   "notes": "Jedno opakowanie, dostępne. Darmowa dostawa od 39,99 zł z Morele MAX, inny koszt dostawy nieznany.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, 12 x 60 szt.",
+   "url": "https://www.morele.net/waterwipes-chusteczki-nawilzane-bio-12x60-szt-13278082/",
+   "price": "174,99 zł",
+   "shop": "Morele",
+   "notes": "14,58 zł za opakowanie 60 szt. Sklep pokazywał ostatnią sztukę.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, 4 x 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-wodne-60szt-x4-5033908/",
+   "price": "62,99 zł",
+   "shop": "Morele",
+   "notes": "15,75 zł za opakowanie 60 szt.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "42,79 zł",
+   "shop": "DOZ",
+   "notes": "Ok. 2,25 zł za sztukę, bez obniżki. Odbiór w aptece bez opłaty od 25 zł.",
+   "confidence": "high"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/biedronka-gazetka-przeglad-promocji-od-07-12/",
+   "item_name": "Ręcznik papierowy Queen Mega Sweep, 120 m",
+   "match": "item",
+   "alerted": true
+  }
+ ]
+}
