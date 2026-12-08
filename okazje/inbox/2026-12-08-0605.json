@@ -1,0 +1,299 @@
+{
+ "run": "2026-12-08T06:05:00+01:00",
+ "offers": [
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZB2GSL-E, 2-kanałowy przełącznik Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_inteligentny-przelacznik-sonoff-mini-zb2gsl-e-zigbee-2-kanalowy-bialy-171860883.html",
+   "price": "91,70 zł",
+   "shop": "MediaMarkt Marketplace (Digit PL)",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_171865615/fee_786_587_png",
+   "notes": "Moduł dopuszkowy na dwa obwody, działa z ZHA i Zigbee2MQTT. Nie jest routerem sieci Zigbee. To cena katalogowa bez potwierdzonej promocji, dostawa 9,90 zł.",
+   "confidence": "high"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.pepper.pl/promocje/eve-door-window-pack-3-pak-inteligentny-czujnik-otwarcia-matter-apple-homekit-1386677",
+   "image_url": "https://static.pepper.pl/threads/raw/p8tiF/1386677_1/re/768x768/qt/60/1386677_1.jpg"
+  }
+ ],
+ "searched_products": [
+  "p5c9b10bf",
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667",
+  "pd8b00188",
+  "pb3c97f09",
+  "p764e1cbe",
+  "p3f63dbfb",
+  "p34d596c4"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants rozmiar 6, 19 szt.",
+   "url": "https://allegro.pl/produkt/pieluchomajtki-na-noc-pampers-night-pants-maxi-rozmiar-6-15-kg-19-sztuk-efb808b4-2b64-4106-acc0-1006818c17e8",
+   "price": "37,99 zł",
+   "shop": "Allegro",
+   "notes": "EAN na stronie: 8006540234761. Kosztu dostawy nie sprawdziłem.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - promocje od 7.12 (z kartą i bez)",
+   "url": "https://zgarnijpremie.pl/promocje-biedronki-od-7-grudnia-co-kupisz-z-aplikacja-a-co-bez-niej/",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-09",
+   "items": [
+    {
+     "name": "Velvet papier toaletowy z aloesem",
+     "scope": "category",
+     "applies_to": "papier toaletowy Velvet",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-07",
+     "notes": "Bez karty, liczba rolek niepodana.",
+     "valid_to": "2026-12-09"
+    },
+    {
+     "name": "Riviva sok pomarańczowy 100%",
+     "scope": "category",
+     "applies_to": "sok pomarańczowy Riviva",
+     "deal": "3+3 gratis",
+     "price": null,
+     "valid_from": "2026-12-08",
+     "notes": "Tylko 8.12, bez karty.",
+     "valid_to": "2026-12-08"
+    },
+    {
+     "name": "Milka duże czekolady",
+     "scope": "category",
+     "applies_to": "czekolady Milka",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-07",
+     "notes": "Z kartą lub aplikacją Moja Biedronka.",
+     "valid_to": "2026-12-09"
+    },
+    {
+     "name": "Ferrero Rocher 200 g",
+     "scope": "brand",
+     "applies_to": "Ferrero Rocher",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-07",
+     "notes": "Z kartą lub aplikacją Moja Biedronka.",
+     "valid_to": "2026-12-09"
+    },
+    {
+     "name": "Mleko UHT Wypasione 3,2%, 1 l",
+     "brand": "Wypasione",
+     "size": "1 l",
+     "price": "1,99 zł",
+     "old_price": "4,49 zł",
+     "valid_from": "2026-12-07",
+     "valid_to": "2026-12-07",
+     "notes": "Z kartą, przy zakupie 12 kartonów, tylko 7.12."
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - gazetka od 7.12 (przegląd)",
+   "url": "https://www.gazetkonosz.pl/blog/biedronka-gazetka-przeglad-promocji-od-07-12/",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-13",
+   "items": [
+    {
+     "name": "Ręcznik papierowy Queen Mega Sweep, 120 m",
+     "brand": "Queen",
+     "size": "120 m",
+     "unit_price": "0,07 zł/m",
+     "price": "8,99 zł",
+     "old_price": "11,99 zł",
+     "valid_from": "2026-12-07",
+     "page": 20,
+     "notes": "Daty końca źródło nie podaje."
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Hity i inspiracje 28.11-16.12",
+   "url": "https://www.gazetkowo.pl/gazetki-promocyjne/spozywcze/biedronka/gazetka-2",
+   "valid_from": "2026-11-28",
+   "valid_to": "2026-12-16",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Katalog 14.12-20.12",
+   "url": "https://blix.pl/sklep/lidl/gazetka/541575/",
+   "valid_from": "2026-12-14",
+   "valid_to": "2026-12-20",
+   "items": [
+    {
+     "name": "Silvercrest robot do mycia okien z funkcją spryskiwania",
+     "brand": "Silvercrest",
+     "price": "349,00 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    },
+    {
+     "name": "Silvercrest termorobot Mc Smart z Wi-Fi",
+     "brand": "Silvercrest",
+     "price": "1599,00 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    },
+    {
+     "name": "Silvercrest wyciskarka wolnoobrotowa XXL",
+     "brand": "Silvercrest",
+     "price": "279,00 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    },
+    {
+     "name": "Grundig odkurzacz bezprzewodowy 2 w 1",
+     "brand": "Grundig",
+     "price": "299,00 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    },
+    {
+     "name": "Tronic urządzenie do laminowania",
+     "brand": "Tronic",
+     "price": "39,99 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    },
+    {
+     "name": "Max & Mila's World legowisko dla psa",
+     "brand": "Max & Mila's World",
+     "price": "33,45 zł",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-20",
+     "notes": "Cena z gazetki, bez ceny regularnej."
+    }
+   ]
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Każdego dnia tanio 27.11-31.12",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-gazetka-kazdego-dnia-tanio-od-piatku-27-11-2026-150992/",
+   "valid_from": "2026-11-27",
+   "valid_to": "2026-12-31",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Podaruj chwile pełne radości 3.12-24.12",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-gazetka-podaruj-chwile-pelne-radosci-od-czwartku-03-12-2026-151235/",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-24",
+   "items": []
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "pd94823cd",
+   "shop": "Biedronka",
+   "leaflet_url": "https://zgarnijpremie.pl/promocje-biedronki-od-7-grudnia-co-kupisz-z-aplikacja-a-co-bez-niej/",
+   "leaflet_title": "Biedronka - promocje od 7.12 (z kartą i bez)",
+   "item_name": "Riviva sok pomarańczowy 100%",
+   "price": null,
+   "old_price": null,
+   "deal": "3+3 gratis",
+   "applies_to": "sok pomarańczowy Riviva",
+   "match": "keyword",
+   "valid_from": "2026-12-08",
+   "valid_to": "2026-12-08",
+   "page": null,
+   "notes": "Tylko 8.12, bez karty.",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://zgarnijpremie.pl/promocje-biedronki-od-7-grudnia-co-kupisz-z-aplikacja-a-co-bez-niej/",
+   "leaflet_title": "Biedronka - promocje od 7.12 (z kartą i bez)",
+   "item_name": "Velvet papier toaletowy z aloesem",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "papier toaletowy Velvet",
+   "match": "keyword",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-09",
+   "page": null,
+   "notes": "Bez karty, liczba rolek niepodana.",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://zgarnijpremie.pl/promocje-biedronki-od-7-grudnia-co-kupisz-z-aplikacja-a-co-bez-niej/",
+   "leaflet_title": "Biedronka - promocje od 7.12 (z kartą i bez)",
+   "item_name": "Velvet papier toaletowy z aloesem",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "papier toaletowy Velvet",
+   "match": "keyword",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-09",
+   "page": null,
+   "notes": "Bez karty, liczba rolek niepodana.",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://zgarnijpremie.pl/promocje-biedronki-od-7-grudnia-co-kupisz-z-aplikacja-a-co-bez-niej/",
+   "leaflet_title": "Biedronka - promocje od 7.12 (z kartą i bez)",
+   "item_name": "Milka duże czekolady",
+   "price": null,
+   "old_price": null,
+   "deal": "1+1 gratis",
+   "applies_to": "czekolady Milka",
+   "match": "keyword",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-09",
+   "page": null,
+   "notes": "Z kartą lub aplikacją Moja Biedronka.",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/biedronka-gazetka-przeglad-promocji-od-07-12/",
+   "leaflet_title": "Biedronka - gazetka od 7.12 (przegląd)",
+   "item_name": "Ręcznik papierowy Queen Mega Sweep, 120 m",
+   "price": "8,99 zł",
+   "old_price": "11,99 zł",
+   "deal": null,
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-07",
+   "valid_to": null,
+   "page": 20,
+   "notes": "Daty końca źródło nie podaje.",
+   "alerted": true
+  }
+ ]
+}
