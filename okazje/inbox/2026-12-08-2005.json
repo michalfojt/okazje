@@ -1,0 +1,227 @@
+{
+ "run": "2026-12-08T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Contour Balance Keyboard, bezprzewodowa klawiatura ergonomiczna",
+   "url": "https://www.amazon.pl/dp/B0FQC9G81Z?tag=imagpl-21",
+   "price": "382,45 zł",
+   "original_price": "478,06 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Klawiatura ergonomiczna, około 20% taniej niż najniższa cena z 30 dni. Cena z przeglądu iMagazine z 8.12 rano, nie sprawdziłem jej na Amazon. Przed zakupem sprawdź układ klawiszy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Verbatim Vi560 S3, SSD M.2 512 GB",
+   "url": "https://www.amazon.pl/dp/B083ZL7JG2",
+   "price": "269,60 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Dysk M.2 w standardzie SATA, więc nie zadziała w gnieździe tylko NVMe. Według iMagazine z 7.12 o 16% taniej niż najniższa cena z 30 dni. Cena mogła się już zmienić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13\" M5 (10 CPU, 8 GPU), północ",
+   "url": "https://www.apple.com/pl/shop/product/fdhe4ze/a",
+   "price": "5 799 zł",
+   "original_price": "6 799 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony przez Apple, 1000 zł poniżej poprzedniej ceny w tym sklepie. Lista nie podaje RAM i dysku, sprawdź je na karcie produktu.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14\" M5 (10 CPU, 10 GPU), srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fde44ze/a",
+   "price": "7 199 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony. Czarna wersja z tym samym układem ma na liście cenę 7199 zł zamiast 7999 zł, przy srebrnej poprzedniej ceny nie podano. RAM i dysk sprawdź na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Anker Nano, ładowarka USB-C 45 W (czarna)",
+   "url": "https://www.amazon.pl/dp/B0DV56F3NT",
+   "price": "79,00 zł",
+   "original_price": "115,71 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mała ładowarka do iPhone'a i na zapas do MacBooka Air. Cena 32% poniżej najniższej z 30 dni według iMagazine z 7.12, mogła się już zmienić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Belkin UltraCharge Pro, stacja ładująca Qi2",
+   "url": "https://www.amazon.pl/dp/B0FKHDLK9X?tag=imagpl-21",
+   "price": "344,37 zł",
+   "original_price": "389,00 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Stacja Qi2 do akcesoriów Apple. Obniżka to tylko około 11% względem najniższej ceny z 30 dni. Cena z przeglądu iMagazine z 8.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee RGBWIC Light Bars, listwy świetlne",
+   "url": "https://www.amazon.pl/dp/B0GR62FHZT?tag=imagpl-21",
+   "price": "254,99 zł",
+   "original_price": "369,99 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Dekoracyjne listwy LED, 31% poniżej najniższej ceny z 30 dni. Źródło nie podaje obsługi Matter ani integracji z Home Assistant, sprawdź to przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance 12 V, wiertarko-wkrętarka, 2 akumulatory 2 Ah",
+   "url": "https://kupse.eu/parkside-performance-wiertarkowkretarka-12v-2-akumulatory-lidl-149-zl-grudzien-2026/",
+   "price": "149 zł",
+   "original_price": "299 zł",
+   "shop": "Lidl",
+   "promo_end": "od 17.12",
+   "image_url": null,
+   "notes": "Zestaw z dwoma akumulatorami w sprzedaży od czwartku 17.12. Obniżkę o 50% podaje tylko serwis kupse.eu i nie potwierdziłem jej w Lidlu. Sprawdź w gazetce Lidla przed wyjściem do sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Bosch Professional 18 V, zestaw startowy 4,0 Ah",
+   "url": "https://www.castorama.pl/gazetka-castorama",
+   "price": "198 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "2.12-23.12",
+   "image_url": null,
+   "notes": "Akumulator i ładowarka do narzędzi Bosch Pro 18 V. Gazetka nie podaje ceny sprzed promocji, więc skali obniżki nie znam. Link prowadzi do gazetki, nie do karty produktu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Lowepro Trekker Lite SLX 120, plecak fotograficzny",
+   "url": "https://www.amazon.pl/dp/B0B82MS3S4",
+   "price": "183,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mały plecak na aparat, około 15% poniżej najniższej ceny z 30 dni. Cena z iMagazine z 7.12, mogła się już zmienić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBDongle-E, koordynator Zigbee 3.0 (EFR32MG21)",
+   "url": "https://www.homebrainz.pl/p/sonoff-zigbee-3-0-dongle-usb-e",
+   "price": "92,00 zł",
+   "original_price": "143,85 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/8/d8c7e6c8767cda204e2701b40ba99e47-94-1248-sonoff-usb-dongle-e-2.png",
+   "notes": "Koordynator do ZHA i Zigbee2MQTT, w magazynie. Cena minimalnie niższa niż 4.12 (92,25 zł).",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SWV-BSP, zawór wodny Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-swv-bsp-zigbee-inteligentny-zawor-wodny",
+   "price": "105,45 zł",
+   "original_price": "191,85 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/d/dd6f71fbdb8c0df91df238238dd7efbf-snfa107-01.webp",
+   "notes": "Zawór do podlewania, w magazynie, 45% poniżej ceny wyższej na stronie. Cena wraca o 1 zł niższa niż 1.12.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-06P, czujnik obecności Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-czujnik-obecnosci-ludzi-zigbee-snzb-06p",
+   "price": "65,10 zł",
+   "original_price": "76,65 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/3/f/3ff08c72375b025a9a8ae5a12593dbc0-43-sonoff23-07-2.jpg",
+   "notes": "Radarowy czujnik obecności, w magazynie. Pod koniec listopada bywał taniej w innych sklepach (51,60 zł).",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-03P, czujnik ruchu Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-03p-czujnik-ruchu-zigbee-pir",
+   "price": "51,70 zł",
+   "original_price": "67,05 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/6/26f506f2e1e75f49de34cd2546a92aa5-vyr-465-snzb-03p-05.webp",
+   "notes": "Czujnik PIR, w magazynie. Cena o kilkanaście groszy niższa niż 4.12.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF, sterownik nawadniania Zigbee",
+   "url": "https://www.amazon.pl/dp/B0D5CTZN63",
+   "price": "109,09 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Około 17% poniżej najniższej ceny z 30 dni według iMagazine z 7.12. Źródło nie podaje modelu ani zgodności z ZHA i Zigbee2MQTT, sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pieluszki Pampers Premium Care, rozmiar 3 (0,64 zł/szt.)",
+   "url": "https://www.pepper.pl/promocje/pieluszki-pampers-premium-care-r-3-064zl-za-pieluche-1408793",
+   "price": "229,98 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/MDUtZ/1408793_1/re/768x768/qt/60/1408793_1.jpg",
+   "notes": "Zapas pieluch po 0,64 zł za sztukę. Cena pochodzi z wpisu na Pepper, bez daty końca, więc może być już nieaktualna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "2 książki dla dzieci za 30 zł",
+   "url": "https://www.pepper.pl/promocje/2-ksiazki-dla-dzieci-za-30-zl-1407075",
+   "price": "30 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/jdu8E/1407075_1/re/768x768/qt/60/1407075_1.jpg",
+   "notes": "Dwie książki w jednej cenie. Wpis na Pepper nie podaje tytułów ani terminu.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.pepper.pl/promocje/klawiatura-mechaniczna-natec-amberjack-us-niskoprofilowa-metalowa-konstrukcja-silent-hot-swap-slim-polling-rate-1000-hz-za-139-zl-1371241",
+   "image_url": "https://static.pepper.pl/threads/raw/YhjuV/1371241_1/re/768x768/qt/60/1371241_1.jpg"
+  }
+ ],
+ "searched_products": [
+  "p69990b0b",
+  "p70458bd7",
+  "pc8901b65",
+  "pfaee46ba",
+  "p32c0ecd9",
+  "p55df13cc",
+  "p4693ce4f",
+  "p8d116323",
+  "pe3e12692",
+  "p9ef5d82c"
+ ]
+}
