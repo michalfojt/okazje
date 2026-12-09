@@ -1,0 +1,292 @@
+{
+ "run": "2026-12-09T06:19:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13\" M5 (10 CPU, 10 GPU), 16 GB RAM, 512 GB SSD, północ",
+   "url": "https://www.apple.com/pl/shop/product/g1l60ze/a",
+   "price": "6219 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba13-m5-midnight-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416775554",
+   "notes": "Odnowiony i certyfikowany przez Apple, 1 rok gwarancji, 14 dni na zwrot. Wariant z 16 GB RAM i 512 GB dysku; ilość ograniczona. Cena z oficjalnej strony Apple, bez ceny porównawczej.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Latarka czołowa VARTA Outdoor Sports Ultralight H30R, 300 lm",
+   "url": "https://www.pepper.pl/promocje/latarka-czolowa-varta-outdoor-sports-ultralight-h30r-wybrane-sklepy-1409172",
+   "price": "18,99 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/YxBrA/1409172_1/re/768x768/qt/60/1409172_1.jpg",
+   "notes": "Lekka latarka czołowa 300 lm, ładowana. Oferta tylko w wybranych sklepach, cena z wpisu Pepper, bez potwierdzenia na stronie sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Metabo BS 18 L Quick, wiertarko-wkrętarka 18 V, 2 akumulatory 2 Ah, walizka i ładowarka",
+   "url": "https://www.pepper.pl/promocje/metabo-wiertarka-akumulatorowa-bs-18-l-quick-18-v-walizka-ladowarka-2-x-akumulator-2ah-uchwyt-do-itow-1399800",
+   "price": "590,22 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/GJ8Zj/1399800_1/re/768x768/qt/60/1399800_1.jpg",
+   "notes": "Zestaw z walizką, ładowarką, dwoma akumulatorami i uchwytem do bitów. Cena z wpisu Pepper sprzed kilkunastu dni, aktualność niepotwierdzona, brak ceny wyjściowej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Lexar microSDXC 256 GB Gold UHS-II 280 MB/s z adapterem SD",
+   "url": "https://fotoplus.pl/karta-pamieci-lexar-microsdxc-256gb-gold-uhs-ii-280mb-s-adapter-sd",
+   "price": "599 zł",
+   "original_price": "649 zł",
+   "shop": "Foto-Plus",
+   "promo_end": "do wyczerpania zapasów",
+   "image_url": "https://fotoplus.pl/www/images/produkty/normal/Lexar%20microSDXC%20256GB%20Gold%20UHS-II%20%28280MB%3As%29%20%2B%20adapter%20SD%2000004.jpg",
+   "notes": "Karta UHS-II U3 V60, odczyt do 280 MB/s, zapis do 180 MB/s. Obniżka 50 zł względem ceny wyjściowej, więc to raczej drobna promocja.",
+   "confidence": "high"
+  },
+  {
+   "category": "foto",
+   "title": "Plecak fotograficzny Peak Design Everyday Backpack 15L Zip, kość słoniowa",
+   "url": "https://www.pepper.pl/promocje/plecak-na-aparat-fotograficzny-peak-design-everyday-backpack-15l-zip-kosc-sloniowa-1411372",
+   "price": "499 zł",
+   "original_price": null,
+   "shop": "Fotojoker",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/cv7KT/1411372_1/re/768x768/qt/60/1411372_1.jpg",
+   "notes": "Plecak 15 l z szybkim dostępem do aparatu. Świeży wpis Pepper, cena i sklep z tytułu, bez ceny wyjściowej i daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Plecak fotograficzny Lowepro Flipside 500 AW II (LP37131)",
+   "url": "https://www.pepper.pl/promocje/plecak-fotograficzny-lowepro-flipside-500-aw-ii-lp37131-1400296",
+   "price": "488,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/x4ic8/1400296_1/re/768x768/qt/60/1400296_1.jpg",
+   "notes": "Plecak z dostępem do sprzętu od strony pleców. Cena z wpisu Pepper, bez ceny wyjściowej i daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF S60ZB, gniazdko Zigbee 3.0 z pomiarem mocy i energii",
+   "url": "https://arena.pl/oferta/gniazdko-sonoff-s60zb-zigbee-3-0-wtyczka-pomiar-pradu-mocy-energii-61587508",
+   "price": "139,80 zł",
+   "original_price": null,
+   "shop": "Arena.pl",
+   "promo_end": null,
+   "image_url": "https://cdn.arena.pl/8e6dbb504b3273bf97b569fd9a09e8ba-product_lightbox.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Strona podaje zgodność z Home Assistant przez ZHA i Zigbee2MQTT; darmowa dostawa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "AQARA T1 DW-S03D, czujnik otwarcia drzwi i okien (Zigbee, Matter)",
+   "url": "https://arena.pl/oferta/aqara-czujnik-otwarcia-zamkniecia-drzwi-okien-t1-dw-s03d-zigbee-matter-57027379",
+   "price": "87,99 zł",
+   "original_price": null,
+   "shop": "Arena.pl",
+   "promo_end": null,
+   "image_url": "https://cdn.arena.pl/96e3369adb18450726add265bc2a7dcd-product_lightbox.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Specyfikacja wymienia ZHA i Zigbee2MQTT; stan magazynowy niepodany, wysyłka w 24 h.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Door & Window Sensor MCCGQ11LM, czujnik otwarcia",
+   "url": "https://www.aze.com.pl/pl/p/Czujnik-otwarcia-oknadrzwi-Aqara/1896",
+   "price": "50,00 zł",
+   "original_price": null,
+   "shop": "AZE Tech",
+   "promo_end": null,
+   "image_url": "https://www.aze.com.pl/environment/cache/images/productGfx_5431_500_500/aqara_door_window_sensor.jpg",
+   "notes": "Cena katalogowa, bez promocji; ponad 5 szt. na stanie. Strona nie wspomina o ZHA ani Zigbee2MQTT, a model jest starszą generacją Aqara.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pieluchy Dada Extra Jumbo 4, 82 szt.",
+   "url": "https://www.pepper.pl/promocje/pieluchy-dada-extrso-jumbo-4-82-szt-at-biedronka-1411195",
+   "price": "16,13 zł",
+   "original_price": null,
+   "shop": "Biedronka",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/qCoKI/1411195_1/re/768x768/qt/60/1411195_1.jpg",
+   "notes": "Cena z tytułu wpisu Pepper, niepotwierdzona w treści i bez daty końca promocji. Sprawdź cenę w sklepie przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pieluchy Babydream Premium, 60 szt.",
+   "url": "https://www.pepper.pl/promocje/pieluchy-babydream-premium-60-szt-1407897",
+   "price": "26,49 zł",
+   "original_price": null,
+   "shop": "Rossmann",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Trjps/1407897_1/re/768x768/qt/60/1407897_1.jpg",
+   "notes": "Cena i sklep z tytułu wpisu Pepper, bez daty końca promocji i bez ceny wyjściowej. Rozmiar sprawdź na stronie wpisu.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pd4e8b2fc",
+  "p23ca471d",
+  "pee578859",
+  "p11ef4c93",
+  "p143b7b6e",
+  "pd94823cd",
+  "p9fee425c",
+  "pa20f4481",
+  "p9d396919",
+  "p1f719931"
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Festiwal nabiału",
+   "url": "https://blix.pl/sklep/biedronka/gazetka/541812/",
+   "valid_from": "2026-12-08",
+   "valid_to": "2026-12-13",
+   "cover_url": null,
+   "items": [
+    {
+     "name": "Delikate serek mascarpone",
+     "brand": "Delikate",
+     "scope": "item",
+     "price": "4,95 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. Brak ceny regularnej."
+    },
+    {
+     "name": "Światowid ser żółty edamski w plastrach",
+     "brand": "Światowid",
+     "scope": "item",
+     "price": "4,49 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. "
+    },
+    {
+     "name": "Włoszczowa ser żółty typu szwajcarskiego w plastrach",
+     "brand": "Włoszczowa",
+     "scope": "item",
+     "price": "8,99 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. "
+    },
+    {
+     "name": "Ser żółty gouda w plastrach",
+     "brand": "Włoszczowa",
+     "scope": "item",
+     "price": "8,99 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. Gramatura niepodana."
+    },
+    {
+     "name": "Światowid ser żółty gouda w plastrach",
+     "brand": "Światowid",
+     "scope": "item",
+     "price": "16,99 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. Cena prawdopodobnie za większe opakowanie, gramatura niepodana."
+    },
+    {
+     "name": "Kasia margaryna",
+     "brand": "Kasia",
+     "scope": "item",
+     "price": "2,50 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": "2026-12-13",
+     "page": null,
+     "notes": "Cena promocyjna; warunki (karta, limit) nieznane. "
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Zakupowe Inspiracje w Biedronce (od 08.12)",
+   "url": "https://blix.pl/sklep/biedronka/gazetka/541890/",
+   "valid_from": "2026-12-08",
+   "valid_to": null,
+   "cover_url": null,
+   "items": [
+    {
+     "name": "Bref Power Active Classic zawieszka do WC 4-pak",
+     "brand": "Bref",
+     "scope": "item",
+     "price": "17,49 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": null,
+     "page": null,
+     "notes": "Cena promocyjna; data końca nieznana.",
+     "size": "4 szt."
+    },
+    {
+     "name": "Aril podgrzewacze bezzapachowe",
+     "brand": "Aril",
+     "scope": "item",
+     "price": "9,99 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": null,
+     "page": null,
+     "notes": "Cena promocyjna; data końca nieznana."
+    },
+    {
+     "name": "Bell Glow Era Volume tusz do rzęs",
+     "brand": "Bell",
+     "scope": "item",
+     "price": "19,99 zł",
+     "old_price": null,
+     "valid_from": "2026-12-08",
+     "valid_to": null,
+     "page": null,
+     "notes": "Cena promocyjna; data końca nieznana."
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p70458bd7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://blix.pl/sklep/biedronka/gazetka/541812/",
+   "leaflet_title": "Biedronka - Festiwal nabiału",
+   "item_name": "Ser żółty gouda w plastrach",
+   "price": "8,99 zł",
+   "old_price": null,
+   "deal": null,
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-08",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Włoszczowa, plastry; gramatura i warunki (karta, limit) niepodane, sprawdź, czy to ten wariant co kupowany ser.",
+   "alerted": true
+  }
+ ]
+}
