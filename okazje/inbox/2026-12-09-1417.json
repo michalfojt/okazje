@@ -1,0 +1,127 @@
+{
+ "run": "2026-12-09T14:17:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony Mac mini M4 Pro, 12-rdzeniowy CPU, 16-rdzeniowy GPU, Gigabit Ethernet",
+   "url": "https://www.apple.com/pl/shop/product/g1kzaze/a/Odnowiony-Mac-mini-z-czipem-Apple-M4-Pro-12%E2%80%91rdzeniowym-CPU-16%E2%80%91rdzeniowym-GPU-i-portem-Gigabit-Ethernet",
+   "price": "8 019 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony Mac mini z 24 GB RAM i SSD 1 TB, z roczną gwarancją Apple. To cena odnowionego modelu, bez widocznej obniżki względem ceny wyjściowej. Dostawa nie jest wliczona.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "Babydream Soft&Pure, chusteczki nawilżane dla niemowląt, 3 x 60 szt.",
+   "url": "https://www.rossmann.pl/Produkt/Chusteczki-i-papiery-nawilzane-dla-dzieci/Babydream-Soft-Pure-chusteczki-nawilzane-dla-niemowlat-3-x-60-szt,411555,14013",
+   "price": "14,99 zł",
+   "original_price": null,
+   "shop": "Rossmann",
+   "promo_end": null,
+   "image_url": "https://pro-fra-s3-productsassets.rossmann.pl/product_8_large/411555_1280_720_1782535442.webp",
+   "notes": "180 chusteczek w trzech opakowaniach, 99% wody. Strona nie pokazuje ceny sprzed obniżki ani daty końca, więc to może być cena regularna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Kalendarz adwentowy Świat Książki (książki papierowe i eBook)",
+   "url": "https://www.pepper.pl/promocje/kalendarz-adwentowy-swiat-ksiazki-ksiazki-papierowe-ebook-1403898",
+   "price": "12,90 zł",
+   "original_price": null,
+   "shop": "Świat Książki",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/nH6fv/1403898_1/re/768x768/qt/60/1403898_1.jpg",
+   "notes": "Cena z wpisu Pepper, zawartość zestawu niepotwierdzona. Advent trwa, więc warto sprawdzić dostępność przed zamówieniem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO ONE PIECE 75647 Gum-gumowoc",
+   "url": "https://www.pepper.pl/promocje/lego-one-piece-klocki-gum-gumowoc-75647-1411920",
+   "price": "207,97 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/DXucq/1411920_1/re/768x768/qt/60/1411920_1.jpg",
+   "notes": "Cena z wpisu Pepper, bez ceny sprzed obniżki i daty końca. Przed zakupem sprawdź cenę w Empiku.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p2484fa55",
+  "p4ab37d75",
+  "pc3632600",
+  "paec81324",
+  "p6e78f6e1",
+  "pdbac72c0",
+  "p4a023d6f",
+  "p8297c4e7",
+  "pb99eee15",
+  "p3843a80d"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pb99eee15",
+   "title": "Piwo Miłosław IPA 0%, 0,5 l, butelka zwrotna (3 szt.)",
+   "url": "https://marketdino.pl/produkt/piwo-miloslaw-bezalkoholowe-ipa-05l-butbezz00",
+   "price": "2,99 zł",
+   "original_price": "3,99 zł",
+   "shop": "Marketdino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena przy zakupie 3 sztuk. Strona nie podaje dat promocji ani kosztu dostawy.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p3843a80d",
+   "title": "Browar Grodzisk Mango Ale 0%, 500 ml, butelka bezzwrotna",
+   "url": "https://www.frisco.pl/pid,136797/n,browar-grodzisk-mango-ale-piwo-bezalkoholowe-(butelka-bezzwrotna)/stn,product",
+   "price": "6,39 zł",
+   "original_price": null,
+   "shop": "Frisco",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena bieżąca bez promocji, koszt dostawy nieznany. Jedyna potwierdzona cena dla tego produktu.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "paec81324",
+   "shop": "Biedronka",
+   "leaflet_url": "https://blix.pl/sklep/biedronka/gazetka/541812/",
+   "leaflet_title": "Biedronka - Festiwal nabiału",
+   "item_name": "Ser żółty gouda w plastrach",
+   "price": "8,99 zł",
+   "old_price": null,
+   "deal": null,
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-08",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Cena promocyjna; warunki (karta, limit) nieznane. Gramatura niepodana.",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Biedronka",
+   "leaflet_url": "https://blix.pl/sklep/biedronka/gazetka/541812/",
+   "leaflet_title": "Biedronka - Festiwal nabiału",
+   "item_name": "Światowid ser żółty gouda w plastrach",
+   "price": "16,99 zł",
+   "old_price": null,
+   "deal": null,
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-08",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Cena promocyjna; warunki (karta, limit) nieznane. Cena prawdopodobnie za większe opakowanie.",
+   "alerted": true
+  }
+ ]
+}
