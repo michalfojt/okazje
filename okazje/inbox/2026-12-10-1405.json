@@ -1,0 +1,209 @@
+{
+ "run": "2026-12-10T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "ZTE MC889A Pro, router 5G na kartę SIM",
+   "url": "https://www.pepper.pl/promocje/router-zte-mc889a-pro-5g-sim-morelepl-kodem-xmas26-1411916",
+   "price": "965 zł",
+   "original_price": null,
+   "shop": "Morele.net (kod XMAS26)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Router 5G z gniazdem SIM, np. na działkę lub jako łącze zapasowe. Cena pochodzi z tytułu wpisu Pepper i wymaga kodu XMAS26. Nie sprawdziłem ceny bez kodu ani dostępności.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro 256 GB, burgund",
+   "url": "https://thinkapple.pl/2026/12/10/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/",
+   "price": "5953 zł",
+   "original_price": "6299 zł",
+   "shop": "x-kom (oferta na Allegro)",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/iphone-18-pro-cena-gdzie-w-promocji.jpg",
+   "notes": "Zniżka ok. 5% od ceny katalogowej, więc umiarkowana. Cena z dzisiejszego artykułu ThinkApple, bez podanego terminu. Czarny w iDream kosztuje tam 5991 zł. W tym samym artykule: 18 Pro Max 256 GB za 6500 zł w Lantre (katalogowo 6799 zł).",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15\" M5, 24 GB / 512 GB, północ",
+   "url": "https://www.apple.com/pl/shop/product/g1lw0ze/a",
+   "price": "7449 zł",
+   "original_price": null,
+   "shop": "Apple (sprzęt odnowiony)",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba15-m5-midnight-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416776532",
+   "notes": "Sprzęt odnowiony przez Apple, z 24 GB pamięci. Apple podaje ograniczoną liczbę sztuk. Strona nie pokazuje ceny nowego egzemplarza w tej konfiguracji.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance 20 V, wiertarko-wkrętarka",
+   "url": "https://antyweb.pl/lidl-wyprzedaje-narzedzia-parkside-z-tej-lepszej-czarnej-serii",
+   "price": "129 zł",
+   "original_price": "199 zł",
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z artykułu Antyweb z 8.12. Artykuł nie mówi, czy w zestawie są akumulator i ładowarka ani do kiedy trwa wyprzedaż.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Neo Tools 10-220, zestaw kluczy nasadowych 216 el.",
+   "url": "https://www.pepper.pl/promocje/neo-tools-10-220-zestaw-kluczy-nasadowych-216-el-1408986",
+   "price": "323,99 zł",
+   "original_price": null,
+   "shop": "wg tytułu wpisu: InPost",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Duży zestaw nasadek na działkę i do auta. Cena z tytułu wpisu Pepper, sprzedawca i aktualność niepotwierdzone.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 Mic Air, 1 nadajnik i 1 odbiornik",
+   "url": "https://insta360.pl/pl/products/insta360-mic-air-1-tx-1-rx-mikrofon-bezprzewodowy-8082",
+   "price": "299 zł",
+   "original_price": "399 zł",
+   "shop": "insta360.pl",
+   "promo_end": "23.12.2026",
+   "image_url": "https://insta360.pl/hpeciai/5190200f3935a9e68fef9325e2a00586/pol_is_Insta360-Mic-Air-1-TX-1-RX-mikrofon-bezprzewodowy-8082.jpg",
+   "notes": "Mały mikrofon bezprzewodowy do nagrań. Cena regularna to 399 zł, ale w ostatnich 30 dniach był już za 309 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 Flow 2 Standard Bundle, gimbal do smartfona",
+   "url": "https://insta360.pl/pl/products/insta360-flow-2-standard-bundle-stone-gray-gimbal-do-smartfona-8120",
+   "price": "389 zł",
+   "original_price": "539 zł",
+   "shop": "insta360.pl",
+   "promo_end": "23.12.2026",
+   "image_url": "https://insta360.pl/hpeciai/77f249cc182ddab2710325a66ecc134b/pol_is_Insta360-Flow-2-Standard-Bundle-Stone-Gray-gimbal-do-smartfona-8120.jpg",
+   "notes": "150 zł taniej, a najniższa cena z 30 dni to 539 zł, więc obniżka jest realna.",
+   "confidence": "high"
+  },
+  {
+   "category": "foto",
+   "title": "Insta360 GO 3S 128 GB, mała kamera sportowa 4K",
+   "url": "https://insta360.pl/pl/products/insta360-go-3s-128gb-cosmic-black-kamera-sportowa-4k-7525",
+   "price": "1199 zł",
+   "original_price": "1999 zł",
+   "shop": "insta360.pl",
+   "promo_end": "23.12.2026",
+   "image_url": "https://insta360.pl/hpeciai/8d3659ef4ebaaca403d45e233e6c8e82/pol_is_Insta360-GO-3S-128GB-Cosmic-Black-kamera-sportowa-4K-7525.jpg",
+   "notes": "Od ceny regularnej różnica jest duża, ale w ostatnich 30 dniach kamera kosztowała już 1189 zł. Biała wersja ma na stronie inną cenę regularną (1499 zł).",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBDongle-E, koordynator Zigbee 3.0",
+   "url": "https://www.morele.net/sonoff-bramka-zigbee-zigbee-3-0-usb-dongle-plus-e-12923240/",
+   "price": "76 zł",
+   "original_price": "79 zł",
+   "shop": "Morele.net (kod XMAS26)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/12923240_0_i1064.jpg",
+   "notes": "Wraca w lepszej cenie: poprzednio 92 zł w Homebrainz. Działa z ZHA i Zigbee2MQTT. Stan strony z 7.12, wtedy były ostatnie sztuki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02P, czujnik temperatury i wilgotności",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-temperatury-i-wilgotnosci-sonoff-snzb-02p-zigbee-bialy-148833481.html",
+   "price": "70,33 zł",
+   "original_price": "78,14 zł",
+   "shop": "MediaMarkt (sprzedaje Morele)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_148833492/fee_786_587_png",
+   "notes": "9% poniżej najniższej ceny z 30 dni, darmowa dostawa. Model obsługiwany przez ZHA i Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02D, czujnik temperatury z wyświetlaczem",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/detektory/czujnik-temperatury-i-wilgotnosci-sonoff-snzb-02d-zigbee",
+   "price": "59,99 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/65/6563394/SONOFF-SNZB-02D-2.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Czujnik z ekranem, obsługiwany przez ZHA i Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SETTI+ SPS400, czujnik ruchu Zigbee",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/detektory/czujnik-ruchu-setti-sps400",
+   "price": "39,99 zł",
+   "original_price": "49,99 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/69/6991102/Czujnik-ruchu-SETTI_SPS400-1.jpg",
+   "notes": "49,99 zł to sugerowana cena producenta, nie wcześniejsza cena sklepu. Wymaga bramki Zigbee, zgodności z ZHA i Zigbee2MQTT nie sprawdziłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Philips Hue Play White and Colour, 2 lampy, białe",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/lampy/lampa-play-philips-hue-white-and-colour-ambience-kolor-bialy-2-sztuki",
+   "price": "519 zł",
+   "original_price": "679 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/21/2174969/PHILIPS-HUE-Play-White-and-Colour-Ambience-1.JPG",
+   "notes": "259,50 zł za lampę RGBW. 679 zł to sugerowana cena producenta, najniższej ceny z 30 dni sklep nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino (kod christmas)",
+   "promo_end": null,
+   "image_url": "https://cdn.notinoimg.com/detail_main_lq/pampers/8006540234761_01-o/night-pants-size-6___251009.jpg",
+   "notes": "Ok. 2,26 zł za sztukę po wpisaniu kodu. Termin ważności kodu nieznany. Podobnie jak ostatnio w DOZ (42,79 zł).",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.amazon.pl/dp/B0FQC9G81Z?tag=imagpl-21",
+   "image_url": "https://www.adorama.com/images/300x300/contour-design-balance-wireless-keyboard_cdbalanceus.webp"
+  },
+  {
+   "url": "https://www.pepper.pl/promocje/inteligentny-czujnik-jakosci-powietrza-alpstuga-ikea-matter-co2-pm25-temperatura-i-wilgotnosc-1409125",
+   "image_url": "https://www.ikea.com/ie/en/images/products/alpstuga-air-quality-sensor-smart__1515884_pe1011656_s5.jpg"
+  }
+ ],
+ "searched_products": [
+  "p3d13b79d",
+  "p460c27bd",
+  "p73ba6507",
+  "p96373fae",
+  "pb6b6fa37",
+  "p0580a7f0",
+  "p8b2aec4b",
+  "p9f9b998b",
+  "p60b051a0",
+  "p533c970e"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p0580a7f0",
+   "title": "Mentos Spearmint, guma do żucia, 38 g",
+   "url": "https://www.kaufland.pl/product/320670188/",
+   "price": "3,86 zł",
+   "original_price": null,
+   "shop": "Kaufland.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z karty produktu, bez kosztu dostawy i bez ceny regularnej.",
+   "confidence": "medium"
+  }
+ ]
+}
