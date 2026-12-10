@@ -1,0 +1,113 @@
+{
+ "run": "2026-12-10T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "zigbee",
+   "title": "Sonoff S60ZBTPF, 4 gniazdka Zigbee",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/inteligentne-gniazdka-wifi/gniazdko-sonoff-s60zbtpf-zigbee-4-szt",
+   "price": "219,00 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/97/9758394/Gniazdko-SONOFF-S60ZBTPF-ZigBee-4-szt-01.jpg",
+   "notes": "Cena katalogowa, 54,75 zł za sztukę, o 9,99 zł mniej niż ostatnio widziany czteropak w Morele. Strona nie podaje zgodności z ZHA ani Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-05P, czujnik zalania Zigbee z baterią",
+   "url": "https://www.morele.net/sonoff-inteligentny-czujnik-zalania-wycieku-wody-zigbee-sonoff-snzb-05p-bateria-sonoff-14749072/",
+   "price": "49,99 zł",
+   "original_price": null,
+   "shop": "Morele (marketplace)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14749072_0_i1064.jpg",
+   "notes": "Cena katalogowa. Pochodzi z kopii strony z 15.11, więc przed zakupem trzeba ją sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-02WD, czujnik temperatury i wilgotności Zigbee z LCD",
+   "url": "https://www.morele.net/sonoff-czujnik-temperatury-i-wilgotnosci-zigbee-lcd-snzb-02wd-15652977/",
+   "price": "82,99 zł",
+   "original_price": null,
+   "shop": "Morele (OurSmartHome)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15652977_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez obniżki. Strona pokazuje ostatnie sztuki; w Media Expert ten model widziałem za 84,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "SanDisk Extreme PRO microSDXC 128 GB z adapterem",
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-sandisk-extreme-pro-microsdxc-128gb",
+   "price": "179,00 zł",
+   "original_price": "229,99 zł",
+   "shop": "Media Expert",
+   "promo_end": "24.12.2026",
+   "image_url": null,
+   "notes": "Karta do aparatu lub kamery sportowej. 179 zł to cena z kodem, ważna do 24.12 do 23:59; widziałem ją na liście promocji, karta produktu się nie otworzyła.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "GOODRAM Mad Dog microSDXC 64 GB z adapterem",
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-mad-dog-by-goodram-microsdxc-64gb-adapter-c10-uhs-i-m1aa-0640r12-md",
+   "price": "69,99 zł",
+   "original_price": "89,99 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Prosta karta UHS-I klasy 10. Niższa cena obowiązuje w aplikacji sklepu, termin nie jest podany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Creator 31376, Uroczy chomik z kwiatkiem",
+   "url": "https://www.empik.com/lego-creator-klocki-uroczy-chomik-z-kwiatkiem-31376-lego,p1672586605,zabawki-p",
+   "price": "40,00 zł",
+   "original_price": "49,99 zł",
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mały zestaw na prezent. 40 zł wobec najniższej ceny 49,99 zł, cena z listy akcji bez daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Ninjago 71863, Zilvar i smocza bestia Grimtak",
+   "url": "https://www.empik.com/lego-ninjago-zilvar-i-smocza-bestia-grimtak-71863-lego,p1727094624,zabawki-p",
+   "price": "70,00 zł",
+   "original_price": "79,00 zł",
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Obniżka tylko o 9 zł. Cena z listy akcji, bez daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Minecraft 21585, Farma kurczaków",
+   "url": "https://www.empik.com/lego-minecraft-klocki-farma-kurczakow-21585-lego,p1672585989,zabawki-p",
+   "price": "51,96 zł",
+   "original_price": "64,99 zł",
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Taniej niż cena regularna, ale praktycznie tyle samo co najniższa cena z historii sklepu (51,97 zł).",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p8f54cb88",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21",
+  "p1d42cfbf",
+  "p7dac764b",
+  "p945ead8f",
+  "pb2c47f5f",
+  "pd4c4c2fd",
+  "p0333b995"
+ ]
+}
