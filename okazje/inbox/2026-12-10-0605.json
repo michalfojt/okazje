@@ -1,0 +1,808 @@
+{
+ "run": "2026-12-10T06:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "CyberPower UT850EG-FR, zasilacz awaryjny UPS 850 VA",
+   "url": "https://www.pepper.pl/promocje/zasilacz-awaryjny-ups-cyberpower-ut850eg-fr-850-va-avr-425-w-3-gniazda-fr-at-morele-1412072",
+   "price": "214,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/gK51q/1412072_1/re/768x768/qt/60/1412072_1.jpg",
+   "notes": "UPS 850 VA / 425 W z AVR i trzema gniazdami w standardzie FR. Wystarczy na router i mały NAS albo mini PC. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN Nexode Pro X772, ładowarka GaN 100 W (3x USB-C, 1x USB-A)",
+   "url": "https://www.pepper.pl/promocje/ladowarka-ugreen-nexode-pro-x772-gan-100w-3xusb-c-1xusb-a-1410534",
+   "price": "169,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/9LsEp/1410534_1/re/768x768/qt/60/1410534_1.jpg",
+   "notes": "Jedna ładowarka na biurko dla ThinkPada i telefonu. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "MOKIN, stacja dokująca USB-C 13 w 1 (2x HDMI, RJ45, PD 100 W)",
+   "url": "https://www.pepper.pl/promocje/mokin-stacja-dokujaca-usb-c-13w1-160w-2x-hdmi-4k-60hz-rj45-pd-100w-lcd-gan-1404875",
+   "price": "390,59 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Wxbsy/1404875_1/re/768x768/qt/60/1404875_1.jpg",
+   "notes": "Stacja z dwoma HDMI 4K 60 Hz, siecią i wbudowanym zasilaniem GaN. Mało znana marka, więc sprawdź opinie i obsługę dwóch ekranów na swoim sprzęcie. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "toocki, kabel USB-C 100 W 1 m z wyświetlaczem LED",
+   "url": "https://www.pepper.pl/promocje/toocki-usb-c-kabel-100w-1m-kabel-w-oplocie-typu-c-z-inteligentnym-wskaznikiem-led-1410652",
+   "price": "12,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/UhI0a/1410652_1/re/768x768/qt/60/1410652_1.jpg",
+   "notes": "Tani kabel w oplocie ze wskaźnikiem mocy. Tania marka, deklarowanych 100 W nikt tu nie sprawdził. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 15,3\" M5, 16 GB / 512 GB, błękitny",
+   "url": "https://www.pepper.pl/promocje/laptop-apple-macbook-air-153-m5-16-gb-512-gb-blekitny-1410466",
+   "price": "6 299 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/YUq0b/1410466_1/re/768x768/qt/60/1410466_1.jpg",
+   "notes": "Nowy 15-calowy Air. Dla porównania odnowiony 15-calowy M4 z Apple był niedawno za 5 899 zł. Sprawdź sprzedawcę na Allegro. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Series 11 GPS 46 mm, aluminium, gwiezdna szarość",
+   "url": "https://www.pepper.pl/promocje/apple-watch-series-11-gps-46mm-z-aluminium-w-kolorze-gwiezdnej-szarosci-z-paskiem-sportowym-czarny-sm-nowy-opaska-solo-50-taniej-1410506",
+   "price": "1 399 zł",
+   "original_price": null,
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/GFyQT/1410506_1/re/768x768/qt/60/1410506_1.jpg",
+   "notes": "Poprzednia generacja (aktualna to Series 12), z paskiem sportowym S/M. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M6, 24 GB RAM / 256 GB SSD",
+   "url": "https://www.pepper.pl/promocje/apple-mac-mini-m6-24-gb-256-gb-ssd-4949-zl-x-kom-1403746",
+   "price": "4 949 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/ZjBxI/1403746_1/re/768x768/qt/60/1403746_1.jpg",
+   "notes": "Wersja z 24 GB pamięci. Ceny przed obniżką nie podano, a mały dysk trzeba będzie uzupełnić zewnętrznym. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods 5 z ANC",
+   "url": "https://www.pepper.pl/promocje/cena-z-zapisaniem-sie-do-newstlera-1410041",
+   "price": "529 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/NSKUM/1410041_1/re/768x768/qt/60/1410041_1.jpg",
+   "notes": "Cena wymaga zapisu do newslettera sklepu. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug M Gen3, gniazdko Wi-Fi z Matterem",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Czarne lub białe. W Media Expert to samo gniazdko ma dziś na karcie 99,99 zł. Działa z Home Assistant, to Wi-Fi, nie Zigbee. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "TP-Link Tapo C225, kamera wewnętrzna 4 MP",
+   "url": "https://www.pepper.pl/promocje/kamera-tapo-c225-4mp-30-fps-1411699",
+   "price": "177,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/GAx4P/1411699_1/re/768x768/qt/60/1411699_1.jpg",
+   "notes": "Kamera Wi-Fi 4 MP do 30 kl./s. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "TP-Link Tapo T310, czujnik temperatury i wilgotności",
+   "url": "https://www.pepper.pl/promocje/tp-link-tapo-t310-bezprzewodowy-czujnik-temperatury-i-wilgotnosci-powiadomienia-w-czasie-rzeczywistym-1410175",
+   "price": "59,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/KNU1I/1410175_1/re/768x768/qt/60/1410175_1.jpg",
+   "notes": "Wymaga huba Tapo, sam nie zadziała. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "EIGHTREE, gniazdko zewnętrzne Wi-Fi IP44 z pomiarem energii 16 A",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-zewnetrzne-wifi-eightree-ip44-z-pomiarem-energii-16-a-od-3230-zlszt-1411070",
+   "price": "37,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/YDlF2/1411070_1/re/768x768/qt/60/1411070_1.jpg",
+   "notes": "Przydatne na działkę. W wielopaku od 32,30 zł za sztukę. Mało znana marka, integracji z Home Assistant nie potwierdzono. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance: zakrętarka i szlifierka po 149 zł, klucz udarowy 299 zł",
+   "url": "https://www.pepper.pl/promocje/promki-parkside-1411330",
+   "price": "od 149 zł",
+   "original_price": null,
+   "shop": "Kaufland",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/zQgnC/1410877_1/re/768x768/qt/60/1410877_1.jpg",
+   "notes": "We wpisie są też młot 5,8 J za 349 zł i piła za 179 zł. Sprawdź, czy zestawy mają akumulatory, bo wpis tego nie mówi. Zdjęcie pokazuje jedno z narzędzi. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Klucz udarowy akumulatorowy 900 Nm, 2 baterie i nasadki",
+   "url": "https://www.pepper.pl/promocje/klucz-udarowy-900nm-2-baterie-nasadki-1411855",
+   "price": "229 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/MsSmJ/1411855_1/re/768x768/qt/60/1411855_1.jpg",
+   "notes": "Zestaw bez znanej marki. Deklarowane 900 Nm traktuj ostrożnie. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Zestaw wkrętaków precyzyjnych, 6 elementów",
+   "url": "https://www.pepper.pl/promocje/zestaw-wkretakow-precyzyjnych-6-el-1408401",
+   "price": "14,99 zł",
+   "original_price": null,
+   "shop": "Jula",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/AOtKu/1408401_1/re/768x768/qt/60/1408401_1.jpg",
+   "notes": "Drobiazg do elektroniki i okularów. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "DJI Mic Mini 2, nadajnik z akcesoriami",
+   "url": "https://www.pepper.pl/promocje/ddi-mic-mini-2-1-szt-tx-akcesoria-1411227",
+   "price": "147,70 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/9tbbd/1411227_1/re/768x768/qt/60/1411227_1.jpg",
+   "notes": "Sam nadajnik, bez odbiornika. Sprawdź, czy masz sprzęt, z którym go sparujesz. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "DJI Osmo Mobile 8 Standard, gimbal do smartfona",
+   "url": "https://www.pepper.pl/promocje/dji-osmo-mobile-8-standard-gimbal-stabilizator-do-smartfona-1407488",
+   "price": "319 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/TETtX/1407488_1/re/768x768/qt/60/1407488_1.jpg",
+   "notes": "Stabilizator do filmowania telefonem. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Secret Gear MX10 FlexArm, mikrofon dynamiczny USB-C z ramieniem",
+   "url": "https://www.pepper.pl/promocje/mikrofon-dynamiczny-secret-gear-mx10-flexarm-z-ramieniem-usb-c-1411373",
+   "price": "139 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/z2jA4/1411373_1/re/768x768/qt/60/1411373_1.jpg",
+   "notes": "Mikrofon na biurko do rozmów i nagrywania. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Smart Plug EU (SP-EUC01), gniazdko Zigbee z pomiarem energii",
+   "url": "https://www.komputronik.pl/product/715788/aqara-smart-plug-eu.html",
+   "price": "76,50 zł",
+   "original_price": "85 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQASPEUC01-1.jpg",
+   "notes": "Cena z kodem 10AQARA, bez kodu 85 zł. Wymaga koordynatora, sklep nie podaje zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-01P, okrągły przycisk Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentny-przelacznik-zigbee-sonoff-snzb-01p-okragly-13166993/",
+   "price": "44,99 zł",
+   "original_price": null,
+   "shop": "Morele (OurSmartHome)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13166993_0_i1064.jpg",
+   "notes": "Wraca taniej niż 5.12 (51,97 zł). Cena katalogowa sprzedawcy z marketplace, sklep nie wymienia ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZBRBS, sterownik rolet Zigbee, 2 sztuki",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/inteligentne-sterowniki/inteligentny-przelacznik-sonoff-mini-zbrbs-zigbee-2-szt",
+   "price": "90,60 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/97/9758362/SONOFF-Mini-Zbrbs-1.jpg",
+   "notes": "45,30 zł za sztukę, cena katalogowa. Sklep podaje zgodność z Home Assistant, działa też jako router Zigbee.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZBDIM, dopuszkowy ściemniacz Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentny-mini-sterownik-sciemniacz-sonoff-mini-zbdim-zigbee-15838870/",
+   "price": "92,57 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15838870_0_i1064.jpg",
+   "notes": "Wraca trochę taniej niż 5.12 (94,54 zł). Cena katalogowa, ostatnie sztuki. Sklep nie podaje zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZBDIM-E, ścienny ściemniacz Zigbee",
+   "url": "https://www.komputronik.pl/product/1007672/smart-przelacznik-sciemniacz-scienny-sonoff-mini-zbdim-e-zigbee.html",
+   "price": "119 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/6/STERINT1246419-1.jpg",
+   "notes": "Cena katalogowa, dostępny w magazynie. Wymaga koordynatora Zigbee, zgodności z ZHA / Zigbee2MQTT sklep nie podaje.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pampers Premium Care, rozmiar 4 (9-14 kg), 2x104 szt.",
+   "url": "https://www.pepper.pl/promocje/pampers-premium-care-pieluszki-rozmiar-4-9-14-kg-2x104-sztuki-062-zlszt-1411724",
+   "price": "129,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/DJdyP/1411724_1/re/768x768/qt/60/1411724_1.jpg",
+   "notes": "208 sztuk, około 0,62 zł za pieluchę. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO DUPLO 10470, Nowoczesny dom rodzinny 3 w 1",
+   "url": "https://www.pepper.pl/promocje/lego-duplo-10470-nowoczesny-dom-rodzinny-3-w-1-z-figurkami-1408372",
+   "price": "204 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/2EKmP/1408372_1/re/768x768/qt/60/1408372_1.jpg",
+   "notes": "Ceny przed obniżką nie podano. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Icons 10331, Zimorodek",
+   "url": "https://www.pepper.pl/promocje/lego-icons-klocki-zimorodek-10331-1405796",
+   "price": "149,99 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/uBb4Q/1405796_1/re/768x768/qt/60/1405796_1.jpg",
+   "notes": "Zestaw dla starszych dzieci i dorosłych. Na stronie wpisu pojawia się też kwota 372 zł bez opisu. Cena z tytułu wpisu na Pepper, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.neonet.pl/p/1191208-czujnik-inteligentny-aqara-czujnik-zalania.html",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQASJCGQ11LM-1.jpg"
+  },
+  {
+   "url": "https://www.neonet.pl/p/1077245-czujnik-inteligentny-aqara-czujnik-ruchu-p1.html",
+   "image_url": "https://images.morele.net/i1064/10439026_0_i1064.jpg"
+  }
+ ],
+ "searched_products": [
+  "pef9fd830",
+  "p9ade931a",
+  "p24549d68",
+  "pf8ee0d8c",
+  "p162963a5",
+  "p5f9689ce",
+  "p410b43d6",
+  "pb126e443",
+  "p1144047a",
+  "pecc8bc6a"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pef9fd830",
+   "title": "Wedel Delicje Szampańskie pomarańczowe 147 g",
+   "url": "https://www.morele.net/wedel-ciastka-delicje-szampanskie-pomarancza-147g-10090492/",
+   "price": "6,29 zł",
+   "original_price": null,
+   "shop": "Morele (Emaja24)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena bez promocji, wyższa niż poprzednio (5,79 zł).",
+   "confidence": "high"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - gazetka Od czwartku (10-16.12.2026)",
+   "url": "https://mojagazetka.com/gazetki-promocyjne/biedronka/biedronka-10-12-26-16-12-26-nevzu/1",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-16",
+   "cover_url": "https://app.moja-e-gazetka.pl/261216_261210_biedronka_nevzu/image01.webp",
+   "items": [
+    {
+     "name": "Banany",
+     "size": "1 kg",
+     "unit_price": "2,99 zł/kg",
+     "price": "2,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Źródło nie mówi jednoznacznie, czy wymagana jest karta Moja Biedronka."
+    },
+    {
+     "name": "Masło ekstra Polmlek 200 g",
+     "brand": "Polmlek",
+     "size": "200 g",
+     "price": "1,99 zł",
+     "old_price": "5,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Z kartą Moja Biedronka lub aplikacją."
+    },
+    {
+     "name": "Masło ekstra Z Polskiej Mleczarni 200 g",
+     "brand": "Z Polskiej Mleczarni",
+     "size": "200 g",
+     "price": "1,99 zł",
+     "old_price": "5,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Z kartą Moja Biedronka lub aplikacją."
+    },
+    {
+     "name": "Twaróg sernikowy Delikate 1 kg",
+     "brand": "Delikate",
+     "size": "1 kg",
+     "price": "4,99 zł",
+     "old_price": "9,79 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Schab wieprzowy bez kości Kraina Mięs",
+     "brand": "Kraina Mięs",
+     "size": "1 kg",
+     "unit_price": "9,99 zł/kg",
+     "price": "9,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Pieczarki 500 g",
+     "size": "500 g",
+     "price": "4,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Krewetki białe blanszowane Marinero 225 g",
+     "brand": "Marinero",
+     "size": "225 g",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-11",
+     "valid_to": "2026-12-13",
+     "notes": "Od piątku 11.12."
+    },
+    {
+     "name": "Bonduelle - wszystkie produkty",
+     "brand": "Bonduelle",
+     "scope": "brand",
+     "applies_to": "Bonduelle",
+     "deal": "5+5 gratis",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Kasze Plony Natury - wszystkie",
+     "brand": "Plony Natury",
+     "scope": "category",
+     "applies_to": "kasze Plony Natury",
+     "deal": "2+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Kawa ziarnista Tchibo Exclusive 1 kg",
+     "brand": "Tchibo",
+     "size": "1 kg",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Cukier biały",
+     "deal": "6+4 gratis",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Oleje Wyborny",
+     "brand": "Wyborny",
+     "scope": "category",
+     "applies_to": "oleje Wyborny",
+     "deal": "drugi za 1 zł",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Majonez delikatesowy Madero",
+     "brand": "Madero",
+     "deal": "1+1 gratis",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - oferta przemysłowa (10-23.12.2026)",
+   "url": "https://iulotka.pl/biedronka/biedronka-oferta-od-czwartku-10-12-2026",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-23",
+   "cover_url": null,
+   "items": [
+    {
+     "name": "Blender 7 w 1 Hoffen",
+     "brand": "Hoffen",
+     "price": "149 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-23"
+    },
+    {
+     "name": "Generator pary Philips",
+     "brand": "Philips",
+     "price": "299 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-23"
+    },
+    {
+     "name": "Rozkładany stół Meblomaster",
+     "brand": "Meblomaster",
+     "price": "349 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "cover_url": null,
+   "items": [
+    {
+     "name": "Awokado zielone",
+     "size": "szt.",
+     "deal": "taniej przy 2 szt.",
+     "price": "3,49 zł",
+     "old_price": "6,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Przy zakupie 2 szt."
+    },
+    {
+     "name": "Kiwi",
+     "size": "szt.",
+     "price": "0,99 zł",
+     "old_price": "2,49 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Z kuponem, przy zakupie 2 szt., limit 6 szt."
+    },
+    {
+     "name": "Kaki",
+     "size": "szt.",
+     "price": "2,49 zł",
+     "old_price": "4,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Z kuponem, przy zakupie 2 szt."
+    },
+    {
+     "name": "Ziemniaki jadalne myte, luzem",
+     "price": "1,99 zł",
+     "old_price": "3,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Źródło nie podaje jednostki."
+    },
+    {
+     "name": "Cytryny luzem",
+     "unit_price": "4,99 zł/kg",
+     "price": "4,99 zł",
+     "old_price": "11,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Karp, płat ze skórą",
+     "size": "100 g",
+     "unit_price": "29,90 zł/kg",
+     "price": "2,99 zł",
+     "old_price": "6,49 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Masło ekstra Pilos 83% 200 g",
+     "brand": "Pilos",
+     "size": "200 g",
+     "price": "1,99 zł",
+     "old_price": "4,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Jedno ze źródeł podaje warunek zakupu 3 opakowań."
+    },
+    {
+     "name": "Papier do pieczenia Jan Niezbędny",
+     "brand": "Jan Niezbędny",
+     "price": "6,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Folia aluminiowa Jan Niezbędny",
+     "brand": "Jan Niezbędny",
+     "price": "8,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Domestos Zero Kamienia, żel do WC",
+     "brand": "Domestos",
+     "price": "7,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Cif Cleanboost, mleczko do czyszczenia",
+     "brand": "Cif",
+     "price": "7,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Płyn do płukania jamy ustnej Listerine 500 ml",
+     "brand": "Listerine",
+     "size": "500 ml",
+     "price": "15,49 zł",
+     "old_price": "23,98 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Serum lub krem przeciwzmarszczkowy Janda",
+     "brand": "Janda",
+     "price": "29,99 zł",
+     "old_price": "39,99 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Przy zakupie 2 opakowań."
+    },
+    {
+     "name": "Gliss - wszystkie kosmetyki",
+     "brand": "Gliss",
+     "scope": "brand",
+     "applies_to": "Gliss",
+     "deal": "-24%",
+     "price": null,
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Walkie-talkie",
+     "price": "39,90 zł",
+     "old_price": "69,90 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Gofrownica Silvercrest 1750 W",
+     "brand": "Silvercrest",
+     "price": "189 zł",
+     "old_price": "299 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13"
+    },
+    {
+     "name": "Szlifierka kątowa Parkside Performance 20 V",
+     "brand": "Parkside",
+     "price": "149 zł",
+     "old_price": "229 zł",
+     "valid_from": "2026-12-10",
+     "valid_to": "2026-12-13",
+     "notes": "Bez akumulatora i ładowarki."
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p56a218bb",
+   "shop": "Biedronka",
+   "leaflet_url": "https://mojagazetka.com/gazetki-promocyjne/biedronka/biedronka-10-12-26-16-12-26-nevzu/1",
+   "leaflet_title": "Biedronka - gazetka Od czwartku (10-16.12.2026)",
+   "item_name": "Banany",
+   "price": "2,99 zł",
+   "old_price": null,
+   "deal": null,
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Cena za kg; sprawdź wymóg karty.",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbac72c0",
+   "shop": "Biedronka",
+   "leaflet_url": "https://mojagazetka.com/gazetki-promocyjne/biedronka/biedronka-10-12-26-16-12-26-nevzu/1",
+   "leaflet_title": "Biedronka - gazetka Od czwartku (10-16.12.2026)",
+   "item_name": "Kasze Plony Natury - wszystkie",
+   "price": null,
+   "old_price": null,
+   "deal": "2+1 gratis",
+   "applies_to": "kasze Plony Natury",
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": null,
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Awokado zielone",
+   "price": "3,49 zł",
+   "old_price": "6,99 zł",
+   "deal": "taniej przy 2 szt.",
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Przy zakupie 2 szt.",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Awokado zielone",
+   "price": "3,49 zł",
+   "old_price": "6,99 zł",
+   "deal": "taniej przy 2 szt.",
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Przy zakupie 2 szt.",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Awokado zielone",
+   "price": "3,49 zł",
+   "old_price": "6,99 zł",
+   "deal": "taniej przy 2 szt.",
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Przy zakupie 2 szt.",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Awokado zielone",
+   "price": "3,49 zł",
+   "old_price": "6,99 zł",
+   "deal": "taniej przy 2 szt.",
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Przy zakupie 2 szt.",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Kiwi",
+   "price": "0,99 zł",
+   "old_price": "2,49 zł",
+   "deal": null,
+   "applies_to": null,
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Z kuponem, przy 2 szt., limit 6.",
+   "alerted": true
+  },
+  {
+   "product_id": "pee578859",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/blog/lidl-gazetka-przeglad-promocji-od-10-12/",
+   "leaflet_title": "Lidl - gazetka od czwartku 10.12.2026 (przegląd promocji)",
+   "item_name": "Ziemniaki jadalne myte, luzem",
+   "price": "1,99 zł",
+   "old_price": "3,99 zł",
+   "deal": null,
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Źródło nie podaje jednostki.",
+   "alerted": true
+  }
+ ]
+}
