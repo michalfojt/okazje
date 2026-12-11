@@ -1,0 +1,216 @@
+{
+ "run": "2026-12-11T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Baseus PicoGo, ładowarka GaN USB-C 45 W",
+   "url": "https://www.pepper.pl/promocje/ladowarka-sieciowa-baseus-45w-picogo-gan-fast-charger-usb-c-cena-w-kilku-sklepach-1412743",
+   "price": "39,99 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/0dWU8/1412743_1/re/768x768/qt/60/1412743_1.jpg",
+   "notes": "Mała ładowarka 45 W, wystarczy do telefonu i lżejszego laptopa z USB-C. Według wpisu ta cena jest w kilku sklepach. Cena z tytułu wpisu na Pepper, bez daty i ceny wyjściowej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Baseus, ładowarka GaN USB-C 45 W z kablem",
+   "url": "https://www.pepper.pl/promocje/baseus-ladowarka-usb-c-45w-gan-z-kablem-usb-c-1410433",
+   "price": "49,69 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/V43kP/1410433_1/re/768x768/qt/60/1410433_1.jpg",
+   "notes": "Ładowarka 45 W z kablem USB-C w zestawie, około 10 zł drożej niż PicoGo bez kabla. Cena z wpisu na Pepper, na Amazon.pl jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch 11, 46 mm, tytan (łupkowy lub naturalny)",
+   "url": "https://www.pepper.pl/promocje/apple-watch-11-46-mm-tytan-kolor-lupkowy-1411305",
+   "price": "1 999 zł",
+   "original_price": null,
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/0Nai3/1411305_1/re/768x768/qt/60/1411305_1.jpg",
+   "notes": "Tytanowa koperta w cenie, w której zwykle kupuje się tańsze wersje. Wpis nie podaje ceny wyjściowej ani stanu zegarka, więc przed zakupem sprawdź w Lantre, czy jest nowy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro 512 GB, burgund",
+   "url": "https://thinkapple.pl/2026/12/10/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/",
+   "price": "6 864 zł",
+   "original_price": "7 299 zł",
+   "shop": "x-kom (Allegro)",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/iphone-18-pro-cena-gdzie-w-promocji.jpg",
+   "notes": "435 zł poniżej ceny wyjściowej. Link prowadzi do zestawienia ThinkApple, a sprzedaż idzie przez x-kom na Allegro. Cena z artykułu, nie z karty oferty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside, zestaw 38 kluczy nasadowych i bitów 1/4 cala",
+   "url": "https://www.pepper.pl/promocje/parkside-zestaw-kluczy-nasadowych-i-bitow-zestaw-kluczy-nasadowych-i-bitow-14-cala-38-elementow-oferta-od-1712-1409626",
+   "price": "34,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/S4N5Y/1409626_1/re/768x768/qt/60/1409626_1.jpg",
+   "notes": "Mały zestaw 1/4 cala do drobnych prac. Sprzedaż w sklepach i online od 17.12, więc dziś jeszcze go nie kupisz. Wpis nie podaje ceny wyjściowej ani końca oferty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Manfrotto Befree III, plecak fotograficzny",
+   "url": "https://www.pepper.pl/promocje/manfrotto-plecak-fotograficzny-befree-iii-advanced-compact-iiiactive-iii-1411816",
+   "price": "346,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/SsSYw/1411816_1/re/768x768/qt/60/1411816_1.jpg",
+   "notes": "Plecak na aparat z serii III. Tytuł wpisu wymienia kilka wariantów (Befree, Advanced Compact, Active), więc sprawdź, którego dotyczy cena. Cena z Pepper, bez wejścia na Amazon.pl.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06U, koordynator Zigbee USB/LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06u",
+   "price": "177,15 zł",
+   "original_price": "221,50 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/a/4/a4847153e3b8d495185a9f2bebde9ef2-s5780d9abf8ab4363be70bacc74a78e88d-png-960x960-png.png",
+   "notes": "Koordynator sieciowy z PoE, działa z ZHA i Zigbee2MQTT. 20% poniżej ceny przekreślonej, na stanie. 28.11 był po 173,85 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06MU, koordynator Zigbee LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06mu",
+   "price": "179,05 zł",
+   "original_price": "221,50 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/a/da17d7096088c9d30a2e6854a5f205e7-s6974da84e85f44e88fd2de043aff10b7u-jpg-960x960q75-jpg.png",
+   "notes": "Odmiana M, zgodna z ZHA i Zigbee2MQTT. Na stanie, 19% poniżej ceny przekreślonej. 30.11 kosztował 173,85 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-06p10U, koordynator Zigbee LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-06p10u",
+   "price": "206,15 zł",
+   "original_price": "229,00 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wersja z układem P10, dostępna. Cena z listy koordynatorów zgodnych z Zigbee2MQTT w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-MR1U, koordynator Zigbee LAN/PoE",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-mr1u",
+   "price": "239,20 zł",
+   "original_price": "265,75 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Model z serii MR, dostępny i przeceniony o ok. 10%. Cena z listy koordynatorów zgodnych z Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-04PR2, czujnik otwarcia drzwi i okien",
+   "url": "https://botland.com.pl/sonoff-inteligentne-sterowniki-wifi/29320-sonoff-snzb-04pr2-czujnik-otwarcia-drzwi-i-okien-zigbee-6979033600140.html",
+   "price": "59,00 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": "https://botland.com.pl/og-image/29320?v=1059a1fea45a",
+   "notes": "Cena katalogowa, dostępny. Działa w ZHA i Zigbee2MQTT, przy czym w ZHA część funkcji może wymagać dodatkowego skryptu.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Creator 31378",
+   "url": "https://www.pepper.pl/promocje/lego-creator-31378-1412025",
+   "price": "99,99 zł",
+   "original_price": null,
+   "shop": "Auchan",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/kSE7B/1412025_1/re/768x768/qt/60/1412025_1.jpg",
+   "notes": "Zestaw z serii Creator. Wpis na Pepper nie podaje ceny wyjściowej ani terminu, więc sprawdź dostępność w sklepie.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://fotoforma.pl/karta-sandisk-extreme-pro-sdxc-256gb-280-150-mb-s-v60-uhs-ii",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_173848226/fee_786_587_png"
+  },
+  {
+   "url": "https://www.empik.com/lego-creator-klocki-uroczy-chomik-z-kwiatkiem-31376-lego,p1672586605,zabawki-p",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_173118969/fee_786_587_png"
+  }
+ ],
+ "searched_products": [
+  "ped1b3ee1",
+  "p9682bec8",
+  "pd3e14cb4",
+  "p9edffea9",
+  "p34d596c4",
+  "p5c9b10bf",
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667"
+ ],
+ "product_offers": [
+  {
+   "product_id": "ped1b3ee1",
+   "title": "Łaciaty Skyr pitny jagodowy 360 g",
+   "url": "https://www.frisco.pl/pid,156105/n,laciaty-jogurt-pitny-typu-islandzkiego-skyr-o-smaku-jagodowym/stn,product",
+   "price": "5,59 zł",
+   "original_price": null,
+   "shop": "Frisco",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Smak jagodowy. Koszt dostawy nie był widoczny.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p533c970e",
+   "shop": "Biedronka",
+   "leaflet_url": "https://mojagazetka.com/gazetki-promocyjne/biedronka/biedronka-10-12-26-16-12-26-nevzu/1",
+   "leaflet_title": "Biedronka - gazetka Od czwartku (10-16.12.2026)",
+   "item_name": "Mleko UHT Wypasione 3,2% Mlekovita 1 l",
+   "price": "1,98 zł",
+   "old_price": "4,49 zł",
+   "match": "keyword",
+   "valid_from": "2026-12-10",
+   "valid_to": "2026-12-13",
+   "alerted": true
+  },
+  {
+   "product_id": "p9682bec8",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.biedronka.pl/pl/gazetki",
+   "leaflet_title": "Biedronka - promocje 7-13.12",
+   "item_name": "Jogurt proteinowy pitny YoPRO 270 g",
+   "price": "3,99 zł",
+   "old_price": "5,99 zł",
+   "deal": "przy zakupie 2 szt.",
+   "match": "item",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-13",
+   "page": null,
+   "notes": "Smaki: stracciatella, truskawka-malina, wanilia-ciasteczko, mango; przy zakupie 2 szt.",
+   "alerted": true
+  }
+ ]
+}
