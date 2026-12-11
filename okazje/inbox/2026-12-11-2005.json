@@ -1,0 +1,139 @@
+{
+ "run": "2026-12-11T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Apple MacBook Pro 14\" M4 Pro (14 CPU/20 GPU), odnowiony, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fx2f3ze/a",
+   "price": "10 999 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony przez Apple, z gwarancją jak nowy. Apple podaje, że odnowione Maki bywają do 15% tańsze od nowych, ceny nowego modelu strona nie podaje. Dostępność ograniczona.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Air 13\" M5 (10 CPU/10 GPU), odnowiony, północ",
+   "url": "https://www.apple.com/pl/shop/product/g1l60ze/a",
+   "price": "6 219 zł",
+   "original_price": null,
+   "shop": "Apple Certified Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odnowiony przez Apple. Cena nowego nie jest podana na stronie, więc skala obniżki nieznana. Ograniczone ilości.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Ultra 3, tytan czarny, opaska Alpine Loop czarna",
+   "url": "https://thinkapple.pl/2026/12/02/apple-watch-ultra-4-i-ultra-3-w-promocji-black-friday-2026/",
+   "price": "2 599 zł",
+   "original_price": "3 499 zł",
+   "shop": "Amazon.pl (wg ThinkApple)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z zestawienia ThinkApple z 2.12, nie sprawdzona bezpośrednio w sklepie, termin promocji nieznany. Warto zweryfikować przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "TP-Link Tapo C200, kamera Wi-Fi 360° 1080p",
+   "url": "https://www.neonet.pl/p/520419-kamera-domowa-tp-link-tapo-c200-2mpx-1080p-led-ir-dzien-noc-obrotowa.html",
+   "price": "99 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Kamera obrotowa Wi-Fi, bez Matter. Strona nie oznacza promocji, to zwykła niska cena, data odczytu nieznana.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug S 12A, gniazdko Wi-Fi z pomiarem mocy",
+   "url": "https://www.smartbest.pl/pl/gniazdka/82-shelly-plug-s-12a-inteligentne-gniazdko-wifi-z-pomiarem-mocy-3809511201978.html",
+   "price": "90,77 zł",
+   "original_price": null,
+   "shop": "smartbest.pl",
+   "promo_end": null,
+   "image_url": "https://www.smartbest.pl/581-medium_default/shelly-plug-s-12a-inteligentne-gniazdko-wifi-z-pomiarem-mocy.jpg",
+   "notes": "Wi-Fi, nie Matter. Zwykła cena sklepowa, bez oznaczenia promocji. Działa lokalnie z Home Assistant.",
+   "confidence": "high"
+  }
+ ],
+ "searched_products": [
+  "pd8b00188",
+  "pb3c97f09",
+  "p764e1cbe",
+  "p3f63dbfb",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO chusteczki nawilżane wodą, 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-woda-60-szt-9674175/",
+   "price": "26,18 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Ok. 0,44 zł za chusteczkę. Koszt dostawy nieznany.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "14,50 zł",
+   "original_price": null,
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z kodem christmas 12,32 zł (niezweryfikowane). Dostawa 6,90-12,90 zł. EAN niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 80 szt.",
+   "url": "https://gemini.pl/pampers-night-pants-6-13-19-kg-pieluchomajtki-80-sztuk-0124468",
+   "price": "119,99 zł",
+   "original_price": null,
+   "shop": "gemini.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "1,50 zł za sztukę, dostawa DPD Pickup 5 zł. Dane z cache z 18.10, EAN niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "33,79 zł",
+   "original_price": null,
+   "shop": "doz.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "1,78 zł za sztukę, dostawa 9,99-11,99 zł. Dane z cache z 25.10.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p3225a299",
+   "title": "Kinder Schoko-Bons 200 g",
+   "url": "https://allegro.pl/produkt/cukierki-kinder-200-g-9b0d8ea7-6d36-4741-a55c-f8ece2d160da",
+   "price": "18,90 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Najtańsza oferta, sprzedawca nieznany.",
+   "confidence": "medium"
+  }
+ ]
+}
