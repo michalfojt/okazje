@@ -1,0 +1,360 @@
+{
+ "run": "2026-12-12T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Baseus Enerfill 45 W, ładowarka GaN z kablem 1 m",
+   "url": "https://link.amazon/B0j26ygTf",
+   "price": "49 zł",
+   "original_price": "89 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61o0FCD6VpL._AC_SL1500_.jpg",
+   "notes": "Mała ładowarka USB-C do telefonu i lekkiego laptopa, z kablem w zestawie. 45 W nie wystarczy większości mocniejszych ThinkPadów pod obciążeniem. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "INIU, powerbank 20000 mAh, 45 W PD",
+   "url": "https://www.amazon.pl/dp/B0DCYR5VNR",
+   "price": "93 zł",
+   "original_price": "199 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/71vl4HvUaxL._AC_SL1500_.jpg",
+   "notes": "Kompaktowy powerbank z Power Delivery 45 W. Obniżka przekracza 50% i nie dało się jej potwierdzić na Amazonie, więc traktuj dane jako niepewne. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Logitech MX Vertical, mysz pionowa bezprzewodowa",
+   "url": "https://www.amazon.pl/Logitech-Ergonomiczna-bezprzewodowa-Bluetooth-%C5%9Bledzenie/dp/B07FNHV4MW",
+   "price": "247 zł",
+   "original_price": "349 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/61KeDjePoS._AC_SL1500_-4.jpg",
+   "notes": "Pionowa mysz Logitecha z Bluetooth, dla osób, którym zwykła męczy nadgarstek. To starszy model. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "be quiet! Light Mount, klawiatura mechaniczna (Silent Linear)",
+   "url": "https://link.amazon/B0jhww7ZB",
+   "price": "449 zł",
+   "original_price": "599 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61gOd7R61xL._AC_SL1500_.jpg",
+   "notes": "Mechaniczna klawiatura z cichymi przełącznikami liniowymi. Układ klawiszy sprawdź na stronie oferty. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Logitech MX Master 4, mysz bezprzewodowa",
+   "url": "https://link.amazon/B09RnAwJz",
+   "price": "399 zł",
+   "original_price": "449 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61d2doM6U8L._AC_SL1500_.jpg",
+   "notes": "Aktualny model z serii MX Master. Obniżka jest niewielka. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 17: 512 GB za 4 999 zł, 256 GB za 4 199 zł",
+   "url": "https://thinkapple.pl/2026/12/10/iphone-17-256-gb-w-niskiej-cenie-w-promocji-media-expert-x-kom/",
+   "price": "4 999 zł",
+   "original_price": "5 499 zł",
+   "shop": "Media Expert / RTV Euro AGD",
+   "notes": "Wersja 512 GB jest o 500 zł tańsza, 256 GB o 300 zł. RTV Euro AGD ma też outletowe 256 GB od 3 780 zł. Kolory zależą od sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro Max 256 GB, burgund",
+   "url": "https://thinkapple.pl/2026/12/11/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/",
+   "price": "6 500 zł",
+   "original_price": "6 799 zł",
+   "shop": "Lantre",
+   "notes": "Wraca z niższą ceną: rano było 6 595 zł. iPhone 18 Pro 256 GB w tym samym zestawieniu kosztuje 5 953 zł w x-kom.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple, przewód USB-C 240 W, 2 m",
+   "url": "https://www.amazon.pl/gp/product/B0DCNZGSHV",
+   "price": "91 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/11/615OpRJXjxL._SL1500_-1.jpg",
+   "notes": "Oryginalny kabel do ładowania MacBooka, także przy dużej mocy. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple, przewód USB-C 60 W, 1 m",
+   "url": "https://www.amazon.pl/Apple-Przew%C3%B3d-USB-C-ladowania-60/dp/B0DCNY4K5V",
+   "price": "58 zł",
+   "original_price": "99 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/61p4sgpkqKL._SL1500_.jpg",
+   "notes": "Oryginalny kabel do iPhone'a i akcesoriów. 60 W wystarczy MacBookowi Air, do Pro lepiej wziąć 240 W. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "eufy E30, kamera wewnętrzna 4K",
+   "url": "https://www.amazon.pl/dp/B0FMRCM9D2",
+   "price": "204 zł",
+   "original_price": "299 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/518dxO1Ho8L._AC_SL1112_-2.jpg",
+   "notes": "Kamera do wnętrz z nagrywaniem 4K. Zgodność z Home Assistant sprawdź przed zakupem, źródło jej nie podaje. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee RGBIC, inteligentna lampa stojąca LED",
+   "url": "https://www.amazon.pl/dp/B09TZZXSK2",
+   "price": "249 zł",
+   "original_price": "499 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/12/61V1txZ0J7L._AC_SL1500_-3.jpg",
+   "notes": "Lampa podłogowa z adresowalnymi LED-ami. Obniżki o połowę nie udało się potwierdzić na Amazonie. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, żarówka smart E27 1600 lm RGBWW",
+   "url": "https://link.amazon/B068fcYk4",
+   "price": "99 zł",
+   "original_price": "145 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61WD6w-t4fL._AC_SL1500_.jpg",
+   "notes": "Jasna żarówka kolorowa. Protokół (Wi-Fi czy Matter) sprawdź w ofercie. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "SONOFF WS01TPF-E, gniazdko ścienne Matter po Wi-Fi (typ F)",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-gniazdka/inteligentne-gniazdko-scienne-sonoff-ws01tpf-e-wifi-typ-f-59123",
+   "price": "67,90 zł",
+   "original_price": "89,90 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/f95c8a6f49338d3865bc3776f699b775/pol_pl_Inteligentne-gniazdko-scienne-Sonoff-WS01TPF-E-WiFi-typ-F-59123_1.webp",
+   "notes": "Działa z Matterem i Home Assistant. Typ F to standard niemiecki bez bolca, więc sprawdź, czy pasuje do twoich puszek i wtyczek. Najniższa cena z 30 dni wynosiła 85,40 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Lidl Parkside 20 V: klucz udarowy 299 zł, opalarka 89 zł, zestaw bitów 39,99 zł",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/lidl/news-lidl-przecenia-parkside-performance-nawet-o-200-zl-duza-ofer,nId,23586522",
+   "price": "299 zł",
+   "original_price": "499 zł",
+   "shop": "Lidl",
+   "image_url": "https://i.iplsc.com/000NMM00EWD4FU0H-C323-F4.webp",
+   "notes": "Oferta od 12.12. Lampa robocza 40 W kosztuje 129 zł (było 179 zł), wiertarko-wkrętarka 129 zł (było 199 zł). Narzędzia X20V są bez akumulatora i ładowarki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "UGREEN, czytnik kart SD 2w1 (USB-C i USB-A)",
+   "url": "https://link.amazon/B02zTgx0l",
+   "price": "37 zł",
+   "original_price": "44 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61kqsXJelUL._AC_SL1500_.jpg",
+   "notes": "Tani czytnik do zgrywania kart z aparatu na telefon lub laptopa. Obniżka jest niewielka. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBMINIL2, mini przekaźnik Zigbee",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-diy/inteligentny-mini-przelacznik-zigbee-sonoff-zbminil2-55364",
+   "price": "45,60 zł",
+   "original_price": "57,90 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/b98888bda2d9689ee1094216d357e8d2/pol_pl_Inteligentny-mini-przelacznik-ZigBee-Sonoff-ZBMINIL2-55364_5.jpg",
+   "notes": "Moduł do puszki, wariant bez przewodu neutralnego. Najniższa cena z 30 dni to 48,10 zł. Sklep nie podaje zgodności z ZHA ani Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBMINIR2, przekaźnik Zigbee 3.0",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-diy/inteligentny-przelacznik-zigbee-sonoff-zbminir2-55363",
+   "price": "46,49 zł",
+   "original_price": "56,90 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/e5960deca9bbda2887e5d335304c9549/pol_pl_Inteligentny-przelacznik-ZigBee-SONOFF-ZBMINIR2-55363_6.jpg",
+   "notes": "Działa też jako router sieci. Cena z listy promocji; starsza kopia karty produktu pokazywała 53,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBM5-1C-80W, dotykowy włącznik ścienny Zigbee",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-scienne/smart-dotykowy-przelacznik-scienny-sonoff-zbm5-1c-80w-1-kanalowy-zigbee-53972",
+   "price": "85,40 zł",
+   "original_price": "105 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/6b93443c671003eac4ab7a042dee085f/pol_pl_Smart-dotykowy-przelacznik-scienny-Sonoff-ZBM5-1C-80W-1-kanalowy-Zigbee-53972_1.webp",
+   "notes": "Działa z przewodem neutralnym i bez niego. Sklep podaje obsługę ZHA i Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBM5-2C-80W, dwukanałowy włącznik ścienny Zigbee",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-scienne/smart-dotykowy-przelacznik-scienny-sonoff-zbm5-2c-80w-2-kanalowy-zigbee-53971",
+   "price": "89,20 zł",
+   "original_price": "105 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "notes": "Dwa obwody w jednym włączniku. Cena z listy promocji sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI ONE PM, przekaźnik Zigbee z pomiarem energii",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-diy/przelacznik-sonoff-mini-one-pm-zigbee-65047",
+   "price": "80,20 zł",
+   "original_price": "89 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/1fe9384efda72b465b5d7d495d40a94d/pol_pl_Przelacznik-SONOFF-MINI-ONE-PM-ZigBee-65047_1_1.webp",
+   "notes": "Mierzy pobór i oddawanie energii, co przydaje się przy fotowoltaice. Sklep nie wymienia ZHA ani Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "RSH (Tuya), czujnik otwarcia okna Zigbee",
+   "url": "https://www.homebrainz.pl/p/rsh-tuya-zigbee-inteligentny-czujnik-okna",
+   "price": "34,50 zł",
+   "original_price": "42,25 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/1/8/18370645d713dfcf9e708ea3476e9cbe-hd97d3c9459ba47bb8475e33d24ba4f7ae.jpg",
+   "notes": "Tani kontaktron, na liście promocji oznaczony jako dostępny. Zgodność z ZHA i Zigbee2MQTT niepodana.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Philips Hue, zestaw startowy: mostek i 4 żarówki E27",
+   "url": "https://link.amazon/B042C0O7I",
+   "price": "347 zł",
+   "original_price": "449 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/71iT98kiAL._AC_SL1500_-2.jpg",
+   "notes": "Żarówki Hue działają po Zigbee, więc można je też parować z ZHA lub Zigbee2MQTT bez mostka. Wariantu żarówek nie zweryfikowano. Cena z zestawienia ThinkApple z rana 12.12, sprawdź ją przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO 77258, bolid F1 Academy",
+   "url": "https://bricksvalue.com/pl/set/77258-f1-academy-race-car",
+   "price": "64,99 zł",
+   "original_price": "114,99 zł",
+   "shop": "Smyk",
+   "notes": "Prezent pod choinkę w cenie wyraźnie poniżej katalogowej. Cena w Smyku z porównywarki BricksValue (12.12), obniżka liczona od ceny katalogowej LEGO.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO 60500, furgonetka",
+   "url": "https://bricksvalue.com/pl/set/60500-the-van",
+   "price": "73 zł",
+   "original_price": "124,99 zł",
+   "shop": "Smyk",
+   "notes": "Prezent pod choinkę w cenie wyraźnie poniżej katalogowej. Cena w Smyku z porównywarki BricksValue (12.12), obniżka liczona od ceny katalogowej LEGO.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO 76474, rośliny z lekcji zielarstwa w Hogwarcie",
+   "url": "https://bricksvalue.com/pl/set/76474-hogwarts-herbology-plants",
+   "price": "249 zł",
+   "original_price": "419,99 zł",
+   "shop": "Smyk",
+   "notes": "Prezent pod choinkę w cenie wyraźnie poniżej katalogowej. Cena w Smyku z porównywarki BricksValue (12.12), obniżka liczona od ceny katalogowej LEGO.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Minecraft 21587, loch zombie",
+   "url": "https://bricksvalue.com/pl/set/21587-zombie-dungeon",
+   "price": "79 zł",
+   "original_price": "124,99 zł",
+   "shop": "Smyk",
+   "notes": "Prezent pod choinkę w cenie wyraźnie poniżej katalogowej. Cena w Smyku z porównywarki BricksValue (12.12), obniżka liczona od ceny katalogowej LEGO.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "TerraMaster D1 SSD Plus, obudowa M.2 USB4 40 Gb/s",
+   "url": "https://www.morele.net/terramaster-d1-ssd-plus-1bay-m-2-ssd-usb4-40gbps-15482434/",
+   "price": "439 zł",
+   "shop": "Morele",
+   "image_url": "https://images.morele.net/i1064/15482434_0_i1064.jpg",
+   "notes": "Z notatki: terramaster d1 ssd plus obudowa m 2 nvme usb4 40gbps bez wentylatora 8tb. Dostępna od ręki, bez przeceny. Sama obudowa, dysku nie ma w zestawie.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Icy Box IB-1817M-C31, obudowa M.2 NVMe USB-C",
+   "url": "https://www.komputronik.pl/product/747445/icy-box-m-2-nvme-ssd-type-c-dla-dyskow-m-2-nvme-ssd.html",
+   "price": "82 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/11/IB-1817M-C31-1.jpg",
+   "notes": "Z notatki: obudowa ib 1817m c31 m 2 nvme ssd. Ten sam model. Sklep czeka na dostawę, więc wysyłka może się opóźnić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Apple Magic Mouse USB-C, czarna (MXK63ZM/A)",
+   "url": "https://www.mediamarkt.pl/pl/product/_mysz-apple-magic-mouse-usb-c-obszar-multi-touch-w-czerni-mxk63zma-1487169.html",
+   "price": "399 zł",
+   "shop": "Media Markt",
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_146753931/fee_786_587_png",
+   "notes": "Z notatki: apple magic mouse obszar multi touch czarny. Cena regularna, dostawa 15-16.12. Biała wersja jest na Amazonie za 316 zł.",
+   "confidence": "high"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://lp.morele.net/strefa-okazji/#kingston-renegade-g5-2tb",
+   "image_url": "https://images.morele.net/i1064/14869938_5_i1064.jpg"
+  },
+  {
+   "url": "https://www.smyk.com/promocje/zabawki/promocja-lego.html#lego-classic-10713",
+   "image_url": "https://static.komputronik.pl/product-picture/11/DZIKLOLEG40321736-1.jpg"
+  },
+  {
+   "url": "https://allegro.pl/listing?string=pampers+pants+6",
+   "image_url": "https://static.gemini.pl/assets/produkty/0124468/pampers-night-pants-6-13-19-kg-pieluchomajtki-80-sztuk-17768763631.png"
+  }
+ ],
+ "searched_products": [
+  "p4a023d6f",
+  "p8297c4e7",
+  "pb99eee15",
+  "p3843a80d",
+  "pd9deaed7",
+  "p772ed338",
+  "p05e4aa68",
+  "p8d806d0e",
+  "pb32a60a7",
+  "p4ec8ca41"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pb99eee15",
+   "title": "Miłosław IPA bezalkoholowe 500 ml",
+   "url": "https://www.frisco.pl/pid,136800/n,miloslaw-bezalkoholowe-ipa-piwo-(butelka-bezzwrotna)/stn,product",
+   "price": "6,99 zł",
+   "shop": "Frisco.pl",
+   "notes": "Butelka bezzwrotna, alkohol do 0,5%. Cena regularna.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p3843a80d",
+   "title": "Browar Grodzisk Mango Ale bezalkoholowe 500 ml",
+   "url": "https://www.frisco.pl/pid,136797/n,browar-grodzisk-mango-ale-piwo-bezalkoholowe-(butelka-bezzwrotna)/stn,product",
+   "price": "6,39 zł",
+   "shop": "Frisco.pl",
+   "notes": "Butelka bezzwrotna, alkohol 0,5%. Cena regularna.",
+   "confidence": "medium"
+  }
+ ]
+}
