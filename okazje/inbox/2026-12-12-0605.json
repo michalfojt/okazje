@@ -1,0 +1,503 @@
+{
+ "run": "2026-12-12T06:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "HP OmniBook X AI 14-ka0022nwx, Core Ultra 5 325, 16 GB / 512 GB, OLED 2K",
+   "url": "https://i.pl/promocje-w-elektromarketach-na-piatek-11-12-2026-zobacz-jaki-sprzet-mozesz-kupic-dzis-taniej/ar/c15p1-20917240",
+   "price": "3 499 zł",
+   "original_price": "5 999 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Laptop 14 cali z ekranem OLED, 42% poniżej najniższej ceny z 30 dni. Cena pochodzi z zestawienia i.pl z 10-11.12, które zawiera linki partnerskie - sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Prime, ładowarka GaN 200 W z 6 portami",
+   "url": "https://www.pepper.pl/promocje/anker-prime-ladowarka-usb-c-200-w-stacja-ladowania-gan-200-w-z-6-portami-1410091",
+   "price": "208,05 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/pCM15/1410091_1/re/768x768/qt/60/1410091_1.jpg",
+   "notes": "Stacja ładująca na biurko dla laptopa i kilku urządzeń. Cena z tytułu wpisu Pepper, bez daty i ceny wyjściowej; przed zakupem sprawdź, czy nadal obowiązuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano II, ładowarka USB-C 65 W (GaN)",
+   "url": "https://www.pepper.pl/promocje/ladowarka-anker-nano-ii-65-w-usb-c-gan-1410358",
+   "price": "70,97 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Y7EVQ/1410358_1/re/768x768/qt/60/1410358_1.jpg",
+   "notes": "Mała ładowarka 65 W, wystarcza do zasilania ThinkPada przez USB-C. Cena z tytułu wpisu Pepper, bez ceny wyjściowej; to starsza seria Ankera.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Sanicata, ładowarka GaN 180 W, 6 portów z wyświetlaczem",
+   "url": "https://www.pepper.pl/promocje/ladowarka-sieciowa-gan-180-w-sanicata-6-portow-3x-usb-c-i-3x-usb-a-z-wyswietlaczem-lcd-amazon-1406297",
+   "price": "80,85 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/5HdyY/1406297_1/re/768x768/qt/60/1406297_1.jpg",
+   "notes": "3x USB-C i 3x USB-A za niską cenę jak na deklarowaną moc. Marka mało znana, mocy nie sprawdzono niezależnie, a cena pochodzi z tytułu wpisu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone Air 512 GB, gwiezdna czerń",
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartfony/smartfon-apple-iphone-air-5g-space-black-512gb",
+   "price": "4 299,98 zł",
+   "original_price": "6 299,99 zł",
+   "shop": "Media Expert",
+   "promo_end": "14.12.2026",
+   "image_url": null,
+   "notes": "Cena z kodem RS1212-141226, ważnym do 14.12. Strona pokazuje też 4 299,99 zł bez kodu, więc sama obniżka od 6 299,99 zł nie zależy od kodu.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch 11 GPS + Cellular 42 mm, aluminium, gwiezdna szarość",
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartwatche-i-zegarki/smartwatche/smartwatch-apple-watch-11-42-sg-al-bk-sb-ml-cel-mgp",
+   "price": "1 699 zł",
+   "original_price": "2 099,99 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wersja z eSIM w cenie o 401 zł niższej od poprzedniej. 1 699 zł to cena widoczna jako cena w aplikacji Media Expert.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Silicone Case MagSafe do iPhone 17 Pro, terakota",
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/akcesoria-do-telefonow/pokrowce-i-etui/etui-apple-iphone-17-pro-silicone-case-with-magsafe-terra-cotta",
+   "price": "198,83 zł",
+   "original_price": "249 zł",
+   "shop": "Media Expert",
+   "promo_end": "14.12.2026",
+   "image_url": null,
+   "notes": "Oryginalne etui Apple, ok. 20% taniej z kodem RS1212-141226.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14\" M5 Pro (15 CPU / 16 GPU), srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fgdn4ze/a/Odnowiony-14%E2%80%91calowy-MacBook-Pro-z-czipem-Apple-M5-Pro-15%E2%80%91rdzeniowym-CPU-i-16%E2%80%91rdzeniowym-GPU-srebrny",
+   "price": "10 999 zł",
+   "original_price": "12 999 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony z gwarancją Apple, 2 000 zł poniżej ceny nowego. Listing nie podaje RAM ani dysku - sprawdź konfigurację na stronie produktu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro Max 256 GB, błękit lodowca lub czarny",
+   "url": "https://thinkapple.pl/2026/12/11/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/",
+   "price": "6 595 zł",
+   "original_price": "6 799 zł",
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/iphone-18-pro-cena-gdzie-w-promocji.jpg",
+   "notes": "Niewielka obniżka (204 zł) na najnowszy model. Cena z artykułu ThinkApple z 11.12 z linkami partnerskimi, bez daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 20 V, wiertarko-wkrętarka akumulatorowa 60 Nm z walizką (bez akumulatora)",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/lidl/news-lidl-przecenia-parkside-performance-nawet-o-200-zl-duza-ofer,nId,23586522",
+   "price": "129 zł",
+   "original_price": "199 zł",
+   "shop": "Lidl",
+   "promo_end": "19.12.2026",
+   "image_url": "https://i.iplsc.com/000NMM0ZHGSMQSUW-C323-F4.webp",
+   "notes": "35% taniej od 12.12; w tej samej akcji klucz udarowy 299 zł (z 499 zł) i szlifierka kątowa 149 zł (z 229 zł). Akumulator i ładowarka osobno.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 20 V, akumulator 4 Ah i laser krzyżowy - oferta Lidla od 12.12",
+   "url": "https://www.komputerswiat.pl/dom/nowa-promocja-na-akumulatory-i-elektronarzedzia-parkside-lidl-tnie-ceny/93z7b4e",
+   "price": "129 zł",
+   "original_price": "149 zł",
+   "shop": "Lidl",
+   "promo_end": "19.12.2026",
+   "image_url": null,
+   "notes": "Akumulator 4000 mAh kosztuje 129 zł z kuponem Lidl Plus (bez niego 149 zł). Laser krzyżowy 179 zł, ceny poprzedniej nie podano.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 20 V, zestaw 8 elektronarzędzi z 3 akumulatorami i skrzynią (12 elementów)",
+   "url": "https://antyweb.pl/gigantyczny-zestaw-parkside-za-polowe-ceny-kaufland-upadl-na-glowe",
+   "price": "849 zł",
+   "original_price": "1 699 zł",
+   "shop": "Kaufland",
+   "promo_end": "23.12.2026",
+   "image_url": "https://i.iplsc.com/000NM7E5Q1WGMRXG-C323-F4.webp",
+   "notes": "Wkrętarka, zakrętarka, wyrzynarka, multitool, dwie piły, polerka i szlifierka za połowę ceny. Źródła różnią się co do startu (10 lub 12.12), oferta tylko w wybranych sklepach.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside, walizka narzędziowa z wkrętarką, 35 elementów",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-kaufland-tnie-ceny-parkside-narzedzia-az-850-zl-taniej-ozdob,nId,23584976",
+   "price": "89,99 zł",
+   "original_price": "129 zł",
+   "shop": "Kaufland",
+   "promo_end": "23.12.2026",
+   "image_url": null,
+   "notes": "Mały zestaw na działkę, 30% taniej z kartą Kaufland XTRA. Bez karty 129 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Comica CVM-WM300A, bezprzewodowy zestaw mikrofonowy",
+   "url": "https://fotoforma.pl/mikrofonowy-zestaw-bezprzewodowy-comica-cvm-wm300a",
+   "price": "350 zł",
+   "original_price": "699 zł",
+   "shop": "Fotoforma",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mikrofon bezprzewodowy do kamery za połowę ceny. To starsza konstrukcja, porównaj zasięg i zasilanie z nowszymi zestawami.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Comica CVM-WM300B, system bezprzewodowy",
+   "url": "https://fotoforma.pl/system-bezprzewodowy-comica-cvm-wm300b",
+   "price": "825 zł",
+   "original_price": "1 649 zł",
+   "shop": "Fotoforma",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Droższy wariant serii WM300, również o 50% taniej. Starszy model, możliwa wyprzedaż końcówki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Angelbird AV PRO CFexpress SE 4.0 MK2 512 GB Type B",
+   "url": "https://fotoforma.pl/karta-pamieci-angelbird-av-pro-cfexpress-se-4.0-mk2-512gb-type-b",
+   "price": "1 549 zł",
+   "original_price": "1 699 zł",
+   "shop": "Fotoforma",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Karta CFexpress Type B do nagrywania wideo w wysokim bitrate. Obniżka o 9%, dostępna od ręki.",
+   "confidence": "high"
+  },
+  {
+   "category": "foto",
+   "title": "Philips SDXC 128 GB z adapterem",
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-philips-class-sdxc-128gb-adapter",
+   "price": "139,99 zł",
+   "original_price": "159,99 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Niewielka obniżka (20 zł) na podstawową kartę. Parametrów zapisu nie sprawdzono.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Harry Potter 76459, Ucieczka Hagrida i Harry'ego z Privet Drive",
+   "url": "https://empik.com/lego/promocje",
+   "price": "49,96 zł",
+   "original_price": "64,99 zł",
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "23% taniej od ceny regularnej. Link prowadzi do strony promocji LEGO w Empiku, na której jest 131 zestawów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Pampers Night Pants 6, 138 szt. (ok. 1,30 zł/szt.)",
+   "url": "https://allegro.pl/listing?string=pampers+pants+6",
+   "price": "179,19 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Najniższa cena za sztukę wśród widocznych ofert rozmiaru 6 (80 szt. kosztuje 106,67 zł). Link do listy ofert, sprawdź sprzedawcę i koszt dostawy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sterownik LED Zigbee 3.0 RGBCCT do taśm 5-24 V",
+   "url": "https://www.homebrainz.pl/p/kontroler-led-zigbee-3-0",
+   "price": "69,20 zł",
+   "original_price": "86,55 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/7/27a8d9aad4e915f70c8d24189b2b5800-image-11.jpg",
+   "notes": "20% poniżej ceny regularnej, o 25 gr taniej niż 28.11. Zgodności z ZHA / Zigbee2MQTT sklep na liście promocji nie podaje.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Czujnik temperatury i wilgotności Zigbee 3.0 z ekranem LED",
+   "url": "https://www.homebrainz.pl/p/inteligentny-czujnik-temperatury-i-wilgotnosci-zigbee-3-0-z-ekranem-led",
+   "price": "38,35 zł",
+   "original_price": "46,10 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/8/1/81d634847841ca2c6fd8a0052a07841e-h15a01ecb3ca74957a0e2dd9ad1d0d530c.webp",
+   "notes": "17% taniej, w magazynie. Model bez marki, zgodność z ZHA / Zigbee2MQTT niepotwierdzona.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Czujnik drzwi i okien Zigbee",
+   "url": "https://www.homebrainz.pl/p/czujnik-drzwi-i-okien-zigbee",
+   "price": "42,25 zł",
+   "original_price": "49,95 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/0/6/06584bdc41b6816c0c13c11aa230384f-100-2-sd47e0f559e9342abb3c4c636eed5a67fd.png",
+   "notes": "15% taniej, w magazynie. Zgodność z ZHA / Zigbee2MQTT niepodana na liście.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee, czujnik deszczu Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-czujnik-wykrywania-deszczu",
+   "price": "59,55 zł",
+   "original_price": "67,45 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/a/e/ae92ef13e59755607db1c04b3e34a365-h3e8cfdb118fb47c8bb501795232e078ah.jpg",
+   "notes": "Wraca o 35 gr taniej niż 1.12, przydatny do automatyzacji nawadniania. Zgodność z ZHA / Zigbee2MQTT niepotwierdzona.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SMLIGHT SLZB-07p10, koordynator Zigbee",
+   "url": "https://www.homebrainz.pl/p/smlight-slzb-07p10",
+   "price": "111,60 zł",
+   "original_price": "119,30 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Dongle z firmy, której koordynatory działają z ZHA i Zigbee2MQTT. Obniżka o 6%, w magazynie.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF Hydro One BSP, inteligentny zawór wody Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-hydro-one-bsp-inteligentny-zawor-wody-zigbee",
+   "price": "163,65 zł",
+   "original_price": "173,25 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/0/9/09207eca8c695d2df0dd400857892811-df9aa218ee162e8a535d497806cf8801-vyr-541-sonoff-water-valve-3.webp",
+   "notes": "Zawór do podlewania lub odcięcia wody, 6% taniej. Zgodność z ZHA / Zigbee2MQTT sprawdź przed zakupem.",
+   "confidence": "high"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.neonet.pl/p/520419-kamera-domowa-tp-link-tapo-c200-2mpx-1080p-led-ir-dzien-noc-obrotowa.html",
+   "image_url": "https://images.morele.net/i1064/6418187_0_i1064.jpg"
+  },
+  {
+   "url": "https://www.leroymerlin.pl/produkty/wiertarko-wkretarka-akumulatorowa-z-udarem-bezszczotkowa-18v-60nm-2-baterie-li-ion-2-0ah-i-ladowarka-einhell-81926417.html",
+   "image_url": "https://media.adeo.com/media/4655667/media.png"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B083ZL7JG2",
+   "image_url": "https://www.verbatim-europe.com/files/products/vi560-s3-m2-ssd/49363-vi560-512gb-dia-a-no-shadow.png"
+  },
+  {
+   "url": "https://www.neonet.pl/p/1191202-czujnik-inteligentny-aqara-czujnik-temperatury-i-wilgotnosci.html",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/59/5960208/AQARA-TH-S02D-1.jpg"
+  },
+  {
+   "url": "https://www.empik.com/lego-minecraft-klocki-farma-kurczakow-21585-lego,p1672585989,zabawki-p",
+   "image_url": "https://images.morele.net/i1064/15716439_0_i1064.jpg"
+  },
+  {
+   "url": "https://www.empik.com/lego-ninjago-zilvar-i-smocza-bestia-grimtak-71863-lego,p1727094624,zabawki-p",
+   "image_url": "https://www.lego.com/cdn/cs/set/assets/bltcd55a8e48ba2dfbd/blt3d7c15f7cd3fbd7b-71863_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=1500&height=1500&dpr=1"
+  }
+ ],
+ "searched_products": [
+  "p1d42c0ae",
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8",
+  "p69990b0b",
+  "p70458bd7",
+  "pc8901b65",
+  "pfaee46ba",
+  "p8d116323",
+  "pe3e12692"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pfb9bd03c",
+   "title": "Sok z mandarynek klementynek 100% (NFC), 3 l",
+   "url": "https://naszatlocznia.pl/en/product/juice-100-tangerine-3l/",
+   "price": "39,50 zł",
+   "original_price": null,
+   "shop": "Naszatłocznia",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Ok. 13,17 zł za litr, dostawa od 17,50 zł (darmowa od 250 zł). To nie jest sok z Lidla, a data odczytu strony jest nieznana.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Parkside od soboty 12.12",
+   "url": "https://www.komputerswiat.pl/dom/nowa-promocja-na-akumulatory-i-elektronarzedzia-parkside-lidl-tnie-ceny/93z7b4e",
+   "valid_from": "2026-12-12",
+   "valid_to": "2026-12-19",
+   "items": [
+    {
+     "name": "Parkside klucz udarowy 20 V",
+     "brand": "Parkside",
+     "price": "299 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "499 zł",
+     "notes": "bez akumulatora"
+    },
+    {
+     "name": "Parkside młot kombi 20 V",
+     "brand": "Parkside",
+     "price": "349 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "499 zł"
+    },
+    {
+     "name": "Parkside wiertarko-wkrętarka 20 V 60 Nm",
+     "brand": "Parkside",
+     "price": "129 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "199 zł"
+    },
+    {
+     "name": "Parkside wiertarko-wkrętarka udarowa 20 V 64 Nm",
+     "brand": "Parkside",
+     "price": "179 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "199 zł"
+    },
+    {
+     "name": "Parkside zakrętarka udarowa 20 V",
+     "brand": "Parkside",
+     "price": "149 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "249 zł"
+    },
+    {
+     "name": "Parkside szlifierka kątowa 20 V",
+     "brand": "Parkside",
+     "price": "149 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "229 zł"
+    },
+    {
+     "name": "Parkside wyrzynarka",
+     "brand": "Parkside",
+     "price": "149 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "249 zł"
+    },
+    {
+     "name": "Parkside piła szablasta akumulatorowa",
+     "brand": "Parkside",
+     "price": "179 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "229 zł"
+    },
+    {
+     "name": "Parkside opalarka",
+     "brand": "Parkside",
+     "price": "89 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "129 zł"
+    },
+    {
+     "name": "Parkside lampa robocza LED 40 W",
+     "brand": "Parkside",
+     "price": "129 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "179 zł"
+    },
+    {
+     "name": "Parkside zestaw bitów udarowych 40 el.",
+     "brand": "Parkside",
+     "price": "39,99 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "59,99 zł"
+    },
+    {
+     "name": "Parkside akumulator 4 Ah",
+     "brand": "Parkside",
+     "price": "129 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19",
+     "old_price": "149 zł",
+     "notes": "z kuponem Lidl Plus"
+    },
+    {
+     "name": "Parkside laser krzyżowy",
+     "brand": "Parkside",
+     "price": "179 zł",
+     "valid_from": "2026-12-12",
+     "valid_to": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Hity i inspiracje 14-26.12",
+   "url": "https://mpromocje.pl/gazetki-promocyjne/biedronka/biedronka-14-12-26-26-12-26-oebkb/1",
+   "valid_from": "2026-12-14",
+   "valid_to": "2026-12-26",
+   "cover_url": "https://app.moja-e-gazetka.pl/261226_261214_biedronka_oebkb/image00.webp",
+   "items": []
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Hity i inspiracje 07-19.12",
+   "url": "https://mpromocje.pl/gazetki-promocyjne/biedronka/biedronka-07-12-26-19-12-26-kohtl/1",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-19",
+   "cover_url": "https://app.moja-e-gazetka.pl/261219_261207_biedronka_kohtl/image00.webp",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Katalog 14-20.12",
+   "url": "https://blix.pl/sklep/lidl/gazetka/542721/",
+   "valid_from": "2026-12-14",
+   "valid_to": "2026-12-20",
+   "items": []
+  }
+ ]
+}
