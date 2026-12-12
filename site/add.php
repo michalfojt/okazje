@@ -14,9 +14,9 @@ header('X-Robots-Tag: noindex, nofollow');
 function say(string $m, int $code = 200): never { http_response_code($code); echo $m; exit; }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') say('Ten adres przyjmuje tylko wysyłkę ze skrótu (POST).', 405);
-if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 300000) say('Za dużo tekstu naraz.', 413);
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 3000000) say('Za dużo tekstu naraz.', 413);
 $in = $_POST;
-if (!$in) { $j = json_decode((string)file_get_contents('php://input', false, null, 0, 300000), true); $in = is_array($j) ? $j : []; }
+if (!$in) { $j = json_decode((string)file_get_contents('php://input', false, null, 0, 3000000), true); $in = is_array($j) ? $j : []; }
 
 $saved = (string)(jread('notes_token', [])['token'] ?? '');
 $given = is_string($in['token'] ?? null) ? trim($in['token']) : '';
@@ -26,7 +26,7 @@ try {
     $text = $in['text'] ?? '';
     $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
     $r = notes_add($text);
-    if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści.');
+    if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści (odebrane znaki: ' . mb_strlen(trim($text)) . ').');
     $msg = $r['added'] ? "Dodano: {$r['added']}." : 'Nic nowego.';
     if ($r['known']) $msg .= " Już na liście: {$r['known']}.";
     if ($r['skipped']) $msg .= " Pominięte (usunięte wcześniej lub limit): {$r['skipped']}.";

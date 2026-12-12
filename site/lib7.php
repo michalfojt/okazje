@@ -42,6 +42,9 @@ function notes_token(bool $renew = false): string {
 
 /** Adresy http(s) z dowolnego tekstu (cała notatka albo sam link), bez powtórzeń. */
 function notes_urls(string $text): array {
+    // notatka może przyjść także jako HTML: deklaracje dokumentu to nie są linki użytkownika
+    $text = (string)preg_replace(['/<!DOCTYPE[^>]*>/i', '/\sxmlns(:\w+)?=("[^"]*"|\'[^\']*\')/i'], ' ', $text);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     preg_match_all('#https?://[^\s<>"\'\x{00A0}]+#iu', $text, $m);
     $out = [];
     foreach ($m[0] as $u) {

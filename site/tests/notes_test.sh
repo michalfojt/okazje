@@ -19,7 +19,8 @@ ok '[[ $(send "$T" "$A") == "Dodano: 1." ]]' "pojedynczy link"
 ok '[[ $(send "$T" "Lista:
 $A
 drugi: $B, i tyle") == "Dodano: 1. Już na liście: 1." ]]' "cała notatka"
-ok '[[ $(send "$T" "bez linku") == "Nie znalazłem"* ]]' "brak linku"
+ok '[[ $(send "$T" "bez linku") == "Nie znalazłem"*"odebrane znaki: 9"* ]]' "brak linku"
+ok '[[ $(lib "echo implode(\" \", notes_urls(\"<!DOCTYPE html PUBLIC \\\"-//W3C\\\" \\\"http://www.w3.org/TR/html4/strict.dtd\\\"><p>kup <a href=\\\"https://sklep.invalid/x?a=1&amp;b=2\\\">to</a></p>\"));") == "https://sklep.invalid/x?a=1&b=2" ]]' "linki z HTML"
 ok '[[ $(lib "echo notes_list()[1][\"title\"].\"|\".count(notes_list());") == *"|2" ]]' "dwie pozycje"
 ok '[[ $(lib "echo notes_title_from_url(\"$A\");") == "wkretarka akumulatorowa 18v" ]]' "nazwa z adresu"
 feed="$(lib 'echo json_encode(feed_payload(), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);')"
