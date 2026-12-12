@@ -246,9 +246,12 @@ function runDay(runId) {
 async function viewOffers() {
   view.replaceChildren(el('div', { class: 'grid' }, ...Array.from({ length: 6 }, () => el('div', { class: 'skel' }))));
   const o = S.off;
-  if (o.run === 'notes' && !LIMITED && !GUEST) return viewNotes();
-  const data = await api('offers', { params: { run: o.run } });
-  o.list = data.offers; o.meta = data.meta;
+  if (GUEST && o.run === 'notes') o.run = 'latest';
+  const asked = o.run;
+  const notesOnly = asked === 'notes'; // ten widok: tylko oferty z listy „notatki iPhone” z całego okresu
+  const data = await api('offers', { params: { run: notesOnly ? 'all' : asked } });
+  if (o.run !== asked) return;
+  o.list = notesOnly ? data.offers.filter(isNote) : data.offers; o.meta = data.meta;
 
   const days = [...new Set(S.runs.map(r => r.day))];
   const curDay = o.run.startsWith('day:') ? o.run.slice(4) : runDay(o.run);
@@ -257,7 +260,7 @@ async function viewOffers() {
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
     el('button', { type: 'button', class: o.run === 'latest' ? 'on' : '', text: 'Najnowsze', onclick: () => go('latest') }),
     el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') }),
-    GUEST ? null : el('button', { type: 'button', text: 'notatki iPhone', onclick: () => go('notes') }));
+    GUEST ? null : el('button', { type: 'button', class: notesOnly ? 'on' : '', text: 'notatki iPhone', onclick: () => go('notes') }));
 
   const dayEls = [];
   const win = [];
@@ -290,10 +293,12 @@ async function viewOffers() {
   const head = el('div', { class: 'page-head' }, el('h1', { text: 'Oferty' }), el('span', { class: 'sub', id: 'sub' }));
   const holder = el('div');
   const paint = () => {
-    const rows = applyFilters(o.list, o);
+    const found = applyFilters(o.list, o);
+    const rows = [...found.filter(isNote), ...found.filter(x => !isNote(x))]; // „notatki iPhone” zawsze na górze
     $('#sub').textContent = rows.length + (rows.length === o.list.length ? '' : ' z ' + o.list.length) + ' ofert' + subRange(o.meta);
     holder.replaceChildren(grid(rows, o.list.length
       ? ['Nic nie pasuje do filtrów', 'Zmień kategorię albo wyczyść wyszukiwanie.']
+      : notesOnly ? ['Jeszcze brak ofert', 'Pojawią się po najbliższym wyszukiwaniu (6:00, 14:00, 20:00). Listę produktów edytujesz w Kategoriach, zakładka „notatki iPhone”.']
       : S.runs.length ? ['Brak ofert w tym zakresie', 'Wybierz inny dzień albo wyszukiwanie.']
         : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
   };
@@ -308,21 +313,49 @@ function subRange(m) {
   return ', z ' + m.batches + ' wyszukiwań (' + (a === b ? a : a + ' do ' + b) + ')';
 }
 
-/* ---------- Oferty: notatki iPhone ---------- */
-async function viewNotes() {
-  const [n, data] = await Promise.all([api('notes'), api('offers', { params: { run: 'all' } })]);
-  if (S.off.run !== 'notes') return;
-  const offers = data.offers.filter(x => x.category === 'notatki-iphone');
-  const back = run => () => { S.off.run = run; S.off.cat = ''; viewOffers(); };
-  const reload = () => viewNotes().catch(e => toast(e.message, true));
+/* ---------- Wybrane ---------- */
+async function viewFav() {
+  view.replaceChildren(el('div', { class: 'grid' }, ...Array.from({ length: 3 }, () => el('div', { class: 'skel' }))));
+  const f = S.fv;
+  f.list = (await api('favorites')).offers;
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Wybrane' }), el('span', { class: 'sub', id: 'sub' }));
+  const holder = el('div');
+  const paint = () => {
+    const rows = applyFilters(f.list, f);
+    $('#sub').textContent = rows.length + (rows.length === f.list.length ? '' : ' z ' + f.list.length) + ' ofert';
+    holder.replaceChildren(grid(rows, f.list.length
+      ? ['Nic nie pasuje do filtrów', 'Zmień kategorię albo wyczyść wyszukiwanie.']
+      : ['Nie masz jeszcze wybranych ofert', 'Kliknij serduszko przy ofercie, a trafi tutaj i zostanie nawet po 14 dniach.'],
+      (o, art) => {
+        f.list = f.list.filter(x => x.id !== o.id);
+        art.classList.add('gone');
+        setTimeout(() => { art.remove(); paint(); }, 220);
+      }));
+  };
+  const filters = f.list.length ? filterBar(f, f.list, paint, [['added', 'Ostatnio dodane'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
+  view.replaceChildren(...[head, filters, holder].filter(Boolean));
+  paint();
+}
+
+/* ---------- Kategorie: lista „notatki iPhone” ---------- */
+const isNote = x => x.category === 'notatki-iphone';
+const NOTES_HASH = '#/kategorie?notatki';
+
+function catTabs(notes) {
+  const btn = (on, text, hash) => el('button', { type: 'button', class: on ? 'on' : '', text, onclick: () => { location.hash = hash; } });
+  return el('div', { class: 'timeline' }, el('div', { class: 'seg', role: 'group', 'aria-label': 'Sekcja' },
+    btn(!notes, 'Kategorie', '#/kategorie'), btn(notes, 'notatki iPhone', NOTES_HASH)));
+}
+
+async function viewNotesAdmin() {
+  const n = await api('notes');
+  if (location.hash !== NOTES_HASH) return;
+  const reload = () => viewNotesAdmin().catch(e => toast(e.message, true));
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
 
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'notatki iPhone' }),
-    el('span', { class: 'sub', text: n.notes.length + ' ' + plural(n.notes.length, 'link', 'linki', 'linków') + ', ' + offers.length + ' ' + plural(offers.length, 'oferta', 'oferty', 'ofert') }));
-  const bar = el('div', { class: 'timeline' }, el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
-    el('button', { type: 'button', text: 'Najnowsze', onclick: back('latest') }),
-    el('button', { type: 'button', text: S.retention + ' dni', onclick: back('all') }),
-    el('button', { type: 'button', class: 'on', text: 'notatki iPhone' })));
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Kategorie' }),
+    el('span', { class: 'sub', text: n.notes.length + ' ' + plural(n.notes.length, 'link', 'linki', 'linków') + ' na liście' }));
+  const hint = el('p', { class: 'hint', text: 'Produkty z listy są wyszukiwane, dopóki ich nie usuniesz. Znalezione oferty są w zakładce Oferty.' });
 
   const input = el('input', { type: 'url', placeholder: 'Wklej link do produktu', 'aria-label': 'Link do produktu', autocapitalize: 'none', spellcheck: 'false' });
   const form = el('form', { class: 'note-add', novalidate: true }, input, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj'));
@@ -354,39 +387,14 @@ async function viewNotes() {
     copyRow('Adres', new URL('add.php', location.href).href), copyRow('Token (nie udostępniaj)', n.token),
     el('div', { class: 'note-row' }, renew));
 
-  view.replaceChildren(head, bar, list, connect,
-    el('div', { class: 'section-title' }, el('h2', { text: 'Znalezione oferty' })),
-    grid(offers, ['Jeszcze brak ofert', 'Pojawią się po najbliższym wyszukiwaniu (6:00, 14:00, 20:00).']));
-}
-
-/* ---------- Wybrane ---------- */
-async function viewFav() {
-  view.replaceChildren(el('div', { class: 'grid' }, ...Array.from({ length: 3 }, () => el('div', { class: 'skel' }))));
-  const f = S.fv;
-  f.list = (await api('favorites')).offers;
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Wybrane' }), el('span', { class: 'sub', id: 'sub' }));
-  const holder = el('div');
-  const paint = () => {
-    const rows = applyFilters(f.list, f);
-    $('#sub').textContent = rows.length + (rows.length === f.list.length ? '' : ' z ' + f.list.length) + ' ofert';
-    holder.replaceChildren(grid(rows, f.list.length
-      ? ['Nic nie pasuje do filtrów', 'Zmień kategorię albo wyczyść wyszukiwanie.']
-      : ['Nie masz jeszcze wybranych ofert', 'Kliknij serduszko przy ofercie, a trafi tutaj i zostanie nawet po 14 dniach.'],
-      (o, art) => {
-        f.list = f.list.filter(x => x.id !== o.id);
-        art.classList.add('gone');
-        setTimeout(() => { art.remove(); paint(); }, 220);
-      }));
-  };
-  const filters = f.list.length ? filterBar(f, f.list, paint, [['added', 'Ostatnio dodane'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
-  view.replaceChildren(...[head, filters, holder].filter(Boolean));
-  paint();
+  view.replaceChildren(head, catTabs(true), hint, list, connect);
 }
 
 /* ---------- Kategorie ---------- */
 function plural(n, a, b, c) { return n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20)) ? b : c; }
 
 async function viewCats() {
+  if (!LIMITED && location.hash === NOTES_HASH) return viewNotesAdmin();
   view.replaceChildren(el('div', { class: 'skel', style: 'height:240px' }));
   const [, src] = await Promise.all([loadState(), api('sources')]);
   let sources = src.sources;
@@ -519,7 +527,8 @@ async function viewCats() {
   srcPanel.append(form, err, srcList);
   drawSources();
 
-  view.replaceChildren(head, list,
+  if (location.hash === NOTES_HASH) return;
+  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false)]), list,
     el('div', { class: 'section-title' }, el('h2', { text: 'Strony do przeszukiwania' }), sub),
     el('p', { class: 'hint', text: 'Adresy z tej listy trafiają do zadania wyszukującego jako dodatkowe źródła obok standardowych sklepów i serwisów. Wyłączona strona zostaje na liście, ale nie jest przeszukiwana.' }),
     srcPanel);

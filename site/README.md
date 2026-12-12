@@ -100,7 +100,7 @@ Przed nadpisaniem każdy zmieniony plik trafia do `data/backup/<RRRRmmdd-HHMMSS>
 
 ## Notatki iPhone (lib7.php, add.php)
 
-- Skrót na iPhonie wysyła POST na `add.php` z polami `token` i `text` (link albo cała notatka). Token i adres są w Ofertach, widok „notatki iPhone”, sekcja „Połącz iPhone”.
+- Skrót na iPhonie wysyła POST na `add.php` z polami `token` i `text` (link albo cała notatka). Lista (dodawanie, usuwanie), token i adres są w Kategorie → „notatki iPhone” (`#/kategorie?notatki`). W Ofertach widok „notatki iPhone” pokazuje tylko oferty z tej kategorii, a w pozostałych widokach są one na górze.
 - Dane: `data/notes.json`. Usunięta pozycja nie wraca przy wysłaniu całej notatki, przywraca ją wysłanie samego linku.
 - Feed: kategoria `notatki-iphone` dostaje w polu `how` 3 produkty na uruchomienie (nowe z ostatnich 12 h, potem po kolei). Zadanie traktuje ją jak kategorię dodaną przez użytkownika.
 - Gość i konta dodatkowe nie widzą tej kategorii ani jej linków.

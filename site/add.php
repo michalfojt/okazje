@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Odbiornik linków ze skrótu na iPhonie. Bez sesji: POST z polami token i text (sam link albo cała notatka).
-// Token jest w panelu: Oferty, „notatki iPhone”, „Połącz iPhone”. Odpowiedź to zwykły tekst dla powiadomienia.
+// Token jest w panelu: Kategorie, „notatki iPhone”, „Połącz iPhone”. Odpowiedź to zwykły tekst dla powiadomienia.
 define('OKZ', 1);
 require __DIR__ . '/lib.php';
 require_once __DIR__ . '/lib7.php';
@@ -20,7 +20,7 @@ if (!$in) { $j = json_decode((string)file_get_contents('php://input', false, nul
 
 $saved = (string)(jread('notes_token', [])['token'] ?? '');
 $given = is_string($in['token'] ?? null) ? trim($in['token']) : '';
-if ($saved === '' || !hash_equals($saved, $given)) { usleep(400000); say('Zły token. Skopiuj go ze strony: Oferty, „notatki iPhone”, „Połącz iPhone”.', 403); }
+if ($saved === '' || !hash_equals($saved, $given)) { usleep(400000); say('Zły token. Skopiuj go ze strony: Kategorie, „notatki iPhone”, „Połącz iPhone”.', 403); }
 
 try {
     $text = $in['text'] ?? '';

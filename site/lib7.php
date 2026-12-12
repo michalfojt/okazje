@@ -14,7 +14,7 @@ function notes_category(): array {
     return [
         'key' => NOTES_CAT, 'name' => 'notatki iPhone', 'custom' => false, 'aliases' => [],
         'what' => 'Produkty z linków zapisanych na iPhonie: ten sam produkt w najlepszej cenie i bezpośredni konkurenci.',
-        'how' => 'Link wysłany skrótem z iPhone’a trafia na listę. Zadanie wyszukujące bierze po kilka produktów z listy na każde uruchomienie.',
+        'how' => 'Link wysłany skrótem z iPhone’a trafia na listę. Zadanie wyszukujące bierze po kilka produktów z listy na każde uruchomienie, dopóki ich nie usuniesz. Listę edytujesz w zakładce „notatki iPhone” w Kategoriach.',
     ];
 }
 
