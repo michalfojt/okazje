@@ -1,0 +1,353 @@
+{
+ "run": "2026-12-12T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Anker, hub USB-C 5w1 (HDMI 4K, PD 90 W, 3x USB-A)",
+   "url": "https://www.pepper.pl/promocje/hub-anker-usb-c-5w1-hdmi-4k-power-delivery-90-w-3-usb-a-1413429",
+   "price": "38,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/sANOy/1413429_1/re/768x768/qt/60/1413429_1.jpg",
+   "notes": "Mały hub do laptopa z ładowaniem 90 W, także do ThinkPada z USB-C. Cena pochodzi z wpisu Pepper, który nie podaje ceny wcześniejszej ani terminu, więc sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "QNAP TS-233, serwer NAS na 2 dyski, 2 GB RAM",
+   "url": "https://www.pepper.pl/promocje/serwer-nas-qnap-ts-233-2gb-2ghz-arm-64bit-2xhdd-promocja-na-amazon-oraz-na-allegro-1410861",
+   "price": "836,80 zł",
+   "original_price": null,
+   "shop": "Amazon.pl / Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/pNv5E/1410861_1/re/768x768/qt/60/1410861_1.jpg",
+   "notes": "Prosty NAS na kopie i pliki, z procesorem ARM 2 GHz i 2 GB RAM, więc nie do maszyn wirtualnych. Dyski kupuje się osobno. Cena z wpisu Pepper, bez daty, dostępność niepotwierdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Mokin, stacja dokująca USB-C 13w1 (2x HDMI 4K, RJ45, PD 100 W)",
+   "url": "https://www.pepper.pl/promocje/mokin-stacja-dokujaca-usb-c-13w1-160w-2x-hdmi-4k-60hz-rj45-pd-100w-lcd-gan-1404875",
+   "price": "390,59 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Wxbsy/1404875_1/re/768x768/qt/60/1404875_1.jpg",
+   "notes": "Stacja z dwoma wyjściami HDMI, siecią przewodową i ładowaniem laptopa do 100 W, z zasilaczem GaN. To USB-C, o Thunderbolcie wpis nie wspomina. Termin i ceny wcześniejszej brak.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "ASUS Vivobook 14 M1407GA (Ryzen AI 7, 16 GB / 512 GB)",
+   "url": "https://i.pl/szukasz-sprzetu-w-elektromarketach-zobacz-jakie-promocje-udalo-nam-sie-znalezc-na-sobote-12-12-2026/ar/c15p1-20917240",
+   "price": "2 999 zł",
+   "original_price": "4 299 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "14-calowy laptop z 16 GB RAM, przeceniony o 30% według przeglądu i.pl z 12.12. Ceny nie sprawdziłem na stronie sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Logitech MX Master 3S Bluetooth Edition, grafitowa",
+   "url": "https://www.morele.net/mysz-logitech-mx-master-3s-bluetooth-edition-graphite-910-007501-15520069/?sprzedawca=m",
+   "price": "299,35 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": "2026-12-19",
+   "image_url": null,
+   "notes": "Cena ze świątecznej strony Logitech w Morele, ważna do 19.12. Strona nie pokazuje ceny regularnej i wspomina o kodzie rabatowym, którego nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Ultra 4, czarny tytan, opaska Alpine burgundowa",
+   "url": "https://link.amazon/B03ymck4Q",
+   "price": "3 299 zł",
+   "original_price": "3 799 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/81AtICRrZ5L._AC_SL1500_.jpg",
+   "notes": "Świąteczna przecena na Amazonie, o 200 zł taniej niż wcześniej publikowane oferty Ultra 4. Cena z zestawienia ThinkApple z 12.12, inne warianty koperty i paska kosztują 3 499 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Series 12, 42 mm, ciemny brąz, pasek oliwkowy",
+   "url": "https://link.amazon/B03atD3iX",
+   "price": "1 749 zł",
+   "original_price": "1 899 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/71736dCbu8L._AC_SL1500_-2.jpg",
+   "notes": "Najnowsza seria zegarka tańsza o 150 zł. Cena z ThinkApple, dotyczy tego zestawienia koperty i paska.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods Pro 3",
+   "url": "https://www.amazon.pl/dp/B0FQF32239",
+   "price": "939 zł",
+   "original_price": "1 099 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/12/AirPods_Pro_3-cena-cyber-monday-2025.jpg",
+   "notes": "Słuchawki z redukcją szumów i pomiarem tętna, 160 zł poniżej ceny wyjściowej. Cena z ThinkApple z 12.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirTag 2. generacji, 4 sztuki",
+   "url": "https://www.amazon.pl/dp/B0GJTMMWRS",
+   "price": "385 zł",
+   "original_price": "499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/03/611DjYhflAL._AC_SL1500_.jpg",
+   "notes": "Czteropak wychodzi po ok. 96 zł za sztukę. Cena z ThinkApple, na Amazon.pl jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M6, 16 GB RAM / 256 GB SSD",
+   "url": "https://thinkapple.pl/2026/12/12/swiateczna-promocja-na-amazonie-taniej-niz-w-black-friday/",
+   "price": "3 949 zł",
+   "original_price": "4 499 zł",
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "550 zł taniej od ceny wyjściowej. Według ThinkApple oferta prowadzi do x-kom, choć artykuł dotyczy Amazona, więc sklep potwierdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Magic Mouse USB-C, biała",
+   "url": "https://www.amazon.pl/dp/B0DL6YSGZ4",
+   "price": "316 zł",
+   "original_price": "399 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/51utTTF3AYL._AC_SL1500_.jpg",
+   "notes": "Mysz do Maca mini lub MacBooka, 83 zł taniej. Cena z ThinkApple z 12.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug M Gen3, gniazdko Wi-Fi (czarne lub białe)",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Gniazdko Shelly 3. generacji, które dodaje się do Home Assistant lokalnie. Cena z wpisu Pepper bez terminu i ceny wcześniejszej, dostępności w Komputroniku nie sprawdziłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Bosch, zestaw 25 bitów",
+   "url": "https://www.castorama.pl/zestaw-bitow-bosch-25-szt-/3165140416214_CAPL.prd",
+   "price": "20 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Podstawowy zestaw końcówek do wkrętarki na działkę. To zwykła cena ze strony sklepu, nie potwierdzona promocja.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Sofirn HS42, latarka czołowa 2100 lm, 6000 K",
+   "url": "https://www.pepper.pl/promocje/latarka-czolowa-sofirn-hs42-2100lm-6000k-1410621",
+   "price": "101,84 zł",
+   "original_price": null,
+   "shop": "AliExpress",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/A86tB/1410621_1/re/768x768/qt/60/1410621_1.jpg",
+   "notes": "Mocna czołówka do prac po zmroku. Cena z wpisu Pepper, bez ceny wcześniejszej i terminu, dolicz czas dostawy z AliExpress.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "DJI Mic Mini 2, 1 nadajnik z akcesoriami",
+   "url": "https://www.pepper.pl/promocje/ddi-mic-mini-2-1-szt-tx-akcesoria-1411227",
+   "price": "147,70 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/9tbbd/1411227_1/re/768x768/qt/60/1411227_1.jpg",
+   "notes": "Sam nadajnik, bez odbiornika, więc przyda się jako drugi mikrofon albo do kamery DJI, która łączy się z nim bezpośrednio (sprawdź zgodność). Cena z tytułu wpisu Pepper.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee, sterownik nawadniania i zraszaczy Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-sterownik-nawadniania-i-zraszaczy",
+   "price": "154 zł",
+   "original_price": "171,55 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/f/f/ff26be448e15e710dcfc10a73dcaea26-k69dbc048c0a8f-h15e6cf1eb2ab40e1b76ffa80249fed619-removebg-preview.png",
+   "notes": "Zdalne sterowanie podlewaniem, w magazynie. Sklep nie podał na liście zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "MOES, pilot scen Zigbee z 4 przyciskami, magnetyczny",
+   "url": "https://www.homebrainz.pl/p/zigbee-smart-scene-switch-przenosny-bezprzewodowy-kontroler-do-12-scen",
+   "price": "71,15 zł",
+   "original_price": "76,90 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/5/c/5ca0e11b12a2623eb53a0c66fb0acec7-zigbee-smart-scene-switch-portable-wireless-12-scenario-remote-control-666948.webp",
+   "notes": "Cztery przyciski i do 12 scen, w magazynie. Zgodność z ZHA / Zigbee2MQTT sprawdź po modelu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Tuya, bezprzewodowy czujnik zalania Zigbee",
+   "url": "https://www.homebrainz.pl/p/onenuo-bezprzewodowy-czujnik-powodzi-zigbee",
+   "price": "63,45 zł",
+   "original_price": "76,90 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/6/f/6fa9cd9da6edf2797eca3f840079b0c0-f671f6a5e0f266-82-6-sf3bf5d7a308843d0bca3723fcc659a94f-removebg-preview.png",
+   "notes": "Czujnik pod pralkę albo zlew, w magazynie. Sklep nie podał na liście zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff MINI-ZBRBS, dopuszkowy sterownik rolet Zigbee",
+   "url": "https://www.eltrox.pl/p/61865-inteligentny-mini-przelacznik-zigbee-sonoff-mini-zbrbs",
+   "price": "62,12 zł",
+   "original_price": null,
+   "shop": "Eltrox",
+   "promo_end": null,
+   "image_url": "https://www.eltrox.pl/224971-product_main_2x/inteligentny-mini-przelacznik-zigbee-sonoff-mini-zbrbs.jpg",
+   "notes": "Pojedynczy moduł do rolet w puszce. Strona pokazuje etykietę -7,83 zł, ale bez ceny sprzed obniżki. Stan magazynu nie jest podany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "MOES, żarówka filamentowa Zigbee 3.0 z regulacją barwy i jasności",
+   "url": "https://www.homebrainz.pl/p/moes-zigbee-3-0-inteligentna-zarowka-led-filamentowa-cct-i-dimmable",
+   "price": "61,50 zł",
+   "original_price": null,
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/7/9/79bce9e6380c364e01b8f6d1d2b00db5-image-14.jpg",
+   "notes": "Dekoracyjna żarówka CCT w magazynie. Sklep nie pokazuje ceny regularnej, więc traktuj to jak cenę katalogową.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Creator 3 w 1 31134, Prom kosmiczny",
+   "url": "https://www.pepper.pl/promocje/lego-creator-3-w-1-31134-prom-kosmiczny-1411444",
+   "price": "29,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/tFcwr/1411444_1/re/768x768/qt/60/1411444_1.jpg",
+   "notes": "Mały zestaw na drobny prezent. Cena z wpisu Pepper, bez terminu i ceny wcześniejszej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Disney 43292, Pua",
+   "url": "https://www.pepper.pl/promocje/lego-disney-43292-pua-dodatkowo-25-zl-na-przyszle-zakupy-1412861",
+   "price": "189,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/aWbaL/1412861_1/re/768x768/qt/60/1412861_1.jpg",
+   "notes": "Wpis Pepper mówi o dodatkowych 25 zł na przyszłe zakupy, ale nie opisuje warunków. Ceny wcześniejszej brak.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "MGA Yummiland, mini lalka",
+   "url": "https://www.pepper.pl/promocje/mini-lalki-mga-yummiland-1411872",
+   "price": "7,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/QjUxS/1411872_1/re/768x768/qt/60/1411872_1.jpg",
+   "notes": "Tani drobiazg do skarpety. Cena z wpisu Pepper, koszt dostawy może ją mocno podnieść.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Apple Mac Studio M4 Max 64 GB / 1 TB, srebrny (MU963ZE/A/P1/R2/D1)",
+   "url": "https://www.morele.net/komputer-apple-mac-studio-m4-max-apple-m4-max-64-gb-1-tb-ssd-macos-15480647/",
+   "price": "16 999 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca Lantre)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15480647_4_i1064.jpg",
+   "notes": "Z notatki: Mac Studio M4 Max 64 GB. Ta sama konfiguracja i kod producenta, dostępna na Morele z 12-miesięczną gwarancją. To cena bez obniżki, a kosztu dostawy strona nie podaje.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.amazon.pl/dp/B0DV56F3NT",
+   "image_url": "https://cdn.shopify.com/s/files/1/0493/9834/9974/files/Black-01_95991b41-dcac-41af-8f84-0036bf8bb161.png?v=1760083094"
+  },
+  {
+   "url": "https://empik.com/lego/promocje",
+   "image_url": "https://www.lego.com/cdn/cs/set/assets/bltd5fb54bc5265b6e9/76459_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=1500&height=1500&dpr=1"
+  },
+  {
+   "url": "https://fotoforma.pl/mikrofonowy-zestaw-bezprzewodowy-comica-cvm-wm300a",
+   "image_url": "https://lauasiahk.com/cdn/shop/files/Comica-2-Person-Camera-Mount-Wireless-Microphone-System-with-Rechargeable-Batteries-CVM-WM300A-01.jpg?v=1709020168"
+  },
+  {
+   "url": "https://fotoforma.pl/system-bezprzewodowy-comica-cvm-wm300b",
+   "image_url": "https://cdn.rubbermonkey.com/ProductImage/Huge/182678.jpg/comica-audio-cvm-wm300b-two-person-wireless-microphone-system.jpg?webp"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/akcesoria-do-telefonow/pokrowce-i-etui/etui-apple-iphone-17-pro-silicone-case-with-magsafe-terra-cotta",
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGFJ4?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1757535370940"
+  }
+ ],
+ "searched_products": [
+  "p9ef5d82c",
+  "p32c0ecd9",
+  "p55df13cc",
+  "p4693ce4f",
+  "pd4e8b2fc",
+  "p23ca471d",
+  "pee578859",
+  "p11ef4c93",
+  "p143b7b6e",
+  "pd94823cd"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p32c0ecd9",
+   "title": "Frisco Fresh, brokuł 500 g",
+   "url": "https://frisco.pl/pid,4042/n,frisco-fresh-brokul/stn,product",
+   "price": "5,99 zł",
+   "original_price": null,
+   "shop": "Frisco",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "11,98 zł/kg, cena w programie Frisco, bez kosztu dostawy.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "title": "Papier toaletowy Queen Premium Super Soft, 10 rolek, 4 warstwy",
+   "url": "https://allegro.pl/listing?string=papier+toaletowy+queen+10",
+   "price": "19,80 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z listy ofert, z dostawą ok. 30,29 zł. To wariant 4-warstwowy.",
+   "confidence": "medium"
+  }
+ ]
+}
