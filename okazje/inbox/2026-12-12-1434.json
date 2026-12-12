@@ -1,0 +1,369 @@
+{
+ "run": "2026-12-12T14:34:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Anker, powerbank do laptopa 25000 mAh, 160 W",
+   "url": "https://link.amazon/B0dQ007Pq",
+   "price": "248 zł",
+   "original_price": "359 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/61hMSRRZG3L._AC_SL1500_.jpg",
+   "notes": "Powerbank, który daje radę naładować laptopa przez USB-C. 111 zł taniej od ceny wyjściowej. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN Nexode 65 W, ładowarka GaN z 4 portami",
+   "url": "https://www.amazon.pl/dp/B0CYT245CS",
+   "price": "89 zł",
+   "original_price": "179 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/61FoVcQ4FL._AC_SL1500_.jpg",
+   "notes": "Jedna ładowarka na biurko do ThinkPada i telefonu, o połowę taniej. Rabatu nie dało się zweryfikować na stronie sklepu. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano 45 W, ładowarka USB-C z wyświetlaczem",
+   "url": "https://www.amazon.pl/dp/B0GQL4R7JH",
+   "price": "99 zł",
+   "original_price": "179 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/05/anker-nano-smart-display-charger-iphone-ipad-main-2.jpg",
+   "notes": "Mała ładowarka z ekranem pokazującym parametry ładowania. Przy laptopie, który bierze 65 W, będzie ładować wolniej. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker PowerCore 737, powerbank 24000 mAh, 140 W",
+   "url": "https://link.amazon/B04e2pKKD",
+   "price": "284 zł",
+   "original_price": "669 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61EUVVvuk1L._AC_SL1500_.jpg",
+   "notes": "Wraca w tej samej cenie co 28.11. Obniżka o ponad połowę względem ceny wyjściowej, której nie udało się potwierdzić w sklepie. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M6, 16 GB RAM / 512 GB SSD",
+   "url": "https://link.amazon/B0j03u8Sp",
+   "price": "4 799 zł",
+   "original_price": "5 499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/mac-mini-m6-main.jpg",
+   "notes": "700 zł taniej. Wersja z 512 GB, o 850 zł droższa od bazowej 256 GB, która dziś kosztuje 3 949 zł. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M6, 24 GB RAM / 512 GB SSD",
+   "url": "https://link.amazon/B0eTGsJb4",
+   "price": "6 084 zł",
+   "original_price": "6 499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/mac-mini-m6-main.jpg",
+   "notes": "Konfiguracja z większą pamięcią. Rabat to tylko około 6%, więc warto ją brać raczej z potrzeby niż dla ceny. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 15\" M5, 16 GB / 512 GB, srebrny",
+   "url": "https://link.amazon/B0ivIrgYe",
+   "price": "6 499 zł",
+   "original_price": "7 799 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/71GTOBzI-mL._AC_SL1500_-5.jpg",
+   "notes": "1 300 zł taniej od ceny wyjściowej. 10.12 podobna sztuka była na Pepperze za 6 299 zł. Zdjęcie pokazuje model, kolor może być inny. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Series 12, 46 mm",
+   "url": "https://link.amazon/B04aSWHak",
+   "price": "2 049 zł",
+   "original_price": "2 199 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61CWYf8D6TL._AC_SL1500_.jpg",
+   "notes": "Większa koperta w nowej serii. Obniżka jest mała, 150 zł. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "eufy SoloCam S340, kamera solarna",
+   "url": "https://link.amazon/B096QcHTc",
+   "price": "404 zł",
+   "original_price": "899 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61QJwdOcJqL._AC_SL1500_-2.jpg",
+   "notes": "Kamera zewnętrzna z panelem słonecznym, o 495 zł taniej. Rabat ponad 50% nie jest potwierdzony w sklepie, a integracja z Home Assistant wymaga sprawdzenia. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee Lampa Stojąca 3 Lite",
+   "url": "https://link.amazon/B0fqGqYIJ",
+   "price": "409 zł",
+   "original_price": "549 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/71V11Cbo-1L._AC_SL1500_.jpg",
+   "notes": "Lampa podłogowa LED sterowana z aplikacji, 140 zł taniej. Pracuje po Wi-Fi. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee RGBIC Pro, taśma LED 5 m",
+   "url": "https://www.amazon.pl/dp/B09BN52W57",
+   "price": "125 zł",
+   "original_price": "179 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/71llDKrXYsL._AC_SL1500_.jpg",
+   "notes": "Adresowalna taśma LED do sterowania z aplikacji. Zysk to 54 zł. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, lampa podłogowa z 3 głowicami",
+   "url": "https://www.amazon.pl/dp/B0F2FBN7FH",
+   "price": "599 zł",
+   "original_price": "799 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/02/71yOO7PysUL._AC_SL1500_.jpg",
+   "notes": "Lampa z trzema regulowanymi punktami światła, 200 zł taniej. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Wiertarko-wkrętarka udarowa 20 V, 60 Nm, 2 x 2 Ah",
+   "url": "https://www.pepper.pl/promocje/wiertarko-wkretarka-udarowa-bezszczotkowa-20v-60nm-2x2ah-1412574",
+   "price": "128,25 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/JhXZL/1412574_1/re/768x768/qt/60/1412574_1.jpg",
+   "notes": "Bezszczotkowa, z udarem i dwoma akumulatorami, w cenie samej prostej wkrętarki. Strona Pepper nie podaje daty ani statusu okazji, więc przed zakupem sprawdź cenę i sprzedawcę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Libox LB0196, latarka czołowa",
+   "url": "https://www.morele.net/latarka-czolowa-libox-lb0196-8652573/",
+   "price": "17,07 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/8652573_1_i1064.jpg",
+   "notes": "Tania czołówka na działkę lub do samochodu. Sklep nie pokazuje wcześniejszej ceny, więc to niska cena, nie przecena.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SWV-BSP, inteligentny zawór wodny Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-swv-bsp-zigbee-inteligentny-zawor-wodny",
+   "price": "105,80 zł",
+   "original_price": "192,55 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/d/dd6f71fbdb8c0df91df238238dd7efbf-snfa107-01.webp",
+   "notes": "Zawór do nawadniania, 45% taniej według sklepu. Wraca, cena prawie taka jak 8.12. Zgodność z ZHA / Zigbee2MQTT sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-06P, czujnik obecności",
+   "url": "https://www.homebrainz.pl/p/sonoff-czujnik-obecnosci-ludzi-zigbee-snzb-06p",
+   "price": "65,35 zł",
+   "original_price": "76,90 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/3/f/3ff08c72375b025a9a8ae5a12593dbc0-43-sonoff23-07-2.jpg",
+   "notes": "Radarowy czujnik obecności, działa z ZHA i Zigbee2MQTT. Wraca w podobnej cenie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-03P, czujnik ruchu PIR",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-03p-czujnik-ruchu-zigbee-pir",
+   "price": "51,85 zł",
+   "original_price": "67,30 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/6/26f506f2e1e75f49de34cd2546a92aa5-vyr-465-snzb-03p-05.webp",
+   "notes": "Zgodny z ZHA i Zigbee2MQTT. Złotówkę taniej niż w Morele (52,90 zł).",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02D, czujnik temperatury i wilgotności z LCD",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-02d",
+   "price": "63,20 zł",
+   "original_price": "73,25 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/c/2/c272519384b20d8efa9233bf4fd9a277-snzb02d-1.webp",
+   "notes": "Czujnik z ekranem 2,8\", zgodny z ZHA i Zigbee2MQTT. 10.12 był za 59,99 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBDongle-E, koordynator Zigbee 3.0 USB",
+   "url": "https://www.morele.net/sonoff-bramka-zigbee-zigbee-3-0-usb-dongle-plus-e-12923240/",
+   "price": "76 zł",
+   "original_price": "99,90 zł",
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/12923240_0_i1064.jpg",
+   "notes": "Cena z kodem XMAS26, taka sama jak 10.12. Działa z Zigbee2MQTT i Home Assistant. W HomeBrainz ten sam model kosztuje 92,35 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO w Carrefourze: drugi zestaw 50% taniej",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-lego-barbie-i-hot-wheels-taniej-carrefour-rusza-z-duzymi-swi,nId,23584864",
+   "price": "drugi -50%",
+   "original_price": null,
+   "shop": "Carrefour",
+   "promo_end": "13.12",
+   "image_url": null,
+   "notes": "Obejmuje serie Creator, Minecraft, Harry Potter, Pokémon, Star Wars i Disney. Przy dwóch zestawach w podobnej cenie wychodzi około 25% rabatu. Niedziela 13.12 jest handlowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Zabawki 2+1 gratis w Kauflandzie, także LEGO",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-zabawki-2-1-gratis-w-kauflandzie-lego-botanicals-technic-i-s,nId,23586008",
+   "price": "2+1 gratis",
+   "original_price": null,
+   "shop": "Kaufland",
+   "promo_end": "13.12",
+   "image_url": null,
+   "notes": "Gratis jest najtańsza z trzech zabawek, marki można mieszać. Warunki pochodzą z artykułu o gazetce 10-23.12, sama akcja trwa do 13.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Minecraft 21586, Blady ogród",
+   "url": "https://taniomam.interia.pl/hitowe-promocje/news-zabawki-2-1-gratis-w-kauflandzie-lego-botanicals-technic-i-s,nId,23586008",
+   "price": "59,99 zł",
+   "original_price": "79,99 zł",
+   "shop": "Kaufland",
+   "promo_end": null,
+   "image_url": "https://www.lego.com/cdn/cs/set/assets/blt41a3b0017de48655/21586_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=1500&height=1500&dpr=1",
+   "notes": "Mały zestaw na prezent, 20 zł taniej według gazetki Kauflandu.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://fotoforma.pl/mikrofonowy-zestaw-bezprzewodowy-comica-cvm-wm300a",
+   "image_url": "https://fotoforma.pl/environment/cache/images/productGfx_126907_500_500/mikrofonowy-zestaw-bezprzewodowy-comica-cvm-wm300a_01.jpg"
+  },
+  {
+   "url": "https://fotoforma.pl/system-bezprzewodowy-comica-cvm-wm300b",
+   "image_url": "https://fotoforma.pl/environment/cache/images/productGfx_126919_500_500/system-bezprzewodowy-comica-cvm-wm300b_01.jpg"
+  },
+  {
+   "url": "https://fotoforma.pl/karta-pamieci-angelbird-av-pro-cfexpress-se-4.0-mk2-512gb-type-b",
+   "image_url": "https://static.calumet.de/1/1/f/e/d/2/fed207adb968e44fcdc022653ab00a65fa3fbfc5_ANGAVP512CFXBSEMK2_00.jpg?ts=1784494088"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartfony/smartfon-apple-iphone-air-5g-space-black-512gb",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/81/8128249/iPhone_Air_Space_Black_PDP_Image_Position_1__pl-PL.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartwatche-i-zegarki/smartwatche/smartwatch-apple-watch-11-42-sg-al-bk-sb-ml-cel-mgp",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/81/8128949/Apple_Watch_Series_11_42mm_LTE_Space_Gray_Aluminum_Sport_Band_Black_PDP_Image_Position_1__pl-PL.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/akcesoria-do-telefonow/pokrowce-i-etui/etui-apple-iphone-17-pro-silicone-case-with-magsafe-terra-cotta",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/81/8128473/iphone_17_pro_terakota.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-philips-class-sdxc-128gb-adapter",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/56/5602808/Karta-pamieci-PHILIPS-Class-SDXC-128GB-Adapter-front.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-sandisk-extreme-pro-microsdxc-128gb",
+   "image_url": "https://static.komputronik.pl/product-picture/11/RFSDSQXCD128GGN6MA-1.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/foto-i-kamery/akcesoria-do-aparatow-i-kamer/karty-pamieci/karta-pamieci-mad-dog-by-goodram-microsdxc-64gb-adapter-c10-uhs-i-m1aa-0640r12-md",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/14/14672690/Karta-pamieci-MAD-DOG-by-GOODRAM-microSDXC-64GB-Adapter-C10-UHS-I-M1AA-0640R12-MD-NOWY-1.jpg"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0DV56F3NT",
+   "image_url": "https://static.komputronik.pl/product-picture/11/GSMLAD1811-1.jpg"
+  },
+  {
+   "url": "https://empik.com/lego/promocje",
+   "image_url": "https://www.lego.com/cdn/cs/set/assets/bltd5fb54bc5265b6e9/76459_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=1500&height=1500&dpr=1"
+  }
+ ],
+ "searched_products": [
+  "p9ef5d82c",
+  "p32c0ecd9",
+  "p55df13cc",
+  "p4693ce4f",
+  "pd4e8b2fc",
+  "p23ca471d",
+  "pee578859",
+  "p11ef4c93",
+  "p143b7b6e",
+  "pd94823cd"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p9ef5d82c",
+   "title": "Bounty, baton kokosowy 57 g",
+   "url": "https://allegro.pl/produkt/baton-bounty-kokosowy-57g-87774938-9fa3-4720-828d-cb64c48710a3",
+   "price": "3,59 zł",
+   "shop": "Allegro (YumLand_pl)",
+   "image_url": null,
+   "notes": "Dostawa 10,49 zł albo 0 zł ze Smart!, więc opłaca się tylko przy większym zamówieniu.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p32c0ecd9",
+   "title": "Frisco Fresh, brokuł świeży 500 g",
+   "url": "https://www.frisco.pl/pid,4042/n,frisco-fresh-brokul/stn,product",
+   "price": "5,99 zł",
+   "shop": "frisco.pl",
+   "image_url": null,
+   "notes": "11,98 zł/kg, waga orientacyjna. To nie jest produkt z Lidla.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "title": "Queen Komfort, papier toaletowy 3-warstwowy, 10 rolek",
+   "url": "https://allegro.pl/listing?string=papier+toaletowy+queen+10",
+   "price": "17,80 zł",
+   "shop": "Allegro",
+   "image_url": null,
+   "notes": "Link prowadzi do listy wyników, sprzedawca nieustalony. Do ceny dochodzi dostawa ok. 10,49 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p23ca471d",
+   "title": "Dove Hydrate, żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "14,50 zł",
+   "shop": "Notino",
+   "image_url": null,
+   "notes": "Sklep internetowy, bez dostawy w cenie. Według strony kod „christmas” obniża cenę do 12,32 zł (niesprawdzone).",
+   "confidence": "medium"
+  }
+ ]
+}
