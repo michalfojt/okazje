@@ -5,6 +5,7 @@ const CSRF = document.querySelector('meta[name=csrf]').content;
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
 const LIMITED = document.body.hasAttribute('data-limited');
+const GUEST = document.body.hasAttribute('data-guest'); // tylko odczyt: Oferty i Gazetki
 const HOME = LIMITED ? 'produkty' : 'oferty';
 
 /* ---------- ikony (statyczne ścieżki, lucide) ---------- */
@@ -127,6 +128,7 @@ function mountImage(media, o) {
     return;
   }
   media.classList.add('noimg');
+  if (GUEST) { media.prepend(el('span', { class: 'ph', text: 'brak zdjęcia' })); return; }
   const btn = el('button', { class: 'btn sm find-img', type: 'button', text: 'Znajdź zdjęcie' });
   btn.addEventListener('click', async () => {
     btn.disabled = true; btn.textContent = 'Szukam…';
@@ -168,7 +170,7 @@ function card(o, onUnfav) {
       toast(e.message, true);
     }
   });
-  media.append(heart);
+  if (!GUEST) media.append(heart);
 
   const d = discount(o);
   const priceRow = el('div', { class: 'price-row' },
@@ -471,7 +473,7 @@ async function viewCats() {
 }
 
 /* ---------- router i start ---------- */
-const routes = LIMITED ? { kategorie: viewCats } : { oferty: viewOffers, wybrane: viewFav, kategorie: viewCats };
+const routes = GUEST ? { oferty: viewOffers } : LIMITED ? { kategorie: viewCats } : { oferty: viewOffers, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {
   const asked = (location.hash.replace(/^#\/?/, '') || HOME).split('?')[0];
@@ -502,7 +504,7 @@ function setTheme(t) {
 $('#theme').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
-window.OKZ = { LIMITED, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
+window.OKZ = { LIMITED, GUEST, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
 window.addEventListener('hashchange', route);
 route();
 })();

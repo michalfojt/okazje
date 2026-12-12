@@ -147,7 +147,7 @@ function scoreView(s, refresh, isOpen, onToggle) {
   el('b', { text: s.v + (s.unsure ? '?' : '') }), el('small', { text: '/10' }));
   const fill = () => {
     const parts = [el('ul', {}, ...s.why.map(w => el('li', { text: w })))];
-    if (s.cmp && s.cmp.length) {
+    if (!O.GUEST && s.cmp && s.cmp.length) {
       parts.push(el('div', { class: 'sc-cmp-h', text: 'Porównane z' }));
       s.cmp.forEach(c => {
         const b = el('button', { class: 'btn sm ghost', type: 'button', text: c.excluded ? 'Przywróć' : 'To inny produkt' });
@@ -714,7 +714,7 @@ function shopForm(s, onSaved, onCancel) {
 }
 
 async function fetchGazetki() {
-  const [sh, pr, pm] = await Promise.all([api('shops'), api('products').catch(() => ({ products: [] })), api('promos').catch(() => ({ promos: [] }))]);
+  const [sh, pr, pm] = await Promise.all([api('shops'), O.GUEST ? { products: [] } : api('products').catch(() => ({ products: [] })), api('promos').catch(() => ({ promos: [] }))]);
   G.promos = pm.promos || [];
   G.shops = sh.shops || [];
   G.leaflets = sh.leaflets || [];
@@ -838,7 +838,7 @@ async function viewLeaflets() {
   turboSw.cb.addEventListener('change', () => { G.pturbo = turboSw.cb.checked; G.pmore = 1; drawPromos(); });
   mineSw.cb.addEventListener('change', () => { G.pmine = mineSw.cb.checked; G.pmore = 1; drawPromos(); });
   const promoTools = el('div', { class: 'pl-tools' }, el('div', { class: 'search lf-search' }, icon('search'), input), shopSel, sortSel,
-    el('label', { class: 'pl-mine' }, mineSw.node, el('span', { text: 'Tylko moje produkty' })),
+    O.GUEST ? null : el('label', { class: 'pl-mine' }, mineSw.node, el('span', { text: 'Tylko moje produkty' })),
     el('label', { class: 'pl-mine' }, turboSw.node, el('span', { text: 'Tylko turbo okazje' })));
 
   async function reload() {
@@ -853,14 +853,16 @@ async function viewLeaflets() {
     promoTools, promoList, promoMore,
     el('div', { class: 'section-title' }, el('h2', { text: 'Aktualne gazetki' }), leafSub),
     grid, endedWrap,
-    el('div', { class: 'section-title' }, el('h2', { text: 'Sklepy' }), el('div', { class: 'pr-tools' }, shopsSub, addShopBtn)),
-    el('p', { class: 'hint', text: 'Strony sklepów, z których zadanie wyszukujące czyta aktualne gazetki. Wyłączony sklep zostaje na liście, ale jego gazetki nie są sprawdzane.' }),
-    shopsPanel);
+    ...(O.GUEST ? [] : [
+      el('div', { class: 'section-title' }, el('h2', { text: 'Sklepy' }), el('div', { class: 'pr-tools' }, shopsSub, addShopBtn)),
+      el('p', { class: 'hint', text: 'Strony sklepów, z których zadanie wyszukujące czyta aktualne gazetki. Wyłączony sklep zostaje na liście, ale jego gazetki nie są sprawdzane.' }),
+      shopsPanel,
+    ]));
   fillShopSel(); drawPromos(); drawShops(); drawLeaflets();
 }
 
 /* ---------- rejestracja tras ---------- */
-O.routes.produkty = viewProducts;
+if (!O.GUEST) O.routes.produkty = viewProducts;
 O.routes.gazetki = viewLeaflets;
 if (O.LIMITED || /^#\/?(produkty|gazetki)/.test(location.hash)) O.route();
 })();

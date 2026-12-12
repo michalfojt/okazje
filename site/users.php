@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $err = 'Sesja wygasła. Odśwież stronę i spróbuj ponownie.';
     } elseif (($_POST['act'] ?? '') === 'save') {
         $name = trim((string)($_POST['name'] ?? ''));
-        $err = user_save($name, (string)($_POST['pass'] ?? '')) ?? '';
+        $err = user_save($name, (string)($_POST['pass'] ?? ''), (string)($_POST['role'] ?? 'guest')) ?? '';
         if ($err === '') $info = "Zapisano konto $name.";
     } elseif (($_POST['act'] ?? '') === 'delete') {
         user_delete((string)($_POST['name'] ?? ''));
@@ -105,7 +105,7 @@ ul.res li:last-child { border-bottom: 0; }
 <body>
 <main class="wrap">
   <h1>Użytkownicy</h1>
-  <p class="sub">Konta dodatkowe widzą Moje produkty, Gazetki i Kategorie. Nie mają zakładek Oferty i Wybrane.</p>
+  <p class="sub">Gość: tylko Oferty i Gazetki do odczytu, bez powiązań z Twoimi produktami. Konto domowe: Moje produkty, Gazetki i Kategorie z edycją.</p>
 
 <?php if ($err): ?>
   <p class="form-err" role="alert"><?= $e($err) ?></p>
@@ -120,7 +120,7 @@ ul.res li:last-child { border-bottom: 0; }
       <form method="post" action="users.php" class="actions">
         <input type="hidden" name="csrf" value="<?= $e(csrf()) ?>"><input type="hidden" name="act" value="delete">
         <input type="hidden" name="name" value="<?= $e($name) ?>">
-        <b><?= $e($name) ?></b><button type="submit" class="btn">Usuń konto</button>
+        <b><?= $e($name) ?></b><span class="tag"><?= ($u['role'] ?? '') === 'guest' ? 'gość, tylko odczyt' : 'domowe, z edycją' ?></span><button type="submit" class="btn">Usuń konto</button>
       </form>
     <?php endforeach; ?>
   </section>
@@ -132,8 +132,13 @@ ul.res li:last-child { border-bottom: 0; }
     <p style="margin:0 0 12px"><input id="name" name="name" class="mono" style="width:100%;height:38px;padding:0 10px" maxlength="30" autocapitalize="none" autocomplete="off" required></p>
     <p style="margin:0 0 6px"><label for="pass">Hasło (min. 10 znaków)</label></p>
     <p style="margin:0 0 12px"><input id="pass" name="pass" type="password" class="mono" style="width:100%;height:38px;padding:0 10px" minlength="10" autocomplete="new-password" required></p>
+    <p style="margin:0 0 6px"><label for="role">Rodzaj konta</label></p>
+    <p style="margin:0 0 12px"><select id="role" name="role" style="width:100%;height:38px;padding:0 10px">
+      <option value="guest">Gość (tylko odczyt: Oferty i Gazetki)</option>
+      <option value="home">Domowe (Moje produkty, Gazetki, Kategorie z edycją)</option>
+    </select></p>
     <div class="actions"><button type="submit" class="btn primary">Zapisz</button><a href="./">Wróć do strony</a></div>
-    <p class="hint">Zapis istniejącego loginu zmienia jego hasło.</p>
+    <p class="hint">Zapis istniejącego loginu zmienia jego hasło i rodzaj konta.</p>
   </form>
 </main>
 </body>

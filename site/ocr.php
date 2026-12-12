@@ -24,6 +24,7 @@ function ocr_stop(int $code, string $msg): never {
 }
 
 if (!auth_user()) ocr_stop(401, 'Zaloguj się.');
+if (is_guest()) ocr_stop(403, 'Brak dostępu.');
 session_write_close(); // pliki pobierane są równolegle
 
 $name = (string)($_GET['f'] ?? '');

@@ -1,0 +1,43 @@
+<?php
+declare(strict_types=1);
+if (!defined('OKZ')) { http_response_code(403); exit; }
+require_once __DIR__ . '/lib3.php';
+
+// Cała obsługa API dla konta gościa. Dołączany z api.php, korzysta z out() i fail().
+// Zamknięta lista: tylko odczyt Ofert i Gazetek. Każda inna akcja (także dodana w przyszłości) kończy się 403.
+// Odpowiedzi nie zawierają niczego, co pochodzi z ulubionych, Moich produktów ani listy sklepów właściciela.
+
+function guest_api(string $a, string $method): never {
+    if ($method !== 'GET') fail('Konto tylko do odczytu.', 403);
+    switch ($a) {
+        case 'state': {
+            $db = jread('offers', ['offers' => [], 'batches' => []]);
+            $cut = date('c', time() - retention_days() * 86400);
+            $db['batches'] = array_values(array_filter($db['batches'], fn($b) => $b['ts'] >= $cut));
+            $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name']], categories());
+            $cats[] = ['key' => 'inne', 'name' => 'Inne', 'virtual' => true];
+            out(['user' => auth_user(), 'today' => date('Y-m-d'), 'retention' => retention_days(),
+                 'runs' => runs_list($db), 'categories' => $cats, 'fav_ids' => []]);
+        }
+        case 'offers': {
+            $v = offers_view((string)($_GET['run'] ?? 'latest'));
+            $v['offers'] = array_map(fn($o) => ['fav' => false] + $o, $v['offers']);
+            out($v);
+        }
+        case 'shops': {
+            $v = shops_view();
+            out(['shops' => [], 'leaflets' => array_map(fn($l) => ['hits_count' => 0] + $l, $v['leaflets'])]);
+        }
+        case 'promos': {
+            out(['promos' => array_map(fn($r) => ['mine' => []] + $r, leaflet_promos())]);
+        }
+        case 'leaflet': {
+            $id = (string)($_GET['id'] ?? '');
+            $v = preg_match('/^[a-f0-9]{12}$/', $id) ? leaflet_view($id) : null;
+            if ($v === null) fail('Tej gazetki nie ma już na liście.', 404);
+            out(['leaflet' => $v['leaflet'], 'hits' => []]);
+        }
+        default:
+            fail('Brak dostępu.', 403);
+    }
+}

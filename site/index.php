@@ -27,6 +27,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 $user = auth_user();
 $owner = $user !== null && is_owner();
+$guest = $user !== null && is_guest();
 $v = fn(string $f) => (string)(@filemtime(__DIR__ . "/assets/$f") ?: 1);
 $e = fn(string $s) => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>';
@@ -69,17 +70,23 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 </main>
 </body>
 <?php else: ?>
-<body<?= $owner ? '' : ' data-limited' ?>>
+<body<?= $owner ? '' : ($guest ? ' data-guest' : ' data-limited') ?>>
 <header class="top">
-  <a class="brand" href="<?= $owner ? '#/oferty' : '#/produkty' ?>"><?= $tag ?><span>okazje</span></a>
+  <a class="brand" href="<?= $owner || $guest ? '#/oferty' : '#/produkty' ?>"><?= $tag ?><span>okazje</span></a>
   <nav class="tabs" aria-label="Sekcje">
-    <?php if ($owner): ?>
+    <?php if ($owner || $guest): ?>
     <a href="#/oferty" data-tab="oferty">Oferty</a>
+    <?php endif; ?>
+    <?php if ($owner): ?>
     <a href="#/wybrane" data-tab="wybrane">Wybrane<span class="count" id="nFav" hidden></span></a>
     <?php endif; ?>
+    <?php if (!$guest): ?>
     <a href="#/produkty" data-tab="produkty">Moje produkty</a>
+    <?php endif; ?>
     <a href="#/gazetki" data-tab="gazetki">Gazetki</a>
+    <?php if (!$guest): ?>
     <a href="#/kategorie" data-tab="kategorie">Kategorie</a>
+    <?php endif; ?>
   </nav>
   <div class="tools">
     <button class="icon-btn" id="theme" type="button" aria-label="Przełącz motyw"></button>

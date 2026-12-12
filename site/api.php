@@ -20,6 +20,12 @@ if (!auth_user()) fail('Sesja wygasła. Zaloguj się ponownie.', 401);
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $a = (string)($_GET['a'] ?? '');
+// gość ma osobną obsługę z zamkniętą listą akcji; dalsza część pliku go nie dotyczy
+if (is_guest()) {
+    require __DIR__ . '/guest.php';
+    try { guest_api($a, $method); }
+    catch (Throwable $e) { error_log('okazje api: ' . $e->getMessage()); fail('Błąd serwera. Spróbuj ponownie.', 500); }
+}
 $body = [];
 if ($method === 'POST') {
     if (!csrf_ok($_SERVER['HTTP_X_CSRF'] ?? null)) fail('Nieprawidłowy token. Odśwież stronę.', 403);

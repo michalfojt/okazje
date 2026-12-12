@@ -89,15 +89,22 @@ function extra_users(): array {
 
 function is_owner(): bool { return auth_user() === (string)cfg('user'); }
 
+/* Gość: tylko odczyt Ofert i Gazetek, bez danych właściciela (ulubione, produkty, trafienia, sklepy). */
+function is_guest(): bool {
+    $u = auth_user();
+    return $u !== null && $u !== (string)cfg('user') && (extra_users()[$u]['role'] ?? '') === 'guest';
+}
+
 /** @return ?string komunikat błędu */
-function user_save(string $name, string $pass): ?string {
+function user_save(string $name, string $pass, string $role = ''): ?string {
     if (!preg_match('/^[\p{L}][\p{L}0-9._-]{1,29}$/u', $name)) return 'Login: 2-30 znaków (litery, cyfry, kropka, myślnik), na początku litera.';
     if (mb_strtolower($name) === mb_strtolower((string)cfg('user'))) return 'Ten login należy do właściciela.';
     if (mb_strlen($pass) < 10 || strlen($pass) > 72) return 'Hasło musi mieć od 10 do 72 znaków.';
-    locked(function () use ($name, $pass) {
+    locked(function () use ($name, $pass, $role) {
         $all = extra_users();
         foreach (array_keys($all) as $k) if (mb_strtolower((string)$k) === mb_strtolower($name)) unset($all[$k]);
         $all[$name] = ['hash' => password_hash($pass, PASSWORD_DEFAULT), 'added' => date('c')];
+        if ($role === 'guest') $all[$name]['role'] = 'guest';
         jwrite('users', $all);
     });
     return null;
