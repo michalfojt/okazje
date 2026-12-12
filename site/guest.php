@@ -14,13 +14,18 @@ function guest_api(string $a, string $method): never {
             $db = jread('offers', ['offers' => [], 'batches' => []]);
             $cut = date('c', time() - retention_days() * 86400);
             $db['batches'] = array_values(array_filter($db['batches'], fn($b) => $b['ts'] >= $cut));
-            $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name']], categories());
+            $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name']], array_values(array_filter(categories(), fn($c) => $c['key'] !== NOTES_CAT)));
+            foreach ($db['batches'] as &$b) $b['offer_ids'] = array_values(array_filter($b['offer_ids'], fn($id) => ($db['offers'][$id]['category'] ?? '') !== NOTES_CAT));
+            unset($b);
+            $db['batches'] = array_values(array_filter($db['batches'], fn($b) => $b['offer_ids'] !== []));
             $cats[] = ['key' => 'inne', 'name' => 'Inne', 'virtual' => true];
             out(['user' => auth_user(), 'today' => date('Y-m-d'), 'retention' => retention_days(),
                  'runs' => runs_list($db), 'categories' => $cats, 'fav_ids' => []]);
         }
         case 'offers': {
             $v = offers_view((string)($_GET['run'] ?? 'latest'));
+            require_once __DIR__ . '/lib7.php';
+            $v['offers'] = array_values(array_filter($v['offers'], fn($o) => ($o['category'] ?? '') !== NOTES_CAT));
             $v['offers'] = array_map(fn($o) => ['fav' => false] + $o, $v['offers']);
             out($v);
         }

@@ -98,6 +98,13 @@ Przed nadpisaniem każdy zmieniony plik trafia do `data/backup/<RRRRmmdd-HHMMSS>
 
 `users.php` (tylko właściciel, czyli konto z `config.php`): dodanie, zmiana hasła i usunięcie konta. Hashe są w `data/users.json`. Konto dodatkowe nie ma zakładek Oferty i Wybrane (także w API) ani dostępu do `users.php`, `deploy.php` i `snapshot.php`. Moje produkty, Gazetki i Kategorie są wspólne.
 
+## Notatki iPhone (lib7.php, add.php)
+
+- Skrót na iPhonie wysyła POST na `add.php` z polami `token` i `text` (link albo cała notatka). Token i adres są w Ofertach, widok „notatki iPhone”, sekcja „Połącz iPhone”.
+- Dane: `data/notes.json`. Usunięta pozycja nie wraca przy wysłaniu całej notatki, przywraca ją wysłanie samego linku.
+- Feed: kategoria `notatki-iphone` dostaje w polu `how` 3 produkty na uruchomienie (nowe z ostatnich 12 h, potem po kolei). Zadanie traktuje ją jak kategorię dodaną przez użytkownika.
+- Gość i konta dodatkowe nie widzą tej kategorii ani jej linków.
+
 ## Zmiana hasła
 
 Na hostingu, w katalogu `okazje`:

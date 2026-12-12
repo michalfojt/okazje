@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && in_array($a, ['offers', 'favorites', 'fav', 'img_find'], true)) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -69,6 +69,7 @@ try {
             $favIds = array_keys($fav);
             if ($limited) {
                 $runs = []; $favIds = [];
+                $cats = array_filter($cats, fn($c) => $c['key'] !== NOTES_CAT);
                 $cats = array_values(array_filter(array_map(fn($c) => ['count' => 0, 'fav' => 0] + $c, $cats), fn($c) => empty($c['virtual'])));
             }
             out([

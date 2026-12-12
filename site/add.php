@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+// Odbiornik linków ze skrótu na iPhonie. Bez sesji: POST z polami token i text (sam link albo cała notatka).
+// Token jest w panelu: Oferty, „notatki iPhone”, „Połącz iPhone”. Odpowiedź to zwykły tekst dla powiadomienia.
+define('OKZ', 1);
+require __DIR__ . '/lib.php';
+require_once __DIR__ . '/lib7.php';
+
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header('X-Robots-Tag: noindex, nofollow');
+
+function say(string $m, int $code = 200): never { http_response_code($code); echo $m; exit; }
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') say('Ten adres przyjmuje tylko wysyłkę ze skrótu (POST).', 405);
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 300000) say('Za dużo tekstu naraz.', 413);
+$in = $_POST;
+if (!$in) { $j = json_decode((string)file_get_contents('php://input', false, null, 0, 300000), true); $in = is_array($j) ? $j : []; }
+
+$saved = (string)(jread('notes_token', [])['token'] ?? '');
+$given = is_string($in['token'] ?? null) ? trim($in['token']) : '';
+if ($saved === '' || !hash_equals($saved, $given)) { usleep(400000); say('Zły token. Skopiuj go ze strony: Oferty, „notatki iPhone”, „Połącz iPhone”.', 403); }
+
+try {
+    $text = $in['text'] ?? '';
+    $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
+    $r = notes_add($text);
+    if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści.');
+    $msg = $r['added'] ? "Dodano: {$r['added']}." : 'Nic nowego.';
+    if ($r['known']) $msg .= " Już na liście: {$r['known']}.";
+    if ($r['skipped']) $msg .= " Pominięte (usunięte wcześniej lub limit): {$r['skipped']}.";
+
+    // od razu odświeżamy migawkę feedu, żeby najbliższe wyszukiwanie widziało nowe linki
+    if ($r['added']) {
+        try {
+            require_once __DIR__ . '/lib3.php';
+            require_once __DIR__ . '/lib4.php';
+            if (snap_settings()['token'] !== '') snap_push();
+        } catch (Throwable $e) { error_log('okazje add, migawka: ' . $e->getMessage()); }
+    }
+    say($msg);
+} catch (Throwable $e) {
+    error_log('okazje add: ' . $e->getMessage());
+    say('Błąd serwera. Spróbuj ponownie.', 500);
+}

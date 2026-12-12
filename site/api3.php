@@ -2,6 +2,7 @@
 declare(strict_types=1);
 if (!defined('OKZ')) { http_response_code(403); exit; }
 require_once __DIR__ . '/lib3.php';
+require_once __DIR__ . '/lib7.php';
 
 // Akcje v3 (Moje produkty, Gazetki). Dołączany z api.php w gałęzi default:; korzysta z out(), fail(), text() z api.php.
 // Nieznana akcja: funkcja po prostu wraca, a api.php zwraca 404.
@@ -16,6 +17,29 @@ function api3(string $a, string $method, array $body): void {
     };
 
     switch ($a) {
+
+        // „notatki iPhone” (tylko właściciel, pilnuje tego api.php)
+        case 'notes': {
+            out(['notes' => notes_list(), 'token' => notes_token()]);
+        }
+
+        case 'note_add': {
+            $post();
+            $r = notes_add(text($body['text'] ?? '', 4000));
+            if ($r['found'] === 0) fail('Wklej adres zaczynający się od http.');
+            out(['ok' => true] + $r);
+        }
+
+        case 'note_delete': {
+            $post();
+            if (!notes_remove(text($body['id'] ?? '', 20))) fail('Nie ma takiej pozycji.', 404);
+            out(['ok' => true]);
+        }
+
+        case 'note_token': {
+            $post();
+            out(['ok' => true, 'token' => notes_token(true)]);
+        }
 
         case 'products': {
             out(['products' => products_view()]);

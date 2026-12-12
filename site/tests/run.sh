@@ -31,7 +31,7 @@ echo "<?php\nreturn ", var_export([
 ' "$DATA" > "$SITE/config.php"
 
 rc=0
-for f in lib lib3 lib4 lib5 lib6 api api3 guest ocr ingest feed index snapshot users deploy; do
+for f in lib lib3 lib4 lib5 lib6 lib7 add api api3 guest ocr ingest feed index snapshot users deploy; do
     out="$(php -l "$SITE/$f.php" 2>&1)" || { echo "BŁĄD składni $f.php: $out"; rc=1; }
 done
 [ "$rc" -eq 0 ] || exit 1
@@ -39,6 +39,8 @@ done
 php -d error_reporting=-1 "$HERE/users_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 bash "$HERE/guest_test.sh" "$SITE" "$DATA" || exit 1
+rm -f "$DATA"/*.json
+bash "$HERE/notes_test.sh" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/snap_test.php" "$SITE" "$DATA" || exit 1
 php -d error_reporting=-1 "$HERE/match_test.php" "$SITE" "$DATA" || exit 1

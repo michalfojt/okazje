@@ -246,6 +246,7 @@ function runDay(runId) {
 async function viewOffers() {
   view.replaceChildren(el('div', { class: 'grid' }, ...Array.from({ length: 6 }, () => el('div', { class: 'skel' }))));
   const o = S.off;
+  if (o.run === 'notes' && !LIMITED && !GUEST) return viewNotes();
   const data = await api('offers', { params: { run: o.run } });
   o.list = data.offers; o.meta = data.meta;
 
@@ -255,7 +256,8 @@ async function viewOffers() {
   const go = run => { o.run = run; o.cat = ''; viewOffers(); };
   const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
     el('button', { type: 'button', class: o.run === 'latest' ? 'on' : '', text: 'Najnowsze', onclick: () => go('latest') }),
-    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') }));
+    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') }),
+    GUEST ? null : el('button', { type: 'button', text: 'notatki iPhone', onclick: () => go('notes') }));
 
   const dayEls = [];
   const win = [];
@@ -304,6 +306,57 @@ function subRange(m) {
   if (m.batches === 1) return ', wyszukiwanie ' + fmtIso(m.to);
   const a = fmtShort(m.from), b = fmtShort(m.to);
   return ', z ' + m.batches + ' wyszukiwań (' + (a === b ? a : a + ' do ' + b) + ')';
+}
+
+/* ---------- Oferty: notatki iPhone ---------- */
+async function viewNotes() {
+  const [n, data] = await Promise.all([api('notes'), api('offers', { params: { run: 'all' } })]);
+  if (S.off.run !== 'notes') return;
+  const offers = data.offers.filter(x => x.category === 'notatki-iphone');
+  const back = run => () => { S.off.run = run; S.off.cat = ''; viewOffers(); };
+  const reload = () => viewNotes().catch(e => toast(e.message, true));
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'notatki iPhone' }),
+    el('span', { class: 'sub', text: n.notes.length + ' ' + plural(n.notes.length, 'link', 'linki', 'linków') + ', ' + offers.length + ' ' + plural(offers.length, 'oferta', 'oferty', 'ofert') }));
+  const bar = el('div', { class: 'timeline' }, el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
+    el('button', { type: 'button', text: 'Najnowsze', onclick: back('latest') }),
+    el('button', { type: 'button', text: S.retention + ' dni', onclick: back('all') }),
+    el('button', { type: 'button', class: 'on', text: 'notatki iPhone' })));
+
+  const input = el('input', { type: 'url', placeholder: 'Wklej link do produktu', 'aria-label': 'Link do produktu', autocapitalize: 'none', spellcheck: 'false' });
+  const form = el('form', { class: 'note-add', novalidate: true }, input, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await api('note_add', { method: 'POST', body: { text: input.value } }); toast(r.added ? 'Dodano link' : 'Ten link już jest na liście'); reload(); }
+    catch (ex) { toast(ex.message, true); }
+  });
+
+  const rows = n.notes.map(x => el('div', { class: 'note-row' },
+    el('div', { class: 'src-main' },
+      el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
+      el('div', { class: 'note', text: host(x.url) + ', dodano ' + fmtShort(x.added) })),
+    el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {
+      try { await api('note_delete', { method: 'POST', body: { id: x.id } }); reload(); } catch (ex) { toast(ex.message, true); }
+    } }, icon('trash'))));
+  const list = el('div', { class: 'panel' }, form, ...rows);
+
+  const copyRow = (label, value) => el('div', { class: 'note-row' },
+    el('div', { class: 'src-main' }, el('div', { class: 'note', text: label }), el('code', { class: 'wrap', text: value })),
+    el('button', { class: 'btn sm', type: 'button', text: 'Kopiuj', onclick: () => navigator.clipboard.writeText(value).then(() => toast('Skopiowano'), () => toast('Nie udało się skopiować', true)) }));
+  let armed = null;
+  const renew = el('button', { class: 'btn sm ghost', type: 'button', text: 'Nowy token' });
+  renew.addEventListener('click', async () => {
+    if (!armed) { renew.textContent = 'Stary przestanie działać. Na pewno?'; armed = setTimeout(() => { armed = null; renew.textContent = 'Nowy token'; }, 3500); return; }
+    try { await api('note_token', { method: 'POST' }); reload(); } catch (ex) { toast(ex.message, true); }
+  });
+  const connect = el('details', { class: 'panel note-connect' }, el('summary', { text: 'Połącz iPhone (adres i token do skrótu)' }),
+    copyRow('Adres', new URL('add.php', location.href).href), copyRow('Token (nie udostępniaj)', n.token),
+    el('div', { class: 'note-row' }, renew));
+
+  view.replaceChildren(head, bar, list, connect,
+    el('div', { class: 'section-title' }, el('h2', { text: 'Znalezione oferty' })),
+    grid(offers, ['Jeszcze brak ofert', 'Pojawią się po najbliższym wyszukiwaniu (6:00, 14:00, 20:00).']));
 }
 
 /* ---------- Wybrane ---------- */

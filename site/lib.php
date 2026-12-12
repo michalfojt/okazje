@@ -576,6 +576,9 @@ function categories(): array {
         $c = default_categories();
         locked(function () use ($c) { if (jread('categories', null) === null) jwrite('categories', $c); });
     }
+    // „notatki iPhone” istnieje zawsze, także przy zapisanej wcześniej liście kategorii
+    require_once __DIR__ . '/lib7.php';
+    if (!in_array(NOTES_CAT, array_column($c, 'key'), true)) $c[] = notes_category();
     return $c;
 }
 
