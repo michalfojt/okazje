@@ -316,3 +316,12 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .found { margin: 0; font-size: 13.5px; color: var(--mut); overflow-wrap: anywhere; }
 .found.good a { font-weight: 650; }
 .found .alt { display: block; font-size: 12.5px; }
+
+/* historia ceny */
+.flag.back { background: #1f7a4a; color: #fff; }
+.hist { margin: 4px 0; font-size: 13px; }
+.hist summary { cursor: pointer; }
+.hist.best summary, .hist.same summary { color: #2f9e63; font-weight: 600; }
+.hist.worse summary { opacity: .7; }
+.hist ul { margin: 6px 0 0; padding-left: 18px; }
+.hist .alt { display: block; opacity: .7; }

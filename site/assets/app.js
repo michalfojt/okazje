@@ -151,6 +151,8 @@ function card(o, onUnfav) {
   const flags = el('div', { class: 'flags' });
   if (o.new) flags.append(el('span', { class: 'flag', text: 'nowa' }));
   if (o.confidence === 'low') flags.append(el('span', { class: 'flag warn', text: 'niepewna cena' }));
+  const h = o.hist;
+  if (h && h.state !== 'worse') flags.append(el('span', { class: 'flag back', text: h.state === 'best' ? 'wraca taniej' : 'wraca w najlepszej cenie' }));
   if (flags.children.length) media.append(flags);
 
   const heart = el('button', { class: 'heart', type: 'button', 'aria-pressed': String(S.fav.has(o.id)), 'aria-label': 'Dodaj do wybranych', title: 'Wybrane' }, icon('heart'));
@@ -192,7 +194,7 @@ function card(o, onUnfav) {
     el('div', { class: 'body' },
       el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer', text: o.title })),
-      priceRow, notes, more,
+      priceRow, h ? historyBox(h) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
         el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))),
     ),
@@ -200,10 +202,26 @@ function card(o, onUnfav) {
   return art;
 }
 
+/* ---------- historia ceny ---------- */
+const money = v => v.toFixed(2).replace('.', ',') + ' zł';
+const dayShort = d => d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4);
+function historyBox(h) {
+  const text = h.state === 'best' ? 'Taniej o ' + money(-h.diff) + ' niż wcześniej (' + money(h.min) + ')'
+    : h.state === 'same' ? 'Jak najtaniej dotąd (' + money(h.min) + ')'
+    : 'Bywało taniej: ' + money(h.min) + ' (teraz +' + money(h.diff) + ')';
+  return el('details', { class: 'hist ' + h.state },
+    el('summary', { text }),
+    el('ul', {}, ...h.list.map(x => el('li', {},
+      dayShort(x.day) + ', ',
+      el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', title: x.title, text: (x.price || money(x.p)) + (x.shop ? ', ' + x.shop : '') }),
+      x.exact ? null : el('span', { class: 'alt', text: ' podobna nazwa: ' + x.title })))));
+}
+const isBack = o => !!o.hist && o.hist.state !== 'worse';
+
 /* ---------- wspólne: filtry i siatka ---------- */
 function applyFilters(list, f) {
   const q = f.q.trim().toLowerCase();
-  let out = list.filter(o => (!f.cat || o.category === f.cat) &&
+  let out = list.filter(o => (!f.cat || o.category === f.cat) && (!f.back || isBack(o)) &&
     (!q || (o.title + ' ' + (o.shop || '') + ' ' + (o.notes || '')).toLowerCase().includes(q)));
   const num = (o, k) => (o[k] == null ? Infinity : o[k]);
   const sorters = {
@@ -229,7 +247,12 @@ function filterBar(f, list, repaint, sortOpts) {
     el('input', { type: 'text', placeholder: 'Szukaj w ofertach', 'aria-label': 'Szukaj w ofertach', value: f.q, oninput: e => { f.q = e.target.value; repaint(); } }));
   const sort = el('select', { class: 'sort', 'aria-label': 'Sortowanie', onchange: e => { f.sort = e.target.value; repaint(); } },
     ...sortOpts.map(([v, t]) => el('option', { value: v, text: t, selected: f.sort === v })));
-  return el('div', { class: 'filters' }, search, catRow, sort);
+  // przełącznik tylko tam, gdzie są powroty (albo gdy już włączony, żeby dało się go wyłączyć)
+  const backs = list.filter(isBack).length;
+  const back = (backs || f.back) ? el('button', { class: 'chip back-toggle' + (f.back ? ' on' : ''), type: 'button', 'aria-pressed': String(!!f.back), onclick: e => {
+    f.back = !f.back; back.classList.toggle('on', f.back); back.setAttribute('aria-pressed', String(f.back)); repaint();
+  } }, 'Wracają w dobrej cenie', el('small', { text: String(backs) })) : null;
+  return el('div', { class: 'filters' }, search, catRow, ...(back ? [back] : []), sort);
 }
 
 function grid(list, emptyMsg, onUnfav) {

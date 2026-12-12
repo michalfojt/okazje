@@ -27,6 +27,8 @@ function guest_api(string $a, string $method): never {
             require_once __DIR__ . '/lib7.php';
             $v['offers'] = array_values(array_filter($v['offers'], fn($o) => ($o['category'] ?? '') !== NOTES_CAT));
             $v['offers'] = array_map(fn($o) => ['fav' => false] + $o, $v['offers']);
+            require_once __DIR__ . '/lib8.php';
+            $v['offers'] = hist_annotate($v['offers'], [NOTES_CAT]);
             out($v);
         }
         case 'shops': {

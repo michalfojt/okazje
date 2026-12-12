@@ -1,0 +1,94 @@
+/* podstrona Archiwum: projektowana pod 1920x1080 */
+main.arch, #view.arch { max-width: 1860px; }
+.ar-head { align-items: center; gap: 18px; }
+.ar-head .ar-csv { margin-left: auto; }
+.ar-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 12px; }
+.ar-tile { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 12px 16px; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); }
+button.ar-tile { cursor: pointer; }
+button.ar-tile:hover { border-color: var(--ac); }
+.ar-tile span, .ar-tile small { color: var(--mut); font-size: 13px; }
+.ar-tile b { font-size: 28px; line-height: 1.25; font-weight: 650; }
+.ar-activity { padding: 10px 16px 12px; margin-bottom: 14px; }
+.ar-cap { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.ar-cap span { color: var(--mut); }
+.ar-bars { display: flex; align-items: flex-end; gap: 2px; height: 56px; margin-top: 8px; border-bottom: 1px solid var(--line2); }
+.ar-bars span { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.ar-bars span:hover { background: var(--s2); }
+.ar-bars i { width: 100%; max-width: 22px; background: var(--ac); border-radius: 4px 4px 0 0; }
+.ar-filters { margin-bottom: 12px; }
+.ar-select { background: var(--s1); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 240px; }
+.ar-body { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 14px; align-items: start; }
+.ar-tablebox { overflow-x: auto; }
+.ar-table, .ar-pts { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ar-table th, .ar-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.ar-table th, .ar-pts th { color: var(--mut); font-size: 12.5px; font-weight: 500; }
+.ar-table th button { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.ar-table tbody tr { cursor: pointer; }
+.ar-table tbody tr:hover { background: var(--s2); }
+.ar-table tbody tr.on { background: var(--ac-bg); }
+.ar-table .r, .ar-pts .r { text-align: right; }
+.ar-table td.c-name { white-space: normal; width: 100%; min-width: 220px; }
+.ar-table td.c-name b { display: block; font-weight: 600; font-size: 14px; }
+.ar-table td.c-name small { color: var(--faint); font-size: 12px; }
+.ar-table td.c-group { color: var(--mut); font-size: 13px; }
+.ar-table .strong { font-weight: 650; }
+.ar-delta { font-size: 13px; font-weight: 600; }
+.ar-delta.good { color: var(--ok); }
+.ar-delta.bad { color: var(--heart); }
+.ar-none { color: var(--faint); font-size: 12.5px; }
+.ar-spark { display: block; overflow: visible; }
+.ar-spark polyline { fill: none; stroke: var(--ac); stroke-width: 2; stroke-linejoin: round; }
+.ar-spark circle { fill: var(--ac); }
+.ar-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; color: var(--mut); font-size: 13px; }
+.ar-side { position: sticky; top: 68px; max-height: calc(100vh - 82px); overflow: auto; padding: 16px; }
+.ar-pick { text-align: center; color: var(--mut); padding: 60px 12px; }
+.ar-pick h2 { color: var(--tx); font-size: 17px; }
+.ar-dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ar-dhead h2 { font-size: 18px; line-height: 1.35; margin: 8px 0 12px; }
+.ar-dhead .meta { display: flex; gap: 8px; align-items: center; }
+.ar-badge { background: var(--ok-bg); color: var(--ok); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; }
+.ar-close { display: inline-flex; }
+.ar-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.ar-stats div { background: var(--s2); border-radius: 8px; padding: 8px 10px; }
+.ar-stats span { display: block; color: var(--mut); font-size: 12px; }
+.ar-stats b { font-size: 15px; white-space: nowrap; }
+.ar-stats .good b { color: var(--ok); }
+.ar-chartbox { position: relative; margin-bottom: 12px; }
+.ar-chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.ar-chart text { fill: var(--mut); font-size: 11.5px; }
+.ar-chart .grid-l { stroke: var(--line); }
+.ar-chart .cross { stroke: var(--line2); }
+.ar-chart .line { fill: none; stroke: var(--ac); stroke-width: 2; stroke-linejoin: round; }
+.ar-chart .dot { fill: var(--ac); stroke: var(--s1); stroke-width: 2; }
+.ar-chart .dot.best { fill: var(--ok); }
+.ar-chart .dot.on { stroke: var(--tx); }
+.ar-tip { position: absolute; transform: translate(10px, -110%); pointer-events: none; background: var(--s2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 10px; white-space: nowrap; }
+.ar-tip.left { transform: translate(calc(-100% - 10px), -110%); }
+.ar-tip b { display: block; }
+.ar-tip span { color: var(--mut); font-size: 12px; }
+.ar-scroll { overflow-x: auto; }
+.ar-pts th, .ar-pts td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; vertical-align: top; }
+.ar-pts td:not(.ttl) { white-space: nowrap; }
+.ar-pts td.ttl { color: var(--mut); min-width: 160px; }
+.ar-pts a:hover { color: var(--ac); }
+
+@media (max-width: 1700px) {
+  .ar-body { grid-template-columns: minmax(0, 1fr) 500px; }
+  .ar-table .c-max, .ar-table .c-days { display: none; }
+}
+@media (max-width: 1200px) {
+  .ar-body { grid-template-columns: minmax(0, 1fr); }
+  .ar-side { display: none; }
+  .ar-side.open { display: block; position: fixed; inset: 0; top: 0; max-height: none; z-index: 40; border-radius: 0; background: var(--bg); }
+  .ar-table .c-spark, .ar-table .c-group { display: none; }
+}
+@media (min-width: 1201px) { .ar-close { display: none; } }
+@media (max-width: 700px) {
+  .ar-tiles { grid-template-columns: repeat(2, 1fr); }
+  .ar-tile:first-child { grid-column: 1 / -1; }
+  .ar-table .c-min, .ar-table .c-last { display: none; }
+  .ar-table th, .ar-table td { padding: 8px 6px; }
+  .ar-table td.c-name { min-width: 120px; }
+  .ar-stats { grid-template-columns: repeat(2, 1fr); }
+  .ar-select { max-width: 100%; flex: 1 1 100%; }
+}

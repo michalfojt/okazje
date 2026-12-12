@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'archive'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -80,7 +80,16 @@ try {
         }
 
         case 'offers': {
-            out(offers_view((string)($_GET['run'] ?? 'latest')));
+            require_once __DIR__ . '/lib8.php';
+            $v = offers_view((string)($_GET['run'] ?? 'latest'));
+            $v['offers'] = hist_annotate($v['offers']);
+            out($v);
+        }
+
+        case 'archive': {
+            require_once __DIR__ . '/lib3.php';
+            require_once __DIR__ . '/lib8.php';
+            out(archive_view((string)($_GET['src'] ?? 'offers')));
         }
 
         case 'favorites': {

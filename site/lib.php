@@ -684,6 +684,9 @@ function ingest_batch(array $batch, string $file): array {
         usort($db['batches'], fn($a, $b) => strcmp($b['ts'], $a['ts']));
         prune_db($db);
         jwrite('offers', $db);
+        // historia cen to dodatek: jej błąd nie może zablokować importu ofert
+        try { require_once __DIR__ . '/lib8.php'; hist_put($offers, date('Y-m-d', $runTs)); }
+        catch (Throwable $e) { error_log('okazje historia: ' . $e->getMessage()); }
         return ['status' => 'ok', 'count' => count($offers), 'batch' => $bid];
     });
 }
