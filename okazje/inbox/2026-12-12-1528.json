@@ -1,0 +1,203 @@
+{
+ "run": "2026-12-12T15:28:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Synology DS225+, serwer NAS na 2 dyski, 2 GB RAM",
+   "url": "https://www.pepper.pl/promocje/serwer-plikow-synology-ds225-2x-hdd-ddr4-2gb-ram-1411999",
+   "price": "1 566 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/0tB9r/1411999_1/re/768x768/qt/60/1411999_1.jpg",
+   "notes": "Dwuzatokowy NAS bez dysków. Cena pochodzi z wpisu na Pepperze, który nie podaje daty ani ceny sprzed promocji, więc sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Beelink Mini S12, mini PC (N95, 8 GB, 256 GB SSD)",
+   "url": "https://mediamarkt.pl/pl/product/_komputer-stacjonarny-beelink-mini-s12-szary-142004999.html",
+   "price": "1 422,15 zł",
+   "original_price": "1 497,00 zł",
+   "shop": "Media Markt (sprzedawca Majstra PL)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_142005008/fee_786_587_png",
+   "notes": "Mały komputer na domowy serwer lub do biura. Rabat tylko 5%, a procesor N95 to podstawowa klasa.",
+   "confidence": "high"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker 140 W GaN, ładowarka 4-portowa",
+   "url": "https://www.amazon.pl/dp/B0DK5FTVPK",
+   "price": "229 zł",
+   "original_price": "349 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/11/710xzeW9bkL._AC_SL1500_-2.jpg",
+   "notes": "Wystarczy do laptopa i kilku drobiazgów naraz. 7 zł taniej niż 28.11. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN Nexode Pro 160 W, ładowarka GaN, 5 portów",
+   "url": "https://link.amazon/B07BUTkxH",
+   "price": "259 zł",
+   "original_price": "399 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61lv0YaYn5L._AC_SL1500_.jpg",
+   "notes": "Ładowarka biurkowa o dużej mocy, 140 zł taniej. Wraca w tej samej cenie co 28.11. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Pro 16\" M5 Pro, 48 GB RAM / 1 TB SSD",
+   "url": "https://link.amazon/B0ffxnACm",
+   "price": "19 999 zł",
+   "original_price": "20 999 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/71rrAiFYmyL._AC_SL1500_.jpg",
+   "notes": "Mocna konfiguracja z 48 GB pamięci. Rabat to około 5%. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Neo 256 GB, cytrusowożółty",
+   "url": "https://link.amazon/B0hYYlQvL",
+   "price": "3 333 zł",
+   "original_price": "3 699 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/MacBook_13-in_A18_Pro_Citrus_PDP_Image_Position_1__pl-PL.jpg",
+   "notes": "366 zł taniej. Pod koniec listopada ten model bywał za 2 999 zł, więc to nie jest najniższa cena sezonu. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple EarPods ze złączem Lightning",
+   "url": "https://link.amazon/B0dIg7Dmw",
+   "price": "77 zł",
+   "original_price": "109 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/41FvaOcSBZL._AC_SL1500_.jpg",
+   "notes": "Przewodowe słuchawki do starszych iPhone’ów, 32 zł taniej. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "LISEN, podróżna ładowarka MagSafe do iPhone i Apple Watch",
+   "url": "https://www.amazon.pl/dp/B0CTCPBWW5",
+   "price": "45 zł",
+   "original_price": "89 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/71BLJKTIDYL._AC_SL1500_.jpg",
+   "notes": "Jedna składana ładowarka na wyjazd zamiast dwóch kabli. Rabat o połowę nie jest potwierdzony w sklepie, a to akcesorium innej firmy. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "MOES, żarówka LED Matter po Wi-Fi, E27",
+   "url": "https://www.homebrainz.pl/p/moes-inteligentna-zarowka-matter",
+   "price": "36,45 zł",
+   "original_price": "48 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/3/4/348f1839eb2efc22bf2c34c306868881-tuya-matter-wifi-smart-led-e27-dimmable-light-bulbs-rgb-2700k-6500k-wc-860376.webp",
+   "notes": "Tania żarówka z Matter, łączy się po Wi-Fi 2,4 GHz. 24% taniej, w magazynie.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "MOES, żarówka dekoracyjna Edison E27, Matter po Wi-Fi",
+   "url": "https://www.homebrainz.pl/p/moes-matter-wifi-inteligentna-zarowka-edison-e27",
+   "price": "71,15 zł",
+   "original_price": "75 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/8/4/8462e15af3e00d66be5aeb4da02b3884-hd36e974c32464b529c0c188d736a03a8p.png",
+   "notes": "Ozdobna żarówka z Matter. Obniżka to zaledwie 5%.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, inteligentna lampa stołowa LED",
+   "url": "https://www.amazon.pl/dp/B0D87LPS7T",
+   "price": "223 zł",
+   "original_price": "369 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/71HlTEqO1WL._AC_SL1500_.jpg",
+   "notes": "Lampka z kolorowym światłem sterowanym z aplikacji, 146 zł taniej. Cena z zestawienia ThinkApple z 12.12, nie sprawdzałem jej na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Logitech RS50 System (wersja PC)",
+   "url": "https://www.neonet.pl/p/1601593-kierownica-do-konsol-logitech-rs50-system-pc.html",
+   "price": "1 797 zł",
+   "original_price": "2 499 zł",
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": "https://cdn-prod.neonet.pl/i/produkt/product-new-big,{SEO},2026/10/pr_2026_10_2_12_42_17_510_00.jpg",
+   "notes": "Z notatki: Logitech G RS50 System. O 402-602 zł taniej niż w notatce (2 199-2 399 zł). To wariant PC, a najniższa cena sklepu z 30 dni to 1 899 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Ubiquiti UniFi Cloud Gateway Ultra (UCG-Ultra)",
+   "url": "https://www.morele.net/router-ubiquiti-unifi-cloud-gateway-ultra-ucg-ultra-13301918/",
+   "price": "651,52 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13301918_11_i1064.jpg",
+   "notes": "Z notatki: Ubiquiti UniFi Cloud Gateway Ultra - Akcesorium sieciowe - najlepsze ceny, tysiące opinii w x-kom.pl. Bez przeceny, ostatnie sztuki. W notatce nie ma ceny, a x-kom nie dał się sprawdzić.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.leroymerlin.pl/produkty/wiertarko-wkretarka-akumulatorowa-z-udarem-bezszczotkowa-18v-60nm-2-baterie-li-ion-2-0ah-i-ladowarka-einhell-81926417.html",
+   "image_url": "https://media.adeo.com/media/4655667/media.png?width=3000&height=3000&format=jpg&quality=80&fit=bounds"
+  },
+  {
+   "url": "https://www.neonet.pl/p/1347516-czujnik-inteligentny-sonoff-czujnik-zalania-wody-zigbee-snzb-05p.html",
+   "image_url": "https://cdn-prod.neonet.pl/i/produkt/product-new-big,{SEO},2025/7/pr_2025_7_14_14_34_55_595_00.jpg"
+  },
+  {
+   "url": "https://www.empik.com/teddy-3d-advent-calendar-sweater-240g,p1778752401,delikatesy-p",
+   "image_url": "https://ecsmedia.pl/cir/b/lindt-kalendarz-adwentowy-teddy-240g-mis-w-sweterku-2026/08/26/6864296828092237751/31e137eb239740ac880022e36feaf75c.webp"
+  },
+  {
+   "url": "https://www.empik.com/zabawki/gry-planszowe",
+   "image_url": "https://shopping.mattel.com/cdn/shop/products/fknliobg8cmfunjufct8.png?v=1706792824"
+  },
+  {
+   "url": "https://fotoplus.pl/oferty-specjalne/samsung-karty-na-miare-twoich-potrzeb#t7-256",
+   "image_url": "https://fotoplus.pl/www/images/produkty/normal/pl-t7-microsd-card-mb-mb256t-ww-551344182.jpeg"
+  },
+  {
+   "url": "https://lp.morele.net/strefa-okazji/#kingston-renegade-g5-2tb",
+   "image_url": "https://images.morele.net/i1064/14869938_5_i1064.jpg"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0B82MS3S4",
+   "image_url": "https://images.morele.net/i1064/13672304_0_i1064.jpg"
+  }
+ ],
+ "searched_products": [
+  "p9fee425c",
+  "pa20f4481",
+  "p9d396919",
+  "p1f719931",
+  "p2484fa55",
+  "p4ab37d75",
+  "pc3632600",
+  "paec81324",
+  "p6e78f6e1",
+  "pdbac72c0"
+ ]
+}
