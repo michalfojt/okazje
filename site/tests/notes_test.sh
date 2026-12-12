@@ -35,6 +35,14 @@ ok '[[ $feed != *notatki-iphone* ]]' "pusta lista nie trafia do feedu"
 lib 'for($i=0;$i<10;$i++) notes_add("https://sklep.invalid/p/rzecz-numer-$i", false);'
 lib '$a=notes_all(); foreach($a as &$x) $x["added"]=date("c", time()-86400*3); jwrite("notes",$a);'
 ok '[[ $(lib "\$s=[]; \$t=strtotime(\"2026-12-20 06:00\"); foreach(range(0,3) as \$d) foreach([0,8,14] as \$h) foreach(notes_for_run(\$t+\$d*86400+\$h*3600) as \$x) \$s[\$x[\"id\"]]=1; echo count(\$s);") == 10 ]]' "kolejka obejmuje wszystkie"
+lib 'jwrite("notes",[]);'
+N="$(printf '== AUDIO ==\nSony X | 999 zł | Sony Polska | https://sklep.invalid/sony\nbez opisu https://sklep.invalid/b\n\n== NAS ==\nQNAP TS-233 | 1079,49 zł | Allegro | https://sklep.invalid/q\n<!DOCTYPE html><html><head><style>a{}</style></head><body><p>Sony X | 999 zł | Sony Polska | <a href="https://sklep.invalid/sony">https://sklep.invalid/sony</a></p></body></html>\nhttps://sklep.invalid/sony\n')"
+ok '[[ $(send "$T" "$N") == "Dodano: 3." ]]' "notatka z opisami"
+ok '[[ $(lib "foreach(notes_list() as \$x) echo \$x[\"title\"].\";\".(\$x[\"price\"]??\"\").\";\".(\$x[\"shop\"]??\"\").\";\".(\$x[\"section\"]??\"\").\"/\";") == "Sony X;999 zł;Sony Polska;AUDIO/bez opisu;;;AUDIO/QNAP TS-233;1079,49 zł;Allegro;NAS/" ]]' "nazwa, cena, sklep, dział"
+ok '[[ $(send "$T" "${N/999 zł/899 zł}") == "Bez nowych. Uzupełnione opisy: 1."* ]]' "ponowne wysłanie uzupełnia"
+M="$(for i in $(seq 1 90); do echo "Rzecz $i | $i zł | S | https://sklep.invalid/r/$i"; done)"
+ok '[[ $(send "$T" "$M") == "Dodano: 90." ]]' "długa lista bez obcinania"
+ok '[[ $(lib "echo count(notes_for_run());") == 6 ]]' "6 na uruchomienie"
 J="$(mktemp)"
 tok() { curl -s -b "$J" -c "$J" "$URL/index.php" | grep -o 'name="csrf" content="[a-f0-9]*"' | grep -o '[a-f0-9]\{32\}'; }
 curl -s -b "$J" -c "$J" -o /dev/null --data "act=login&user=michal&pass=testtesttest&csrf=$(tok)" "$URL/index.php"

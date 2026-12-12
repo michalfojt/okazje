@@ -27,12 +27,13 @@ try {
     $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
     $r = notes_add($text);
     if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści (odebrane znaki: ' . mb_strlen(trim($text)) . ').');
-    $msg = $r['added'] ? "Dodano: {$r['added']}." : 'Nic nowego.';
+    $msg = $r['added'] ? "Dodano: {$r['added']}." : ($r['updated'] ? 'Bez nowych.' : 'Nic nowego.');
+    if ($r['updated']) $msg .= " Uzupełnione opisy: {$r['updated']}.";
     if ($r['known']) $msg .= " Już na liście: {$r['known']}.";
     if ($r['skipped']) $msg .= " Pominięte (usunięte wcześniej lub limit): {$r['skipped']}.";
 
     // od razu odświeżamy migawkę feedu, żeby najbliższe wyszukiwanie widziało nowe linki
-    if ($r['added']) {
+    if ($r['added'] || $r['updated']) {
         try {
             require_once __DIR__ . '/lib3.php';
             require_once __DIR__ . '/lib4.php';

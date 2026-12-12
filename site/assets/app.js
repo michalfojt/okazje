@@ -252,6 +252,8 @@ async function viewOffers() {
   const data = await api('offers', { params: { run: notesOnly ? 'all' : asked } });
   if (o.run !== asked) return;
   o.list = notesOnly ? data.offers.filter(isNote) : data.offers; o.meta = data.meta;
+  const mine = notesOnly ? (await api('notes')).notes : [];
+  if (o.run !== asked) return;
 
   const days = [...new Set(S.runs.map(r => r.day))];
   const curDay = o.run.startsWith('day:') ? o.run.slice(4) : runDay(o.run);
@@ -303,14 +305,77 @@ async function viewOffers() {
         : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
   };
   const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
-  view.replaceChildren(...[head, bar, runRow, filters, holder].filter(Boolean));
-  paint();
+  if (!notesOnly) {
+    view.replaceChildren(...[head, bar, runRow, filters, holder].filter(Boolean));
+    paint();
+    return;
+  }
+  // widok „notatki iPhone”: karty produktów z listy albo znalezione dla nich oferty
+  const body = el('div');
+  const chip = (key, name, n) => el('button', { type: 'button', class: 'chip' + ((o.noteTab || 'mine') === key ? ' on' : ''), onclick: () => { o.noteTab = key; show(); } }, name, el('small', { text: String(n) }));
+  const tabs = el('div', { class: 'cats note-tabs' });
+  const show = () => {
+    tabs.replaceChildren(chip('mine', 'Moje produkty', mine.length), chip('found', 'Znalezione okazje', o.list.length));
+    if (o.noteTab === 'found') { body.replaceChildren(...[filters, holder].filter(Boolean)); paint(); return; }
+    $('#sub').textContent = mine.length + ' ' + plural(mine.length, 'produkt', 'produkty', 'produktów') + ' z notatek';
+    body.replaceChildren(noteBoard(mine, o.list, o));
+  };
+  view.replaceChildren(head, bar, tabs, body);
+  show();
 }
 function subRange(m) {
   if (!m || !m.to) return '';
   if (m.batches === 1) return ', wyszukiwanie ' + fmtIso(m.to);
   const a = fmtShort(m.from), b = fmtShort(m.to);
   return ', z ' + m.batches + ' wyszukiwań (' + (a === b ? a : a + ' do ' + b) + ')';
+}
+
+/* ---------- karty produktów z notatek ---------- */
+const zl = s => { const m = /^\s*(\d[\d ]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s || ''); return m ? parseFloat(m[1].replace(/ /g, '').replace(',', '.')) : null; };
+const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+
+function noteCard(x, offers) {
+  const starts = p => offers.filter(f => (f.notes || '').startsWith(p + x.title + '.'));
+  const cheap = list => list.slice().sort((a, b) => (a.price_num ?? Infinity) - (b.price_num ?? Infinity))[0];
+  const same = cheap(starts('Z notatki: ')), other = cheap(starts('Konkurent dla: '));
+  const src = x.image || (same && same.image);
+  const media = src ? el('div', { class: 'media' }, el('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' })) : null; // bez zdjęcia karta jest niska
+  const line = (label, f) => {
+    if (!f) return null;
+    const a = zl(x.price), b = zl(f.price);
+    const diff = a && b && label === 'Najtaniej znalezione' && Math.abs(a - b) >= 0.5 ? (b < a ? ' (taniej o ' : ' (drożej o ') + Math.abs(a - b).toFixed(2).replace('.', ',') + ' zł)' : '';
+    return el('p', { class: 'found' + (a && b && b < a ? ' good' : '') }, label + ': ',
+      el('a', { href: safeHref(f.url), target: '_blank', rel: 'noopener noreferrer', text: (f.price || 'cena na stronie') + (f.shop ? ', ' + f.shop : '') }), diff,
+      label === 'Zamiennik' ? el('span', { class: 'alt', text: f.title }) : null);
+  };
+  return el('article', { class: 'card' }, ...(media ? [media] : []),
+    el('div', { class: 'body' },
+      el('div', { class: 'meta' }, x.section ? el('span', { class: 'tag', text: x.section }) : null, el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
+      el('h3', { class: 'title' }, el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title })),
+      el('div', { class: 'price-row' }, el('span', { class: 'price', text: x.price || 'brak ceny' }), x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),
+      line('Najtaniej znalezione', same), line('Zamiennik', other),
+      el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),
+        el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))));
+}
+
+function noteBoard(notes, offers, state) {
+  const sections = [...new Set(notes.map(x => x.section).filter(Boolean))];
+  if (!sections.includes(state.section)) state.section = '';
+  const chips = el('div', { class: 'cats' });
+  const holder = el('div');
+  const paint = () => {
+    const q = (state.nq || '').trim().toLowerCase();
+    const rows = notes.filter(x => (!state.section || x.section === state.section) && (!q || (x.title + ' ' + (x.shop || '') + ' ' + x.url).toLowerCase().includes(q)));
+    chips.replaceChildren(...(sections.length ? [['', 'Wszystkie'], ...sections.map(s => [s, s])] : []).map(([k, n]) =>
+      el('button', { type: 'button', class: 'chip' + (state.section === k ? ' on' : ''), onclick: () => { state.section = k; paint(); } }, n)));
+    holder.replaceChildren(rows.length ? el('div', { class: 'grid' }, ...rows.map(x => noteCard(x, offers)))
+      : el('div', { class: 'empty' }, el('h2', { text: notes.length ? 'Nic nie pasuje' : 'Lista jest pusta' }),
+        el('p', { text: notes.length ? 'Zmień dział albo wyczyść wyszukiwanie.' : 'Wyślij notatkę albo link skrótem z iPhone’a.' })));
+  };
+  const search = el('div', { class: 'search' }, icon('search'),
+    el('input', { type: 'text', placeholder: 'Szukaj na liście', 'aria-label': 'Szukaj na liście', value: state.nq || '', oninput: e => { state.nq = e.target.value; paint(); } }));
+  paint();
+  return el('div', {}, el('div', { class: 'filters' }, search, chips), holder);
 }
 
 /* ---------- Wybrane ---------- */
@@ -368,7 +433,7 @@ async function viewNotesAdmin() {
   const rows = n.notes.map(x => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' },
       el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
-      el('div', { class: 'note', text: host(x.url) + ', dodano ' + fmtShort(x.added) })),
+      el('div', { class: 'note', text: [x.price, x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') })),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {
       try { await api('note_delete', { method: 'POST', body: { id: x.id } }); reload(); } catch (ex) { toast(ex.message, true); }
     } }, icon('trash'))));

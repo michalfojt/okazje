@@ -310,3 +310,9 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .note-row code.wrap { white-space: normal; overflow-wrap: anywhere; }
 .note-connect { margin-top: 14px; }
 .note-connect summary { padding: 12px 18px; cursor: pointer; }
+
+/* karty produktów z notatek */
+.note-tabs { margin: 0 0 14px; flex: none; }
+.found { margin: 0; font-size: 13.5px; color: var(--mut); overflow-wrap: anywhere; }
+.found.good a { font-weight: 650; }
+.found .alt { display: block; font-size: 12.5px; }

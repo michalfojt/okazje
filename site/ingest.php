@@ -14,6 +14,7 @@ define('OKZ', 1);
 require __DIR__ . '/lib.php';
 require_once __DIR__ . '/lib3.php';
 require_once __DIR__ . '/lib4.php';
+require_once __DIR__ . '/lib7.php';
 
 $args = array_slice($argv, 1);
 $localOnly = in_array('--local', $args, true);
@@ -86,6 +87,7 @@ if (!$pruneOnly && !$imagesOnly) {
 if (!$pruneOnly) {
     $found = resolve_missing_images($imagesOnly ? 40 : 8, $imagesOnly, $log);
     if ($found > 0 || $imagesOnly) $log("zdjęcia: znaleziono $found");
+    notes_resolve_images($imagesOnly ? 40 : 8, $log);
 }
 
 // 4. czyszczenie
