@@ -1,0 +1,350 @@
+{
+ "run": "2026-12-13T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "UGREEN NASync DH2300, serwer NAS na 2 dyski, 4 GB RAM",
+   "url": "https://www.pepper.pl/promocje/ugreen-nas-dh2300-2-zatoki-na-hdd-lan-1gbe-4gb-ram-1411839",
+   "price": "779,36 zł",
+   "shop": "Amazon.pl (wpis Pepper)",
+   "image_url": "https://static.pepper.pl/threads/raw/QeC04/1411839_1/re/768x768/qt/60/1411839_1.jpg",
+   "notes": "Dwuzatokowy NAS bez dysków, z siecią tylko 1 GbE. Cena pochodzi z tytułu wpisu Pepper, który nie podaje terminu ani ceny wyjściowej. Przed zakupem trzeba sprawdzić, czy oferta nadal działa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Dell 16, laptop z Core 5 120U, 16 GB RAM i 512 GB SSD",
+   "url": "https://link.amazon/B02oDkJvp",
+   "price": "2 799 zł",
+   "original_price": "3 549 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/71kbm4n1I1L._AC_SL1500_.jpg",
+   "notes": "16-calowy laptop do pracy biurowej, o 750 zł taniej niż cena wyjściowa. Procesor to seria energooszczędna, bez osobnej karty graficznej w opisie. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano II 65 W, ładowarka sieciowa z 3 portami",
+   "url": "https://www.amazon.pl/dp/B09LLRNGSD",
+   "price": "74 zł",
+   "original_price": "147 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/03/61hKiYcEwWL._AC_SL1500_-4.jpg",
+   "notes": "Mała ładowarka, która wystarczy do większości ultrabooków ładowanych przez USB-C, w tym ThinkPadów z zasilaczem 65 W. Połowa ceny wyjściowej. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker, kabel USB-C 240 W, 1,8 m",
+   "url": "https://link.amazon/B08OHLe04",
+   "price": "37 zł",
+   "original_price": "109 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/618ylh4VElL._SL1500_.jpg",
+   "notes": "Kabel do ładowania dużą mocą, także laptopów. Obniżka o 66% od ceny wyjściowej; opis nie mówi nic o szybkości przesyłu danych. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Prime, stacja ładująca 200 W",
+   "url": "https://www.amazon.pl/dp/B0CZ7BN1MF",
+   "price": "208 zł",
+   "original_price": "319 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2024/12/713nvWUIzL._AC_SL1500_.jpg",
+   "notes": "Stacja na biurko dla kilku urządzeń naraz, o 111 zł taniej. To ładowarka, nie stacja dokująca z wyjściem obrazu. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN, aluminiowa podstawka pod laptopa",
+   "url": "https://www.amazon.pl/dp/B091B4SWR7",
+   "price": "37 zł",
+   "original_price": "99 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/12/619U0M4ovhL._AC_SL1500_.jpg",
+   "notes": "Prosta podstawka, która podnosi ekran i poprawia chłodzenie. 37 zł zamiast 99 zł. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M4 (10 CPU, 10 GPU), odnowiony przez Apple",
+   "url": "https://www.apple.com/pl/shop/product/fcyt4ze/a",
+   "price": "5 099 zł",
+   "original_price": "5 999 zł",
+   "shop": "Apple Refurbished",
+   "notes": "Sprzęt odnowiony przez Apple, o 900 zł taniej. Strona z listą nie podaje RAM ani dysku, więc sprawdź je na karcie produktu. Stan listy z 12.12.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M6, 16 GB RAM / 256 GB SSD",
+   "url": "https://link.amazon/B01Bw9Aay",
+   "price": "3 949 zł",
+   "original_price": "4 499 zł",
+   "shop": "Amazon.pl",
+   "notes": "Nowy Mac mini o 550 zł taniej. 256 GB to mało, jeśli nie planujesz dysku zewnętrznego. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods 5 z ANC",
+   "url": "https://link.amazon/B09Y4qg9E",
+   "price": "549 zł",
+   "original_price": "599 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61XFXiRCdjL._AC_SL1500_-2.jpg",
+   "notes": "Słuchawki z aktywną redukcją szumów. Obniżka jest niewielka, 50 zł. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Anker, hub USB-C 5 w 1",
+   "url": "https://www.amazon.pl/dp/B0DKT8BB4M",
+   "price": "38 zł",
+   "original_price": "89 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/01/61EOCctihsL._AC_SL1500_.jpg",
+   "notes": "Tani hub do MacBooka lub Maca mini. Listę portów sprawdź na karcie, bo zestawienie jej nie podaje. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee RGBWIC, inteligentne lampki choinkowe 20 m",
+   "url": "https://link.amazon/B0as3E5ol",
+   "price": "389 zł",
+   "original_price": "599 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/81LD53u6MoL._AC_SL1500_.jpg",
+   "notes": "Adresowalne lampki sterowane z aplikacji, 35% taniej przed świętami. Zestawienie nie mówi o Matterze ani o lokalnej integracji z Home Assistant. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, taśma LED RGB Wi-Fi 5 m",
+   "url": "https://link.amazon/B0g3sXbu8",
+   "price": "79 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/71RirpIMYTL._AC_SL1500_-2.jpg",
+   "notes": "Taśma Wi-Fi za nieco ponad połowę ceny. To wariant RGB, nie adresowalny RGBIC; obsługi Mattera nie potwierdziłem. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "WORKPRO, bezprzewodowa sprężarka",
+   "url": "https://www.amazon.pl/gp/product/B0BPF9LMHF",
+   "price": "97 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/11/712io5d0oL._AC_SL1500_.jpg",
+   "notes": "Kompresor na akumulator do kół w taczce, rowerze czy aucie. Parametrów ciśnienia i pojemności akumulatora zestawienie nie podaje. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "WOLFBOX MF50, dmuchawa akumulatorowa",
+   "url": "https://www.amazon.pl/dp/B0DSW7R4VN",
+   "price": "153 zł",
+   "original_price": "199 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/713BEhBxXWL._AC_SL1500_-3.jpg",
+   "notes": "Mała dmuchawa do wydmuchania altany, narzędzi czy komputera. To nie jest dmuchawa do liści dużej mocy. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "RAXCO, scyzoryk 18 w 1",
+   "url": "https://www.amazon.pl/dp/B08NXGWFBT",
+   "price": "41 zł",
+   "original_price": "83 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/11/71szQBzrqSL._AC_SL1500_.jpg",
+   "notes": "Kieszonkowe narzędzie wielofunkcyjne na działkę, o połowę taniej. Mało znana marka. Cena z zestawienia ThinkApple z 12.12, strony Amazon nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SWV-BSP, inteligentny zawór wodny Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-swv-bsp-zigbee-inteligentny-zawor-wodny",
+   "price": "105,80 zł",
+   "original_price": "192,55 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/d/dd6f71fbdb8c0df91df238238dd7efbf-snfa107-01.webp",
+   "notes": "Zawór do nawadniania, 45% taniej, w magazynie. Sklep na liście promocji nie podaje zgodności z ZHA ani Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Tuya, czujnik zalania Zigbee",
+   "url": "https://www.homebrainz.pl/p/onenuo-bezprzewodowy-czujnik-powodzi-zigbee",
+   "price": "63,45 zł",
+   "original_price": "76,90 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/6/f/6fa9cd9da6edf2797eca3f840079b0c0-f671f6a5e0f266-82-6-sf3bf5d7a308843d0bca3723fcc659a94f-removebg-preview.png",
+   "notes": "Czujnik pod pralkę lub zmywarkę, w magazynie. Zgodność z ZHA / Zigbee2MQTT zależy od modelu układu, sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sterownik LED Zigbee 3.0 RGBCCT do taśm 5-24 V",
+   "url": "https://www.homebrainz.pl/p/kontroler-led-zigbee-3-0",
+   "price": "69,20 zł",
+   "original_price": "86,55 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/7/27a8d9aad4e915f70c8d24189b2b5800-image-11.jpg",
+   "notes": "Sterownik do taśm RGB z bielą o zmiennej barwie, w magazynie. Sklep nie podaje na liście zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "MOES, magnetyczny pilot scen Zigbee (4 przyciski, 12 scen)",
+   "url": "https://www.homebrainz.pl/p/zigbee-smart-scene-switch-przenosny-bezprzewodowy-kontroler-do-12-scen",
+   "price": "71,15 zł",
+   "original_price": "76,90 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/5/c/5ca0e11b12a2623eb53a0c66fb0acec7-zigbee-smart-scene-switch-portable-wireless-12-scenario-remote-control-666948.webp",
+   "notes": "Pilot do uruchamiania scen, w magazynie. Rabat mały (ok. 7%); zgodności z Home Assistant sklep na liście nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Czujnik temperatury i wilgotności Zigbee 3.0 z ekranem",
+   "url": "https://www.homebrainz.pl/p/inteligentny-czujnik-temperatury-i-wilgotnosci-zigbee-3-0-z-ekranem-led",
+   "price": "38,35 zł",
+   "original_price": "46,10 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/8/1/81d634847841ca2c6fd8a0052a07841e-h15a01ecb3ca74957a0e2dd9ad1d0d530c.webp",
+   "notes": "Tani czujnik z wyświetlaczem, w magazynie. Producent nie jest podany, więc obsługę w ZHA / Zigbee2MQTT trzeba sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Czujnik drzwi i okien Zigbee",
+   "url": "https://www.homebrainz.pl/p/czujnik-drzwi-i-okien-zigbee",
+   "price": "42,25 zł",
+   "original_price": "49,95 zł",
+   "shop": "Homebrainz",
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/0/6/06584bdc41b6816c0c13c11aa230384f-100-2-sd47e0f559e9342abb3c4c636eed5a67fd.png",
+   "notes": "Podstawowy kontaktron w magazynie. Zgodności z ZHA / Zigbee2MQTT sklep na liście nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO NINJAGO 71701, smok ognia Kaia",
+   "url": "https://noweklocki.pl/lego/71701-1/",
+   "price": "69 zł",
+   "shop": "Allegro (wg noweklocki.pl)",
+   "image_url": "https://noweklocki.pl/wp-content/uploads/2026/02/LEGO-Kais-Fire-Dragon-71701-1-384x384.jpg",
+   "notes": "Najniższa cena z porównywarki, ok. 32% poniżej typowej ceny z 30 dni; w Empiku 159,99 zł. Sprawdź sprzedawcę i koszt dostawy na Allegro.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Friends 42625, plażowa budka z koktajlami",
+   "url": "https://noweklocki.pl/lego/42625-1/",
+   "price": "43,99 zł",
+   "shop": "Allegro (wg noweklocki.pl)",
+   "image_url": "https://noweklocki.pl/wp-content/uploads/2026/02/LEGO-Beach-Smoothie-Stand-42625-1-converted-384x384.jpg",
+   "notes": "Mały zestaw na dorzutkę do prezentu, ok. 22% poniżej typowej ceny z 30 dni. Koszt dostawy może zjeść część oszczędności.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO 40867, litery pełne miłości",
+   "url": "https://noweklocki.pl/lego/40867-1/",
+   "price": "69,99 zł",
+   "shop": "Allegro (wg noweklocki.pl)",
+   "image_url": "https://noweklocki.pl/wp-content/uploads/2026/02/LEGO-Love-Letters-40867-1-converted-384x384.jpg",
+   "notes": "Ok. 26% poniżej typowej ceny z 30 dni, w Empiku 117,99 zł. Cena z porównywarki, sprawdź ofertę przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Wicked 75688, dzień ślubu Glindy",
+   "url": "https://noweklocki.pl/lego/75688-1/",
+   "price": "94 zł",
+   "shop": "Allegro (wg noweklocki.pl)",
+   "image_url": "https://noweklocki.pl/wp-content/uploads/2026/02/LEGO-Glindas-Wedding-Day-75688-1-converted-384x384.jpg",
+   "notes": "Ok. 23% poniżej typowej ceny z 30 dni; najwyższa widziana to 188,79 zł. Cena z porównywarki z 13.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Synology DiskStation DS1825+ 8 GB",
+   "url": "https://www.mediaexpert.pl/komputery-i-tablety/dyski-i-pamieci/dyski-sieciowe/serwer-plikow-synology-diskstation-ds1825-8gb-ram",
+   "price": "7 963,36 zł",
+   "shop": "Media Expert",
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/79/7946439/Serwer-plikow-SYNOLOGY-DiskStation-DS1825-Plus-1.jpg",
+   "notes": "Z notatki: Synology DS1825+ 8GB. To nie okazja: cena jest o ok. 1 570 zł wyższa niż 6 390 zł z notatki. Tańszej pewnej oferty nie znalazłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Nomad Tracking Card Air V2, czarna",
+   "url": "https://checkout.nomadgoods.com/products/tracking-card-air-v2",
+   "price": "34 USD",
+   "shop": "Nomad (sklep producenta)",
+   "image_url": "https://checkout.nomadgoods.com/cdn/shop/files/856500012971_E_ea17b3fc-d72b-44ad-9ad3-92cefabbf227_1200x630.jpg?v=1774294659",
+   "notes": "Z notatki: Nomad Tracking Card Air. Cena regularna w dolarach, bez promocji; w notatce było 29 EUR. Koszt wysyłki i cła nie jest uwzględniony.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://link.amazon/B08bCp93u",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/614dUqPYCnL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://link.amazon/B043fpvMC",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/617H9LJvSnL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://link.amazon/B0aqOOevP",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/719rCczB1yL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://link.amazon/B084zNozN",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/61Jgoj4ScL._AC_SL1500_-5.jpg"
+  },
+  {
+   "url": "https://link.amazon/B06lCWrOR",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61e9U4QCoNL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0GR62FHZT?tag=imagpl-21",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/717wjypjKYL._AC_SL1500_.jpg"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0FKHDLK9X?tag=imagpl-21",
+   "image_url": "https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Sites-master-product-catalog-blk/default/dwba44dd9a/images/hi-res/1/147521b278c00e49_WIZ040sd-ultra-charge-pro-3in1-magnetic-charging-dock-shot-hero-01.jpg?sw=1200&sh=630&sm=fit&sfrm=png"
+  },
+  {
+   "url": "https://lp.morele.net/strefa-okazji/#kingston-renegade-g5-2tb",
+   "image_url": "https://images.morele.net/i1064/14869938_5_i1064.jpg"
+  }
+ ],
+ "searched_products": [
+  "pf8ee0d8c",
+  "pb126e443",
+  "p1144047a",
+  "pecc8bc6a",
+  "pb6b6fa37",
+  "p0580a7f0",
+  "p8b2aec4b",
+  "p9f9b998b",
+  "p60b051a0",
+  "p533c970e"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p0580a7f0",
+   "title": "Mentos Gum 3 owoce (truskawka, zielone jabłko, malina) 33 g",
+   "url": "https://www.kaufland.pl/product/320670361/",
+   "price": "5,10 zł",
+   "shop": "Kaufland.pl",
+   "notes": "Guma do żucia, wariant wielosmakowy. Przy zamówieniu online dochodzi 56 zł dostawy.",
+   "confidence": "medium"
+  }
+ ]
+}
