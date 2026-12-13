@@ -1,0 +1,365 @@
+{
+ "run": "2026-12-13T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Anker, pionowa mysz bezprzewodowa 2,4 GHz",
+   "url": "https://www.amazon.pl/gp/product/B00FGI2QVC",
+   "price": "57 zł",
+   "original_price": "91 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Tania mysz pionowa, jeśli zwykła męczy nadgarstek. Starsza konstrukcja z odbiornikiem 2,4 GHz. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN MagFlow Air, powerbank magnetyczny 10000 mAh, Qi2 25 W",
+   "url": "https://link.amazon/B08hF3kz4",
+   "price": "284 zł",
+   "original_price": "379 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/518rlvfCwyL._AC_SL1500_.jpg",
+   "notes": "Cienki powerbank Qi2 25 W. Cena wymaga zaznaczenia kuponu na stronie oferty. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano 45 W, ładowarka USB-C z wyświetlaczem",
+   "url": "https://link.amazon/B09n1UB3I",
+   "price": "99 zł",
+   "original_price": "179 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/05/anker-nano-smart-display-charger-iphone-ipad-main-2.jpg",
+   "notes": "Mała ładowarka z jednym portem i ekranem pokazującym ładowanie. Kolorów jest kilka, ceny mogą się różnić. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano, powerbank 10000 mAh z wbudowanym kablem USB-C, 30 W",
+   "url": "https://www.amazon.pl/dp/B0C9CJKCH3",
+   "price": "122 zł",
+   "original_price": "229 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/51vpb8pd3GL._AC_SL1500_-2.jpg",
+   "notes": "Kabel jest w obudowie, więc nie trzeba nosić osobnego. Obniżka o 47%. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker, kabel USB-C 240 W, 1,8 m",
+   "url": "https://link.amazon/B0h0w2an5",
+   "price": "21 zł",
+   "original_price": "69 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/614WhCoKPrL._SL1500_-3.jpg",
+   "notes": "Kabel z zapasem mocy do laptopa i stacji dokującej. Obniżka o 70% nie jest potwierdzona na Amazonie, sprawdź cenę w koszyku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M5 Pro, 24 GB RAM, 512 GB SSD",
+   "url": "https://link.amazon/B08HCPNlX",
+   "price": "7 299 zł",
+   "original_price": "8 499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/tempImageY8rH34.jpg",
+   "notes": "Nowy egzemplarz, 1200 zł taniej od ceny wyjściowej. To nie jest Mac Studio i nie spełnia wymogu 64 GB RAM. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro 256 GB, czarny",
+   "url": "https://thinkapple.pl/2026/12/11/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/#iphone-18-pro-256-czarny",
+   "price": "5 991 zł",
+   "original_price": "6 299 zł",
+   "shop": "iDream",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z zestawienia ThinkApple z 11.12, link prowadzi do artykułu, nie do sklepu. Termin promocji nieznany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple, przewód USB-C na Lightning, 2 m",
+   "url": "https://link.amazon/B0jd9fLoJ",
+   "price": "56 zł",
+   "original_price": "159 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/41Z82WNuqoL._AC_SL1000_.jpg",
+   "notes": "Oryginalny kabel do starszych iPhone'ów, AirPodsów i akcesoriów ze złączem Lightning. Obniżka o 65% nie jest potwierdzona na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple EarPods z wtyczką 3,5 mm",
+   "url": "https://link.amazon/B00g7NwPE",
+   "price": "45 zł",
+   "original_price": "109 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/41FvaOcSBZL._AC_SL1500_.jpg",
+   "notes": "Przewodowe słuchawki Apple, przydatne jako zapas do Maca. Obniżka o 59% nie jest potwierdzona na Amazonie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, listwy świetlne LED do monitora i telewizora",
+   "url": "https://link.amazon/B0dlOQfoZ",
+   "price": "254 zł",
+   "original_price": "369 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/717wjypjKYL._AC_SL1500_.jpg",
+   "notes": "Podświetlenie za ekranem, sterowane z aplikacji Govee. Zgodność z Matterem i Home Assistant niepotwierdzona. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, taśma LED RGB Wi-Fi 10 m",
+   "url": "https://link.amazon/B001sRh0a",
+   "price": "129 zł",
+   "original_price": "229 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/71RirpIMYTL._AC_SL1500_-2.jpg",
+   "notes": "Dłuższy wariant taśmy, o 100 zł taniej. Zdjęcie pokazuje serię, a zgodność z Home Assistant wymaga sprawdzenia. Cena z dzisiejszego zestawienia ThinkApple, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "eufy Clean L60, robot sprzątający ze stacją opróżniającą",
+   "url": "https://www.amazon.pl/dp/B0D47MWBK8",
+   "price": "799 zł",
+   "original_price": "1 199 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Robot ze stacją, która sama wyciąga kurz. 1199 zł to najniższa cena z 30 dni podana w zestawieniu iMagazine, na Amazonie niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "EMOS GoSmart, listwa zasilająca Wi-Fi, 4 gniazda, 2 m",
+   "url": "https://www.amazon.pl/dp/B0F6N2NDFZ",
+   "price": "142,50 zł",
+   "original_price": "191,69 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sterowana listwa do biurka lub za telewizor. Cena wyjściowa to najniższa z 30 dni wg iMagazine. Działa po Wi-Fi w aplikacji EMOS.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBMINIL2-E, włącznik ścienny Zigbee bez przewodu neutralnego",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-przelaczniki-scienne/smart-przelacznik-scienny-sonoff-zbminil2-e-zigbee-54989",
+   "price": "66,49 zł",
+   "original_price": "75,00 zł",
+   "shop": "sklep.sonoff.com.pl",
+   "promo_end": null,
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/3d3b3ba526ea94301154d0ac6ad7bee3/pol_pl_Smart-Przelacznik-scienny-SONOFF-ZBMINIL2-E-ZigBee-54989_1.jpg",
+   "notes": "Sklep podaje zgodność z Zigbee2MQTT, o ZHA nie pisze. Najniższa cena z 30 dni: 69,99 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-06P24, czujnik obecności 24 GHz",
+   "url": "https://www.homebrainz.pl/p/sonoff-senseguard-presence-core-24ghz-snzb-06p24",
+   "price": "125,10 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/b/5/b58278c0ec522a70f198f57f30428b3f-snzb-06p24-1.webp",
+   "notes": "Cena katalogowa. Działa w Zigbee2MQTT (7 stref, pomiar światła), a w ZHA wymaga na razie dodatkowego skryptu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02M, czujnik temperatury, wilgotności i ciśnienia",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-02m-czujnik-temperatury-wilgotnosci-i-cisnienia-zigbee",
+   "price": "100,05 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/d/5/d5091eb73408fe703f8336faaa0f5769-snzb-02m-02.webp",
+   "notes": "Cena katalogowa. Zgodny z Zigbee2MQTT i ZHA, ale w ZHA pełne funkcje wymagają dodatkowego skryptu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF Dongle Max PoE (Dongle-MP10), koordynator Zigbee/Thread CC2674P10",
+   "url": "https://www.amazon.pl/dp/B0HMQS7T54",
+   "price": "204,55 zł",
+   "original_price": "215,32 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Koordynator po sieci z PoE, obsługuje ZHA i Zigbee2MQTT (wg producenta). Mała obniżka względem najniższej ceny z 30 dni; ceny na Amazonie nie dało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-01P, przycisk Zigbee",
+   "url": "https://www.morele.net/sonoff-inteligentny-przelacznik-zigbee-sonoff-snzb-01p-okragly-13166993/",
+   "price": "44,99 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca OurSmartHome)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13166993_0_i1064.jpg",
+   "notes": "Cena katalogowa, odczyt z kopii strony z 10.12. Sklep nie podaje zgodności z ZHA ani Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "TM Toys Rummikub, gra planszowa",
+   "url": "https://www.pepper.pl/promocje/tm-toys-rummikub-gra-planszowa-1412381",
+   "price": "58,99 zł",
+   "original_price": null,
+   "shop": "InPost",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/RXnKK/1412381_1/re/768x768/qt/60/1412381_1.jpg",
+   "notes": "Klasyczna gra rodzinna. Cena z Pepper, bez ceny wcześniejszej i terminu, więc może już nie obowiązywać.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Monopoly Psi Patrol, gra planszowa dla dzieci",
+   "url": "https://www.pepper.pl/promocje/gra-planszowa-monopoly-psi-patrol-dla-dzieci-1410702",
+   "price": "59,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/5B2hd/1410702_1/re/768x768/qt/60/1410702_1.jpg",
+   "notes": "Dziecięca wersja Monopoly. Cena z Pepper, nie sprawdzona na Allegro, bez ceny wcześniejszej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "PLAYMOBIL DFB Stars 71673, figurka Thomas Müller",
+   "url": "https://www.amazon.pl/dp/B0D5RJB11T",
+   "price": "29,00 zł",
+   "original_price": "32,77 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Drobiazg na prezent dla małego kibica. Obniżka niewielka, względem najniższej ceny z 30 dni wg iMagazine.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "UGREEN NASync DXP4800 Plus, 8 GB RAM, bez dysków",
+   "url": "https://www.morele.net/serwer-plikow-ugreen-nasync-dxp4800-plus-4-zatokowy-intel-pentium-gold-8505-8gb-ddr5-2-5gbe-bez-dyskow-35261-15397778/",
+   "price": "2 937,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: UGREEN NASync DXP4800 Plus. To o ok. 239 zł więcej niż 2699 zł w notatce; tańszej pewnej oferty nie znalazłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "TerraMaster F8 SSD Plus, 16 GB RAM",
+   "url": "https://www.morele.net/serwer-plikow-terramaster-f8-ssd-plus-14850073/",
+   "price": "3 599 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: TerraMaster F8 SSD Plus. Drożej niż 3299 zł z notatki. Morele oznacza ostatnie sztuki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "TerraMaster D8 Hybrid 2, obudowa DAS na 8 dysków",
+   "url": "https://www.morele.net/macierz-dyskowa-terramaster-das-obudowa-8-komorowa-d8-hybrid-2-600766588/",
+   "price": "1 405,75 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: TerraMaster D8 Hybrid 2. Ok. 27 zł więcej niż w notatce (1379 zł).",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "QNAP TS-233, serwer NAS na 2 dyski",
+   "url": "https://www.morele.net/serwer-plikow-qnap-ts-233-9882543/",
+   "price": "1 099 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: QNAP TS-233. Ok. 20 zł więcej niż w notatce. Odczyt z kopii strony z 05.12, cenę trzeba potwierdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Minisforum MS-A2 z Ryzen 9 9955HX, barebone",
+   "url": "https://www.morele.net/komputer-minis-forum-mini-pc-ms-a2-9955-amd-ryzen-9-9955hx-barebone-15633271/",
+   "price": "3 895 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Minisforum MS-A2 (barebone). Bez RAM, dysku i systemu, ostatnia sztuka. Notatka podaje 859 EUR, przeliczenia kursu nie robiłem.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.neonet.pl/p/1365245-powerbank-ugreen-powerbank-magnetyczny-magflow-pb773-10000mah-qi2-25w.html",
+   "image_url": "https://cdn-prod.neonet.pl/i/produkt/product-new-big,{SEO},2025/10/pr_2025_10_23_9_19_23_823_00.jpg"
+  },
+  {
+   "url": "https://lp.morele.net/strefa-okazji/#kingston-renegade-g5-2tb",
+   "image_url": "https://images.morele.net/i1064/14869938_5_i1064.jpg"
+  },
+  {
+   "url": "https://lp.morele.net/cyber-monday/#asus-rt-ax50-go",
+   "image_url": "https://images.morele.net/i1064/15875661_3_i1064.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/komputery-i-tablety/monitory-led/monitor-hp-omen-27-g2-27-1920x1080px-ips-180hz-1-ms-gtg",
+   "image_url": "https://images.morele.net/i1064/15446218_0_i1064.jpg"
+  },
+  {
+   "url": "https://www.empik.com/time-to-play#monopoly-classic",
+   "image_url": "https://ecsmedia.pl/cir/b/monopoly-classic-refresh-gra-planszowa-6113433859522512043/b1292608ebe14a708e77ac402d5f3dd5.webp"
+  }
+ ],
+ "searched_products": [
+  "p3d13b79d",
+  "p460c27bd",
+  "p73ba6507",
+  "p96373fae",
+  "p8f54cb88",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21",
+  "p1d42cfbf",
+  "p7dac764b"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p7dac764b",
+   "title": "Roshen czekolada bąbelkowa mleczna 80 g",
+   "url": "https://allegro.pl/oferta/roshen-czekolada-babelkowa-mleczna-80-g-13179580370",
+   "price": "6,49 zł",
+   "original_price": null,
+   "shop": "Allegro (eMaja24_pl)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wariant mleczny 80 g, dostawa 9,99 zł, więc opłaca się tylko przy większym zamówieniu.",
+   "confidence": "medium"
+  }
+ ]
+}
