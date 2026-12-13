@@ -102,6 +102,7 @@ Przed nadpisaniem każdy zmieniony plik trafia do `data/backup/<RRRRmmdd-HHMMSS>
 
 - Skrót na iPhonie wysyła POST na `add.php` z polami `token` i `text` (link albo cała notatka). Lista (dodawanie, usuwanie), token i adres są w Kategorie → „notatki iPhone” (`#/kategorie?notatki`). W Ofertach widok „notatki iPhone” pokazuje tylko oferty z tej kategorii, a w pozostałych widokach są one na górze.
 - Linia notatki `Nazwa | cena | sklep | link` daje nazwę, cenę i sklep, nagłówek `== Dział ==` dział; ponowne wysłanie uzupełnia opisy. Widok „notatki iPhone” w Ofertach pokazuje karty tych produktów; zdjęcia dociąga cron (`ingest.php`).
+- Każda pozycja ma kategorię strony zgadywaną po nazwie (`notes_guess_category`), do zmiany w Kategorie → „notatki iPhone”. Listę można filtrować po kategorii i sortować po nazwie (domyślnie), dacie dodania i cenie z notatki.
 - Dane: `data/notes.json`. Usunięta pozycja nie wraca przy wysłaniu całej notatki, przywraca ją wysłanie samego linku.
 - Feed: kategoria `notatki-iphone` dostaje w polu `how` 6 produktów na uruchomienie (nowe z ostatnich 12 h, potem po kolei). Zadanie traktuje ją jak kategorię dodaną przez użytkownika.
 - Gość i konta dodatkowe nie widzą tej kategorii ani jej linków.

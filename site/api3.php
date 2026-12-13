@@ -36,6 +36,12 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true]);
         }
 
+        case 'note_cat': {
+            $post();
+            if (!notes_set_category(text($body['id'] ?? '', 20), text($body['cat'] ?? '', 60))) fail('Nie ma takiej pozycji lub kategorii.', 404);
+            out(['ok' => true]);
+        }
+
         case 'note_token': {
             $post();
             out(['ok' => true, 'token' => notes_token(true)]);

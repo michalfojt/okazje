@@ -325,3 +325,5 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .hist.worse summary { opacity: .7; }
 .hist ul { margin: 6px 0 0; padding-left: 18px; }
 .hist .alt { display: block; opacity: .7; }
+.note-cat { margin-top: 6px; max-width: 100%; }
+.panel + .note-connect + div { margin-top: 18px; }

@@ -23,10 +23,50 @@ function notes_all(): array {
     return is_array($n) ? array_values($n) : [];
 }
 
-/** Aktywne pozycje, od najnowszych. */
+/**
+ * Kategoria strony dla pozycji z listy, po nazwie i adresie. Kolejność reguł ma znaczenie.
+ * Ręczny wybór w panelu (pole cat) ma pierwszeństwo, więc reguły nie muszą być doskonałe.
+ */
+function notes_guess_category(array $n): string {
+    $title = mb_strtolower((string)($n['title'] ?? ''));
+    $all = $title . ' ' . mb_strtolower(rawurldecode((string)parse_url((string)($n['url'] ?? ''), PHP_URL_PATH)));
+    $rules = [
+        // rzeczy spoza tematów strony
+        ['inne', $title, '/obcinacz|korkoci|medimask|maska\b|babyliss|golark|foilfx|skarpet|darn tough|midweight/u'],
+        ['zigbee', $all, '/zigbee|slzb|sonoff (zb|dongle)|\bzbdongle/u'],
+        ['smarthome', $title, '/aqara|presence sensor|doorbell|camera hub|czujnik|m5stick|m5stack|esp32|shelly|switchbot|tapo|żarówk|gniazdk/u'],
+        ['apple', $title, '/\bapple\b|airpods|homepod|\biphone\b|macbook|mac mini|mac studio|magsafe wallet|magnetic wallet|tracking card/u'],
+        ['foto', $title, '/selphy|drukarka (foto|canon)|dji mic|mikrofon|statyw|gopro|insta360|kamera sportowa|karta pamięci|microsd/u'],
+        ['dzialka', $title, '/wkrętak|wkretak|screwdriver|multi-?bit|bit kit|bitów|es15s?\b|wiertark|wkrętark|pompk|pump|dmuchaw|megaflow|blower|latark|wuben|multitool|clik tec/u'],
+        ['komputery', $title, '/nas\b|synology|qnap|terramaster|nasync|minisforum|mini ?pc|unifi|gl\.inet|rack|router|słuchawk|headset|buds|\bear\b|cloud iii|hs55|\bwf-|\bwh-|technics|edifier|marshall|philips|głośnik|jbl|soundbar|sharp ht|fiio|watch|garmin|suunto|amazfit|oura|ringconn|power ?bank|powerbank|ładowar|nexode|maggo|picogo|ultracharge|cougar|konsola|retroid|pocket|commodore|gamesir|logitech|xteink|e-?reader|huion|note x|lokalizator|transmiter|xari|kompakt|bambu|drukarka/u'],
+    ];
+    foreach ($rules as [$cat, $text, $re]) if (preg_match($re, $text)) return $cat;
+    // nierozpoznane z działów o elektronice trafiają do „Komputery i gadżety”
+    return preg_match('/audio|nas|sieci|zegark|ładowar|komputer|konsol|gadżet(?!y, dom)/iu', (string)($n['section'] ?? '')) ? 'komputery' : 'inne';
+}
+
+/** Ustawia kategorię ręcznie; pusty klucz przywraca przypisanie automatyczne. */
+function notes_set_category(string $id, string $cat): bool {
+    if ($cat !== '' && $cat !== 'inne' && ($cat === NOTES_CAT || !in_array($cat, array_column(categories(), 'key'), true))) return false;
+    return locked(function () use ($id, $cat) {
+        $all = notes_all();
+        foreach ($all as &$n) {
+            if ($n['id'] !== $id) continue;
+            if ($cat === '') unset($n['cat']); else $n['cat'] = $cat;
+            unset($n);
+            jwrite('notes', $all);
+            return true;
+        }
+        return false;
+    });
+}
+
+/** Aktywne pozycje, od najnowszych, każda z kategorią (cat). */
 function notes_list(): array {
     $rows = array_values(array_filter(notes_all(), fn($n) => empty($n['removed'])));
     usort($rows, fn($a, $b) => strcmp((string)$b['added'], (string)$a['added']));
+    foreach ($rows as &$r) if (empty($r['cat'])) $r['cat'] = notes_guess_category($r);
+    unset($r);
     return $rows;
 }
 

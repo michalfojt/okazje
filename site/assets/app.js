@@ -67,6 +67,7 @@ const S = {
   runs: [], cats: [], fav: new Set(), today: '', retention: 14,
   off: { run: 'latest', cat: '', q: '', sort: 'new', list: [], meta: null },
   fv: { cat: '', q: '', sort: 'added', list: [] },
+  na: {}, // filtry listy „notatki iPhone” w Kategoriach
 };
 const catName = k => (S.cats.find(c => c.key === k) || {}).name || 'Inne';
 
@@ -219,6 +220,9 @@ function historyBox(h) {
 const isBack = o => !!o.hist && o.hist.state !== 'worse';
 
 /* ---------- wspólne: filtry i siatka ---------- */
+const byName = (a, b) => String(a || '').localeCompare(String(b || ''), 'pl', { sensitivity: 'base', numeric: true });
+// w obrębie kategorii domyślnie po nazwie, dopóki nie wybierzesz innego sortowania
+const effSort = f => (f.sortPicked || !f.cat ? f.sort : 'name');
 function applyFilters(list, f) {
   const q = f.q.trim().toLowerCase();
   let out = list.filter(o => (!f.cat || o.category === f.cat) && (!f.back || isBack(o)) &&
@@ -230,23 +234,24 @@ function applyFilters(list, f) {
     asc: (a, b) => num(a, 'price_num') - num(b, 'price_num'),
     desc: (a, b) => (b.price_num || -1) - (a.price_num || -1),
     off: (a, b) => discount(b) - discount(a),
+    name: (a, b) => byName(a.title, b.title),
   };
-  return out.sort(sorters[f.sort] || sorters.new);
+  return out.sort(sorters[effSort(f)] || sorters.new);
 }
 
 function filterBar(f, list, repaint, sortOpts) {
   const counts = {};
   list.forEach(o => { counts[o.category] = (counts[o.category] || 0) + 1; });
   const catRow = el('div', { class: 'cats' });
-  const mk = (key, name, n) => el('button', { class: 'chip' + (f.cat === key ? ' on' : ''), type: 'button', onclick: () => { f.cat = key; renderChips(); repaint(); } }, name, el('small', { text: String(n) }));
+  const mk = (key, name, n) => el('button', { class: 'chip' + (f.cat === key ? ' on' : ''), type: 'button', onclick: () => { f.cat = key; renderChips(); sort.value = effSort(f); repaint(); } }, name, el('small', { text: String(n) }));
   const renderChips = () => {
     catRow.replaceChildren(mk('', 'Wszystkie', list.length), ...S.cats.filter(c => counts[c.key]).map(c => mk(c.key, c.name, counts[c.key])));
   };
   renderChips();
   const search = el('div', { class: 'search' }, icon('search'),
     el('input', { type: 'text', placeholder: 'Szukaj w ofertach', 'aria-label': 'Szukaj w ofertach', value: f.q, oninput: e => { f.q = e.target.value; repaint(); } }));
-  const sort = el('select', { class: 'sort', 'aria-label': 'Sortowanie', onchange: e => { f.sort = e.target.value; repaint(); } },
-    ...sortOpts.map(([v, t]) => el('option', { value: v, text: t, selected: f.sort === v })));
+  const sort = el('select', { class: 'sort', 'aria-label': 'Sortowanie', onchange: e => { f.sort = e.target.value; f.sortPicked = true; repaint(); } },
+    ...[...sortOpts, ['name', 'Nazwa A-Z']].map(([v, t]) => el('option', { value: v, text: t, selected: effSort(f) === v })));
   // przełącznik tylko tam, gdzie są powroty (albo gdy już włączony, żeby dało się go wyłączyć)
   const backs = list.filter(isBack).length;
   const back = (backs || f.back) ? el('button', { class: 'chip back-toggle' + (f.back ? ' on' : ''), type: 'button', 'aria-pressed': String(!!f.back), onclick: e => {
@@ -277,6 +282,10 @@ async function viewOffers() {
   o.list = notesOnly ? data.offers.filter(isNote) : data.offers; o.meta = data.meta;
   const mine = notesOnly ? (await api('notes')).notes : [];
   if (o.run !== asked) return;
+  if (notesOnly) o.list = o.list.map(f => {
+    const x = mine.find(n => ['Z notatki: ', 'Konkurent dla: '].some(p => (f.notes || '').startsWith(p + n.title + '.')));
+    return x ? { ...f, category: x.cat } : f;
+  });
 
   const days = [...new Set(S.runs.map(r => r.day))];
   const curDay = o.run.startsWith('day:') ? o.run.slice(4) : runDay(o.run);
@@ -373,7 +382,7 @@ function noteCard(x, offers) {
   };
   return el('article', { class: 'card' }, ...(media ? [media] : []),
     el('div', { class: 'body' },
-      el('div', { class: 'meta' }, x.section ? el('span', { class: 'tag', text: x.section }) : null, el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
+      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(x.cat) }), el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title })),
       el('div', { class: 'price-row' }, el('span', { class: 'price', text: x.price || 'brak ceny' }), x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),
       line('Najtaniej znalezione', same), line('Zamiennik', other),
@@ -381,25 +390,52 @@ function noteCard(x, offers) {
         el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))));
 }
 
-function noteBoard(notes, offers, state) {
-  const sections = [...new Set(notes.map(x => x.section).filter(Boolean))];
-  if (!sections.includes(state.section)) state.section = '';
+/* cena z notatki jako liczba do sortowania; euro i dolary przeliczone orientacyjnie, tylko dla kolejności */
+function noteNum(s) {
+  const m = /\d+(?:[  ]\d{3})*(?:[.,]\d{1,2})?/.exec(s || '');
+  if (!m) return null;
+  const v = parseFloat(m[0].replace(/[  ]/g, '').replace(',', '.'));
+  return v * (/€|eur/i.test(s) ? 4.3 : /\$|usd/i.test(s) ? 3.7 : 1);
+}
+
+/* lista z filtrem kategorii, szukaniem i sortowaniem; draw dostaje wybrane pozycje */
+function noteList(notes, state, draw) {
+  const keys = [...S.cats.filter(c => !c.virtual && c.key !== 'notatki-iphone').map(c => c.key), 'inne'];
+  const used = [...new Set(keys)].filter(k => notes.some(x => x.cat === k));
+  if (!used.includes(state.ncat)) state.ncat = '';
   const chips = el('div', { class: 'cats' });
   const holder = el('div');
+  const price = dir => (a, b) => {
+    const x = noteNum(a.price), y = noteNum(b.price);
+    if (x == null || y == null) return (x == null) - (y == null) || byName(a.title, b.title); // bez ceny na końcu
+    return dir * (x - y) || byName(a.title, b.title);
+  };
+  const sorters = {
+    name: (a, b) => byName(a.title, b.title),
+    new: (a, b) => (b.added || '').localeCompare(a.added || '') || byName(a.title, b.title),
+    old: (a, b) => (a.added || '').localeCompare(b.added || '') || byName(a.title, b.title),
+    asc: price(1), desc: price(-1),
+  };
   const paint = () => {
     const q = (state.nq || '').trim().toLowerCase();
-    const rows = notes.filter(x => (!state.section || x.section === state.section) && (!q || (x.title + ' ' + (x.shop || '') + ' ' + x.url).toLowerCase().includes(q)));
-    chips.replaceChildren(...(sections.length ? [['', 'Wszystkie'], ...sections.map(s => [s, s])] : []).map(([k, n]) =>
-      el('button', { type: 'button', class: 'chip' + (state.section === k ? ' on' : ''), onclick: () => { state.section = k; paint(); } }, n)));
-    holder.replaceChildren(rows.length ? el('div', { class: 'grid' }, ...rows.map(x => noteCard(x, offers)))
+    const rows = notes.filter(x => (!state.ncat || x.cat === state.ncat) && (!q || (x.title + ' ' + (x.shop || '') + ' ' + x.url).toLowerCase().includes(q)))
+      .sort(sorters[state.nsort] || sorters.name);
+    chips.replaceChildren(...[['', 'Wszystkie', notes.length], ...used.map(k => [k, catName(k), notes.filter(x => x.cat === k).length])].map(([k, name, count]) =>
+      el('button', { type: 'button', class: 'chip' + ((state.ncat || '') === k ? ' on' : ''), onclick: () => { state.ncat = k; paint(); } }, name, el('small', { text: String(count) }))));
+    holder.replaceChildren(rows.length ? draw(rows)
       : el('div', { class: 'empty' }, el('h2', { text: notes.length ? 'Nic nie pasuje' : 'Lista jest pusta' }),
-        el('p', { text: notes.length ? 'Zmień dział albo wyczyść wyszukiwanie.' : 'Wyślij notatkę albo link skrótem z iPhone’a.' })));
+        el('p', { text: notes.length ? 'Zmień kategorię albo wyczyść wyszukiwanie.' : 'Wyślij notatkę albo link skrótem z iPhone’a.' })));
   };
   const search = el('div', { class: 'search' }, icon('search'),
     el('input', { type: 'text', placeholder: 'Szukaj na liście', 'aria-label': 'Szukaj na liście', value: state.nq || '', oninput: e => { state.nq = e.target.value; paint(); } }));
+  const sort = el('select', { class: 'sort', 'aria-label': 'Sortowanie listy', onchange: e => { state.nsort = e.target.value; paint(); } },
+    ...[['name', 'Nazwa A-Z'], ['new', 'Ostatnio dodane'], ['old', 'Najstarsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco']]
+      .map(([v, label]) => el('option', { value: v, text: label, selected: (state.nsort || 'name') === v })));
   paint();
-  return el('div', {}, el('div', { class: 'filters' }, search, chips), holder);
+  return el('div', {}, el('div', { class: 'filters' }, search, chips, sort), holder);
 }
+
+const noteBoard = (notes, offers, state) => noteList(notes, state, rows => el('div', { class: 'grid' }, ...rows.map(x => noteCard(x, offers))));
 
 /* ---------- Wybrane ---------- */
 async function viewFav() {
@@ -453,14 +489,21 @@ async function viewNotesAdmin() {
     catch (ex) { toast(ex.message, true); }
   });
 
-  const rows = n.notes.map(x => el('div', { class: 'note-row' },
+  const catSelect = x => el('select', { class: 'note-cat', 'aria-label': 'Kategoria: ' + x.title, onchange: async e => {
+    try { await api('note_cat', { method: 'POST', body: { id: x.id, cat: e.target.value } }); x.cat = e.target.value; reload(); toast('Zmieniono kategorię'); }
+    catch (ex) { toast(ex.message, true); reload(); }
+  } }, ...[...S.cats.filter(c => !c.virtual && c.key !== 'notatki-iphone' && c.key !== 'inne'), { key: 'inne', name: 'Inne' }]
+    .map(c => el('option', { value: c.key, text: c.name, selected: x.cat === c.key })));
+  const row = x => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' },
       el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
-      el('div', { class: 'note', text: [x.price, x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') })),
+      el('div', { class: 'note', text: [x.price, x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') }),
+      catSelect(x)),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {
       try { await api('note_delete', { method: 'POST', body: { id: x.id } }); reload(); } catch (ex) { toast(ex.message, true); }
-    } }, icon('trash'))));
-  const list = el('div', { class: 'panel' }, form, ...rows);
+    } }, icon('trash')));
+  const addPanel = el('div', { class: 'panel' }, form);
+  const list = noteList(n.notes, S.na, rows => el('div', { class: 'panel' }, ...rows.map(row)));
 
   const copyRow = (label, value) => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' }, el('div', { class: 'note', text: label }), el('code', { class: 'wrap', text: value })),
@@ -475,7 +518,7 @@ async function viewNotesAdmin() {
     copyRow('Adres', new URL('add.php', location.href).href), copyRow('Token (nie udostępniaj)', n.token),
     el('div', { class: 'note-row' }, renew));
 
-  view.replaceChildren(head, catTabs(true), hint, list, connect);
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, list);
 }
 
 /* ---------- Kategorie ---------- */
@@ -484,7 +527,7 @@ function plural(n, a, b, c) { return n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 &
 async function viewCats() {
   if (!LIMITED && location.hash === NOTES_HASH) return viewNotesAdmin();
   view.replaceChildren(el('div', { class: 'skel', style: 'height:240px' }));
-  const [, src] = await Promise.all([loadState(), api('sources')]);
+  const [, src, mine] = await Promise.all([loadState(), api('sources'), LIMITED ? { notes: [] } : api('notes')]);
   let sources = src.sources;
 
   const head = el('div', { class: 'page-head' }, el('h1', { text: 'Kategorie' }),
@@ -494,6 +537,8 @@ async function viewCats() {
   const list = el('div', { class: 'panel' });
   const drawCats = () => list.replaceChildren(...S.cats.filter(c => !c.virtual).map(catRow), addCatRow());
 
+  const noteCount = k => mine.notes.filter(x => x.cat === k).length;
+
   function catRow(c) {
     const row = el('section', { class: 'cat' });
     const show = () => {
@@ -502,7 +547,8 @@ async function viewCats() {
           el('h3', { text: c.name }), el('code', { text: c.key }),
           LIMITED ? null : el('div', { class: 'stats' },
             el('span', {}, el('b', { text: String(c.count) }), ' ' + plural(c.count, 'oferta', 'oferty', 'ofert') + ' z ' + S.retention + ' dni'),
-            el('span', {}, el('b', { text: String(c.fav) }), ' ' + plural(c.fav, 'wybrana', 'wybrane', 'wybranych')))),
+            el('span', {}, el('b', { text: String(c.fav) }), ' ' + plural(c.fav, 'wybrana', 'wybrane', 'wybranych')),
+            noteCount(c.key) ? el('a', { href: NOTES_HASH, onclick: () => { S.na.ncat = c.key; } }, el('b', { text: String(noteCount(c.key)) }), ' z notatek') : null)),
         el('div', { class: 'cat-b' },
           el('div', {}, el('h4', { text: 'Co to jest' }), el('p', { text: c.what || 'Brak opisu.' })),
           el('div', {}, el('h4', { text: 'Jak działa' }), el('p', { text: c.how || 'Brak opisu.' }))),
