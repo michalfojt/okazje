@@ -14,3 +14,26 @@
 .gz table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .gz th, .gz td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .gz th { color: var(--mut); font-weight: 500; position: sticky; top: 0; background: var(--bg); }
+.gz summary { cursor: pointer; }
+.gz-live { min-width: 0; }
+.gz-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.gz-pg { min-width: 30px; height: 26px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--mut); font: inherit; font-size: 12px; cursor: pointer; }
+.gz-pg:disabled { cursor: default; opacity: .5; }
+.gz-pg.ok { border-color: var(--ok); color: var(--ok); }
+.gz-pg.now { border-color: var(--ac); color: var(--ac); animation: gz-pulse 1.2s ease-in-out infinite; }
+.gz-pg.sel { background: var(--s2); font-weight: 700; }
+.gz-split { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 14px; margin-top: 8px; }
+.gz-pic { position: relative; overflow: hidden; align-self: start; border: 1px solid var(--line); border-radius: 8px; min-height: 120px; }
+.gz-pic img { display: block; width: 100%; max-height: 600px; object-fit: contain; }
+.gz-pic .hint { padding: 0 12px; }
+.gz-pic.scan::after { content: ""; position: absolute; left: 0; right: 0; height: 56px; background: linear-gradient(to bottom, transparent, rgba(80, 120, 255, .35)); border-bottom: 2px solid var(--ac); animation: gz-scan 2.6s linear infinite; }
+.gz-side { min-width: 0; }
+.gz-side p { margin: 0 0 8px; }
+.gz-wait { color: var(--ac); font-variant-numeric: tabular-nums; }
+.gz-found { list-style: none; margin: 0; padding: 0; max-height: 540px; overflow: auto; }
+.gz-found li { display: grid; gap: 2px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.gz-found span { color: var(--mut); }
+@keyframes gz-scan { from { top: -60px; } to { top: 100%; } }
+@keyframes gz-pulse { 50% { opacity: .35; } }
+@media (max-width: 760px) { .gz-split { grid-template-columns: minmax(0, 1fr); } .gz-pic img { max-height: 320px; } }
+@media (prefers-reduced-motion: reduce) { .gz-pic.scan::after, .gz-pg.now { animation: none; } .gz-pic.scan::after { display: none; } }
