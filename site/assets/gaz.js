@@ -1,0 +1,252 @@
+/* Okno „Wgraj PDF” w Gazetkach: strony -> obrazy (pdf.js) -> model przez gaz.php -> podgląd -> import. */
+(function () {
+'use strict';
+const O = window.OKZ;
+if (!O || O.LIMITED || O.GUEST) return;
+const { el, icon, toast } = O;
+const CSRF = document.querySelector('meta[name="csrf"]').content;
+const GAP = 3500; // darmowe modele: 20 zapytań na minutę
+const jobs = [];
+let cfg = null, running = false, prefer = '', model = 'auto', onDone = null, root = null, lastCall = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function call(a, body) {
+  const r = await fetch('gaz.php?a=' + a, {
+    method: body ? 'POST' : 'GET', credentials: 'same-origin',
+    headers: body ? { 'X-CSRF': CSRF, 'Content-Type': 'application/json' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let j = null;
+  try { j = await r.json(); } catch (e) { /* np. strona błędu serwera */ }
+  if (!r.ok || !j) throw new Error((j && j.error) || 'Błąd serwera (' + r.status + ')');
+  return j;
+}
+
+let pdfjs = null;
+async function loadPdfjs() {
+  if (!pdfjs) {
+    pdfjs = await import(new URL('pdfjs.php?f=pdf.min.mjs', location.href).href);
+    pdfjs.GlobalWorkerOptions.workerSrc = 'pdfjs.php?f=pdf.worker.min.mjs';
+  }
+  return pdfjs;
+}
+
+async function render(doc, n, side, quality) {
+  const page = await doc.getPage(n);
+  const base = page.getViewport({ scale: 1 });
+  const viewport = page.getViewport({ scale: side / Math.max(base.width, base.height) });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(viewport.width);
+  canvas.height = Math.round(viewport.height);
+  await page.render({ canvas, canvasContext: canvas.getContext('2d'), viewport, background: '#fff' }).promise;
+  let url = canvas.toDataURL('image/jpeg', quality);
+  if (url.length > 3500000) url = canvas.toDataURL('image/jpeg', 0.6);
+  canvas.width = canvas.height = 0;
+  page.cleanup();
+  return url;
+}
+
+/* wyniki stron zostają w przeglądarce, więc po limicie lub odświeżeniu nie czytamy ich drugi raz */
+const store = {
+  get: h => { try { return JSON.parse(localStorage.getItem('okz-gaz-' + h)) || {}; } catch (e) { return {}; } },
+  set: (h, v) => { try { localStorage.setItem('okz-gaz-' + h, JSON.stringify(v)); } catch (e) { /* brak miejsca */ } },
+  del: h => { try { localStorage.removeItem('okz-gaz-' + h); } catch (e) { /* nic */ } },
+};
+
+const common = list => {
+  const c = {};
+  list.filter(Boolean).forEach(v => { c[v] = (c[v] || 0) + 1; });
+  return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || '';
+};
+
+async function addFiles(files) {
+  for (const f of files) {
+    if (!/\.pdf$/i.test(f.name)) { toast(f.name + ': to nie jest PDF', true); continue; }
+    const digest = await crypto.subtle.digest('SHA-256', await f.arrayBuffer());
+    const hash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    if (jobs.some(j => j.hash === hash)) continue;
+    jobs.push({ file: f, hash, pages: store.get(hash), total: 0, status: 'w kolejce', error: '', form: null, removed: new Set(), imported: false });
+  }
+  draw();
+  run();
+}
+
+async function readJob(job) {
+  const lib = await loadPdfjs();
+  const task = lib.getDocument({ data: new Uint8Array(await job.file.arrayBuffer()), wasmUrl: new URL('pdfjs.php?f=wasm/', location.href).href });
+  try {
+    const doc = await task.promise;
+    job.total = doc.numPages;
+    job.cover = await render(doc, 1, 480, 0.8);
+    let failed = 0;
+    for (let n = 1; n <= doc.numPages; n++) {
+      if (job.pages[n]) continue;
+      job.status = 'strona ' + n + ' z ' + doc.numPages;
+      draw();
+      const image = await render(doc, n, 2000, 0.85);
+      let res = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await sleep(Math.max(0, lastCall + GAP - Date.now()));
+        lastCall = Date.now();
+        try { res = await call('page', { image, page: n, model, prefer }); }
+        catch (e) { res = { status: 'retry', wait: 10, error: e.message }; }
+        if (res.status !== 'retry') break;
+        job.error = res.error;
+        job.status = 'strona ' + n + ': ponawiam za ' + res.wait + ' s';
+        draw();
+        await sleep(res.wait * 1000);
+      }
+      if (res.status === 'stop') { job.error = res.error; return false; }
+      if (res.status === 'ok') {
+        prefer = res.model;
+        job.pages[n] = res;
+        job.error = '';
+        store.set(job.hash, job.pages);
+      } else if (++failed >= 3) return false; // coś jest nie tak, nie zużywaj limitu
+    }
+    return true;
+  } finally {
+    await task.destroy();
+  }
+}
+
+async function run() {
+  if (running) return;
+  running = true;
+  let job;
+  while ((job = jobs.find(j => j.status === 'w kolejce'))) {
+    try {
+      const ok = await readJob(job);
+      const missing = job.total - Object.keys(job.pages).length;
+      job.status = missing ? 'nieodczytane strony: ' + missing : 'gotowe do sprawdzenia';
+      if (!ok) { jobs.filter(j => j.status === 'w kolejce').forEach(j => { j.status = 'wstrzymane'; }); }
+    } catch (e) {
+      job.status = 'błąd';
+      job.error = e.message || String(e);
+    }
+    draw();
+  }
+  running = false;
+  draw();
+}
+
+const itemsOf = job => Object.keys(job.pages).map(Number).sort((a, b) => a - b).flatMap(n => job.pages[n].items);
+
+function card(job) {
+  const items = itemsOf(job);
+  const busy = job.status === 'w kolejce' || job.status.startsWith('strona');
+  const done = Object.keys(job.pages).length;
+  const box = el('div', { class: 'gz-job' },
+    el('div', { class: 'gz-head' }, el('b', { text: job.file.name }),
+      el('span', { class: 'sub', text: job.status + (job.total ? ' · odczytane ' + done + '/' + job.total : '') + ' · pozycji ' + (items.length - job.removed.size) })));
+  if (job.total) box.append(el('progress', { max: job.total, value: done }));
+  if (job.error) box.append(el('p', { class: 'form-err', text: job.error }));
+  if (busy || job.imported) return box;
+
+  if (!job.total || done < job.total) {
+    const again = el('button', { class: 'btn sm', type: 'button', text: job.total ? 'Odczytaj brakujące strony' : 'Spróbuj ponownie' });
+    again.addEventListener('click', () => { job.status = 'w kolejce'; job.error = ''; draw(); run(); });
+    box.append(again);
+  }
+  if (!items.length) return box;
+
+  if (!job.form) {
+    const res = Object.values(job.pages);
+    const shop = common(res.map(r => r.shop));
+    job.form = {
+      shop: cfg.shops.find(s => s.toLowerCase() === shop.toLowerCase()) || shop,
+      valid_from: common(res.map(r => r.valid_from)), valid_to: common(res.map(r => r.valid_to)), url: '',
+    };
+  }
+  const field = (label, key, type, extra) => {
+    const i = el('input', { type, value: job.form[key], ...extra });
+    i.addEventListener('input', () => { job.form[key] = i.value; });
+    return el('label', {}, el('span', { text: label }), i);
+  };
+  const list = el('datalist', { id: 'gz-shops' }, ...cfg.shops.map(s => el('option', { value: s })));
+  box.append(el('div', { class: 'gz-form' }, list,
+    field('Sklep', 'shop', 'text', { list: 'gz-shops' }), field('Od', 'valid_from', 'date'), field('Do', 'valid_to', 'date'),
+    field('Adres gazetki (opcjonalnie)', 'url', 'url')));
+
+  const rows = items.map((it, i) => {
+    const x = el('input', { type: 'checkbox', 'aria-label': 'Importuj ' + it.name });
+    x.checked = !job.removed.has(i);
+    x.addEventListener('change', () => { x.checked ? job.removed.delete(i) : job.removed.add(i); draw(); });
+    return el('tr', {}, el('td', {}, x), el('td', { text: String(it.page || '') }), el('td', { text: it.name + (it.size ? ' · ' + it.size : '') }),
+      el('td', { text: it.price || '' }), el('td', { text: it.old_price || '' }), el('td', { text: it.deal || '' }));
+  });
+  const det = el('details', {}, el('summary', { text: 'Pozycje (odznacz błędne)' }),
+    el('div', { class: 'gz-scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ...['', 'str.', 'Nazwa', 'Cena', 'Regularna', 'Warunek'].map(t => el('th', { text: t })))), el('tbody', {}, ...rows))));
+  det.open = !!job.open;
+  det.addEventListener('toggle', () => { job.open = det.open; });
+
+  const err = el('p', { class: 'form-err', hidden: true });
+  const imp = el('button', { class: 'btn primary', type: 'button', text: 'Importuj' });
+  imp.addEventListener('click', async () => {
+    imp.disabled = true; err.hidden = true;
+    try {
+      const r = await call('import', { ...job.form, hash: job.hash, cover: job.cover, items: items.filter((_, i) => !job.removed.has(i)) });
+      job.imported = true;
+      job.status = 'zaimportowano: pozycji ' + r.items + ', nowych trafień w Twoich produktach ' + r.hits;
+      store.del(job.hash);
+      draw();
+      if (onDone) await onDone();
+    } catch (e) {
+      err.textContent = e.message; err.hidden = false; imp.disabled = false;
+    }
+  });
+  box.append(det, err, imp);
+  return box;
+}
+
+function settings() {
+  const key = el('input', { type: 'password', autocomplete: 'off', placeholder: cfg.has_key ? 'zapisany (wpisz, aby zmienić)' : 'sk-or-...' });
+  const paid = el('input', { type: 'text', value: cfg.paid_model, placeholder: 'puste = tylko darmowe', spellcheck: 'false' });
+  const btn = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz' });
+  btn.addEventListener('click', async () => {
+    try {
+      await call('save', { key: key.value, paid_model: paid.value });
+      cfg = await call('state'); model = 'auto'; toast('Zapisano'); draw();
+    } catch (e) { toast(e.message, true); }
+  });
+  const d = el('details', {}, el('summary', { text: 'Ustawienia OpenRouter' }),
+    el('div', { class: 'gz-form' }, el('label', {}, el('span', { text: 'Klucz API' }), key), el('label', {}, el('span', { text: 'Płatny model (opcjonalnie)' }), paid), btn));
+  d.open = !cfg.has_key;
+  return d;
+}
+
+function draw() {
+  if (!root || !cfg) return;
+  const sel = el('select', { 'aria-label': 'Model' }, el('option', { value: 'auto', text: 'Darmowe (automatycznie)' }),
+    ...cfg.free.map(m => el('option', { value: m, text: m })),
+    cfg.paid_model ? el('option', { value: cfg.paid_model, text: cfg.paid_model + ' (płatny)' }) : null);
+  sel.value = model;
+  sel.addEventListener('change', () => { model = sel.value; });
+  const input = el('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: true, hidden: true });
+  input.addEventListener('change', () => addFiles([...input.files]));
+  const pick = el('button', { class: 'btn primary', type: 'button' }, icon('plus'), 'Wybierz pliki PDF');
+  pick.disabled = !cfg.has_key;
+  pick.addEventListener('click', () => input.click());
+  const drop = el('div', { class: 'gz-drop' }, pick, input, el('span', { class: 'sub', text: 'albo przeciągnij je tutaj. Nie zamykaj karty podczas odczytu.' }));
+  drop.addEventListener('dragover', e => e.preventDefault());
+  drop.addEventListener('drop', e => { e.preventDefault(); if (cfg.has_key) addFiles([...e.dataTransfer.files]); });
+  root.replaceChildren(drop, el('label', { class: 'gz-model' }, el('span', { text: 'Model' }), sel), ...jobs.map(card), settings());
+}
+
+/* przycisk i panel do nagłówka widoku Gazetki; stan zadań przeżywa przerysowanie widoku */
+O.pdfUpload = function (reload) {
+  onDone = reload;
+  const panel = el('div', { class: 'panel gz', hidden: !jobs.length });
+  const btn = el('button', { class: 'btn sm', type: 'button' }, icon('plus'), 'Wgraj PDF');
+  const show = async () => {
+    root = panel;
+    try { cfg = cfg || await call('state'); draw(); }
+    catch (e) { panel.replaceChildren(el('p', { class: 'form-err', text: e.message })); }
+  };
+  btn.addEventListener('click', () => { panel.hidden = !panel.hidden; if (!panel.hidden) show(); });
+  if (!panel.hidden) show();
+  return { btn, panel };
+};
+
+window.addEventListener('beforeunload', e => { if (running) e.preventDefault(); });
+})();

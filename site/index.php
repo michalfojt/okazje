@@ -52,6 +52,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 </script>
 <link rel="stylesheet" href="assets/app.css?v=<?= $v('app.css') ?>">
 <link rel="stylesheet" href="assets/app3.css?v=<?= $v('app3.css') ?>">
+<link rel="stylesheet" href="assets/gaz.css?v=<?= $v('gaz.css') ?>">
 <link rel="stylesheet" href="assets/arch.css?v=<?= $v('arch.css') ?>">
 </head>
 <?php if (!$user): ?>
@@ -106,6 +107,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <main id="view" aria-live="polite"></main>
 <div id="toasts" role="status"></div>
 <script src="assets/app.js?v=<?= $v('app.js') ?>"></script>
+<?php if ($owner): ?><script src="assets/gaz.js?v=<?= $v('gaz.js') ?>"></script><?php endif; ?>
 <script src="assets/app3.js?v=<?= $v('app3.js') ?>"></script>
 <?php if ($owner): ?><script src="assets/arch.js?v=<?= $v('arch.js') ?>"></script><?php endif; ?>
 </body>

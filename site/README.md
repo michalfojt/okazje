@@ -124,3 +124,13 @@ Skrypt wypisuje hash. Wklej go do `config.php` jako `pass_hash`. Hasło musi mie
 - Dane z partii są niezaufane. Kod przycina długości, sprawdza adresy `http(s)` i nie przepuszcza HTML. Teksty w UI idą przez `textContent`.
 - `.htaccess` blokuje `config`, `lib`, `lib3`, `api3`, `ingest` i `passwd` oraz pliki `.json`, `.md`, `.sh`, `.log` i `.tmp`.
 - CSP strony to `default-src 'self'`. Zewnętrzne zasoby nie są ładowane.
+
+## Wgraj PDF (gazetki przez OpenRouter)
+
+Zakładka Gazetki, przycisk „Wgraj PDF” (tylko właściciel). Przeglądarka zamienia strony na obrazy (pdf.js), `gaz.php` wysyła po jednej stronie do modelu, wynik po sprawdzeniu w podglądzie trafia do tego samego importu co partie zadania.
+
+- Klucz API wpisuje się na stronie („Ustawienia OpenRouter”); leży w `data/openrouter.json` i nie wraca do przeglądarki.
+- Domyślnie tylko darmowe modele z obsługą obrazów (lista z API, co 6 h). Płatny działa dopiero po wpisaniu w ustawieniach i wybraniu z listy.
+- Limit darmowych: 20 zapytań/min i dzienny. Odczytane strony są pamiętane w przeglądarce, więc ten sam plik można dokończyć później.
+- `pdfjs.php` pobiera bibliotekę w ustalonej wersji, sprawdza sha256 i trzyma w `data/pdfjs/`.
+- Kod: `lib9.php`, `gaz.php`, `pdfjs.php`, `assets/gaz.js`, `assets/gaz.css`. Test: `tests/gaz_test.php`.

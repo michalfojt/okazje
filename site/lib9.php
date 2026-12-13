@@ -1,0 +1,229 @@
+<?php
+declare(strict_types=1);
+if (!defined('OKZ')) { http_response_code(404); exit; }
+require_once __DIR__ . '/lib3.php';
+
+// Gazetki z PDF przez OpenRouter. Przeglądarka zamienia strony na obrazy, hosting wysyła
+// po jednej stronie do modelu, a wynik importuje jak partię zadania wyszukującego.
+
+const GAZ_IMG_MAX = 3145728;   // 3 MB na obraz strony (po zdekodowaniu)
+const GAZ_ATTEMPTS = 3;        // tyle modeli próbujemy dla jednej strony
+const GAZ_TIME_BUDGET = 100;   // s na jedno żądanie przeglądarki
+const GAZ_FREE_PREF = [        // kolejność prób; reszta darmowych z obsługą obrazów po nich
+    'nvidia/nemotron-3.5-super-vl:free',
+    'google/gemma-4-31b-it:free',
+    'google/gemma-4-26b-a4b-it:free',
+    'meta/muse-ember-1.1:free',
+];
+
+function gaz_base(): string { return rtrim((string)cfg('openrouter_base', 'https://openrouter.ai/api/v1'), '/'); }
+
+/** Ustawienia w data/openrouter.json (pliki .json są zablokowane w .htaccess). */
+function gaz_settings(): array {
+    $s = jread('openrouter', []);
+    $s = is_array($s) ? $s : [];
+    return ['key' => (string)($s['key'] ?? ''), 'paid_model' => (string)($s['paid_model'] ?? '')];
+}
+
+function gaz_valid_model(string $m): bool { return (bool)preg_match('#^[a-z0-9~._-]+/[a-z0-9._:-]+$#iD', $m) && strlen($m) <= 100; }
+
+/** Zapis klucza i płatnego modelu. Pusty klucz = bez zmian. @return ?string błąd */
+function gaz_save(string $key, string $paid): ?string {
+    if ($key !== '' && !preg_match('/^sk-or-[A-Za-z0-9_-]{20,200}$/D', $key)) return 'To nie wygląda na klucz OpenRouter (zaczyna się od sk-or-).';
+    if ($paid !== '' && !gaz_valid_model($paid)) return 'Niepoprawna nazwa modelu (np. google/gemini-3.8-flash).';
+    locked(function () use ($key, $paid) {
+        $s = gaz_settings();
+        if ($key !== '') $s['key'] = $key;
+        $s['paid_model'] = $paid;
+        jwrite('openrouter', $s);
+        @chmod(data_dir() . '/openrouter.json', 0600);
+    });
+    return null;
+}
+
+/** Darmowe modele czytające obrazy, w kolejności prób. Lista z API, w pamięci na 6 h. */
+function gaz_free_models(): array {
+    $c = jread('or_models', []);
+    if (!empty($c['list']) && time() - (int)($c['at'] ?? 0) < 21600) return $c['list'];
+    $raw = http_get(gaz_base() . '/models', 6000000, 25);
+    $j = $raw ? json_decode($raw, true) : null;
+    $found = [];
+    foreach ((is_array($j['data'] ?? null) ? $j['data'] : []) as $m) {
+        $id = (string)($m['id'] ?? '');
+        if (str_ends_with($id, ':free') && gaz_valid_model($id) && in_array('image', (array)($m['architecture']['input_modalities'] ?? []), true)) $found[$id] = true;
+    }
+    if (!$found) return $c['list'] ?? GAZ_FREE_PREF;
+    $pref = array_values(array_filter(GAZ_FREE_PREF, fn($id) => isset($found[$id])));
+    $list = array_merge($pref, array_values(array_diff(array_keys($found), $pref)));
+    locked(fn() => jwrite('or_models', ['at' => time(), 'list' => $list]));
+    return $list;
+}
+
+function gaz_prompt(int $page): string {
+    $today = date('Y-m-d');
+    return <<<TXT
+Czytasz jedną stronę (nr $page) polskiej gazetki promocyjnej. Dzisiaj jest $today.
+Zwróć WYŁĄCZNIE obiekt JSON, bez komentarza i bez znaczników kodu:
+{"shop":"Biedronka|Lidl|Kaufland|Carrefour|inna nazwa|null","valid_from":"RRRR-MM-DD|null","valid_to":"RRRR-MM-DD|null",
+ "items":[{"name":"","brand":null,"price":null,"old_price":null,"deal":null,"size":null,"unit_price":null,"scope":"item","applies_to":null,"notes":null,"valid_from":null,"valid_to":null}]}
+Zasady:
+- Każda promocja na stronie to osobna pozycja. Nie pomijaj małych kafelków.
+- Przepisuj tylko to, co widać. Czego nie widać lub jest nieczytelne, daj null. Nigdy nie zgaduj cen.
+- name: pełna nazwa produktu z marką i wariantem. brand: sama marka.
+- price: cena za sztukę (lub kg) PO spełnieniu warunku, np. "3,99 zł". old_price: cena regularna.
+- deal: warunek lub mechanika, np. "drugi za 1 zł", "-40% przy zakupie 2", "z aplikacją".
+- size: gramatura lub pojemność, np. "500 g". unit_price: np. "7,98 zł/kg".
+- Promocja na całą markę: scope "brand", applies_to = marka. Na całą kategorię: scope "category", applies_to = kategoria.
+- valid_from i valid_to przy pozycji tylko wtedy, gdy różnią się od dat gazetki (np. oferta weekendowa).
+- Strona bez promocji: "items": [].
+TXT;
+}
+
+/** Wyciąga obiekt JSON z odpowiedzi modelu. Null, gdy to nie jest wynik strony. */
+function gaz_parse(string $text): ?array {
+    $a = strpos($text, '{'); $b = strrpos($text, '}');
+    if ($a === false || $b === false || $b < $a) return null;
+    $j = json_decode(substr($text, $a, $b - $a + 1), true);
+    if (!is_array($j) || !is_array($j['items'] ?? null)) return null;
+    $items = [];
+    foreach (array_slice($j['items'], 0, 80) as $it) {
+        $n = norm_leaflet_item($it);
+        if ($n === null || ($n['price'] === null && $n['deal'] === null)) continue;
+        $n['page'] = null;
+        $items[] = $n;
+    }
+    return [
+        'shop' => v3_str($j['shop'] ?? null, 80) === 'null' ? null : v3_str($j['shop'] ?? null, 80),
+        'valid_from' => norm_date($j['valid_from'] ?? null),
+        'valid_to' => norm_date($j['valid_to'] ?? null),
+        'items' => $items,
+    ];
+}
+
+/** @return array{0:int,1:?array} kod HTTP (0 = brak połączenia) i odpowiedź */
+function gaz_post(string $path, string $key, ?array $body, int $timeout): array {
+    $ch = curl_init(gaz_base() . $path);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout, CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $key, 'Content-Type: application/json', 'X-Title: okazje'],
+    ]);
+    if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_SLASHES));
+    $raw = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    return [$code, is_array($j) ? $j : null];
+}
+
+/**
+ * Jedna strona: próbuje kolejnych modeli. Płatny model tylko wtedy, gdy wybrany wprost.
+ * status: ok | retry (spróbuj za `wait` s) | stop (nie ma sensu próbować dalej)
+ */
+function gaz_page(string $dataUrl, int $page, string $model, string $prefer = ''): array {
+    $s = gaz_settings();
+    if ($s['key'] === '') return ['status' => 'stop', 'error' => 'Najpierw zapisz klucz OpenRouter.'];
+    $free = gaz_free_models();
+    if ($model === 'auto') {
+        // zaczynamy od modelu, który odczytał poprzednią stronę: nieudane próby też liczą się do limitu
+        if (in_array($prefer, $free, true)) $free = array_values(array_unique(array_merge([$prefer], $free)));
+        $chain = array_slice($free, 0, GAZ_ATTEMPTS);
+    } elseif (in_array($model, $free, true) || ($model !== '' && $model === $s['paid_model'])) {
+        $chain = [$model];
+    } else {
+        return ['status' => 'stop', 'error' => 'Tego modelu nie ma na liście.'];
+    }
+    if (!$chain) return ['status' => 'stop', 'error' => 'OpenRouter nie ma teraz darmowego modelu czytającego obrazy.'];
+
+    $start = time();
+    $errors = [];
+    foreach ($chain as $m) {
+        $left = GAZ_TIME_BUDGET - (time() - $start);
+        if ($left < 20) break;
+        [$code, $j] = gaz_post('/chat/completions', $s['key'], [
+            'model' => $m, 'temperature' => 0, 'max_tokens' => 12000,
+            'messages' => [['role' => 'user', 'content' => [
+                ['type' => 'text', 'text' => gaz_prompt($page)],
+                ['type' => 'image_url', 'image_url' => ['url' => $dataUrl]],
+            ]]],
+        ], min(90, $left));
+        $msg = mb_substr((string)($j['error']['message'] ?? ''), 0, 200);
+        $raw = (string)($j['error']['metadata']['raw'] ?? '');
+        // błąd dostawcy bywa zwracany z kodem 200
+        if ($code === 200 && isset($j['error']['code'])) $code = (int)$j['error']['code'];
+        if ($code === 401) return ['status' => 'stop', 'error' => 'OpenRouter odrzucił klucz (401). Zapisz poprawny klucz.'];
+        if ($code === 402) return ['status' => 'stop', 'error' => 'Brak środków albo wyczerpany limit klucza (402).'];
+        if ($code === 429 && str_contains($msg . $raw, 'per-day')) return ['status' => 'stop', 'error' => 'Wyczerpany dzienny limit darmowych modeli. Dokończ po północy UTC.'];
+        if ($code !== 200) {
+            $errors[] = "$m: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code" . ($msg !== '' ? " $msg" : ''));
+            continue;
+        }
+        $r = gaz_parse((string)($j['choices'][0]['message']['content'] ?? ''));
+        if ($r === null) { $errors[] = "$m: odpowiedź bez poprawnego JSON"; continue; }
+        foreach ($r['items'] as &$it) $it['page'] = $page;
+        unset($it);
+        return ['status' => 'ok', 'model' => $m] + $r;
+    }
+    return ['status' => 'retry', 'wait' => 20, 'error' => implode(' | ', $errors) ?: 'Przekroczony czas.'];
+}
+
+/** @return ?array{bin:string,ext:string} obraz z data: URL (tylko JPEG) */
+function gaz_image(string $dataUrl): ?array {
+    if (!str_starts_with($dataUrl, 'data:image/jpeg;base64,')) return null;
+    $bin = base64_decode(substr($dataUrl, 23), true);
+    if ($bin === false || strlen($bin) > GAZ_IMG_MAX) return null;
+    $i = @getimagesizefromstring($bin);
+    return ($i && $i[2] === IMAGETYPE_JPEG) ? ['bin' => $bin, 'ext' => 'jpg'] : null;
+}
+
+/** Import łączy pozycje po nazwie, więc różne oferty o tej samej nazwie dostają dopisek. */
+function gaz_unique_names(array $items): array {
+    $seen = []; $out = [];
+    foreach ($items as $it) {
+        if (!is_array($it) || ($name = v3_str($it['name'] ?? null, 180)) === null) continue;
+        $sig = json_encode([$it['price'] ?? null, $it['old_price'] ?? null, $it['deal'] ?? null, $it['size'] ?? null]);
+        $try = $name;
+        for ($i = 2; isset($seen[slug($try)]) && $seen[slug($try)] !== $sig; $i++) {
+            $size = v3_str($it['size'] ?? null, 15);
+            $try = $name . ' (' . ($i === 2 && $size !== null ? $size : "wariant $i") . ')';
+        }
+        if (isset($seen[slug($try)])) continue; // identyczna oferta powtórzona na innej stronie
+        $seen[slug($try)] = $sig;
+        $it['name'] = $try;
+        $out[] = $it;
+    }
+    return $out;
+}
+
+/** Import sprawdzonej gazetki. */
+function gaz_import(array $in): array {
+    $hash = (string)($in['hash'] ?? '');
+    if (!preg_match('/^[a-f0-9]{16}$/D', $hash)) return ['error' => 'Brak identyfikatora pliku.'];
+    $shop = v3_str($in['shop'] ?? null, 80);
+    $vf = norm_date($in['valid_from'] ?? null);
+    $vt = norm_date($in['valid_to'] ?? null);
+    if ($shop === null) return ['error' => 'Podaj sklep.'];
+    if ($vf === null || $vt === null) return ['error' => 'Podaj datę początku i końca gazetki.'];
+    if ($vt < $vf) return ['error' => 'Data końca jest przed datą początku.'];
+    if ($vt < date('Y-m-d', time() - 30 * 86400)) return ['error' => 'Ta gazetka skończyła się ponad 30 dni temu.'];
+    $items = is_array($in['items'] ?? null) ? $in['items'] : [];
+    if (!$items) return ['error' => 'Brak pozycji do importu.'];
+    if (count($items) > LEAFLET_ITEMS_MAX) return ['error' => 'Za dużo pozycji (limit ' . LEAFLET_ITEMS_MAX . '). Usuń część.'];
+
+    $items = gaz_unique_names($items);
+    $url = v3_str($in['url'] ?? null, 1000);
+    if ($url !== null && !is_http_url($url)) return ['error' => 'Niepoprawny adres gazetki.'];
+    // bez adresu: źródłem jest iulotka.pl, a skrót pliku odróżnia gazetki
+    $url ??= 'https://iulotka.pl/?gazetka=' . $hash;
+    $lid = leaflet_id($url, $vf);
+    $cover = gaz_image((string)($in['cover'] ?? ''));
+    if ($cover !== null) save_image($cover, 'lf-' . $lid);
+
+    $r = ingest_extras(['run' => date('c'), 'leaflets' => [[
+        'shop' => $shop, 'url' => $url, 'valid_from' => $vf, 'valid_to' => $vt,
+        'title' => v3_str($in['title'] ?? null, 200) ?? "Gazetka $shop",
+        'items' => $items,
+    ]]], 'upload-' . $hash . '-' . bin2hex(random_bytes(4)) . '.json');
+    if (($r['status'] ?? '') !== 'ok' || !($r['leaflets'] ?? 0)) return ['error' => 'Import się nie udał.'];
+    return ['ok' => true, 'items' => $r['items'], 'hits' => rematch_hits()];
+}

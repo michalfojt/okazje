@@ -846,8 +846,9 @@ async function viewLeaflets() {
     fillShopSel(); drawPromos(); drawShops(); drawLeaflets();
   }
 
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }));
-  view.replaceChildren(head,
+  const pdf = O.pdfUpload ? O.pdfUpload(reload) : null; // tylko właściciel (gaz.js)
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), pdf && pdf.btn);
+  view.replaceChildren(head, ...(pdf ? [pdf.panel] : []),
     el('div', { class: 'section-title' }, el('h2', { text: 'Promocje w gazetkach' }), promoSub),
     el('p', { class: 'hint', text: 'Atrakcyjność 1-10 liczona z realnego rabatu po spełnieniu warunku i z porównania z wcześniejszymi promocjami w archiwum. „3?” oznacza brak podstaw do oceny. Dotknij oceny, żeby zobaczyć uzasadnienie.' }),
     promoTools, promoList, promoMore,
