@@ -272,17 +272,23 @@ function archive_offers(): array {
 function archive_leaflets(): array {
     require_once __DIR__ . '/lib3.php';
     $groups = [];
+    $merged = groups_db();
+    $index = group_index($merged);
     foreach (arch_months() as $month) {
         foreach (jread("arch-$month", []) as $r) {
             $f = item_features($r);
             $pct = $f['u'] === 'pct';
-            $val = $pct ? $f['val'] : effective_price($r);
-            $key = $f['u'] . '|' . ($f['tk'] !== '' ? $f['tk'] : slug((string)($r['name'] ?? ''))) . '|' . ($f['q'] === null ? '' : round($f['q'], 3));
+            $gid = ($r['scope'] ?? 'item') === 'item' ? ($index[$f['tk']] ?? null) : null;
+            if ($gid !== null) $f = group_unit($f);
+            // w grupie porównujemy ceny za jednostkę, bo gramatury się różnią
+            $val = $pct || $gid !== null ? $f['val'] : effective_price($r);
+            $key = $gid !== null ? 'g|' . $gid . '|' . $f['u']
+                : $f['u'] . '|' . ($f['tk'] !== '' ? $f['tk'] : slug((string)($r['name'] ?? ''))) . '|' . ($f['q'] === null ? '' : round($f['q'], 3));
             $groups[$key]['pct'] = $pct;
-            $groups[$key]['name'] = $r['name'] ?? '';
+            $groups[$key]['name'] = $gid !== null ? $merged['groups'][$gid]['name'] . ' (połączony, zł/' . $f['u'] . ')' : ($r['name'] ?? '');
             if (!empty($r['shop'])) $groups[$key]['shops'][(string)$r['shop']] = true;
             $text = trim(implode(' · ', array_filter([(string)($r['price'] ?? ''), (string)($r['deal'] ?? '')], fn($s) => $s !== '')));
-            $unit = (!$pct && $f['q'] !== null && $f['val'] !== null) ? fmt_val((float)$f['val'], $f['u']) : '';
+            $unit = (!$pct && $gid === null && $f['q'] !== null && $f['val'] !== null) ? fmt_val((float)$f['val'], $f['u']) : '';
             $groups[$key]['pts'][] = [(string)$r['from'], $val === null ? null : round((float)$val, 2), $r['shop'] ?? null, $text, '',
                 ($r['name'] ?? '') . ($unit !== '' ? " ($unit)" : ''), (string)($r['to'] ?? '')];
         }

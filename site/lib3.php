@@ -17,6 +17,7 @@ const LEAFLET_PROMOS_MAX = 6000;
 
 require_once __DIR__ . '/lib5.php';
 require_once __DIR__ . '/lib6.php';
+require_once __DIR__ . '/lib10.php';
 
 /* ---------- pomocnicze ---------- */
 
@@ -1101,6 +1102,8 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
         $my[$k][] = ['product_id' => (string)$h['product_id'], 'name' => $names[(string)$h['product_id']] ?? null, 'match' => $h['match'] ?? 'item'];
     }
     $out = []; $raw = [];
+    $gdb = groups_db();
+    $gindex = group_index($gdb);
     foreach (leaflets_db()['leaflets'] as $l) {
         if (!v3_current($l['valid_to'] ?? null, $today)) continue;
         foreach ($l['items'] ?? [] as $it) {
@@ -1109,7 +1112,11 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
             $k = norm_url((string)($l['url'] ?? '')) . '|' . slug($name);
             $from = $it['valid_from'] ?? ($l['valid_from'] ?? null);
             $raw[] = ['valid_from' => $from ?? substr((string)($l['first_seen'] ?? $today), 0, 10)] + $it;
+            $gkey = group_key($it);
+            $gid = $gkey === '' ? null : ($gindex[$gkey] ?? null);
             $out[] = [
+                'mergeable' => $gkey !== '',
+                'group' => $gid === null ? null : ['id' => $gid, 'name' => $gdb['groups'][$gid]['name'], 'method' => $gdb['groups'][$gid]['members'][$gkey]['method'] ?? 'manual'],
                 'leaflet_id' => (string)$l['id'], 'shop' => $l['shop'] ?? null, 'title' => $l['title'] ?? null, 'url' => $l['url'] ?? null,
                 'name' => $name, 'scope' => $it['scope'] ?? 'item', 'applies_to' => $it['applies_to'] ?? null, 'deal' => $it['deal'] ?? null,
                 'price' => $it['price'] ?? null, 'old_price' => $it['old_price'] ?? null, 'notes' => $it['notes'] ?? null,

@@ -1,0 +1,37 @@
+/* Łączenie produktów w Gazetkach */
+.gr-tabs, .gr-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.gr-tabs .btn.on, .gr-tools .btn.on { border-color: var(--ac); color: var(--ac); background: var(--ac-bg); }
+.gr-cb { width: 18px; height: 18px; flex: none; margin: 0; cursor: pointer; accent-color: var(--ac); }
+.gr-bar { position: sticky; bottom: 10px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; padding: 10px 12px; margin: 0 0 14px; background: var(--s2); border: 1px solid var(--ac); border-radius: var(--r); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+.gr-bar span { margin-right: auto; font-weight: 600; }
+.gr-bar[hidden] { display: none; }
+
+.gr-unit { display: flex; flex-direction: column; gap: 4px; }
+.gr-unit > .pl-row { border-left: 3px solid var(--ac); }
+.gr-more { border: 0; background: none; color: var(--ac); cursor: pointer; font: inherit; font-size: 12.5px; padding: 0; }
+.gr-kids { display: flex; flex-direction: column; gap: 4px; margin-left: 22px; }
+.gr-kids[hidden] { display: none; }
+
+.gr-dlg { width: min(520px, calc(100vw - 24px)); padding: 18px; color: var(--tx); background: var(--s1); border: 1px solid var(--line2); border-radius: var(--r); }
+.gr-dlg::backdrop { background: rgba(0, 0, 0, .55); }
+.gr-dlg h2 { margin: 0 0 6px; font-size: 18px; }
+.gr-opts { display: flex; flex-direction: column; gap: 8px; max-height: 40vh; overflow: auto; margin: 10px 0; }
+.gr-opt { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.gr-dlg input[type="text"] { width: 100%; box-sizing: border-box; }
+.gr-auto { display: flex; margin-top: 14px; }
+.gr-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.gr-group { padding: 12px; margin-bottom: 12px; }
+.gr-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.gr-head input[type="text"] { flex: 1 1 240px; min-width: 0; font-weight: 650; }
+.gr-m { display: grid; grid-template-columns: 68px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.gr-m.pending { opacity: .85; }
+.gr-mmain { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.gr-mmain small { flex-basis: 100%; color: var(--mut); font-size: 12.5px; }
+.gr-how { justify-self: start; padding: 0 8px; border-radius: 999px; font-size: 12px; line-height: 20px; font-weight: 650; }
+.gr-how.ai { background: var(--warn-bg); color: var(--warn); }
+.gr-how.man { background: var(--ok-bg); color: var(--ok); }
+.gr-btns { display: flex; gap: 6px; }
+.gr-log { margin-top: 12px; color: var(--mut); font-size: 12.5px; }
+.gr-log li { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .gr-m { grid-template-columns: 68px 1fr; } .gr-btns { grid-column: 2; } .gr-kids { margin-left: 10px; } }

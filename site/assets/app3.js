@@ -566,7 +566,7 @@ async function viewProducts() {
 /* =====================================================================
    Gazetki
    ===================================================================== */
-const G = { shops: [], leaflets: [], promos: [], hitCount: {}, pname: {}, endedOpen: false, q: '', pshop: load('pshop', ''), psort: load('psort', 'best'), pmine: false, pturbo: false, pmore: 1, open: new Set() };
+const G = { shops: [], leaflets: [], promos: [], hitCount: {}, pname: {}, endedOpen: false, q: '', pshop: load('pshop', ''), psort: load('psort', 'best'), pmine: false, pturbo: false, pmore: 1, open: new Set(), openG: new Set() };
 
 function leafletCard(l, ctx) {
   const st = leafStatus(l);
@@ -785,10 +785,13 @@ async function viewLeaflets() {
     G.promos = pm.promos || [];
     drawPromos();
   };
+  const promoMain = el('div');
+  let gui = null;
   const promoRow = r => {
     const key = r.leaflet_id + '|' + r.name;
     const sc = scoreView(r.score, refreshPromos, G.open.has(key), open => (open ? G.open.add(key) : G.open.delete(key)));
-    const main = el('div', { class: 'pl-main' }, el('b', { text: r.name }));
+    const main = el('div', { class: 'pl-main' },
+      gui && r.mergeable ? gui.checkbox('r|' + key, { row: r }, r.name) : null, el('b', { text: r.name }));
     const tag = turboTag(r.score);
     if (tag) main.append(tag);
     if (r.scope === 'brand' || r.scope === 'category') main.append(el('span', { class: 'pr-tag', text: (r.scope === 'category' ? 'kategoria: ' : 'cała marka: ') + (r.applies_to || '') }));
@@ -801,10 +804,35 @@ async function viewLeaflets() {
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
     return el('div', { class: 'pl-row' + ((r.mine || []).length ? ' mine' : '') }, sc.badge, main, price, sc.box);
   };
+  const groupUnit = u => {
+    const r = u.rows[0], g = r.group;
+    const shops = new Set(u.rows.map(x => x.shop).filter(Boolean)).size, n = u.rows.length;
+    const sc = scoreView(r.score, refreshPromos, G.open.has('g|' + g.id), open => (open ? G.open.add('g|' + g.id) : G.open.delete('g|' + g.id)));
+    const main = el('div', { class: 'pl-main' }, gui ? gui.checkbox('g|' + g.id, { group: g }, g.name) : null, el('b', { text: g.name }));
+    const tag = turboTag(r.score);
+    if (tag) main.append(tag);
+    if (u.rows.some(x => (x.mine || []).length)) main.append(el('span', { class: 'lf-hit-tag', text: 'Twój produkt' }));
+    const per = period(r.valid_from, r.valid_to);
+    main.append(el('small', { text: 'najlepsza: ' + (r.shop || 'sklep') + ' · ' + r.name + (per ? ' · ' + per : '') }));
+    const kids = el('div', { class: 'gr-kids', hidden: !G.openG.has(g.id) }, ...u.rows.map(promoRow));
+    const more = el('button', { class: 'gr-more', type: 'button', 'aria-expanded': String(!kids.hidden),
+      text: n + ' ' + plural(n, 'oferta', 'oferty', 'ofert') + ' w ' + shops + ' ' + plural(shops, 'sklepie', 'sklepach', 'sklepach') + ' ▾' });
+    more.addEventListener('click', () => {
+      kids.hidden = !kids.hidden;
+      if (kids.hidden) G.openG.delete(g.id); else G.openG.add(g.id);
+      more.setAttribute('aria-expanded', String(!kids.hidden));
+    });
+    main.append(more);
+    const price = el('div', { class: 'pl-price' });
+    if (r.deal) price.append(el('b', { text: r.deal }));
+    if (r.price) price.append(el('span', { text: r.price }));
+    if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
+    return el('div', { class: 'gr-unit' }, el('div', { class: 'pl-row' }, sc.badge, main, price, sc.box), kids);
+  };
   const drawPromos = () => {
     const q = fold(input.value).trim();
     const rows = sortPromos(G.promos.filter(r => (!G.pshop || r.shop === G.pshop) && (!G.pmine || (r.mine || []).length) && (!G.pturbo || r.score.turbo)
-      && (q.length < 2 || fold((r.name || '') + ' ' + (r.applies_to || '') + ' ' + (r.deal || '') + ' ' + (r.shop || '')).includes(q))), G.psort);
+      && (q.length < 2 || fold((r.name || '') + ' ' + (r.applies_to || '') + ' ' + (r.deal || '') + ' ' + (r.shop || '') + ' ' + (r.group ? r.group.name : '')).includes(q))), G.psort);
     promoSub.textContent = G.promos.length ? rows.length + ' z ' + G.promos.length : 'brak';
     if (!rows.length) {
       promoList.replaceChildren(el('div', { class: 'empty lf-empty' }, el('h2', { text: G.promos.length ? 'Nic nie pasuje' : 'Brak zapisanych promocji' }),
@@ -813,10 +841,17 @@ async function viewLeaflets() {
       promoMore.replaceChildren();
       return;
     }
-    const n = Math.min(rows.length, PAGE * G.pmore);
-    promoList.replaceChildren(...rows.slice(0, n).map(promoRow));
-    if (n < rows.length) {
-      const b = el('button', { class: 'btn sm', type: 'button', text: 'Pokaż więcej (' + (rows.length - n) + ')' });
+    const units = [], byGroup = new Map();
+    rows.forEach(r => {
+      if (!r.group) return units.push({ rows: [r] });
+      let u = byGroup.get(r.group.id);
+      if (!u) { u = { group: true, rows: [] }; byGroup.set(r.group.id, u); units.push(u); }
+      u.rows.push(r);
+    });
+    const n = Math.min(units.length, PAGE * G.pmore);
+    promoList.replaceChildren(...units.slice(0, n).map(u => (u.group ? groupUnit(u) : promoRow(u.rows[0]))));
+    if (n < units.length) {
+      const b = el('button', { class: 'btn sm', type: 'button', text: 'Pokaż więcej (' + (units.length - n) + ')' });
       b.addEventListener('click', () => { G.pmore++; drawPromos(); });
       promoMore.replaceChildren(b);
     } else promoMore.replaceChildren();
@@ -848,7 +883,8 @@ async function viewLeaflets() {
 
   const pdf = O.pdfUpload ? O.pdfUpload(reload) : null; // tylko właściciel (gaz.js)
   const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), pdf && pdf.btn);
-  view.replaceChildren(head, ...(pdf ? [pdf.panel] : []),
+  gui = O.groupsUI ? O.groupsUI({ refresh: refreshPromos, onSelect: drawPromos, main: promoMain }) : null; // tylko właściciel (groups.js)
+  promoMain.replaceChildren(
     el('div', { class: 'section-title' }, el('h2', { text: 'Promocje w gazetkach' }), promoSub),
     el('p', { class: 'hint', text: 'Atrakcyjność 1-10 liczona z realnego rabatu po spełnieniu warunku i z porównania z wcześniejszymi promocjami w archiwum. „3?” oznacza brak podstaw do oceny. Dotknij oceny, żeby zobaczyć uzasadnienie.' }),
     promoTools, promoList, promoMore,
@@ -859,6 +895,7 @@ async function viewLeaflets() {
       el('p', { class: 'hint', text: 'Strony sklepów, z których zadanie wyszukujące czyta aktualne gazetki. Wyłączony sklep zostaje na liście, ale jego gazetki nie są sprawdzane.' }),
       shopsPanel,
     ]));
+  view.replaceChildren(head, ...(pdf ? [pdf.panel] : []), ...(gui ? [gui.tabs, gui.report] : []), promoMain, ...(gui ? [gui.bar] : []));
   fillShopSel(); drawPromos(); drawShops(); drawLeaflets();
 }
 

@@ -330,7 +330,11 @@ function arch_history(array $cur): array {
     $wanted = []; $byToken = []; $minFrom = null; $maxFrom = null;
     foreach ($cur as $i => $c) {
         if ($c['tk'] === '' || $c['val'] === null) continue;
-        $wanted[$c['u'] . '|' . $c['tk']][] = $i;
+        foreach ($c['aliases'] ?? [$c['tk']] as $alias) {
+            $wanted[$c['u'] . '|' . $alias][] = $i;
+            // w grupie "sztuka" i cena bez gramatury to to samo
+            if (isset($c['aliases']) && $c['u'] === 'szt') $wanted['item|' . $alias][] = $i;
+        }
         $minFrom = $minFrom === null ? $c['from'] : min($minFrom, $c['from']);
         $maxFrom = $maxFrom === null ? $c['from'] : max($maxFrom, $c['from']);
     }
@@ -357,12 +361,18 @@ function arch_history(array $cur): array {
                 foreach ($wanted[$key] as $i) {
                     $from = $cur[$i]['from'];
                     if ($r['to'] >= $from || $r['from'] < date('Y-m-d', strtotime($from . ' -' . ARCH_LOOKBACK_DAYS . ' days'))) continue;
-                    $out[$i][] = $f + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
+                    $g = isset($cur[$i]['aliases']) ? group_unit($f) : $f;
+                    $out[$i][(string)$id] = $g + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
                 }
             }
         }
     }
-    return $out;
+    return array_map('array_values', $out);
+}
+
+/** W połączonym produkcie cena bez gramatury jest ceną za sztukę. */
+function group_unit(array $f): array {
+    return $f['u'] === 'item' ? ['u' => 'szt', 'q' => 1.0] + $f : $f;
 }
 
 /* ---------- ocena 1-10 ---------- */
@@ -456,7 +466,14 @@ function score_one(array $it, array $f, array $history, array $splits): array {
  */
 function score_items(array $items): array {
     $feat = [];
-    foreach ($items as $k => $it) $feat[$k] = item_features($it) + ['from' => (string)(($it['valid_from'] ?? null) ?: date('Y-m-d'))];
+    $db = groups_db();
+    $index = group_index($db);
+    foreach ($items as $k => $it) {
+        $f = item_features($it);
+        $gid = ($it['scope'] ?? 'item') === 'item' ? ($index[$f['tk']] ?? null) : null;
+        if ($gid !== null) $f = group_unit($f) + ['aliases' => array_map('strval', array_keys($db['groups'][$gid]['members']))];
+        $feat[$k] = $f + ['from' => (string)(($it['valid_from'] ?? null) ?: date('Y-m-d'))];
+    }
     $hist = arch_history($feat);
     $splits = arch_splits();
     $out = [];

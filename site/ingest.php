@@ -108,6 +108,17 @@ if (!$pruneOnly && !$imagesOnly && ($nh = rematch_hits()) > 0) $log("nowe trafie
 
 if (!$pruneOnly && ($na = arch_sync()) > 0) $log("archiwum gazetek: nowych pozycji $na");
 
+// łączenie produktów: model dopasowuje nowe pozycje (tylko grupy z włączonym automatem)
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        $gr = group_run(150);
+        if ($gr['added'] || $gr['pending']) $log("łączenie produktów: dodano {$gr['added']}, do sprawdzenia {$gr['pending']}");
+        elseif ($gr['error']) $log('łączenie produktów: ' . $gr['error']);
+    } catch (Throwable $ex) {
+        $log('łączenie produktów: ' . $ex->getMessage());
+    }
+}
+
 $pr = prune_extras();
 if (array_sum($pr) > 0) $log("usunięto: gazetek {$pr['leaflets']}, ofert produktów {$pr['offers']}, trafień {$pr['hits']}");
 
