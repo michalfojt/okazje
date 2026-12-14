@@ -189,6 +189,8 @@ ok($fk('Kawa mielona') === null || !str_starts_with((string)$fk('Kawa mielona'),
 ok($fk('Cebula luz', ['typ' => 'cebula']) === 'cebula|zolta' && $fk('K-STĄD Polska cebula żółta', ['typ' => 'cebula']) === 'cebula|zolta' && $fk('Cebula czerwona', ['typ' => 'cebula']) !== 'cebula|zolta', 'cebula luz = żółta');
 ok($fk('Pomarańcze deserowe, luzem', ['typ' => 'pomarańcza', 'odmiana' => 'deserowa']) === $fk('Pomarańcze 2 kg', ['typ' => 'pomarańcza']), 'pomarańcze razem');
 ok(family_key(['name' => 'Pomarańcze 2 kg'], ['typ' => 'pomarańcza'])['per'], 'pomarańcze za kg');
+ok($fk('K-BIO Pomarańcze', ['typ' => 'pomarańcza']) === 'pomarancza|bio' && $fk('BIO Pomarańcze', ['typ' => 'pomarańcza', 'cechy' => ['bio']]) === 'pomarancza|bio', 'pomarańcze bio osobno');
+ok($fk('Dywan 140 x 80 cm', ['kategoria' => 'przemyslowe']) === null, 'rzeczy przemysłowe bez rodzin');
 ok(pack_label('Pomarańcze siatka 2 kg', '2000g') === 'siatka 2 kg' && pack_label('Pomarańcze luzem', 'kg') === 'na wagę', 'opis opakowania');
 
 // propozycje od opisów do rodziny i porównanie za kg

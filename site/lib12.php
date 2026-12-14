@@ -63,11 +63,13 @@ function family_key(array $item, array $r): ?array {
     // cebula luzem i "cebula" to cebula żółta
     if ($is('/^ cebula /') && !$set && !$has('/ (czerwona|biala|dymka|szalotka|cukrowa|prazona|marynowana|suszona) /')
         && ($has('/ cebula (zolta |luz |luzem )/') || preg_match('/^ (polska )?cebula (\d[\d ]*(kg|g) |zolta )?$/', $n) || $has('/ cebula zolta /'))) {
-        return $fam('cebula|zolta', 'Cebula żółta', true);
+        $bio = $has('/ (bio|eko|ekologiczna) /');
+        return $fam('cebula|zolta' . ($bio ? '|bio' : ''), 'Cebula żółta' . ($bio ? ' bio' : ''), true);
     }
     // pomarańcze (deserowe i zwykłe, luzem i w siatce)
     if ($is('/^ pomarancz/') && !$set && !$has('/ (sok|napoj|suszona|suszone|syrop|dzem|galaretka) /') && ($r['postac'] ?? '') !== 'suszony') {
-        return $fam('pomarancza', 'Pomarańcze', true);
+        $bio = preg_match('/(^| |-)(bio|eko|ekologiczne) /', $n) || str_contains($typ . fam_text(implode(' ', array_filter((array)($r['cechy'] ?? []), 'is_string'))), ' bio ');
+        return $fam('pomarancza' . ($bio ? '|bio' : ''), 'Pomarańcze' . ($bio ? ' bio' : ''), true);
     }
 
     // pozostałe: według opisu modelu; dla owoców, warzyw i surowego mięsa marka nie ma znaczenia
@@ -76,6 +78,8 @@ function family_key(array $item, array $r): ?array {
     $veg = $cat === 'warzywa_owoce' && $fresh;
     if ($veg || ($cat === 'mieso_ryby' && $fresh)) $r['marka_istotna'] = false;
     if ($set) return null;
+    // rzeczy przemysłowe i zabawki: warianty to zwykle inne towary, rodzin nie proponujemy
+    if (in_array($cat, ['przemyslowe', 'inne'], true) || ($cat === 'dla_dzieci' && !$is('/pieluch|chusteczk|mleko|kaszk|deser|obiad|sok/'))) return null;
     $key = classify_key($r);
     if ($key === null) return null;
     $parts = [(string)$r['typ'], (string)($r['odmiana'] ?? ''), ...array_filter((array)($r['cechy'] ?? []), 'is_string')];
