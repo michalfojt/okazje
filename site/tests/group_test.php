@@ -163,4 +163,16 @@ ok(count(preg_grep('/^Borówki · 400 g \(połączony/u', $names)) === 1 && coun
 jwrite('groups', ['groups' => ['gold' => ['name' => 'Borówki amerykańskie (400 g)', 'auto' => true, 'members' => []]], 'log' => []]);
 ok(groups_db()['groups']['gold']['name'] === 'Borówki amerykańskie', 'migracja nazwy');
 
+require "$site/lib11.php";
+$a = ['typ' => 'brokuł', 'postac' => 'swiezy', 'marka_istotna' => false, 'pewnosc' => 'wysoka'];
+$b = ['typ' => 'Brokuł', 'postac' => '', 'marka' => 'X', 'marka_istotna' => false];
+ok(classify_key($a) === classify_key($b), 'klucz: świeży = brak postaci, marka pomijana');
+ok(classify_key(['zestaw' => true] + $a) === null && classify_key(['pewnosc' => 'niska'] + $a) === null, 'klucz: zestaw i niska pewność zostają same');
+ok(classify_key(['cechy' => ['bio']] + $a) !== classify_key($a), 'klucz: cechy rozróżniają');
+$s = geval_score(['br', 'br', '', '?br', '*', '!'], [0 => $a, 1 => ['typ' => 'kalafior'], 2 => $a, 3 => $a, 4 => $a, 5 => ['typ' => 'x', 'zestaw' => true]]);
+ok($s['ok'] === 0 && $s['missed'] === [[0, 1]] && $s['false'] === [[0, 2], [2, 3]] && $s['sets_ok'] === 1, 'ocena par: ' . json_encode($s));
+$s = geval_score(['p', 'q'], [0 => $a, 1 => $a], [['p', 'q']]);
+ok($s['false'] === [], 'para rodzin, które można połączyć');
+ok(count(classify_parse('```json {"results":[{"i":1,"typ":"a"},{"i":9,"typ":"b"},{"i":2}]} ```', 2)) === 1, 'odpowiedź modelu: tylko poprawne pozycje');
+
 echo "group_test: OK ($n sprawdzeń)\n";

@@ -139,6 +139,27 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true]);
         }
 
+        case 'group_eval': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            $post();
+            require_once __DIR__ . '/lib11.php';
+            session_write_close();
+            $op = text($body['op'] ?? '', 10);
+            if ($op === 'models') out(['models' => geval_models()]);
+            if ($op === 'set') {
+                $err = geval_set_save((array)($body['items'] ?? []), (array)($body['gold'] ?? []), (array)($body['soft'] ?? []));
+                if ($err !== null) fail($err);
+                out(['ok' => true]);
+            }
+            if ($op === 'run') {
+                @set_time_limit(150);
+                $r = geval_run(text($body['model'] ?? '', 120), max(0, (int)($body['batch'] ?? 0)));
+                if (isset($r['err'])) fail($r['err']);
+                out($r);
+            }
+            out(geval_report());
+        }
+
         case 'leaflet_search': {
             out(['results' => leaflet_search(text($_GET['q'] ?? '', 80))]);
         }
