@@ -132,6 +132,18 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     }
 }
 
+// brakujące zdjęcia: wyszukiwarka obrazów i darmowy model (najwyżej raz na godzinę)
+if (!$localOnly && !$pruneOnly) {
+    try {
+        require_once __DIR__ . '/lib14.php';
+        $ir = imgai_run(150, $imagesOnly, $log);
+        if ($ir['found']) $log("zdjęcia AI: znaleziono {$ir['found']} z {$ir['tried']}");
+        if ($ir['error']) $log('zdjęcia AI: ' . $ir['error']);
+    } catch (Throwable $ex) {
+        $log('zdjęcia AI: ' . $ex->getMessage());
+    }
+}
+
 $pr = prune_extras();
 if (array_sum($pr) > 0) $log("usunięto: gazetek {$pr['leaflets']}, ofert produktów {$pr['offers']}, trafień {$pr['hits']}");
 

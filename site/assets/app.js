@@ -126,6 +126,12 @@ function mountImage(media, o) {
     img.addEventListener('error', () => { img.remove(); o.image = null; mountImage(media, o); });
     media.prepend(img);
     if (o.image_via === 'search') media.append(el('span', { class: 'via', text: 'zdjęcie poglądowe', title: 'Znalezione w wyszukiwarce obrazów, może przedstawiać inny model' }));
+    if (o.image_via === 'ai' && !GUEST && !LIMITED) {
+      media.append(el('button', { class: 'via', type: 'button', text: 'złe zdjęcie?', title: 'Dobrane przez model AI z wyszukiwarki obrazów. Kliknij, żeby usunąć i szukać innego.', onclick: async () => {
+        try { await api('img_reject', { method: 'POST', body: { id: o.id } }); o.image = null; o.image_via = null; mountImage(media, o); toast('Usunięto, poszukam innego'); }
+        catch (e) { toast(e.message, true); }
+      } }));
+    }
     return;
   }
   media.classList.add('noimg');
@@ -464,6 +470,35 @@ async function viewFav() {
   paint();
 }
 
+/* ---------- Kategorie: automatyczne zdjęcia ---------- */
+function imgaiPanel() {
+  const box = el('details', { class: 'panel note-connect' }, el('summary', { text: 'Zdjęcia AI' }));
+  const load = async () => {
+    let s;
+    try { s = await api('imgai'); } catch (e) { return; }
+    const on = el('input', { type: 'checkbox', checked: s.on });
+    on.addEventListener('change', async () => {
+      try { await api('imgai_on', { method: 'POST', body: { on: on.checked } }); toast('Zapisano'); } catch (e) { toast(e.message, true); }
+    });
+    const run = el('button', { class: 'btn sm', type: 'button', text: 'Szukaj teraz' });
+    run.addEventListener('click', async () => {
+      run.disabled = true; run.textContent = 'Szukam…';
+      try { const r = (await api('imgai_run', { method: 'POST' })).run; toast(r.error && !r.found ? r.error : 'Znalezione: ' + r.found + ' z ' + r.tried, !!r.error && !r.found); }
+      catch (e) { toast(e.message, true); }
+      load();
+    });
+    const l = s.last;
+    const info = [s.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).',
+      l ? 'Ostatni przebieg ' + fmtIso(l.at) + ': ' + l.found + ' z ' + l.tried + '.' : 'Jeszcze nie było przebiegu.', l && l.error ? l.error : ''].filter(Boolean).join(' ');
+    box.replaceChildren(el('summary', { text: 'Zdjęcia AI: bez zdjęcia ' + (s.waiting + s.gave_up) + (s.gave_up ? ', z tego po 20 próbach ' + s.gave_up : '') }),
+      el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Szukaj brakujących zdjęć w tle (co godzinę).'), run),
+      el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })),
+      ...s.rows.map(r => el('div', { class: 'note-row' }, el('div', { class: 'note', text: r.title + ' (próby: ' + r.n + ', ' + r.last + ')' }))));
+  };
+  load();
+  return box;
+}
+
 /* ---------- Kategorie: lista „notatki iPhone” ---------- */
 const isNote = x => x.category === 'notatki-iphone';
 const NOTES_HASH = '#/kategorie?notatki';
@@ -715,7 +750,7 @@ async function viewCats() {
   drawSources();
 
   if (location.hash === NOTES_HASH) return;
-  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false)]), list,
+  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), imgaiPanel()]), list,
     el('div', { class: 'section-title' }, el('h2', { text: 'Strony do przeszukiwania' }), sub),
     el('p', { class: 'hint', text: 'Adresy z tej listy trafiają do zadania wyszukującego jako dodatkowe źródła obok standardowych sklepów i serwisów. Wyłączona strona zostaje na liście, ale nie jest przeszukiwana.' }),
     srcPanel);

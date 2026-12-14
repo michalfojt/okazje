@@ -71,6 +71,21 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'token' => notes_token(true)]);
         }
 
+        case 'imgai': case 'imgai_run': case 'imgai_on': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            require_once __DIR__ . '/lib14.php';
+            if ($a === 'imgai') out(imgai_status());
+            $post();
+            if ($a === 'imgai_on') {
+                imgai_patch(function (array $s) use ($body) { $s['on'] = v3_bool($body['on'] ?? null, true); return $s; });
+                out(['ok' => true]);
+            }
+            session_write_close();
+            ignore_user_abort(true);
+            @set_time_limit(150);
+            out(['ok' => true, 'run' => imgai_run(60, true)]);
+        }
+
         case 'products': {
             out(['products' => products_view()]);
         }

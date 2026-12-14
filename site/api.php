@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'archive'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -131,6 +131,14 @@ try {
             out(['ok' => true, 'count' => $n]);
         }
 
+        case 'img_reject': {
+            if ($method !== 'POST') fail('Metoda niedozwolona.', 405);
+            require_once __DIR__ . '/lib14.php';
+            $id = text($body['id'] ?? '', 20);
+            if (!preg_match('/^[a-f0-9]{12}$/', $id) || !imgai_reject($id)) fail('Nie ma takiego zdjęcia.', 404);
+            out(['ok' => true]);
+        }
+
         case 'img_find': {
             if ($method !== 'POST') fail('Metoda niedozwolona.', 405);
             $id = text($body['id'] ?? '', 20);
@@ -144,6 +152,15 @@ try {
             @set_time_limit(90);
             $r = resolve_image($o);
             if (!$r) {
+                // strona oferty nic nie dała: od razu jedna próba z wyszukiwarką i modelem
+                require_once __DIR__ . '/lib14.php';
+                $key = gaz_settings()['key'];
+                if ($key !== '') {
+                    session_write_close();
+                    $ai = imgai_one("of:$id", imgai_targets()["of:$id"] ?? ['title' => (string)($o['title'] ?? ''), 'shop' => (string)($o['shop'] ?? ''), 'price' => (string)($o['price'] ?? ''),
+                        'file' => $id, 'apply' => fn(string $p) => apply_image($id, $p, 'ai')], $key, time() + 60);
+                    if ($ai['status'] === 'found') out(['ok' => true, 'image' => $ai['path'], 'via' => 'ai']);
+                }
                 locked(function () use ($id) { $t = jread('imgtries', []); $t[$id] = ['n' => (int)($t[$id]['n'] ?? 0) + 1, 't' => time()]; jwrite('imgtries', $t); });
                 fail('Nie udało się znaleźć zdjęcia na stronie oferty (sklep je blokuje albo go nie podaje). Zdjęcie dołoży zadanie wyszukujące oferty, albo oferta zostanie bez zdjęcia.', 404);
             }
