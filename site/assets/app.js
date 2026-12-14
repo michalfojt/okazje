@@ -373,6 +373,8 @@ const zl = s => { const m = /^\s*(\d[\d ]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s || ''
 /* nazwy, pod którymi mogły przyjść oferty: obecna i wcześniejsze */
 const noteNames = n => [n.title, ...(n.title_old || [])];
 const offerFor = (f, p, n) => noteNames(n).some(t => (f.notes || '').startsWith(p + t + '.'));
+/* cena pozycji: z notatki, a gdy jej nie ma, znaleziona (najniższa z wyszukiwania albo ze sklepu z linku) */
+const notePrice = n => n.price || (n.found && n.found.price) || '';
 const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
 
 function noteCard(x, offers) {
@@ -380,9 +382,10 @@ function noteCard(x, offers) {
   const cheap = list => list.slice().sort((a, b) => (a.price_num ?? Infinity) - (b.price_num ?? Infinity))[0];
   const same = cheap(starts('Z notatki: ')), other = cheap(starts('Konkurent dla: '));
   const src = x.image || (same && same.image);
+  const got = x.price ? null : x.found;
   const media = src ? el('div', { class: 'media' }, el('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' })) : null; // bez zdjęcia karta jest niska
   const line = (label, f) => {
-    if (!f) return null;
+    if (!f || (got && label === 'Najtaniej znalezione' && f.url === got.url)) return null; // ta sama cena jest już na górze
     const a = zl(x.price), b = zl(f.price);
     const diff = a && b && label === 'Najtaniej znalezione' && Math.abs(a - b) >= 0.5 ? (b < a ? ' (taniej o ' : ' (drożej o ') + Math.abs(a - b).toFixed(2).replace('.', ',') + ' zł)' : '';
     return el('p', { class: 'found' + (a && b && b < a ? ' good' : '') }, label + ': ',
@@ -393,7 +396,10 @@ function noteCard(x, offers) {
     el('div', { class: 'body' },
       el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(x.cat) }), el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title })),
-      el('div', { class: 'price-row' }, el('span', { class: 'price', text: x.price || 'brak ceny' }), x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),
+      el('div', { class: 'price-row' }, el('span', { class: 'price' + (notePrice(x) ? '' : ' wait'), text: notePrice(x) || 'ustalam cenę' }),
+        x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),
+      got ? el('p', { class: 'found' }, (got.via === 'search' ? 'najniższa znaleziona: ' : 'cena w sklepie: '),
+        el('a', { href: safeHref(got.url), target: '_blank', rel: 'noopener noreferrer', text: got.shop || hostName(got.url) }), ', ' + fmtShort(got.at)) : null,
       line('Najtaniej znalezione', same), line('Zamiennik', other),
       el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),
         el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))));
@@ -415,7 +421,7 @@ function noteList(notes, state, draw) {
   const chips = el('div', { class: 'cats' });
   const holder = el('div');
   const price = dir => (a, b) => {
-    const x = noteNum(a.price), y = noteNum(b.price);
+    const x = noteNum(notePrice(a)), y = noteNum(notePrice(b));
     if (x == null || y == null) return (x == null) - (y == null) || byName(a.title, b.title); // bez ceny na końcu
     return dir * (x - y) || byName(a.title, b.title);
   };
@@ -561,7 +567,7 @@ async function viewNotesAdmin() {
   const row = x => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' },
       el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
-      el('div', { class: 'note', text: [x.price, x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') }),
+      el('div', { class: 'note', text: [notePrice(x), x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') }),
       nameBox(x),
       catSelect(x)),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {

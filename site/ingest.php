@@ -90,6 +90,13 @@ if (!$pruneOnly && !$imagesOnly && !$localOnly) {
 }
 
 // 3. zdjęcia dla ofert, którym brakuje (strona oferty, potem wyszukiwarka obrazów)
+// ceny pozycji „notatki iPhone” bez ceny: z wyników wyszukiwania, a gdy ich brak, ze strony sklepu
+if (!$pruneOnly) {
+    $np = notes_sync_prices();
+    if (!$localOnly && !$imagesOnly) $np += notes_resolve_prices(10, $log);
+    if ($np > 0) $log("ceny z listy: uzupełnione $np");
+}
+
 if (!$pruneOnly) {
     $found = resolve_missing_images($imagesOnly ? 40 : 8, $imagesOnly, $log);
     if ($found > 0 || $imagesOnly) $log("zdjęcia: znaleziono $found");

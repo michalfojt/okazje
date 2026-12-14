@@ -43,6 +43,17 @@ ok '[[ $(send "$T" "${N/999 zł/899 zł}") == "Bez nowych. Uzupełnione opisy: 1
 M="$(for i in $(seq 1 90); do echo "Rzecz $i | $i zł | S | https://sklep.invalid/r/$i"; done)"
 ok '[[ $(send "$T" "$M") == "Dodano: 90." ]]' "długa lista bez obcinania"
 ok '[[ $(lib "echo count(notes_for_run());") == 6 ]]' "6 na uruchomienie"
+# ceny dla pozycji bez ceny
+rm -f "$DATA"/notes.json "$DATA"/offers.json
+send "$T" "$(printf 'https://sklep.invalid/p/aparat-ricoh\nhttps://sklep.invalid/p/homepod\nZ ceną | 10 zł | S | https://sklep.invalid/p/z-cena')" >/dev/null
+ok '[[ $(lib "echo count(array_filter(notes_list(), \"notes_needs_price\"));") == 2 ]]' "dwie bez ceny"
+ok '[[ $(lib "\$c = notes_feed_categories([notes_category()]); echo substr_count(\$c[0][\"how\"], \"BRAK CENY, ustal\");") == 2 ]]' "feed prosi o cenę"
+ok '[[ $(lib "\$t = array_column(notes_list(), \"title\", \"url\")[\"https://sklep.invalid/p/aparat-ricoh\"];
+  \$o = fn(\$u,\$p,\$n) => [\"url\"=>\$u,\"price\"=>\"\$p zł\",\"price_num\"=>\$p,\"shop\"=>\"S\",\"notes\"=>\$n,\"last_seen\"=>date(\"c\")];
+  jwrite(\"offers\", [\"offers\"=>[\$o(\"https://a.invalid/1\",500,\"Z notatki: \$t. ok\"), \$o(\"https://a.invalid/2\",300,\"Konkurent dla: \$t.\"), \$o(\"https://a.invalid/3\",450,\"Z notatki: \$t.\")]]);
+  echo notes_sync_prices(), \" \", notes_sync_prices(), \" \", array_column(notes_list(), \"found\", \"url\")[\"https://sklep.invalid/p/aparat-ricoh\"][\"num\"];") == "1 0 450" ]]' "najtańsza oferta tego samego produktu"
+ok '[[ $(lib "echo notes_price_from_html(\"<script type=\\\"application/ld+json\\\">{\\\"@graph\\\":[{\\\"@type\\\":\\\"Product\\\",\\\"offers\\\":{\\\"price\\\":\\\"1299.00\\\",\\\"priceCurrency\\\":\\\"PLN\\\"}}]}</script>\");") == 1299 ]]' "cena z JSON-LD"
+ok '[[ $(lib "var_export(notes_price_from_html(\"<meta property=\\\"product:price:amount\\\" content=\\\"99\\\"><meta property=\\\"product:price:currency\\\" content=\\\"EUR\\\">\"));") == NULL ]]' "tylko złotówki"
 J="$(mktemp)"
 tok() { curl -s -b "$J" -c "$J" "$URL/index.php" | grep -o 'name="csrf" content="[a-f0-9]*"' | grep -o '[a-f0-9]\{32\}'; }
 curl -s -b "$J" -c "$J" -o /dev/null --data "act=login&user=michal&pass=testtesttest&csrf=$(tok)" "$URL/index.php"

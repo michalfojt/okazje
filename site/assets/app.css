@@ -332,3 +332,4 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .hist .alt { display: block; opacity: .7; }
 .note-cat { margin-top: 6px; max-width: 100%; }
 .panel + .note-connect + div { margin-top: 18px; }
+.price.wait { font-size: 14px; font-weight: 500; color: var(--mut); }
