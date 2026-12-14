@@ -1,0 +1,409 @@
+{
+ "run": "2026-12-14T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "ORICO X50, obudowa na dysk SSD M.2 NVMe, Thunderbolt 5",
+   "url": "https://www.amazon.pl/dp/B0HGY81TLW",
+   "price": "791,99 zł",
+   "original_price": "1 036,46 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://itsfoss.com/content/images/2026/10/orico-x50.jpg",
+   "notes": "Obudowa na szybki dysk NVMe, sam dysk kupuje się osobno. Cena odniesienia to najniższa z 30 dni (według iMagazine z rana); Thunderbolt 5 ma sens tylko z komputerem, który go obsługuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Intenso Premium Edition, zewnętrzny SSD 1 TB",
+   "url": "https://www.amazon.pl/dp/B07VC2TJK4",
+   "price": "524,05 zł",
+   "original_price": "584,03 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Przenośny dysk SSD 1 TB, o ok. 10% taniej niż najniższa cena z 30 dni. Cena z zestawienia iMagazine z 13.12, mogła się już zmienić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "DIGIERA DGLPS500M, przenośny SSD 1 TB",
+   "url": "https://www.amazon.pl/dp/B0G327W5QP",
+   "price": "553,21 zł",
+   "original_price": "640,17 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Drugi przenośny SSD 1 TB, o ok. 14% poniżej najniższej ceny z 30 dni. Marka mało znana, cena z zestawienia iMagazine z 13.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "FIDECO, stacja dokująca do dysków SATA HDD/SSD",
+   "url": "https://www.amazon.pl/dp/B07D8S7RN7",
+   "price": "161,49 zł",
+   "original_price": "189,99 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Stacja na dyski 2,5 i 3,5 cala, przydaje się do zgrywania starych dysków i przygotowania nośników do NAS. Cena z zestawienia iMagazine z 14.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Rolling Square inCharge X, kabel wielozłączowy",
+   "url": "https://www.amazon.pl/dp/B09CDWT1JL",
+   "price": "96,79 zł",
+   "original_price": "120,99 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://www.adorama.com/images/300x300/RSX01R_1.jpg",
+   "notes": "Krótki kabel 6 w 1 do noszenia przy kluczach. Obniżka 20% względem najniższej ceny z 30 dni.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M5 (10 CPU, 10 GPU), gwiezdna czerń",
+   "url": "https://www.apple.com/pl/shop/product/fde04ze/a/Odnowiony-14%E2%80%91calowy-MacBook-Pro-z-czipem-Apple-M5-10%E2%80%91rdzeniowym-CPU-i-10%E2%80%91rdzeniowym-GPU-gwiezdna-czer%C5%84",
+   "price": "7 199 zł",
+   "original_price": "7 999 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony przez Apple, z roczną gwarancją. RAM i dysk sprawdź na karcie produktu, bo lista ich nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13\" M5 (10 CPU, 8 GPU), błękitny",
+   "url": "https://www.apple.com/pl/shop/product/fdhh4ze/a",
+   "price": "5 799 zł",
+   "original_price": "6 799 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "O 1 000 zł taniej od ceny wyjściowej. Oferta była na stronie 7.12, cena się nie zmieniła; RAM i dysk sprawdź na karcie produktu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro 512 GB, burgund",
+   "url": "https://thinkapple.pl/2026/12/14/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/#iphone-18-pro-512-burgund",
+   "price": "6 864 zł",
+   "original_price": "7 299 zł",
+   "shop": "x-kom (oferta na Allegro)",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/iphone-18-pro-cena-gdzie-w-promocji.jpg",
+   "notes": "435 zł poniżej ceny regularnej. Link prowadzi do zestawienia ThinkApple, stamtąd do oferty x-kom na Allegro; termin nie jest podany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "UGREEN Zapix 2 w 1, ładowarka Qi2",
+   "url": "https://www.amazon.pl/dp/B0FGX5JN2X",
+   "price": "97,65 zł",
+   "original_price": "102,79 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Ładowarka magnetyczna 2 w 1 dla iPhone'a i drugiego urządzenia. 1.12 model Zapix 2 w 1 kosztował 129,99 zł; sprawdź, czy to ta sama wersja mocy (15 W).",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Xiaomi Robot Vacuum H40, robot sprzątający",
+   "url": "https://www.amazon.pl/dp/B0F4JZNGT8",
+   "price": "649 zł",
+   "original_price": "699 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://i05.appmifile.com/488_item_cz/15/07/2025/a5bca7b35c9d69bc28ebaaa611aeb323.png",
+   "notes": "Robot z mopowaniem sterowany z aplikacji, 50 zł poniżej najniższej ceny z 30 dni. Obniżka niewielka, cena z zestawienia iMagazine z 13.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Bosch GSB 18V-85 Li, wiertarko-wkrętarka udarowa 85 Nm, akumulator 2 Ah i walizka",
+   "url": "https://antyweb.pl/castorama-rozbija-bank-masa-przecen-na-sprzet-bosch-i-erbauer#bosch-gsb-18v-85",
+   "price": "548 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "2026-12-23",
+   "image_url": "https://cdn11.bigcommerce.com/s-jgbxwr3554/images/stencil/1280x1280/products/133634/124453/BOSGSB18V85CN__90122.1657534243.jpg?c=1",
+   "notes": "Mocna wkrętarka z linii Bosch Professional. Przy zakupach Bosch Pro od 500 zł zestaw bitów kosztuje 1 zł. Cena z Antywebu, bez ceny wyjściowej; na zdjęciu sam korpus.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Erbauer 18 V, młot udarowy bezszczotkowy 3 J, akumulator 4 Ah i ładowarka",
+   "url": "https://antyweb.pl/castorama-rozbija-bank-masa-przecen-na-sprzet-bosch-i-erbauer#erbauer-mlot",
+   "price": "798 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "2026-12-23",
+   "image_url": null,
+   "notes": "Do kucia i wiercenia w betonie, komplet z akumulatorem i ładowarką. Cena z Antywebu, artykuł nie podaje ceny wyjściowej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Erbauer 18 V, zakrętarka udarowa 240 Nm",
+   "url": "https://antyweb.pl/castorama-rozbija-bank-masa-przecen-na-sprzet-bosch-i-erbauer#erbauer-zakretarka",
+   "price": "448 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "2026-12-23",
+   "image_url": null,
+   "notes": "Przy zakupie narzędzi Erbauer 18 V od 400 zł szlifierka kątowa kosztuje 1 zł. Sprawdź w sklepie, czy w cenie jest akumulator.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Linpr, torba naramienna do lustrzanki",
+   "url": "https://www.amazon.pl/dp/B0D546V3XM",
+   "price": "56,99 zł",
+   "original_price": "66,49 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Prosta torba na aparat z obiektywem. O ok. 14% taniej niż najniższa cena z 30 dni.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Appartme, czujnik zalania Zigbee 2.0",
+   "url": "https://www.x-kom.pl/p/1546123-czujnik-appartme-czujnik-zalania-zigbee-20.html",
+   "price": "99 zł",
+   "original_price": "119,90 zł",
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wymaga bramki Zigbee; zgodność z ZHA i Zigbee2MQTT niepotwierdzona. Ponowne sprawdzenie ceny na stronie się nie udało.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sterownik LED Zigbee 3.0 RGBCCT, 5-24 V",
+   "url": "https://www.homebrainz.pl/p/kontroler-led-zigbee-3-0",
+   "price": "69,20 zł",
+   "original_price": "86,55 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/2/7/27a8d9aad4e915f70c8d24189b2b5800-image-11.jpg",
+   "notes": "Do taśm LED, w magazynie. Cena taka sama jak wczoraj; obsługę w ZHA i Zigbee2MQTT sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "RSH Tuya, czujnik otwarcia okna Zigbee",
+   "url": "https://www.homebrainz.pl/p/rsh-tuya-zigbee-inteligentny-czujnik-okna",
+   "price": "34,50 zł",
+   "original_price": "42,25 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/1/8/18370645d713dfcf9e708ea3476e9cbe-hd97d3c9459ba47bb8475e33d24ba4f7ae.jpg",
+   "notes": "Tani kontaktron, w magazynie, cena bez zmian od 12.12. Urządzenia Tuya Zigbee zwykle działają w Zigbee2MQTT, ale tego modelu nie potwierdziłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee, czujnik deszczu Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-czujnik-wykrywania-deszczu",
+   "price": "59,55 zł",
+   "original_price": "67,45 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/8/b/8b2d22475a764439a7836b59409854de-h1a3f9a50ea69417a8d588b8050a8a9496.png",
+   "notes": "Czujnik opadów do automatyzacji na zewnątrz, w magazynie, cena bez zmian od 12.12. Zgodność z ZHA i Zigbee2MQTT niepotwierdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee, sterownik nawadniania i zraszaczy Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-sterownik-nawadniania-i-zraszaczy",
+   "price": "154 zł",
+   "original_price": "171,55 zł",
+   "shop": "Homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/f/f/ff26be448e15e710dcfc10a73dcaea26-k69dbc048c0a8f-h15e6cf1eb2ab40e1b76ffa80249fed619-removebg-preview.png",
+   "notes": "Zawór do sterowania podlewaniem, w magazynie, cena bez zmian od 12.12. Zgodność z Home Assistant sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Ninjago 71858, Kuźnia Czterech Broni",
+   "url": "https://www.pepper.pl/promocje/lego-ninjago-71858-kuznia-czterech-broni-1410507",
+   "price": "239,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zestaw na 15-lecie serii Ninjago. Cena z wpisu Pepper, bez ceny wyjściowej i terminu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Fisher-Price, muzyczny stolik DJ-a",
+   "url": "https://www.pepper.pl/promocje/fisher-price-muzyczny-stolik-dj-a-zabawka-edukacyjna-1413757",
+   "price": "199,99 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/3HjDT/1413757_1/re/768x768/qt/60/1413757_1.jpg",
+   "notes": "Zabawka interaktywna dla malucha. Wpis wspomina o możliwym zwrocie 50 zł na voucher, sprawdź warunki w Smyku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Melissa & Doug, drewniana lodziarnia",
+   "url": "https://www.pepper.pl/promocje/lodziarnia-drewniana-dla-dzieci-melissa-and-doug-1413955",
+   "price": "120,96 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/dgGMx/1413955_1/re/768x768/qt/60/1413955_1.jpg",
+   "notes": "Drewniany zestaw do zabawy w sklep. Cena z wpisu Pepper, bez ceny regularnej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Twelve South BookArc Flex, podstawka do MacBooka, czarna",
+   "url": "https://www.morele.net/twelvesouth-aluminiowa-podstawka-do-macbooka-bookarc-flex-black-13548800/",
+   "price": "119 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13548800_0_i1064.jpg",
+   "notes": "Z notatki: Twelve South BookArc Flex - aluminiowa podstawka do MacBooka, czarna. Dostępna, pierwsza potwierdzona cena dla tej pozycji w tym przebiegu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Anker, ładowarka 100 W, 3 porty, wyświetlacz (srebrna)",
+   "url": "https://www.neonet.pl/p/1630944.html",
+   "price": "269 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Anker - ładowarka USB-C GaN 100W, 3 porty, inteligentny wyświetlacz. Dostępna, ale w wersji srebrnej; Komputronik miał 299 zł i brak towaru.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Apple Magic Mouse, czarna",
+   "url": "https://www.x-kom.pl/p/1293320-apple-magic-mouse-czarny.html",
+   "price": "429 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Apple Magic Mouse - czarny, obszar Multi-Touch. Dostępna; strona nie potwierdza wprost wersji z USB-C. Biała na Amazon kosztuje 316 zł.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://www.altra.com.pl/en/software-and-accessories/2573-dnp-wcm-plus-wireless-print-server-4570109439699.html",
+   "image_url": "https://www.adorama.com/images/Large/DNPWCMPLUS.jpg"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0HMQS7T54",
+   "image_url": "https://www.zigbee2mqtt.io/images/devices/Dongle-MP10.png"
+  },
+  {
+   "url": "https://www.morele.net/serwer-plikow-terramaster-f8-ssd-plus-14850073/",
+   "image_url": "https://www.terra-master.com/cdn/shop/files/F8_SSD_Plus.jpg?v=1761269646"
+  },
+  {
+   "url": "https://www.morele.net/komputer-minis-forum-mini-pc-ms-a2-9955-amd-ryzen-9-9955hx-barebone-15633271/",
+   "image_url": "https://cdn.x-kom.pl/i/produkt/product-new-big,{SEO},2026/7/pr_2026_7_15_6_47_2_779_00.jpg"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/inteligentne-sterowniki/sterownik-avatto-zwsm16-dc32v-1-zigbee",
+   "image_url": "https://www.zigbee2mqtt.io/images/devices/ZWSM16-DC-1.png"
+  },
+  {
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/inteligentne-sterowniki/regulator-przyciemniania-philips-hue-przewodowy-1-kanal",
+   "image_url": "https://www.assets.signify.com/is/image/Signify/8721103111876-929004296901-Hue-wired-dimmer-switch-1C-EU-RTP"
+  },
+  {
+   "url": "https://www.amazon.pl/dp/B0HCYY2MWH",
+   "image_url": "https://www.alternate.fr/p/1200x630/0/1/Intenso_UX100_500GB_SSD_externe@@100214410_14.jpg"
+  }
+ ],
+ "searched_products": [
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://allegro.pl/produkt/pieluchomajtki-na-noc-pampers-night-pants-maxi-rozmiar-6-15-kg-19-sztuk-efb808b4-2b64-4106-acc0-1006818c17e8",
+   "price": "37,99 zł",
+   "original_price": null,
+   "shop": "Allegro (autoryzowany dystrybutor Pampers)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "2,00 zł/szt. EAN zgodny. Dostawa 10,49 zł albo 0 zł ze Smart!.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem 'christmas', dostawa od 6,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "48,19 zł",
+   "original_price": null,
+   "shop": "DOZ.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Odbiór w aptece bez opłat przy zamówieniu od 25 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate, żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "11,60 zł",
+   "original_price": "14,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem 'combi', dostawa od 6,90 zł. EAN i wariant bez SLES niewidoczne na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO, chusteczki 60 szt.",
+   "url": "https://www.morele.net/waterwipes-bio-chusteczki-nawilzane-woda-60-szt-9674175/",
+   "price": "11,84 zł",
+   "original_price": "24,99 zł",
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "0,20 zł za sztukę chusteczki. Darmowa dostawa od 39,99 zł w Morele MAX.",
+   "confidence": "high"
+  }
+ ]
+}
