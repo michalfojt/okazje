@@ -28,7 +28,8 @@ function notes_all(): array {
  * Ręczny wybór w panelu (pole cat) ma pierwszeństwo, więc reguły nie muszą być doskonałe.
  */
 function notes_guess_category(array $n): string {
-    $title = mb_strtolower((string)($n['title'] ?? ''));
+    // obie nazwy: skrócona czytelna mogłaby zgubić słowo, po którym rozpoznajemy kategorię
+    $title = mb_strtolower(trim(($n['title'] ?? '') . ' ' . ($n['title_src'] ?? '')));
     $all = $title . ' ' . mb_strtolower(rawurldecode((string)parse_url((string)($n['url'] ?? ''), PHP_URL_PATH)));
     $rules = [
         // rzeczy spoza tematów strony
@@ -183,7 +184,16 @@ function notes_add(string $text, bool $fetchTitles = true): array {
                 // ta sama cena wysłana ponownie zachowuje kurs z pierwszego zapisu
                 if (isset($meta['price'])) $meta['price'] = fx_same((string)($n['price'] ?? ''), $meta['price']) ? $n['price'] : fx_price($meta['price']);
                 $changed = false;
-                foreach ($meta as $f => $v) if (($n[$f] ?? '') !== $v) { $n[$f] = $v; $changed = true; }
+                foreach ($meta as $f => $v) {
+                    if (($n[$f] ?? '') === $v) continue;
+                    // ta sama nazwa z notatki nie nadpisuje poprawionej; nowa zastępuje i idzie do ponownego sprawdzenia
+                    if ($f === 'title') {
+                        if ($v === ($n['title_src'] ?? null) || in_array($v, $n['title_old'] ?? [], true)) continue;
+                        if (!empty($n['title'])) $n['title_old'] = array_slice(array_merge($n['title_old'] ?? [], [$n['title']]), -5);
+                        unset($n['nm'], $n['title_src']);
+                    }
+                    $n[$f] = $v; $changed = true;
+                }
                 if (!empty($n['removed'])) { $n['removed'] = false; $n['added'] = date('c'); $r['added']++; }
                 elseif ($changed) $r['updated']++;
                 else $r['known']++;

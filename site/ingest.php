@@ -120,6 +120,18 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     }
 }
 
+// czytelne nazwy pozycji „notatki iPhone”: jeden model proponuje, drugi ocenia
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        require_once __DIR__ . '/lib13.php';
+        $nr = name_run(120);
+        if ($nr['applied'] || $nr['review']) $log("nazwy z notatek: poprawione {$nr['applied']}, do sprawdzenia {$nr['review']}");
+        if ($nr['error']) $log('nazwy z notatek: ' . $nr['error']);
+    } catch (Throwable $ex) {
+        $log('nazwy z notatek: ' . $ex->getMessage());
+    }
+}
+
 $pr = prune_extras();
 if (array_sum($pr) > 0) $log("usunięto: gazetek {$pr['leaflets']}, ofert produktów {$pr['offers']}, trafień {$pr['hits']}");
 

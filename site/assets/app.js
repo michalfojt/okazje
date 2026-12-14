@@ -283,7 +283,7 @@ async function viewOffers() {
   const mine = notesOnly ? (await api('notes')).notes : [];
   if (o.run !== asked) return;
   if (notesOnly) o.list = o.list.map(f => {
-    const x = mine.find(n => ['Z notatki: ', 'Konkurent dla: '].some(p => (f.notes || '').startsWith(p + n.title + '.')));
+    const x = mine.find(n => ['Z notatki: ', 'Konkurent dla: '].some(p => offerFor(f, p, n)));
     return x ? { ...f, category: x.cat } : f;
   });
 
@@ -364,10 +364,13 @@ function subRange(m) {
 
 /* ---------- karty produktów z notatek ---------- */
 const zl = s => { const m = /^\s*(\d[\d ]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s || ''); return m ? parseFloat(m[1].replace(/ /g, '').replace(',', '.')) : null; };
+/* nazwy, pod którymi mogły przyjść oferty: obecna i wcześniejsze */
+const noteNames = n => [n.title, ...(n.title_old || [])];
+const offerFor = (f, p, n) => noteNames(n).some(t => (f.notes || '').startsWith(p + t + '.'));
 const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
 
 function noteCard(x, offers) {
-  const starts = p => offers.filter(f => (f.notes || '').startsWith(p + x.title + '.'));
+  const starts = p => offers.filter(f => offerFor(f, p, x));
   const cheap = list => list.slice().sort((a, b) => (a.price_num ?? Infinity) - (b.price_num ?? Infinity))[0];
   const same = cheap(starts('Z notatki: ')), other = cheap(starts('Konkurent dla: '));
   const src = x.image || (same && same.image);
@@ -494,10 +497,37 @@ async function viewNotesAdmin() {
     catch (ex) { toast(ex.message, true); reload(); }
   } }, ...[...S.cats.filter(c => !c.virtual && c.key !== 'notatki-iphone' && c.key !== 'inne'), { key: 'inne', name: 'Inne' }]
     .map(c => el('option', { value: c.key, text: c.name, selected: x.cat === c.key })));
+  const rename = async (x, name) => {
+    try { await api('note_rename', { method: 'POST', body: { id: x.id, name } }); toast('Zapisano nazwę'); reload(); }
+    catch (ex) { toast(ex.message, true); }
+  };
+  const btn = (text, onclick, cls = 'ghost') => el('button', { class: 'btn sm ' + cls, type: 'button', text, onclick });
+  /* pole edycji zamiast okna przeglądarki; start: nazwa do poprawienia */
+  const editName = (box, x, start) => {
+    const field = el('input', { type: 'text', maxlength: '160', value: start, 'aria-label': 'Nazwa produktu' });
+    const f = el('form', { class: 'note-edit' }, field, el('button', { class: 'btn sm primary', type: 'submit', text: 'Zapisz' }), btn('Anuluj', reload));
+    f.addEventListener('submit', e => { e.preventDefault(); rename(x, field.value); });
+    box.replaceChildren(f);
+    field.focus();
+  };
+  const nameBox = x => {
+    const box = el('div', { class: 'note-name' });
+    const m = x.nm || {};
+    if (m.st === 'review') box.append(
+      el('div', { class: 'note-suggest' }, el('b', { text: 'Do sprawdzenia' + (m.score != null ? ' (' + m.score + '%)' : '') + ': ' }),
+        m.suggest || 'brak propozycji', m.reason ? el('span', { class: 'note', text: ' ' + m.reason }) : null),
+      ...(m.suggest ? [btn('Przyjmij', () => rename(x, m.suggest), 'primary')] : []),
+      btn('Popraw', () => editName(box, x, m.suggest || x.title)),
+      btn('Zostaw obecną', () => rename(x, x.title)));
+    else box.append(btn('Zmień nazwę', () => editName(box, x, x.title)),
+      el('span', { class: 'note', text: x.title_src && x.title_src !== x.title ? 'było: ' + x.title_src : '' }));
+    return box;
+  };
   const row = x => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' },
       el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
       el('div', { class: 'note', text: [x.price, x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') }),
+      nameBox(x),
       catSelect(x)),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {
       try { await api('note_delete', { method: 'POST', body: { id: x.id } }); reload(); } catch (ex) { toast(ex.message, true); }
@@ -518,7 +548,30 @@ async function viewNotesAdmin() {
     copyRow('Adres', new URL('add.php', location.href).href), copyRow('Token (nie udostępniaj)', n.token),
     el('div', { class: 'note-row' }, renew));
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, list);
+  const s = n.names;
+  const mail = el('input', { type: 'email', value: s.email, placeholder: 'Adres na raporty o niepewnych nazwach', 'aria-label': 'E-mail na raporty' });
+  const on = el('input', { type: 'checkbox', checked: s.on });
+  const save = async () => {
+    try { await api('note_names_save', { method: 'POST', body: { email: mail.value, on: on.checked } }); toast('Zapisano'); reload(); }
+    catch (ex) { toast(ex.message, true); }
+  };
+  const run = el('button', { class: 'btn sm', type: 'button', text: 'Sprawdź teraz' });
+  run.addEventListener('click', async () => {
+    run.disabled = true; run.textContent = 'Sprawdzam…';
+    try { const r = (await api('note_names_run', { method: 'POST' })).result; toast(r.error || 'Poprawione: ' + r.applied + ', do sprawdzenia: ' + r.review, !!r.error); }
+    catch (ex) { toast(ex.message, true); }
+    reload();
+  });
+  const form2 = el('form', { class: 'note-add', novalidate: true }, mail, el('button', { class: 'btn', type: 'submit', text: 'Zapisz' }));
+  form2.addEventListener('submit', e => { e.preventDefault(); save(); });
+  on.addEventListener('change', save);
+  const info = [s.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).', s.email ? s.mail_info : 'Bez adresu maile nie wychodzą.', s.error].filter(Boolean).join(' ');
+  const names = el('details', { class: 'panel note-connect', open: !s.email || s.review > 0 },
+    el('summary', { text: 'Czytelne nazwy: czeka ' + s.waiting + ', poprawione ' + s.applied + ', do sprawdzenia ' + s.review }),
+    el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej 90%.'), run),
+    form2, info ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })) : null);
+
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, list);
 }
 
 /* ---------- Kategorie ---------- */

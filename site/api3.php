@@ -20,7 +20,31 @@ function api3(string $a, string $method, array $body): void {
 
         // „notatki iPhone” (tylko właściciel, pilnuje tego api.php)
         case 'notes': {
-            out(['notes' => notes_list(), 'token' => notes_token()]);
+            require_once __DIR__ . '/lib13.php';
+            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status()]);
+        }
+
+        case 'note_rename': {
+            $post();
+            require_once __DIR__ . '/lib13.php';
+            if (!name_manual(text($body['id'] ?? '', 20), text($body['name'] ?? '', 160))) fail('Podaj nazwę dla istniejącej pozycji.');
+            out(['ok' => true]);
+        }
+
+        case 'note_names_save': {
+            $post();
+            require_once __DIR__ . '/lib13.php';
+            $err = name_settings_save(text($body['email'] ?? '', 120), (bool)($body['on'] ?? true));
+            if ($err !== null) fail($err);
+            out(['ok' => true]);
+        }
+
+        case 'note_names_run': {
+            $post();
+            require_once __DIR__ . '/lib13.php';
+            session_write_close();
+            set_time_limit(200);
+            out(['ok' => true, 'result' => name_run(45)]);
         }
 
         case 'note_add': {
