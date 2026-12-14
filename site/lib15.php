@@ -372,8 +372,9 @@ function rep_one(int $from, int $to, bool $daily, bool $rebuilt, ?callable $send
     $ai = rep_ask(rep_prompt($f, $daily, $history));
     $m = rep_render($f, $ai, $daily, $rebuilt, $history);
     $ok = ($send ?? 'rep_send')($s['email'], $m['subject'], $m['html']);
-    rep_patch(function (array $st) use ($ok, $daily, $history) {
-        $st['info'] = ($ok ? 'Ostatni raport wysłany ' : 'Serwer nie przyjął maila ') . date('d.m H:i') . '.';
+    rep_patch(function (array $st) use ($ok, $daily, $history, $ai) {
+        $st['info'] = ($ok ? 'Ostatni raport wysłany ' : 'Serwer nie przyjął maila ') . date('d.m H:i') . '. '
+            . ($ai['a'] ? 'Ocena: ' . $ai['model'] . '.' : 'Bez oceny modelu: ' . $ai['error'] . '.');
         if ($ok && $daily) $st['history'] = $history;
         return $st;
     });
