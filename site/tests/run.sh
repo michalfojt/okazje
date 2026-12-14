@@ -26,12 +26,13 @@ echo "<?php\nreturn ", var_export([
     "data_dir" => $argv[1],
     "retention_days" => 14,
     "github_inbox" => null,
+    "fx_url" => "http://127.0.0.1:9/",
     "allow_private_hosts" => false,
 ], true), ";\n";
 ' "$DATA" > "$SITE/config.php"
 
 rc=0
-for f in lib lib3 lib4 lib5 lib6 lib7 lib8 lib9 lib10 gaz pdfjs add api api3 guest ocr ingest feed index snapshot users deploy; do
+for f in lib lib3 lib4 lib5 lib6 lib7 lib8 lib9 lib10 fx gaz pdfjs add api api3 guest ocr ingest feed index snapshot users deploy; do
     out="$(php -l "$SITE/$f.php" 2>&1)" || { echo "BŁĄD składni $f.php: $out"; rc=1; }
 done
 [ "$rc" -eq 0 ] || exit 1
@@ -54,6 +55,8 @@ rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/hist_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/receipt_test.php" "$SITE" "$DATA" || exit 1
+rm -f "$DATA"/*.json
+php -d error_reporting=-1 "$HERE/fx_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 cp "$SITE/config.php" "$TMP/config.bak"
 php -d error_reporting=-1 "$HERE/group_test.php" "$SITE" "$DATA" || exit 1

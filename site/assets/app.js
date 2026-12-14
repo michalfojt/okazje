@@ -395,7 +395,7 @@ function noteNum(s) {
   const m = /\d+(?:[  ]\d{3})*(?:[.,]\d{1,2})?/.exec(s || '');
   if (!m) return null;
   const v = parseFloat(m[0].replace(/[  ]/g, '').replace(',', '.'));
-  return v * (/€|eur/i.test(s) ? 4.3 : /\$|usd/i.test(s) ? 3.7 : 1);
+  return v * (/zł|pln/i.test(s) ? 1 : /€|eur/i.test(s) ? 4.3 : /\$|usd/i.test(s) ? 3.7 : 1);
 }
 
 /* lista z filtrem kategorii, szukaniem i sortowaniem; draw dostaje wybrane pozycje */

@@ -29,6 +29,12 @@ Katalogi, których nie ma w repo, istnieją tylko na serwerze:
 - `inbox/` - partie wyników od zadania cyklicznego.
 - `config.php` - konfiguracja i hasło. Nigdy nie trafia do repo.
 
+## Ceny w walutach (fx.php)
+
+- Cena w EUR, USD, GBP, CHF, CZK, SEK, NOK, DKK, HUF lub CNY jest przy zapisie przeliczana po średnim kursie NBP (tabela A, ostatnia opublikowana w chwili dodania) i zapisywana jako „855,70 zł (199 €)”. Kurs nie jest później zmieniany.
+- Dotyczy ofert, ofert produktów, gazetek, trafień i „notatek iPhone”. Ceny zapisane wcześniej przelicza jednorazowo cron (`data/fx_backfill.json`), po kursie z chwili przeliczenia.
+- Gdy NBP nie odpowiada i nie ma kursu z ostatnich 7 dni, cena zostaje w oryginale.
+
 ## Zakładki
 
 - Oferty - najnowsze oferty z partii, z filtrem kategorii.

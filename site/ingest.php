@@ -86,6 +86,7 @@ if (!$pruneOnly && !$imagesOnly) {
 if (!$pruneOnly && !$imagesOnly && !$localOnly) {
     require_once __DIR__ . '/lib8.php';
     try { hist_backfill($log); } catch (Throwable $ex) { $log('historia cen: ' . $ex->getMessage()); }
+    try { fx_backfill($log); } catch (Throwable $ex) { $log('kursy walut: ' . $ex->getMessage()); }
 }
 
 // 3. zdjęcia dla ofert, którym brakuje (strona oferty, potem wyszukiwarka obrazów)

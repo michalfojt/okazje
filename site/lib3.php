@@ -395,8 +395,8 @@ function norm_leaflet_item(mixed $it): ?array {
     if ($appliesTo === null && $scope !== 'item') $scope = 'item';
     return [
         'name'       => $name,
-        'price'      => v3_str($it['price'] ?? null, 40),
-        'old_price'  => v3_str($it['old_price'] ?? null, 40),
+        'price'      => fx_price(v3_str($it['price'] ?? null, 40)),
+        'old_price'  => fx_price(v3_str($it['old_price'] ?? null, 40)),
         'valid_from' => norm_date($it['valid_from'] ?? null),
         'valid_to'   => norm_date($it['valid_to'] ?? null),
         'page'       => $page,
@@ -406,7 +406,7 @@ function norm_leaflet_item(mixed $it): ?array {
         'scope'      => $scope,
         'brand'      => v3_str($it['brand'] ?? null, 60),
         'size'       => v3_str($it['size'] ?? null, 40),
-        'unit_price' => v3_str($it['unit_price'] ?? null, 40),
+        'unit_price' => fx_price(v3_str($it['unit_price'] ?? null, 40)),
     ];
 }
 
@@ -496,8 +496,8 @@ function norm_hit(array $h, array $pids): ?array {
         'leaflet_url'   => $lurl,
         'leaflet_title' => v3_str($h['leaflet_title'] ?? null, 200),
         'item_name'     => $item,
-        'price'         => v3_str($h['price'] ?? null, 40),
-        'old_price'     => v3_str($h['old_price'] ?? null, 40),
+        'price'         => fx_price(v3_str($h['price'] ?? null, 40)),
+        'old_price'     => fx_price(v3_str($h['old_price'] ?? null, 40)),
         'valid_from'    => $vf,
         'valid_to'      => norm_date($h['valid_to'] ?? null),
         'page'          => $page,

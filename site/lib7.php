@@ -168,6 +168,7 @@ function notes_title_from_page(string $url): ?string {
 function notes_add(string $text, bool $fetchTitles = true): array {
     $items = array_slice(notes_parse($text), 0, NOTES_PER_REQUEST);
     $single = count($items) === 1;
+    foreach ($items as $it) if ($it['price'] !== '') { fx_rates(); break; } // kurs pobieramy przed blokadą
     $res = locked(function () use ($items, $single) {
         $all = notes_all();
         $at = [];
@@ -179,6 +180,8 @@ function notes_add(string $text, bool $fetchTitles = true): array {
             if (isset($at[$k])) {
                 $n = &$all[$at[$k]];
                 if (!empty($n['removed']) && !$single) { $r['skipped']++; unset($n); continue; }
+                // ta sama cena wysłana ponownie zachowuje kurs z pierwszego zapisu
+                if (isset($meta['price'])) $meta['price'] = fx_same((string)($n['price'] ?? ''), $meta['price']) ? $n['price'] : fx_price($meta['price']);
                 $changed = false;
                 foreach ($meta as $f => $v) if (($n[$f] ?? '') !== $v) { $n[$f] = $v; $changed = true; }
                 if (!empty($n['removed'])) { $n['removed'] = false; $n['added'] = date('c'); $r['added']++; }
@@ -196,6 +199,7 @@ function notes_add(string $text, bool $fetchTitles = true): array {
                 $at = [];
                 foreach ($all as $i => $n) $at[norm_url($n['url'])] = $i;
             }
+            if (isset($meta['price'])) $meta['price'] = fx_price($meta['price']);
             $id = substr(sha1($k), 0, 12);
             $at[$k] = count($all);
             $all[] = $meta + ['id' => $id, 'url' => $it['url'], 'title' => notes_title_from_url($it['url']), 'added' => date('c'), 'removed' => false];

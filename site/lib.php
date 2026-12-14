@@ -3,6 +3,7 @@ declare(strict_types=1);
 if (!defined('OKZ')) { http_response_code(403); exit; }
 
 date_default_timezone_set('Europe/Warsaw');
+require_once __DIR__ . '/fx.php';
 
 /* ---------- konfiguracja i pliki danych ---------- */
 
@@ -602,8 +603,8 @@ function norm_offer(array $o, array $cats): ?array {
         if (!isset($o[$k]) || $o[$k] === '' || !is_scalar($o[$k])) return null;
         return mb_substr(trim((string)$o[$k]), 0, $max);
     };
-    $price = $str('price', 80);
-    $orig = $str('original_price', 80);
+    $price = fx_price($str('price', 80));
+    $orig = fx_price($str('original_price', 80));
     $img = $str('image_url', 1000);
     $conf = $str('confidence', 10);
     return [
