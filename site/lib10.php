@@ -303,9 +303,10 @@ function group_parse(string $text, int $n): ?array {
 }
 
 /** Jedno zapytanie z próbą kilku darmowych modeli. @return array{0:?array,1:string,2:bool} [oceny, model lub błąd, czy przerwać przebieg] */
-function group_ask(string $prompt, int $n, string $key, int $timeout): array {
+function group_ask(string $prompt, int $n, string $key, int $timeout, ?callable $onModel = null): array {
     $errors = [];
     foreach (array_slice(gaz_free_models(), 0, GAZ_ATTEMPTS) as $model) {
+        if ($onModel) $onModel((string)$model);
         [$code, $j] = gaz_post('/chat/completions', $key, ['model' => $model, 'temperature' => 0, 'max_tokens' => 4000,
             'messages' => [['role' => 'user', 'content' => $prompt]]], $timeout);
         $msg = mb_substr((string)($j['error']['message'] ?? ''), 0, 150);
@@ -333,12 +334,32 @@ function group_log(string $text): void {
     });
 }
 
+/* ---------- postęp przebiegu (pasek na stronie) ---------- */
+
+function group_progress(array $p): void {
+    jwrite('groups-progress', $p + ['updated' => time()]);
+}
+
+/** Przebieg trwa, dopóki ktoś trzyma blokadę (zwalnia się też po ubiciu procesu). */
+function group_running(): bool {
+    $fh = fopen(data_dir() . '/groups-run.lock', 'c');
+    if (!$fh) return false;
+    $free = flock($fh, LOCK_SH | LOCK_NB);
+    if ($free) flock($fh, LOCK_UN);
+    fclose($fh);
+    return !$free;
+}
+
+function group_status(): array {
+    return ['running' => group_running(), 'progress' => jread('groups-progress', null), 'now' => time()];
+}
+
 /**
  * Przebieg automatu: ocenia nowe pozycje dla grup z włączonym „agreguj”. Wywoływać poza locked().
- * @return array{added:int,pending:int,left:int,error:?string}
+ * @return array{added:int,pending:int,checked:int,left:int,error:?string}
  */
-function group_run(int $budget = 120): array {
-    $res = ['added' => 0, 'pending' => 0, 'left' => 0, 'error' => null];
+function group_run(int $budget = 120, string $src = 'cron'): array {
+    $res = ['added' => 0, 'pending' => 0, 'checked' => 0, 'left' => 0, 'error' => null];
     $current = group_current_items();
     $todo = group_candidates(groups_db(), $current);
     $res['left'] = array_sum(array_map('count', $todo));
@@ -347,32 +368,47 @@ function group_run(int $budget = 120): array {
     $key = gaz_settings()['key'];
     if ($key === '') { $res['error'] = 'Brak klucza OpenRouter.'; group_log($res['error']); return $res; }
 
-    // jeden przebieg naraz (cron i przycisk na stronie)
+    // jeden przebieg naraz (cron i przycisk na stronie); kilka prób, bo odczyt stanu blokuje na moment
     $lock = fopen(data_dir() . '/groups-run.lock', 'c');
-    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) { $res['error'] = 'Dopasowanie już trwa.'; return $res; }
+    $locked = false;
+    for ($i = 0; $lock && $i < 10 && !($locked = flock($lock, LOCK_EX | LOCK_NB)); $i++) usleep(50000);
+    if (!$locked) { $res['error'] = 'Dopasowanie już trwa.'; return $res; }
+
+    $batches = [];
+    foreach ($todo as $gid => $cands) {
+        foreach (array_chunk($cands, GRP_BATCH) as $batch) $batches[] = [(string)$gid, $batch];
+    }
     $start = time(); $requests = 0;
+    $p = ['src' => $src, 'started' => $start, 'ended' => null, 'total' => $res['left'], 'done' => 0,
+        'added' => 0, 'pending' => 0, 'batch' => 0, 'batches' => min(count($batches), GRP_REQUESTS_MAX),
+        'group' => '', 'model' => '', 'error' => null];
     try {
-        foreach ($todo as $gid => $cands) {
-            foreach (array_chunk($cands, GRP_BATCH) as $batch) {
-                $left = $budget - (time() - $start);
-                if ($requests >= GRP_REQUESTS_MAX || $left < 20) break 2;
-                $db = groups_db();
-                $g = $db['groups'][$gid] ?? null;
-                if ($g === null || empty($g['auto'])) continue 2;
-                $requests++;
-                [$r, $info, $stop] = group_ask(group_prompt($g, $batch), count($batch), $key, min(60, $left));
-                if ($r === null) {
-                    $res['error'] = $info;
-                    group_log('Błąd: ' . $info);
-                    if ($stop) break 2;
-                    continue;
-                }
-                [$a, $p] = group_apply((string)$gid, $batch, $r, $info);
-                $res['added'] += $a; $res['pending'] += $p; $res['left'] -= count($r);
-                group_log($g['name'] . ': sprawdzono ' . count($r) . ', dodano ' . $a . ', do sprawdzenia ' . $p . ' (' . $info . ')');
+        group_progress($p);
+        foreach ($batches as [$gid, $batch]) {
+            $left = $budget - (time() - $start);
+            if ($requests >= GRP_REQUESTS_MAX || $left < 20) break;
+            $db = groups_db();
+            $g = $db['groups'][$gid] ?? null;
+            if ($g === null || empty($g['auto'])) continue;
+            $requests++;
+            $p = ['batch' => $requests, 'group' => $g['name'], 'model' => ''] + $p;
+            group_progress($p);
+            [$r, $info, $stop] = group_ask(group_prompt($g, $batch), count($batch), $key, min(60, $left),
+                function (string $model) use (&$p) { $p['model'] = $model; group_progress($p); });
+            if ($r === null) {
+                $res['error'] = $p['error'] = $info;
+                group_log('Błąd: ' . $info);
+                if ($stop) break;
+                continue;
             }
+            [$a, $n] = group_apply($gid, $batch, $r, $info);
+            $res['added'] += $a; $res['pending'] += $n; $res['checked'] += count($r); $res['left'] -= count($r);
+            $p = ['done' => $res['checked'], 'added' => $res['added'], 'pending' => $res['pending']] + $p;
+            group_progress($p);
+            group_log($g['name'] . ': sprawdzono ' . count($r) . ', dodano ' . $a . ', do sprawdzenia ' . $n . ' (' . $info . ')');
         }
     } finally {
+        group_progress(['ended' => time()] + $p);
         flock($lock, LOCK_UN);
         fclose($lock);
     }

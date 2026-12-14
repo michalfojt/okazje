@@ -7,7 +7,6 @@ const { api, el, icon, toast, plural, fmtShort } = O;
 
 const sel = new Map(); // klucz wyboru => { row } albo { group }
 let filter = 'all';
-let running = false;
 
 function armButton(label, onConfirm) {
   const b = el('button', { class: 'btn sm ghost', type: 'button', text: label });
@@ -29,6 +28,10 @@ function create(ctx) {
   sel.clear();
   let tab = 'promos';
   let data = null;
+  let st = null, stAt = 0;          // stan przebiegu AI z serwera i chwila odczytu
+  let starting = false;             // kliknięto, a serwer jeszcze nie zgłosił przebiegu
+  let timer = null, seq = 0;
+  const isRunning = () => starting || !!(st && st.running);
 
   /* --- pasek wyboru --- */
   const count = el('span');
@@ -99,24 +102,88 @@ function create(ctx) {
   }
   mergeBtn.addEventListener('click', openMerge);
 
+  /* --- pasek postępu --- */
+  const progTitle = el('b');
+  const progText = el('small');
+  const progFill = el('i');
+  const progBar = el('div', { class: 'gr-prog-bar', role: 'progressbar', 'aria-label': 'Postęp łączenia przez AI', 'aria-valuemin': '0', 'aria-valuemax': '100' }, progFill);
+  const prog = el('div', { class: 'gr-prog', hidden: true, role: 'status' }, el('span', { class: 'gr-spin', 'aria-hidden': 'true' }), progTitle, progBar, progText);
+
+  const when = t => new Date(t * 1000).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const counts = p => ['sprawdzono ' + p.done + ' z ' + p.total + ' pozycji', 'dodano ' + p.added, 'do sprawdzenia ' + p.pending];
+
+  function drawProg() {
+    const busy = isRunning();
+    const p = st && st.progress;
+    prog.hidden = !busy && !p;
+    prog.classList.toggle('run', busy);
+    tabReport.classList.toggle('busy', busy);
+    if (prog.hidden) return;
+    progBar.hidden = !busy;
+    if (busy) {
+      const live = st && st.running && p && !p.ended ? p : null;
+      progTitle.textContent = live ? 'AI łączy produkty…' : 'Uruchamiam dopasowanie…';
+      const pct = live && live.total ? Math.round(100 * live.done / live.total) : 0;
+      progFill.style.width = Math.max(pct, 6) + '%';
+      progBar.setAttribute('aria-valuenow', String(pct));
+      const sec = live ? Math.max(0, st.now - live.started + Math.round((Date.now() - stAt) / 1000)) : 0;
+      progText.textContent = !live ? 'Zbieram pozycje z aktualnych gazetek.'
+        : [live.group ? '„' + live.group + '”' : '', live.batch ? 'paczka ' + live.batch + ' z ' + live.batches : '', ...counts(live), sec + ' s', live.model ? 'model: ' + live.model : ''].filter(Boolean).join(' · ');
+      return;
+    }
+    const left = p.total - p.done;
+    progTitle.textContent = 'Ostatni przebieg AI: ' + when(p.ended || p.updated) + (p.src === 'cron' ? ' (automat)' : ' (ze strony)');
+    progText.textContent = [...counts(p), left > 0 ? 'zostało ' + left + ', dokończy automat (co 15 minut)' : '',
+      p.error ? 'błąd: ' + p.error : '', p.ended ? '' : 'przebieg przerwany'].filter(Boolean).join(' · ');
+  }
+
+  /* Odpytuje stan: co 1,5 s w czasie pracy, co 20 s w spoczynku (żeby złapać start automatu). */
+  async function poll() {
+    clearTimeout(timer);
+    if (!tabs.isConnected) return;
+    const my = ++seq;
+    if (!document.hidden) {
+      let next = null;
+      try { next = await api('group_status'); } catch (e) { /* chwilowy błąd: spróbujemy przy następnym takcie */ }
+      if (my !== seq) return;
+      if (next) {
+        const before = st;
+        st = next; stAt = Date.now();
+        const p = st.progress, q = before && before.progress;
+        const finished = before && before.running && !st.running;
+        const grew = st.running && p && q && p.added + p.pending > q.added + q.pending;
+        drawProg();
+        if (!before || before.running !== st.running) draw();
+        // pokaż nowe dopiski w trakcie; po przebiegu w tle odśwież też listę (własny robi to runAuto)
+        const tail = finished && !starting;
+        if (tail && p && p.added) await ctx.refresh();
+        if ((grew || tail) && !report.contains(document.activeElement)) await loadReport();
+      }
+    }
+    if (my === seq) timer = setTimeout(poll, isRunning() ? 1500 : 20000);
+  }
+
   async function runAuto(manual) {
-    if (running) return;
-    running = true; draw();
+    if (isRunning()) return;
+    starting = true; drawProg(); draw();
+    timer = setTimeout(poll, 700);
     try {
       const { run } = await api('group_run', { method: 'POST', body: {} });
       if (run.added || run.pending) toast('AI: dodano ' + run.added + ', do sprawdzenia ' + run.pending);
       else if (run.error) toast(run.error, true);
-      else if (manual) toast('AI nie znalazło nowych dopasowań');
+      else if (manual) toast(run.checked ? 'AI sprawdziło ' + run.checked + ' pozycji, nic nie pasuje' : 'Brak nowych pozycji do sprawdzenia');
       if (run.added) await ctx.refresh();
     } catch (e) { toast(e.message, true); }
-    running = false;
+    starting = false;
+    await poll();
+    drawProg();
     await loadReport();
   }
 
   /* --- zakładki i raport --- */
   const tabPromos = el('button', { class: 'btn sm on', type: 'button', text: 'Promocje' });
   const tabReport = el('button', { class: 'btn sm', type: 'button', text: 'Połączone produkty' });
-  const tabs = el('div', { class: 'gr-tabs' }, tabPromos, tabReport);
+  const tabs = el('div', {}, el('div', { class: 'gr-tabs' }, tabPromos, tabReport), prog);
   const report = el('div', { class: 'gr-report', hidden: true });
   const setTab = t => {
     tab = t;
@@ -194,8 +261,8 @@ function create(ctx) {
         b.addEventListener('click', () => { filter = v; draw(); });
         return b;
       });
-    const run = el('button', { class: 'btn sm', type: 'button', text: running ? 'AI sprawdza…' : 'Dopasuj teraz' });
-    run.disabled = running || !data.groups.some(g => g.auto);
+    const run = el('button', { class: 'btn sm', type: 'button', text: isRunning() ? 'AI pracuje…' : 'Dopasuj teraz' });
+    run.disabled = isRunning() || !data.groups.some(g => g.auto);
     run.addEventListener('click', () => runAuto(true));
     const panels = data.groups.map(groupPanel).filter(Boolean);
     const n = data.groups.length;
@@ -209,6 +276,7 @@ function create(ctx) {
   }
 
   loadReport();
+  setTimeout(poll, 0); // po wstawieniu widoku na stronę
   return { tabs, report, bar, checkbox };
 }
 

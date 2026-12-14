@@ -9,5 +9,6 @@ foreach (json_decode($m[1] ?? '[]', true) ?: [] as $c) {
     $match = preg_match('/guacamole|sok|pasta/u', $n) ? 'no' : (str_contains($n, 'mini') ? 'unsure' : 'yes');
     $res[] = ['i' => $c['i'], 'match' => $match, 'reason' => 'atrapa: ' . $match];
 }
+usleep((int)getenv('MOCK_DELAY') * 1000); // podgląd paska postępu w przeglądarce
 header('Content-Type: application/json');
 echo json_encode(['choices' => [['message' => ['content' => json_encode(['results' => $res], JSON_UNESCAPED_UNICODE)]]]], JSON_UNESCAPED_UNICODE);

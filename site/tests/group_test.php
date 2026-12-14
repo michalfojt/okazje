@@ -85,6 +85,12 @@ $ai = $g['members'][group_key(['name' => 'Awokado dojrzałe'])] ?? [];
 ok(($ai['method'] ?? '') === 'ai' && ($ai['checked'] ?? true) === false && $ai['model'] === 'a/b:free', 'oznaczenie AI');
 ok(isset($g['pending'][group_key(['name' => 'Awokado mini'])]) && !isset($g['members'][group_key(['name' => 'Guacamole z awokado'])]), 'niepewne czeka, inne odrzucone');
 ok(group_run()['left'] === 0, 'te same pozycje nie są oceniane drugi raz');
+$s = group_status();
+$p = $s['progress'] ?? [];
+ok($s['running'] === false && ($p['ended'] ?? null) !== null && $p['done'] === $p['total'] && $p['added'] === 1 && $p['pending'] === 1 && $p['model'] === 'a/b:free', 'postęp po przebiegu: ' . json_encode($s));
+$h = fopen(data_dir() . '/groups-run.lock', 'c'); flock($h, LOCK_EX);
+ok(group_status()['running'] === true, 'trwający przebieg widoczny w stanie');
+flock($h, LOCK_UN); fclose($h);
 $rep = groups_report();
 ok(count($rep['groups'][0]['members']) === 3 && count($rep['groups'][0]['pending']) === 1 && $rep['log'] !== [], 'raport');
 
