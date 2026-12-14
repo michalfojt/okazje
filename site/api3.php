@@ -153,7 +153,8 @@ function api3(string $a, string $method, array $body): void {
             }
             if ($op === 'run') {
                 @set_time_limit(150);
-                $r = geval_run(text($body['model'] ?? '', 120), max(0, (int)($body['batch'] ?? 0)));
+                $r = geval_run(text($body['model'] ?? '', 120), max(0, (int)($body['batch'] ?? 0)),
+                    (int)($body['size'] ?? 25), text($body['reasoning'] ?? 'off', 5));
                 if (isset($r['err'])) fail($r['err']);
                 out($r);
             }

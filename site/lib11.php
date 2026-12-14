@@ -147,27 +147,34 @@ function geval_models(): array {
     return $out;
 }
 
-/** Jedna paczka (25 pozycji) w jednym modelu. */
-function geval_run(string $model, int $batch): array {
+/**
+ * Jedna paczka w jednym modelu. Paczka nr 0 czyści dawne wyniki modelu.
+ * $reasoning: "off" wyłącza tryb rozumowania, "low" go ogranicza, "" zostawia domyślny.
+ */
+function geval_run(string $model, int $batch, int $size = GEVAL_BATCH, string $reasoning = 'off'): array {
     $set = jread('groups-eval-set', null);
     if (!$set) return ['err' => 'Najpierw wgraj zestaw.'];
     if (!gaz_valid_model($model) || !str_ends_with($model, ':free')) return ['err' => 'Tylko darmowe modele.'];
-    $chunk = array_slice($set['items'], $batch * GEVAL_BATCH, GEVAL_BATCH);
+    $size = max(5, min(40, $size));
+    $chunk = array_slice($set['items'], $batch * $size, $size);
     if (!$chunk) return ['err' => 'Nie ma takiej paczki.'];
     $key = gaz_settings()['key'];
     if ($key === '') return ['err' => 'Brak klucza OpenRouter.'];
+    $req = ['model' => $model, 'temperature' => 0, 'max_tokens' => 16000, 'messages' => [['role' => 'user', 'content' => classify_prompt($chunk)]]];
+    if ($reasoning === 'off') $req['reasoning'] = ['enabled' => false];
+    if ($reasoning === 'low') $req['reasoning'] = ['effort' => 'low'];
     $t = microtime(true);
-    [$code, $j] = gaz_post('/chat/completions', $key, ['model' => $model, 'temperature' => 0, 'max_tokens' => 12000,
-        'messages' => [['role' => 'user', 'content' => classify_prompt($chunk)]]], 110);
+    [$code, $j] = gaz_post('/chat/completions', $key, $req, 110);
     $sec = round(microtime(true) - $t, 1);
-    if ($code === 200 && isset($j['error']['code'])) $code = (int)$j['error']['code'];
+    if ($code === 200 && isset($j['error'])) $code = (int)($j['error']['code'] ?? 500);
     $r = $code === 200 ? classify_parse((string)($j['choices'][0]['message']['content'] ?? ''), count($chunk)) : [];
     $err = $r ? null : ($code === 200 ? 'brak poprawnego JSON (' . ($j['choices'][0]['finish_reason'] ?? '?') . ')'
         : ($code === 0 ? 'brak odpowiedzi' : "HTTP $code " . mb_substr((string)($j['error']['message'] ?? ''), 0, 120)));
-    locked(function () use ($model, $batch, $r, $sec, $err) {
+    locked(function () use ($model, $batch, $size, $r, $sec, $err, $reasoning) {
         $db = jread('groups-eval', ['models' => []]);
-        $m = $db['models'][$model] ?? ['preds' => [], 'batches' => []];
-        foreach ($r as $i => $row) $m['preds'][(string)($batch * GEVAL_BATCH + $i)] = $row;
+        $m = $batch === 0 ? null : ($db['models'][$model] ?? null);
+        $m ??= ['preds' => [], 'batches' => [], 'size' => $size, 'reasoning' => $reasoning];
+        foreach ($r as $i => $row) $m['preds'][(string)($batch * $size + $i)] = $row;
         $m['batches'][(string)$batch] = ['n' => count($r), 'sec' => $sec, 'error' => $err];
         $db['models'][$model] = $m;
         jwrite('groups-eval', $db);
@@ -189,5 +196,5 @@ function geval_report(): array {
             'errors' => array_values(array_filter(array_column($m['batches'], 'error'))),
             'false_pairs' => array_map($pair, array_slice($s['false'], 0, 40)), 'missed_pairs' => array_map($pair, array_slice($s['missed'], 0, 40))];
     }
-    return ['total' => count($set['items']), 'batches' => (int)ceil(count($set['items']) / GEVAL_BATCH), 'models' => $out];
+    return ['total' => count($set['items']), 'models' => $out];
 }
