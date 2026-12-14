@@ -377,9 +377,9 @@ function arch_history(array $cur): array {
                     foreach ($wanted[$key] as $i) {
                         $c = $cur[$i];
                         if (isset($c['gid']) !== $grouped) continue;
-                        if ($grouped && (($place && $place['gid'] !== $c['gid']) || !qty_same($var, $c['var']))) continue;
+                        if ($grouped && (($place && $place['gid'] !== $c['gid']) || (empty($c['per']) && !qty_same($var, $c['var'])))) continue;
                         if ($r['to'] >= $c['from'] || $r['from'] < date('Y-m-d', strtotime($c['from'] . ' -' . ARCH_LOOKBACK_DAYS . ' days'))) continue;
-                        $out[$i][(string)$id] = $f + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
+                        $out[$i][(string)$id] = (empty($c['per']) ? $f : ['q' => null] + $f) + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
                     }
                 }
             }
@@ -493,7 +493,7 @@ function score_items(array $items): array {
             // w rodzinie porównujemy tylko w obrębie wariantu; podejrzana ilość = brak oceny
             $f = group_value($it, $place);
             if ($place['warn']) $f['val'] = null;
-            $f += ['gid' => $place['gid'], 'var' => $place['var'], 'aliases' => array_map('strval', array_keys($db['groups'][$place['gid']]['members']))];
+            $f += ['gid' => $place['gid'], 'var' => $place['var'], 'per' => $place['per'], 'aliases' => array_map('strval', array_keys($db['groups'][$place['gid']]['members']))];
         }
         $feat[$k] = $f + ['from' => (string)(($it['valid_from'] ?? null) ?: date('Y-m-d'))];
     }

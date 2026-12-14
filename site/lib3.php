@@ -1131,7 +1131,7 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
             $variant = null;
             if ($place) {
                 $gf = group_value($it, $place);
-                $variant = ['id' => $place['var'], 'label' => qty_label($place['var']), 'unit' => $gf['u'],
+                $variant = ['id' => $place['var'], 'label' => pack_label($name, $place['var']), 'unit' => $gf['u'],
                     'value' => $gf['val'] === null ? null : round($gf['val'], 2), 'warn' => $place['warn'] !== null];
             }
             $out[] = [

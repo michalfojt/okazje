@@ -286,7 +286,7 @@ function archive_leaflets(): array {
             if ($place) {
                 $f = group_value($r, $place);
                 // jeden szereg na wariant; różnice do 2% to ten sam wariant
-                $var = $place['var'];
+                $var = $place['per'] ? '*' : $place['var'];
                 foreach ($variants[$gid] ?? [] as $known) if (qty_same($known, $var)) { $var = $known; break; }
                 $variants[$gid][$var] = $var;
             }
@@ -295,7 +295,7 @@ function archive_leaflets(): array {
             $key = $gid !== null ? 'g|' . $gid . '|' . $var . '|' . $f['u']
                 : $f['u'] . '|' . ($f['tk'] !== '' ? $f['tk'] : slug((string)($r['name'] ?? ''))) . '|' . ($f['q'] === null ? '' : round($f['q'], 3));
             $groups[$key]['pct'] = $pct;
-            $groups[$key]['name'] = $gid !== null ? $merged['groups'][$gid]['name'] . ' · ' . qty_label((string)$var) . ' (połączony, zł/' . $f['u'] . ')' : ($r['name'] ?? '');
+            $groups[$key]['name'] = $gid !== null ? $merged['groups'][$gid]['name'] . ($var === '*' ? '' : ' · ' . qty_label((string)$var)) . ' (połączony, zł/' . $f['u'] . ')' : ($r['name'] ?? '');
             if (!empty($r['shop'])) $groups[$key]['shops'][(string)$r['shop']] = true;
             $text = trim(implode(' · ', array_filter([(string)($r['price'] ?? ''), (string)($r['deal'] ?? '')], fn($s) => $s !== '')));
             $unit = (!$pct && $gid === null && $f['q'] !== null && $f['val'] !== null) ? fmt_val((float)$f['val'], $f['u']) : '';

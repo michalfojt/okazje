@@ -69,6 +69,7 @@ ok(group_prefilter($milk, $it('Mleko 2%', '500 g')) === null, 'filtr: litry i ki
 $new = leaflet('Carrefour', $d(0), $d(6), [['name' => 'Awokado dojrzałe', 'price' => '3 zł'], ['name' => 'Awokado mini', 'price' => '2 zł'],
     ['name' => 'Guacamole z awokado', 'price' => '6 zł'], ['name' => 'Banan', 'price' => '5 zł/kg']]);
 put($new);
+$s = groups_db(); $s['suggest'] = false; jwrite('groups', $s); // tu sprawdzamy samo porównywanie nazw
 ok(group_run()['left'] === 0, 'automat wyłączony: nic do zrobienia');
 ok(group_update($gid, ['auto' => true]), 'włączenie automatu');
 ok(group_run()['error'] === 'Brak klucza OpenRouter.', 'brak klucza');
@@ -163,7 +164,7 @@ ok(count(preg_grep('/^Borówki · 400 g \(połączony/u', $names)) === 1 && coun
 jwrite('groups', ['groups' => ['gold' => ['name' => 'Borówki amerykańskie (400 g)', 'auto' => true, 'members' => []]], 'log' => []]);
 ok(groups_db()['groups']['gold']['name'] === 'Borówki amerykańskie', 'migracja nazwy');
 
-require "$site/lib11.php";
+require_once "$site/lib11.php";
 $a = ['typ' => 'brokuł', 'postac' => 'swiezy', 'marka_istotna' => false, 'pewnosc' => 'wysoka'];
 $b = ['typ' => 'Brokuł', 'postac' => '', 'marka' => 'X', 'marka_istotna' => false];
 ok(classify_key($a) === classify_key($b), 'klucz: świeży = brak postaci, marka pomijana');
@@ -174,5 +175,45 @@ ok($s['ok'] === 0 && $s['missed'] === [[0, 1]] && $s['false'] === [[0, 2], [2, 3
 $s = geval_score(['p', 'q'], [0 => $a, 1 => $a], [['p', 'q']]);
 ok($s['false'] === [], 'para rodzin, które można połączyć');
 ok(count(classify_parse('```json {"results":[{"i":1,"typ":"a"},{"i":9,"typ":"b"},{"i":2}]} ```', 2)) === 1, 'odpowiedź modelu: tylko poprawne pozycje');
+
+require_once "$site/lib12.php";
+$fk = fn(string $name, array $r = []) => family_key(['name' => $name], $r + ['typ' => explode(' ', mb_strtolower($name))[0], 'pewnosc' => 'wysoka'])['key'] ?? null;
+ok($fk('Mleko UHT 3,2% Łaciate') === $fk('MLEKOVITA Mleko 3.2% UHT 1 l', ['typ' => 'mleko']), 'mleko: procent i UHT, marka bez znaczenia');
+ok($fk('Mleko świeże 3,2% Piątnica') !== $fk('Mleko UHT 3,2%') && $fk('Mleko UHT 2%') !== $fk('Mleko UHT 3,2%'), 'mleko: świeże i inny procent osobno');
+ok($fk('Mleko 3,2% Wypasione') === null, 'mleko bez informacji UHT/świeże zostaje samo');
+ok($fk('Masło Ekstra 200 g') === 'maslo|82' && $fk('PILOS Masło 82% Mleczna Krowa') === 'maslo|82', 'masło 82% i ekstra razem');
+ok($fk('MLEKOVITA Masło klarowane 82%') !== 'maslo|82' && $fk('Masło orzechowe') !== 'maslo|82', 'klarowane i orzechowe osobno');
+ok($fk('Mięso mielone wieprzowe z szynki') === $fk('RZEŹNIK Mięso mielone z łopatki wieprzowej, XXL'), 'mielone: tylko pochodzenie');
+ok($fk('Mięso mielone drobiowe z indyka') === 'mielone|drobiowe' && $fk('Mięso mielone wołowe') === 'mielone|wolowe' && $fk('Mięso mielone wieprzowo-wołowe') === 'mielone|wieprzowo-wolowe', 'mielone: rodzaje');
+ok($fk('Kawa mielona') === null || !str_starts_with((string)$fk('Kawa mielona'), 'mielone'), 'kawa mielona to nie mięso');
+ok($fk('Cebula luz', ['typ' => 'cebula']) === 'cebula|zolta' && $fk('K-STĄD Polska cebula żółta', ['typ' => 'cebula']) === 'cebula|zolta' && $fk('Cebula czerwona', ['typ' => 'cebula']) !== 'cebula|zolta', 'cebula luz = żółta');
+ok($fk('Pomarańcze deserowe, luzem', ['typ' => 'pomarańcza', 'odmiana' => 'deserowa']) === $fk('Pomarańcze 2 kg', ['typ' => 'pomarańcza']), 'pomarańcze razem');
+ok(family_key(['name' => 'Pomarańcze 2 kg'], ['typ' => 'pomarańcza'])['per'], 'pomarańcze za kg');
+ok(pack_label('Pomarańcze siatka 2 kg', '2000g') === 'siatka 2 kg' && pack_label('Pomarańcze luzem', 'kg') === 'na wagę', 'opis opakowania');
+
+// propozycje od opisów do rodziny i porównanie za kg
+$item = fn(string $n, string $price, array $x = []) => ['name' => $n, 'price' => $price, 'scope' => 'item'] + $x;
+jwrite('groups', ['v' => 2, 'groups' => [], 'log' => []]);
+jwrite('groups-class', []);
+jwrite('leaflets', ['leaflets' => ['aaaaaaaaaaaa' => ['id' => 'aaaaaaaaaaaa', 'shop' => 'Lidl', 'url' => 'https://x.test/a', 'valid_to' => date('Y-m-d', time() + 5 * 86400),
+    'items' => [$item('Pomarańcze 2 kg', '9,98 zł'), $item('Pomarańcze deserowe, luzem', '6,99 zł/kg'), $item('Kapusta', '3 zł')]]]]);
+$run = group_run(120, 'button');
+ok($run['error'] === null && $run['checked'] === 3, 'opisy z atrapy: ' . json_encode($run));
+$pr = groups_report();
+ok(count($pr['proposals']) === 1 && $pr['proposals'][0]['name'] === 'Pomarańcze' && count($pr['proposals'][0]['items']) === 2 && $pr['unread'] === 0, 'propozycja: ' . json_encode($pr['proposals'], JSON_UNESCAPED_UNICODE));
+ok($pr['groups'] === [], 'bez zatwierdzenia nic się nie łączy');
+$p0 = $pr['proposals'][0];
+ok(isset(proposal_action($p0['id'], 'accept', array_column($p0['items'], 'key'))['ok']), 'zatwierdzenie propozycji');
+$g = groups_report()['groups'][0];
+ok($g['per'] && count($g['members']) === 2 && $g['members'][0]['method'] === 'ai', 'rodzina za kg');
+$vals = array_column($g['offers'], 'value', 'name');
+ok($vals['Pomarańcze 2 kg'] == 4.99 && $vals['Pomarańcze deserowe, luzem'] == 6.99, 'ceny za kg: ' . json_encode($vals));
+$db = jread('leaflets', []); $db['leaflets']['aaaaaaaaaaaa']['items'][] = $item('Pomarańcze siatka 1 kg', '5,99 zł'); jwrite('leaflets', $db);
+$run = group_run(120, 'button');
+$g = groups_report()['groups'][0];
+ok($run['pending'] === 1 && count($g['pending']) === 1 && count($g['members']) === 2, 'nowa pozycja czeka na zatwierdzenie');
+jwrite('groups', ['v' => 2, 'groups' => [], 'log' => []]);
+$p0 = groups_report()['proposals'][0];
+ok(isset(proposal_action($p0['id'], 'reject')['ok']) && groups_report()['proposals'] === [], 'odrzucona propozycja nie wraca');
 
 echo "group_test: OK ($n sprawdzeń)\n";

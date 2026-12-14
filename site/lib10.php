@@ -11,7 +11,7 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // dzięki czemu działa wstecz i można ją cofnąć. Łączone są tylko pozycje scope=item.
 // Automat (model z OpenRouter) dopisuje pewne dopasowania od razu, niepewne czekają w "pending".
 
-const GRP_LIMIT = 200;
+const GRP_LIMIT = 600;
 const GRP_MEMBERS_MAX = 60;
 const GRP_SEEN_MAX = 3000;
 const GRP_LOG_MAX = 40;
@@ -115,7 +115,7 @@ function qty_sig(array $it): string {
     $q = qty_read($name) ?? qty_read($size);
     if ($q !== null) return qty_fmt($q);
     if (preg_match('/(?<!\p{L})(?:szt|sztuka|sztukę)(?!\p{L})/iu', "$name | $size")) return '1szt';
-    if (preg_match('/(?<!\p{L})(?:na wagę|luzem)(?!\p{L})/iu', $name)) return 'kg';
+    if (preg_match('/(?<!\p{L})(?:na wagę|luz|luzem)(?!\p{L})/iu', $name)) return 'kg';
     return '';
 }
 
@@ -182,18 +182,32 @@ function group_place(array $db, array $index, array $it): ?array {
     if (isset($g['out'][$key])) return null;
     $fix = $g['fix'][$key] ?? null;
     $warn = ($fix !== null || isset($g['ok'][$key])) ? null : qty_check($it, $sig);
-    return ['gid' => $gid, 'key' => $key, 'sig' => $sig, 'var' => $fix ?? $sig, 'warn' => $warn, 'fixed' => $fix !== null];
+    return ['gid' => $gid, 'key' => $key, 'sig' => $sig, 'var' => $fix ?? $sig, 'warn' => $warn, 'fixed' => $fix !== null, 'per' => !empty($g['per'])];
 }
 
-/** Cechy pozycji w rodzinie: cena za jednostkę wg wariantu (także poprawionego ręcznie). */
+/** Cechy pozycji w rodzinie: cena za jednostkę wg wariantu (także poprawionego ręcznie). Przy „za kg” wariant nie różnicuje. */
 function group_value(array $it, array $place): array {
     $f = group_unit(item_features($it));
-    if (!$place['fixed'] || !preg_match('/^(?:(\d+)x)?([\d.]+)(g|ml|szt)$/', $place['var'], $m)) return $f;
-    $total = max(1, (int)$m[1]) * (float)$m[2];
-    $eff = effective_price($it);
-    $u = ['g' => 'kg', 'ml' => 'l', 'szt' => 'szt'][$m[3]];
-    if ($m[3] !== 'szt') $total /= 1000;
-    return ['u' => $u, 'q' => $total, 'val' => ($eff === null || $total <= 0) ? null : $eff / $total] + $f;
+    if ($place['var'] === 'kg' && $f['u'] === 'szt') $f = ['u' => 'kg', 'q' => 1.0, 'val' => effective_price($it)] + $f; // luzem bez „/kg” w cenie
+    if ($place['fixed'] && preg_match('/^(?:(\d+)x)?([\d.]+)(g|ml|szt)$/', $place['var'], $m)) {
+        $total = max(1, (int)$m[1]) * (float)$m[2];
+        $eff = effective_price($it);
+        $u = ['g' => 'kg', 'ml' => 'l', 'szt' => 'szt'][$m[3]];
+        if ($m[3] !== 'szt') $total /= 1000;
+        $f = ['u' => $u, 'q' => $total, 'val' => ($eff === null || $total <= 0) ? null : $eff / $total] + $f;
+    }
+    if (!empty($place['per'])) $f['q'] = null;
+    return $f;
+}
+
+/** Opis opakowania: „siatka 2 kg”, „na wagę” albo sama gramatura. */
+function pack_label(string $name, string $sig): string {
+    if ($sig === 'kg') return 'na wagę';
+    $label = qty_label($sig);
+    foreach (['siatk' => 'siatka', 'tack' => 'tacka', 'skrzyn' => 'skrzynka', 'doniczc' => 'doniczka'] as $stem => $word) {
+        if ($sig !== '' && mb_stripos($name, $stem) !== false) return "$word $label";
+    }
+    return $label;
 }
 
 /** Nazwa rodziny bez gramatury na końcu. */
@@ -241,7 +255,7 @@ function group_offers(array $db): array {
             $f = $p ? group_value($it, $p) : group_unit(item_features($it));
             $id = $tk . '#' . $sig . '|' . ($l['shop'] ?? '') . '|' . ($it['price'] ?? '');
             $out[$gid][$id] = ['key' => $tk . '#' . $sig, 'name' => (string)$it['name'], 'shop' => $l['shop'] ?? null, 'price' => $it['price'] ?? null,
-                'var' => $p['var'] ?? $sig, 'label' => qty_label($p['var'] ?? $sig), 'unit' => $f['u'], 'value' => $f['val'] === null ? null : round($f['val'], 2),
+                'var' => $p['var'] ?? $sig, 'label' => pack_label((string)$it['name'], $p['var'] ?? $sig), 'unit' => $f['u'], 'value' => $f['val'] === null ? null : round($f['val'], 2),
                 'warn' => $p['warn'] ?? null, 'fixed' => $p['fixed'] ?? false, 'ok' => isset($db['groups'][$gid]['ok'][$tk . '#' . $sig]), 'out' => $p === null];
         }
     }
@@ -334,6 +348,7 @@ function group_update(string $gid, array $in): bool {
         $name = v3_str($in['name'] ?? null, 160);
         if ($name !== null) $db['groups'][$gid]['name'] = group_family_name($name);
         if (array_key_exists('auto', $in)) $db['groups'][$gid]['auto'] = v3_bool($in['auto'], false);
+        if (array_key_exists('per', $in)) $db['groups'][$gid]['per'] = v3_bool($in['per'], false);
         groups_write($db);
         return true;
     });
@@ -406,11 +421,14 @@ function groups_report(): array {
         $members = []; $pending = [];
         foreach ($g['members'] ?? [] as $k => $m) $members[] = $view((string)$k, $m);
         foreach ($g['pending'] ?? [] as $k => $m) $pending[] = $view((string)$k, $m);
-        $out[] = ['id' => (string)$gid, 'name' => $g['name'], 'auto' => !empty($g['auto']), 'created' => $g['created'] ?? null,
+        $out[] = ['id' => (string)$gid, 'name' => $g['name'], 'auto' => !empty($g['auto']), 'per' => !empty($g['per']), 'created' => $g['created'] ?? null,
                   'members' => $members, 'pending' => $pending, 'offers' => array_values($offers[$gid] ?? [])];
     }
     usort($out, fn($a, $b) => strcoll((string)$a['name'], (string)$b['name']));
-    return ['groups' => $out, 'log' => array_reverse($db['log'])];
+    require_once __DIR__ . '/lib12.php';
+    $cache = class_cache();
+    return ['groups' => $out, 'log' => array_reverse($db['log']), 'proposals' => proposals_report($db, $current),
+        'suggest' => $db['suggest'] ?? true, 'unread' => count(class_todo($current, $cache))];
 }
 
 /* ---------- automat: filtr ---------- */
@@ -454,7 +472,7 @@ function group_candidates(array $db, array $current): array {
     $index = group_index($db);
     $out = [];
     foreach ($db['groups'] as $gid => $g) {
-        if (empty($g['auto'])) continue;
+        if (empty($g['auto']) || !empty($g['ckey'])) continue;
         $skip = array_fill_keys([...($g['rejected'] ?? []), ...($g['seen'] ?? [])], true);
         foreach ($current as $k => $item) {
             $k = (string)$k;
@@ -560,9 +578,11 @@ function group_run(int $budget = 120, string $src = 'cron'): array {
     $res = ['added' => 0, 'pending' => 0, 'checked' => 0, 'left' => 0, 'error' => null];
     $current = group_current_items();
     $todo = group_candidates(groups_db(), $current);
-    $res['left'] = array_sum(array_map('count', $todo));
-    if (!$res['left']) return $res;
-    require_once __DIR__ . '/lib9.php';
+    require_once __DIR__ . '/lib12.php';
+    $classify = (groups_db()['suggest'] ?? true) ? class_todo($current, class_cache()) : [];
+    $compare = array_sum(array_map('count', $todo));
+    $res['left'] = $compare + count($classify);
+    if (!$res['left']) { $res['pending'] = family_join(); return $res; }
     $key = gaz_settings()['key'];
     if ($key === '') { $res['error'] = 'Brak klucza OpenRouter.'; group_log($res['error']); return $res; }
 
@@ -576,9 +596,10 @@ function group_run(int $budget = 120, string $src = 'cron'): array {
     foreach ($todo as $gid => $cands) {
         foreach (array_chunk($cands, GRP_BATCH) as $batch) $batches[] = [(string)$gid, $batch];
     }
+    $chunks = array_slice(array_chunk($classify, CLS_BATCH), 0, CLS_REQUESTS_MAX);
     $start = time(); $requests = 0;
     $p = ['src' => $src, 'started' => $start, 'ended' => null, 'total' => $res['left'], 'done' => 0,
-        'added' => 0, 'pending' => 0, 'batch' => 0, 'batches' => min(count($batches), GRP_REQUESTS_MAX),
+        'added' => 0, 'pending' => 0, 'batch' => 0, 'batches' => min(count($batches), GRP_REQUESTS_MAX) + count($chunks),
         'group' => '', 'model' => '', 'error' => null];
     try {
         group_progress($p);
@@ -605,6 +626,29 @@ function group_run(int $budget = 120, string $src = 'cron'): array {
             group_progress($p);
             group_log($g['name'] . ': sprawdzono ' . count($r) . ', dodano ' . $a . ', do sprawdzenia ' . $n . ' (' . $info . ')');
         }
+        $read = 0;
+        foreach ($chunks as $chunk) {
+            $left = $budget - (time() - $start);
+            if ($left < 30) break;
+            $requests++;
+            $p = ['batch' => $requests, 'group' => 'opisy produktów', 'model' => ''] + $p;
+            group_progress($p);
+            [$r, $info, $stop] = class_ask($chunk, $key, min(90, $left), function (string $model) use (&$p) { $p['model'] = $model; group_progress($p); });
+            if ($r === null) {
+                $res['error'] = $p['error'] = $info;
+                group_log('Błąd: ' . $info);
+                if ($stop) break;
+                continue;
+            }
+            class_save($chunk, $r, $info);
+            $read += count($r); $res['checked'] += count($r); $res['left'] -= count($r);
+            $p = ['done' => $res['checked']] + $p;
+            group_progress($p);
+        }
+        if ($read) group_log('Opisano ' . $read . ' nowych pozycji.');
+        $n = family_join();
+        $res['pending'] += $n;
+        $p = ['pending' => $res['pending']] + $p;
     } finally {
         group_progress(['ended' => time()] + $p);
         flock($lock, LOCK_UN);

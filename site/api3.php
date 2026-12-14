@@ -117,7 +117,7 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true]);
         }
 
-        case 'groups': case 'group_merge': case 'group_update': case 'group_member': case 'group_delete': case 'group_item': case 'group_run': case 'group_status': {
+        case 'groups': case 'group_merge': case 'group_update': case 'group_member': case 'group_delete': case 'group_item': case 'group_run': case 'group_status': case 'group_proposal': case 'group_suggest': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             if ($a === 'groups') out(groups_report());
             if ($a === 'group_status') { session_write_close(); out(group_status()); }
@@ -130,6 +130,14 @@ function api3(string $a, string $method, array $body): void {
                 fail('Nie udało się: sprawdź gramaturę (np. 500 g).');
             }
             if ($a === 'group_delete' && !group_delete($gid)) fail('Nie ma takiego produktu.', 404);
+            if ($a === 'group_proposal') {
+                require_once __DIR__ . '/lib12.php';
+                $r = proposal_action(text($body['id'] ?? '', 40), text($body['action'] ?? '', 10), (array)($body['keys'] ?? []), text($body['name'] ?? '', 160));
+                $res($r, ['id' => $r['id'] ?? null]);
+            }
+            if ($a === 'group_suggest') {
+                locked(function () use ($body) { $db = groups_db(); $db['suggest'] = v3_bool($body['on'] ?? null, true); groups_write($db); });
+            }
             if ($a === 'group_run') {
                 session_write_close(); // zapytania do modelu trwają i nie mogą blokować reszty strony
                 ignore_user_abort(true); // zamknięcie strony nie przerywa przebiegu

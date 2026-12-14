@@ -174,7 +174,7 @@ function create(ctx) {
 
   async function runAuto(manual) {
     if (isRunning()) return;
-    if (data && !data.groups.some(g => g.auto)) {
+    if (data && !data.suggest && !data.groups.some(g => g.auto)) {
       note = 'AI nie ma czego szukać: zaznacz „agreguj przyszłe” przy produkcie, który ma uzupełniać.';
       drawProg(); toast(note, true); return;
     }
@@ -186,7 +186,7 @@ function create(ctx) {
       if (run.added || run.pending) toast('AI: dodano ' + run.added + ', do sprawdzenia ' + run.pending);
       else if (run.error) toast(run.error, true);
       else if (manual) {
-        note = run.checked ? 'AI sprawdziło ' + run.checked + ' ' + plural(run.checked, 'pozycję', 'pozycje', 'pozycji') + ', nic nie pasuje.' : 'Brak nowych pozycji do sprawdzenia.';
+        note = run.checked ? 'AI sprawdziło ' + run.checked + ' ' + plural(run.checked, 'pozycję', 'pozycje', 'pozycji') + '.' : 'Brak nowych pozycji do sprawdzenia.';
         toast(note);
       }
       if (run.added) await ctx.refresh();
@@ -269,7 +269,7 @@ function create(ctx) {
     return [pick, own];
   }
 
-  function offerRow(g, o) {
+  function offerRow(g, o, showPack) {
     const btn = (text, fn) => { const b = el('button', { class: 'btn sm', type: 'button', text }); b.addEventListener('click', () => { b.disabled = true; fn(); }); return b; };
     const buttons = el('div', { class: 'gr-btns' });
     if (o.out) buttons.append(btn('Przywróć', () => item(g, o, 'reset')));
@@ -284,22 +284,23 @@ function create(ctx) {
     return el('div', { class: 'gr-o' + (o.warn ? ' warn' : '') + (o.out ? ' off' : '') },
       el('div', { class: 'gr-mmain' },
         el('b', { text: o.name }),
-        el('small', { text: [o.shop, o.price, perUnit(o), o.fixed ? 'wariant ustawiony ręcznie' : '', o.out ? 'wypięte' : ''].filter(Boolean).join(' · ') }),
+        el('small', { text: [showPack ? o.label : '', o.shop, o.price, perUnit(o), o.fixed ? 'wariant ustawiony ręcznie' : '', o.out ? 'wypięte' : ''].filter(Boolean).join(' · ') }),
         o.warn ? el('small', { class: 'gr-why', text: 'Sprawdź gramaturę: ' + o.warn.why + '. Do czasu decyzji bez oceny i historii.' }) : null),
       buttons);
   }
 
   function variantBlock(g) {
-    const offers = filter === 'check' ? g.offers.filter(o => o.warn) : g.offers;
+    let offers = filter === 'check' ? g.offers.filter(o => o.warn) : g.offers;
     if (!offers.length) return [];
     const by = new Map();
-    offers.forEach(o => { const k = o.out ? 'out' : o.var; (by.get(k) || by.set(k, []).get(k)).push(o); });
+    if (g.per) offers = [...offers].sort((a, b) => (a.value ?? 1e9) - (b.value ?? 1e9));
+    offers.forEach(o => { const k = o.out ? 'out' : g.per ? 'per' : o.var; (by.get(k) || by.set(k, []).get(k)).push(o); });
     return [...by.entries()].sort((a, b) => (a[0] === 'out') - (b[0] === 'out')).map(([k, list]) => {
       const priced = list.filter(o => o.value != null && !o.warn);
       const best = priced.length ? priced.reduce((a, b) => (b.value < a.value ? b : a)) : null;
       return el('div', { class: 'gr-var' },
-        el('h3', {}, el('span', { text: k === 'out' ? 'Wypięte' : list[0].label }), best && k !== 'out' ? el('small', { text: 'najtaniej ' + perUnit(best) }) : null),
-        ...list.map(o => offerRow(g, o)));
+        el('h3', {}, el('span', { text: k === 'out' ? 'Wypięte' : k === 'per' ? 'Wszystkie opakowania' : list[0].label }), best && k !== 'out' ? el('small', { text: 'najtaniej ' + perUnit(best) }) : null),
+        ...list.map(o => offerRow(g, o, k === 'per')));
     });
   }
 
@@ -313,9 +314,13 @@ function create(ctx) {
     const auto = el('input', { type: 'checkbox' });
     auto.checked = g.auto;
     auto.addEventListener('change', () => act('group_update', { id: g.id, auto: auto.checked }, auto.checked ? 'Automat włączony' : 'Automat wyłączony'));
+    const per = el('input', { type: 'checkbox' });
+    per.checked = g.per;
+    per.addEventListener('change', () => act('group_update', { id: g.id, per: per.checked }, per.checked ? 'Porównuję za kg, opakowania razem' : 'Porównuję osobno każdą gramaturę'));
     return el('article', { class: 'panel gr-group' },
       el('div', { class: 'gr-head' }, name,
         el('label', { class: 'gr-opt' }, auto, el('span', { text: 'agreguj przyszłe' })),
+        el('label', { class: 'gr-opt' }, per, el('span', { text: 'jedna cena za kg/l' })),
         armButton('Rozłącz grupę', () => act('group_delete', { id: g.id }, 'Rozłączono'))),
       ...variants,
       members.length || pending.length ? el('h4', { class: 'gr-sub', text: 'Nazwy sklepowe' }) : null,
@@ -323,28 +328,64 @@ function create(ctx) {
       ...pending.map(m => memberRow(g, m, true)));
   }
 
+  /* --- propozycje automatu (nic nie łączy się bez zatwierdzenia) --- */
+  let shown = 15;
+  function proposalPanel(p) {
+    const name = el('input', { type: 'text', value: p.name, maxlength: '160', 'aria-label': 'Nazwa nowego produktu' });
+    const boxes = p.items.map(i => {
+      const cb = el('input', { type: 'checkbox', value: i.key });
+      cb.checked = true;
+      return el('label', { class: 'gr-pick' }, cb, el('span', {}, el('b', { text: i.name }),
+        el('small', { text: i.offers.map(o => [o.label, o.shop, o.price].filter(Boolean).join(' ')).join(' · ') })));
+    });
+    const panel = el('article', { class: 'panel gr-group gr-prop' });
+    const ok = el('button', { class: 'btn sm primary', type: 'button', text: 'Utwórz' });
+    ok.addEventListener('click', () => {
+      ok.disabled = true;
+      act('group_proposal', { id: p.id, action: 'accept', name: name.value.trim(), keys: [...panel.querySelectorAll('.gr-pick input:checked')].map(c => c.value) }, 'Utworzono „' + name.value.trim() + '”');
+    });
+    panel.append(el('div', { class: 'gr-head' }, name, p.per ? el('span', { class: 'pr-tag', text: 'cena za kg' }) : null, ok,
+      armButton('Nie łącz', () => act('group_proposal', { id: p.id, action: 'reject' }))), ...boxes);
+    return panel;
+  }
+
+  function proposals() {
+    if (filter !== 'all' && filter !== 'new') return [];
+    const on = el('input', { type: 'checkbox' });
+    on.checked = data.suggest;
+    on.addEventListener('change', () => act('group_suggest', { on: on.checked }, on.checked ? 'Propozycje włączone' : 'Propozycje wyłączone'));
+    const head = el('div', { class: 'gr-head' }, el('h3', { text: 'Propozycje automatu (' + data.proposals.length + ')' }),
+      el('label', { class: 'gr-opt' }, on, el('span', { text: 'szukaj nowych rodzin' })));
+    const info = data.suggest && data.unread ? el('p', { class: 'hint', text: 'AI ma jeszcze do opisania ' + data.unread + ' ' + plural(data.unread, 'pozycję', 'pozycje', 'pozycji') + '. Robi to partiami co 15 minut, lista propozycji będzie rosła.' }) : null;
+    const more = data.proposals.length > shown ? el('button', { class: 'btn sm', type: 'button', text: 'Pokaż więcej' }) : null;
+    if (more) more.addEventListener('click', () => { shown += 30; draw(); });
+    return [head, info, ...data.proposals.slice(0, shown).map(proposalPanel), more].filter(Boolean);
+  }
+
   function draw() {
     if (!data) return;
     const all = data.groups.flatMap(g => g.members);
     const nAi = all.filter(m => m.method === 'ai').length;
     const nCheck = data.groups.reduce((n, g) => n + g.pending.length + g.members.filter(unchecked).length + g.offers.filter(o => o.warn).length, 0);
-    tabReport.textContent = 'Połączone produkty' + (nCheck ? ' (' + nCheck + ' do sprawdzenia)' : '');
-    const chips = [['all', 'Wszystkie'], ['ai', 'AI (' + nAi + ')'], ['manual', 'Ręcznie (' + (all.length - nAi) + ')'], ['check', 'Do sprawdzenia (' + nCheck + ')']]
+    const nNew = data.proposals.length;
+    tabReport.textContent = 'Połączone produkty' + (nCheck ? ' (' + nCheck + ' do sprawdzenia)' : nNew ? ' (' + nNew + ' propozycji)' : '');
+    const chips = [['all', 'Wszystkie'], ['ai', 'AI (' + nAi + ')'], ['manual', 'Ręcznie (' + (all.length - nAi) + ')'], ['check', 'Do sprawdzenia (' + nCheck + ')'], ['new', 'Propozycje (' + data.proposals.length + ')']]
       .map(([v, t]) => {
         const b = el('button', { class: 'btn sm' + (filter === v ? ' on' : ''), type: 'button', text: t });
         b.addEventListener('click', () => { filter = v; draw(); });
         return b;
       });
     const run = el('button', { class: 'btn sm', type: 'button', text: isRunning() ? 'AI pracuje…' : 'Dopasuj teraz' });
-    run.disabled = isRunning() || !data.groups.length;
+    run.disabled = isRunning() || (!data.groups.length && !data.suggest);
     run.addEventListener('click', () => runAuto(true));
-    const panels = data.groups.map(groupPanel).filter(Boolean);
+    const panels = filter === 'new' ? [] : data.groups.map(groupPanel).filter(Boolean);
     const n = data.groups.length;
     report.replaceChildren(
       el('div', { class: 'gr-tools' }, ...chips, run),
       el('p', { class: 'hint', text: n ? n + ' ' + plural(n, 'połączony produkt', 'połączone produkty', 'połączonych produktów') + '. Automat działa po nowych gazetkach (co 15 minut) i po kliknięciu „Dopasuj teraz”.'
         : 'Nie ma jeszcze połączonych produktów. Zaznacz co najmniej dwie pozycje w Promocjach i kliknij „Połącz w 1 produkt”.' }),
-      ...(panels.length ? panels : n ? [el('p', { class: 'hint', text: 'Nic nie pasuje do tego filtra.' })] : []),
+      ...proposals(),
+      ...(panels.length ? panels : n && filter !== 'new' ? [el('p', { class: 'hint', text: 'Nic nie pasuje do tego filtra.' })] : []),
       ...(data.log.length ? [el('details', { class: 'gr-log' }, el('summary', { text: 'Dziennik AI (' + data.log.length + ')' }),
         el('ul', {}, ...data.log.map(l => el('li', { text: l.at.slice(0, 16).replace('T', ' ') + ' · ' + l.text }))))] : []));
   }
