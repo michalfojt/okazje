@@ -8,7 +8,7 @@ require_once __DIR__ . '/lib9.php';
 // Ocena powyżej progu: nazwa zmienia się sama. Niższa: propozycja czeka na stronie i idzie mailem.
 // Stan pozycji w polu nm: {st: applied|review|manual, score, suggest, reason, writer, judge, tries, page, at, mailed}.
 
-const NAME_THRESHOLD = 90;   // poprawka tylko przy ocenie WIĘKSZEJ niż próg
+const NAME_THRESHOLD = 80;   // poprawka tylko przy ocenie WIĘKSZEJ niż próg
 const NAME_BATCH = 8;
 const NAME_TRIES_MAX = 3;
 const NAME_WRITERS = [['meta/muse-ember-1.1:free', 'low'], ['nvidia/nemotron-3.5-super-vl:free', 'off']];
@@ -46,7 +46,33 @@ function name_status(): array {
         elseif (($n['nm']['st'] ?? '') === 'review') $c['review']++;
         elseif (($n['nm']['st'] ?? '') === 'applied') $c['applied']++;
     }
-    return $c + name_settings() + ['key' => gaz_settings()['key'] !== ''];
+    return $c + name_settings() + ['key' => gaz_settings()['key'] !== '', 'threshold' => NAME_THRESHOLD];
+}
+
+/** Czy inna aktywna pozycja ma już taką nazwę. */
+function name_taken(array $all, string $id, string $name): bool {
+    foreach ($all as $o) if ($o['id'] !== $id && empty($o['removed']) && mb_strtolower((string)$o['title']) === mb_strtolower($name)) return true;
+    return false;
+}
+
+/** Po obniżeniu progu: przyjmuje czekające propozycje z wyższą oceną, o ile przechodzą zabezpieczenia w kodzie. */
+function name_promote(): int {
+    return (int)locked(function () {
+        $all = notes_all();
+        $c = 0;
+        foreach ($all as &$n) {
+            $m = $n['nm'] ?? [];
+            $new = (string)($m['suggest'] ?? '');
+            if (!empty($n['removed']) || ($m['st'] ?? '') !== 'review' || $new === '' || (int)($m['score'] ?? 0) <= NAME_THRESHOLD) continue;
+            if (name_guard($new, name_evidence($n)) !== null || name_taken($all, (string)$n['id'], $new)) continue;
+            $n['nm']['st'] = 'applied';
+            name_set($n, $new);
+            $c++;
+        }
+        unset($n);
+        if ($c) jwrite('notes', $all);
+        return $c;
+    });
 }
 
 /** To, na czym oba modele opierają nazwę. */
@@ -172,9 +198,7 @@ function name_store(array $asked, array $results): array {
                 continue;
             }
             $why = name_guard($r['name'], name_evidence($n));
-            if ($why === null) foreach ($all as $o) {
-                if ($o['id'] !== $id && empty($o['removed']) && mb_strtolower((string)$o['title']) === mb_strtolower($r['name'])) { $why = 'taką nazwę ma już inna pozycja'; break; }
-            }
+            if ($why === null && name_taken($all, $id, $r['name'])) $why = 'taką nazwę ma już inna pozycja';
             $sure = $why === null && $r['score'] > NAME_THRESHOLD;
             $n['nm'] = $keep + ['st' => $sure ? 'applied' : 'review', 'score' => $r['score'], 'suggest' => $r['name'], 'reason' => $why ?? $r['reason']];
             if ($sure) { name_set($n, $r['name']); $c['applied']++; }
@@ -204,6 +228,7 @@ function name_fetch_pages(array $batch, int $deadline): void {
 function name_run(int $seconds = 120, bool $fetchPages = true, ?callable $send = null): array {
     $out = ['applied' => 0, 'review' => 0, 'error' => ''];
     if (!name_settings()['on']) return $out;
+    $out['applied'] = name_promote(); // nie wymaga modeli ani klucza
     $key = gaz_settings()['key'];
     if ($key === '') return ['error' => 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).'] + $out;
     $lock = fopen(data_dir() . '/.namefix.lock', 'c');

@@ -31,7 +31,7 @@ $a = $by('a-dnp');
 $ok($a['title'] === 'DNP WCM Plus - bezprzewodowy Print Server', 'nazwa poprawiona');
 $ok($a['title_old'] === [$old] && $a['title_src'] === $old, 'stara nazwa zapamiętana');
 $ok($a['nm']['writer'] !== $a['nm']['judge'], 'dwa różne modele');
-$ok($by('/b')['title'] === 'rzecz niepewna' && $by('/b')['nm']['st'] === 'review', 'ocena 90 to za mało');
+$ok($by('/b')['title'] === 'rzecz niepewna' && $by('/b')['nm']['st'] === 'review', 'ocena 80 to za mało');
 $ok($by('/c')['nm']['st'] === 'review' && str_contains($by('/c')['nm']['reason'], '9000'), 'zmyślona liczba mimo wysokiej oceny');
 $ok(count($mails) === 1 && str_contains($mails[0][1], '(2)') && str_contains($mails[0][2], 'RZECZ NIEPEWNA'), 'jeden mail z dwiema pozycjami');
 name_run(30, false, $send);
@@ -43,6 +43,14 @@ $ok($by('a-dnp')['title'] === 'Zupełnie nowa nazwa' && name_waiting($by('a-dnp'
 $ok(name_manual($by('/b')['id'], '  Moja   nazwa ') && $by('/b')['title'] === 'Moja nazwa' && $by('/b')['nm']['st'] === 'manual', 'ręczna poprawka');
 $ok(!name_manual($by('/b')['id'], '   '), 'pusta nazwa odrzucona');
 $ok(name_status()['review'] === 1, 'licznik do sprawdzenia');
+
+$all = notes_all();
+foreach ($all as &$x) if (str_contains($x['url'], '/c')) $x['nm'] = ['st' => 'review', 'score' => 95, 'suggest' => 'Zmyślony Model 9000'];
+$all[] = ['id' => 'p1', 'url' => 'https://sklep.invalid/p1', 'title' => 'czeka 85', 'added' => date('c'), 'removed' => false, 'nm' => ['st' => 'review', 'score' => 85, 'suggest' => 'Czeka - Osiem Pięć']];
+unset($x);
+jwrite('notes', $all);
+$ok(name_promote() === 1 && $by('/p1')['title'] === 'Czeka - Osiem Pięć' && $by('/p1')['title_old'] === ['czeka 85'], 'czekająca propozycja 85% przyjęta po obniżeniu progu');
+$ok($by('/c')['nm']['st'] === 'review', 'zabezpieczenie nadal wstrzymuje');
 
 proc_terminate($srv);
 unlink("$site/name_mock.php");

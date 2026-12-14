@@ -603,7 +603,7 @@ async function viewNotesAdmin() {
   const info = [s.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).', s.email ? s.mail_info : 'Bez adresu maile nie wychodzą.', s.error].filter(Boolean).join(' ');
   const names = el('details', { class: 'panel note-connect', open: !s.email || s.review > 0 },
     el('summary', { text: 'Czytelne nazwy: czeka ' + s.waiting + ', poprawione ' + s.applied + ', do sprawdzenia ' + s.review }),
-    el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej 90%.'), run),
+    el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej ' + s.threshold + '%.'), run),
     form2, info ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })) : null);
 
   view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, list);
