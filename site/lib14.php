@@ -173,11 +173,19 @@ function imgai_ask(string $model, array $x, array $cands, string $key): array {
         'query' => v3_str($a['query'] ?? null, 90) ?? ''] + $r;
 }
 
+/** Próba z zapisem w dzienniku zdarzeń (raporty e-mail). */
+function imgai_one(string $tkey, array $x, string $key, int $deadline): array {
+    $r = imgai_try($tkey, $x, $key, $deadline);
+    ev_log('img', ['key' => $tkey, 'title' => $x['title'], 'status' => $r['status'], 'err' => $r['err'],
+        'model' => in_array($r['status'], ['found', 'none'], true) ? (string)(imgai_state()['items'][$tkey]['model'] ?? '') : '']);
+    return $r;
+}
+
 /**
  * Jedna próba dla jednej pozycji.
  * @return array{status:string,path?:string,err:string,stop:bool}  status: found | none | nocand | error
  */
-function imgai_one(string $tkey, array $x, string $key, int $deadline): array {
+function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
     $t = imgai_state()['items'][$tkey] ?? [];
     $save = function (array $patch) use ($tkey) {
         imgai_patch(function (array $s) use ($tkey, $patch) { $s['items'][$tkey] = array_merge($s['items'][$tkey] ?? [], $patch); return $s; });

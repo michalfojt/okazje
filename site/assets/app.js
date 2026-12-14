@@ -476,6 +476,33 @@ async function viewFav() {
   paint();
 }
 
+/* ---------- Kategorie: raporty e-mail ---------- */
+function reportsPanel() {
+  const box = el('details', { class: 'panel note-connect' }, el('summary', { text: 'Raporty e-mail' }));
+  const load = async () => {
+    let s;
+    try { s = await api('reports'); } catch (e) { box.remove(); return; }
+    const on = el('input', { type: 'checkbox', checked: s.on });
+    const mail = el('input', { type: 'email', value: s.email, 'aria-label': 'Adres e-mail raportów' });
+    const save = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz' });
+    save.addEventListener('click', async () => {
+      try { await api('reports_save', { method: 'POST', body: { email: mail.value, on: on.checked } }); toast('Zapisano'); } catch (e) { toast(e.message, true); }
+    });
+    const send = el('button', { class: 'btn sm', type: 'button', text: 'Wyślij teraz' });
+    send.addEventListener('click', async () => {
+      send.disabled = true; send.textContent = 'Wysyłam…';
+      try { await api('reports_send', { method: 'POST' }); toast('Raport wysłany'); } catch (e) { toast(e.message, true); }
+      load();
+    });
+    box.replaceChildren(el('summary', { text: 'Raporty e-mail' }),
+      el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Wysyłaj raporty o ' + s.times.join(', ') + ' (ostatni to raport dnia).')),
+      el('div', { class: 'note-row' }, mail, save, send),
+      el('div', { class: 'note-row' }, el('div', { class: 'note', text: s.info || 'Jeszcze nic nie wysłano.' })));
+  };
+  load();
+  return box;
+}
+
 /* ---------- Kategorie: automatyczne zdjęcia ---------- */
 function imgaiPanel() {
   const box = el('details', { class: 'panel note-connect' }, el('summary', { text: 'Zdjęcia AI' }));
@@ -756,7 +783,7 @@ async function viewCats() {
   drawSources();
 
   if (location.hash === NOTES_HASH) return;
-  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), imgaiPanel()]), list,
+  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), imgaiPanel(), reportsPanel()]), list,
     el('div', { class: 'section-title' }, el('h2', { text: 'Strony do przeszukiwania' }), sub),
     el('p', { class: 'hint', text: 'Adresy z tej listy trafiają do zadania wyszukującego jako dodatkowe źródła obok standardowych sklepów i serwisów. Wyłączona strona zostaje na liście, ale nie jest przeszukiwana.' }),
     srcPanel);

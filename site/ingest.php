@@ -122,8 +122,10 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
         $gr = group_run(150);
         if ($gr['added'] || $gr['pending']) $log("łączenie produktów: dodano {$gr['added']}, do sprawdzenia {$gr['pending']}");
         elseif ($gr['error']) $log('łączenie produktów: ' . $gr['error']);
+        if ($gr['error']) ev_log('err', ['task' => 'łączenie produktów', 'msg' => $gr['error']]);
     } catch (Throwable $ex) {
         $log('łączenie produktów: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'łączenie produktów', 'msg' => $ex->getMessage()]);
     }
 }
 
@@ -133,9 +135,10 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
         require_once __DIR__ . '/lib13.php';
         $nr = name_run(120);
         if ($nr['applied'] || $nr['review']) $log("nazwy z notatek: poprawione {$nr['applied']}, do sprawdzenia {$nr['review']}");
-        if ($nr['error']) $log('nazwy z notatek: ' . $nr['error']);
+        if ($nr['error']) { $log('nazwy z notatek: ' . $nr['error']); ev_log('err', ['task' => 'nazwy', 'msg' => $nr['error']]); }
     } catch (Throwable $ex) {
         $log('nazwy z notatek: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'nazwy z notatek', 'msg' => $ex->getMessage()]);
     }
 }
 
@@ -145,9 +148,10 @@ if (!$localOnly && !$pruneOnly) {
         require_once __DIR__ . '/lib14.php';
         $ir = imgai_run(150, $imagesOnly, $log);
         if ($ir['found']) $log("zdjęcia AI: znaleziono {$ir['found']} z {$ir['tried']}");
-        if ($ir['error']) $log('zdjęcia AI: ' . $ir['error']);
+        if ($ir['error']) { $log('zdjęcia AI: ' . $ir['error']); ev_log('err', ['task' => 'zdjęcia', 'msg' => $ir['error']]); }
     } catch (Throwable $ex) {
         $log('zdjęcia AI: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'zdjęcia AI', 'msg' => $ex->getMessage()]);
     }
 }
 
@@ -165,5 +169,15 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly && snap_settings()['token'] !== '
         if ($r['pushed'] || !$r['ok']) $log('migawka feedu: ' . $r['msg']);
     } catch (Throwable $ex) {
         $log('migawka feedu: ' . $ex->getMessage());
+    }
+}
+
+// 6. raporty e-mail: trzy w ciągu dnia i wieczorem raport dnia
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        require_once __DIR__ . '/lib15.php';
+        if (($nr = rep_run()) > 0) $log("raporty e-mail: wysłane $nr");
+    } catch (Throwable $ex) {
+        $log('raporty e-mail: ' . $ex->getMessage());
     }
 }

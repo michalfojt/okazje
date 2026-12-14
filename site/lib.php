@@ -46,6 +46,27 @@ function locked(callable $fn): mixed {
     try { return $fn(); } finally { flock($fh, LOCK_UN); fclose($fh); }
 }
 
+/* ---------- dziennik zdarzeń automatów (dla raportów) ---------- */
+
+// Osobny plik na dzień, dopisywany bez locked(), więc można wołać także wewnątrz blokady.
+function ev_log(string $type, array $data): void {
+    @file_put_contents(data_dir() . '/events-' . date('Y-m-d') . '.log',
+        json_encode(['type' => $type, 't' => time()] + $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) . "\n", FILE_APPEND | LOCK_EX);
+    foreach (glob(data_dir() . '/events-*.log') ?: [] as $f) if (filemtime($f) < time() - 40 * 86400) @unlink($f);
+}
+
+/** @return list<array> zdarzenia danego typu z okresu (from, to] */
+function ev_read(string $type, int $from, int $to): array {
+    $out = [];
+    for ($d = strtotime(date('Y-m-d', $from)); $d <= $to; $d = strtotime('+1 day', $d)) {
+        foreach (@file(data_dir() . '/events-' . date('Y-m-d', $d) . '.log') ?: [] as $line) {
+            $e = json_decode($line, true);
+            if (is_array($e) && ($e['type'] ?? '') === $type && $e['t'] > $from && $e['t'] <= $to) $out[] = $e;
+        }
+    }
+    return $out;
+}
+
 /* ---------- sesja, logowanie, CSRF ---------- */
 
 function is_https(): bool {

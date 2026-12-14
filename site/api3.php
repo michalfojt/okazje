@@ -86,6 +86,23 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'run' => imgai_run(60, true)]);
         }
 
+        case 'reports': case 'reports_save': case 'reports_send': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            require_once __DIR__ . '/lib15.php';
+            if ($a === 'reports') out(rep_status());
+            $post();
+            if ($a === 'reports_save') {
+                $err = rep_settings_save(text($body['email'] ?? '', 120), v3_bool($body['on'] ?? null, true));
+                if ($err !== null) fail($err);
+                out(['ok' => true]);
+            }
+            session_write_close();
+            ignore_user_abort(true);
+            @set_time_limit(280);
+            if (!rep_now()) fail('Serwer nie przyjął maila.', 502);
+            out(['ok' => true]);
+        }
+
         case 'products': {
             out(['products' => products_view()]);
         }
