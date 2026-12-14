@@ -368,7 +368,7 @@ function create(ctx) {
     const nAi = all.filter(m => m.method === 'ai').length;
     const nCheck = data.groups.reduce((n, g) => n + g.pending.length + g.members.filter(unchecked).length + g.offers.filter(o => o.warn).length, 0);
     const nNew = data.proposals.length;
-    tabReport.textContent = 'Połączone produkty' + (nCheck ? ' (' + nCheck + ' do sprawdzenia)' : nNew ? ' (' + nNew + ' propozycji)' : '');
+    tabReport.textContent = 'Połączone produkty' + (nCheck ? ' (' + nCheck + ' do sprawdzenia)' : nNew ? ' (' + nNew + ' ' + plural(nNew, 'propozycja', 'propozycje', 'propozycji') + ')' : '');
     const chips = [['all', 'Wszystkie'], ['ai', 'AI (' + nAi + ')'], ['manual', 'Ręcznie (' + (all.length - nAi) + ')'], ['check', 'Do sprawdzenia (' + nCheck + ')'], ['new', 'Propozycje (' + data.proposals.length + ')']]
       .map(([v, t]) => {
         const b = el('button', { class: 'btn sm' + (filter === v ? ' on' : ''), type: 'button', text: t });
