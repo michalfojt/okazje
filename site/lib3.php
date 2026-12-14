@@ -410,6 +410,21 @@ function norm_leaflet_item(mixed $it): ?array {
     ];
 }
 
+/** Łączy pozycje po nazwie i ilości: ta sama nazwa w dwóch gramaturach to dwie pozycje; brak ilości nie tworzy duplikatu. */
+function merge_leaflet_items(array $old, array $new): array {
+    $by = [];
+    foreach (array_merge($old, $new) as $it) {
+        $name = slug((string)($it['name'] ?? ''));
+        $sig = qty_sig($it);
+        if ($sig === '' && !isset($by[$name]['']) && !empty($by[$name])) $sig = (string)array_key_last($by[$name]);
+        elseif ($sig !== '') unset($by[$name]['']);
+        $by[$name][$sig] = $it;
+    }
+    $out = [];
+    foreach ($by as $variants) foreach ($variants as $it) $out[] = $it;
+    return $out;
+}
+
 /** Gazetka z partii (bez okładki i znaczników czasu). Zła lub brakująca url -> null. */
 function norm_leaflet(array $l, array $shops): ?array {
     $url = v3_str($l['url'] ?? null, 1000);
@@ -624,11 +639,9 @@ function ingest_extras(array $batch, string $file): array {
             foreach ($leaflets as $lid => $n) {
                 $lid = (string)$lid;
                 $old = $ld['leaflets'][$lid] ?? null;
-                // pusta lista nie kasuje wcześniej wczytanych pozycji, a nowe pozycje są dołączane do zapisanych (klucz: nazwa),
+                // pusta lista nie kasuje wcześniej wczytanych pozycji, a nowe pozycje są dołączane do zapisanych,
                 // dzięki czemu zadanie może dopisać do znanej gazetki tylko to, czego jeszcze w niej nie ma
-                $items = [];
-                foreach (array_merge($old['items'] ?? [], $n['items'] ?? []) as $it) $items[slug((string)($it['name'] ?? ''))] = $it;
-                $items = array_values($items);
+                $items = merge_leaflet_items($old['items'] ?? [], $n['items'] ?? []);
                 $ld['leaflets'][$lid] = [
                     'id'         => $lid,
                     'shop_id'    => $n['shop_id'] ?? ($old['shop_id'] ?? null),
@@ -1113,9 +1126,17 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
             $from = $it['valid_from'] ?? ($l['valid_from'] ?? null);
             $raw[] = ['valid_from' => $from ?? substr((string)($l['first_seen'] ?? $today), 0, 10)] + $it;
             $gkey = group_key($it);
-            $gid = $gkey === '' ? null : ($gindex[$gkey] ?? null);
+            $place = group_place($gdb, $gindex, $it);
+            $gid = $place['gid'] ?? null;
+            $variant = null;
+            if ($place) {
+                $gf = group_value($it, $place);
+                $variant = ['id' => $place['var'], 'label' => qty_label($place['var']), 'unit' => $gf['u'],
+                    'value' => $gf['val'] === null ? null : round($gf['val'], 2), 'warn' => $place['warn'] !== null];
+            }
             $out[] = [
                 'mergeable' => $gkey !== '',
+                'variant' => $variant,
                 'group' => $gid === null ? null : ['id' => $gid, 'name' => $gdb['groups'][$gid]['name'], 'method' => $gdb['groups'][$gid]['members'][$gkey]['method'] ?? 'manual'],
                 'leaflet_id' => (string)$l['id'], 'shop' => $l['shop'] ?? null, 'title' => $l['title'] ?? null, 'url' => $l['url'] ?? null,
                 'name' => $name, 'scope' => $it['scope'] ?? 'item', 'applies_to' => $it['applies_to'] ?? null, 'deal' => $it['deal'] ?? null,

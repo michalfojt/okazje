@@ -117,7 +117,7 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true]);
         }
 
-        case 'groups': case 'group_merge': case 'group_update': case 'group_member': case 'group_delete': case 'group_run': case 'group_status': {
+        case 'groups': case 'group_merge': case 'group_update': case 'group_member': case 'group_delete': case 'group_item': case 'group_run': case 'group_status': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             if ($a === 'groups') out(groups_report());
             if ($a === 'group_status') { session_write_close(); out(group_status()); }
@@ -126,6 +126,9 @@ function api3(string $a, string $method, array $body): void {
             if ($a === 'group_merge') { $r = group_merge($body); $res($r, ['id' => $r['id'] ?? null]); }
             if ($a === 'group_update' && !group_update($gid, $body)) fail('Nie ma takiego produktu.', 404);
             if ($a === 'group_member' && !group_member_action($gid, (string)($body['key'] ?? ''), text($body['action'] ?? '', 10))) fail('Nie ma takiej pozycji.', 404);
+            if ($a === 'group_item' && !group_item_action($gid, (string)($body['key'] ?? ''), text($body['action'] ?? '', 10), text($body['var'] ?? '', 20))) {
+                fail('Nie udało się: sprawdź gramaturę (np. 500 g).');
+            }
             if ($a === 'group_delete' && !group_delete($gid)) fail('Nie ma takiego produktu.', 404);
             if ($a === 'group_run') {
                 session_write_close(); // zapytania do modelu trwają i nie mogą blokować reszty strony

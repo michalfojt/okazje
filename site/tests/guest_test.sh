@@ -37,7 +37,7 @@ for a in state offers shops promos "leaflet&id=aaaaaaaaaaaa"; do
 done
 ok '[[ $(get state) == *\"fav_ids\":\[\]* ]]' "bez ulubionych"
 before="$(snap)"
-for a in products favorites sources leaflet_search fav img_find cat_save cat_add cat_delete src_add src_toggle src_delete prod_save prod_toggle prod_delete receipt_import groups group_merge group_update group_member group_delete group_run group_status shop_save shop_toggle shop_delete hist_split nowa_akcja; do
+for a in products favorites sources leaflet_search fav img_find cat_save cat_add cat_delete src_add src_toggle src_delete prod_save prod_toggle prod_delete receipt_import groups group_merge group_update group_member group_delete group_item group_run group_status shop_save shop_toggle shop_delete hist_split nowa_akcja; do
     ok '[[ $(code "$URL/api.php?a=$a") == 403 ]]' "GET $a zabronione"
     ok '[[ $(code -X POST -H "X-CSRF: $T" -d "{}" "$URL/api.php?a=$a") == 403 ]]' "POST $a zabronione"
 done

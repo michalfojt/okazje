@@ -6,6 +6,8 @@ if (!O || O.GUEST || O.LIMITED) return;
 const { api, el, icon, toast, plural, fmtShort } = O;
 
 const sel = new Map(); // klucz wyboru => { row } albo { group }
+const perUnit = o => o.value == null ? '' : o.value.toFixed(2).replace('.', ',') + ' zł/' + (o.unit === 'item' ? 'szt' : o.unit);
+const familyName = n => n.replace(/(?:\s*[,-]?\s*\(?\s*(?:\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|szt\.?)\s*\)?|\s*,\s*szt\.?)\s*$/i, '').trim() || n;
 let filter = 'all';
 
 function armButton(label, onConfirm) {
@@ -60,7 +62,7 @@ function create(ctx) {
     const groups = items.filter(x => x.group).map(x => x.group);
     const rows = items.filter(x => x.row).map(x => x.row);
     rows.forEach(r => { if (r.group && !groups.some(g => g.id === r.group.id)) groups.push(r.group); });
-    const names = [...new Set([...groups.map(g => g.name), ...rows.map(r => r.name)])];
+    const names = [...new Set([...groups.map(g => g.name), ...rows.map(r => familyName(r.name))])];
     const radios = names.map((n, i) => {
       const rb = el('input', { type: 'radio', name: 'gr-name', value: n });
       rb.checked = i === 0;
@@ -73,7 +75,7 @@ function create(ctx) {
     const cancel = el('button', { class: 'btn', type: 'button', text: 'Anuluj' });
     const form = el('form', { method: 'dialog' },
       el('h2', { text: 'Połącz w 1 produkt' }),
-      el('p', { class: 'hint', text: 'Wybierz nazwę. Nazwy źródłowe zostaną zapamiętane i w kolejnych gazetkach trafią tu same.' }),
+      el('p', { class: 'hint', text: 'Wybierz nazwę bez gramatury. Różne gramatury system sam rozdzieli na warianty, a nazwy źródłowe zapamięta.' }),
       el('div', { class: 'gr-opts' }, ...radios), own,
       el('label', { class: 'gr-opt gr-auto' }, auto, el('span', { text: 'Agreguj przyszłe podobne produkty (dopasowanie przez AI)' })),
       el('div', { class: 'gr-actions' }, cancel, ok));
@@ -241,7 +243,7 @@ function create(ctx) {
     return el('div', { class: 'gr-m' + (pending ? ' pending' : '') },
       el('span', { class: 'gr-how ' + (m.method === 'ai' ? 'ai' : 'man'), text: m.method === 'ai' ? 'AI' : 'ręcznie' }),
       el('div', { class: 'gr-mmain' },
-        el('b', { text: m.name + (m.size ? ' · ' + m.size : '') }),
+        el('b', { text: familyName(m.name) }),
         pending ? el('span', { class: 'pr-tag', text: 'do sprawdzenia' }) : unchecked(m) ? el('span', { class: 'pr-tag', text: 'niezatwierdzone' }) : null,
         el('small', { text: info.filter(Boolean).join(' · ') }),
         extra.length ? el('small', { text: 'Inne pisownie: ' + extra.join('; ') }) : null,
@@ -249,10 +251,63 @@ function create(ctx) {
       buttons);
   }
 
+  /* --- warianty (gramatury) w aktualnych gazetkach --- */
+  const item = (g, o, action, extra) => act('group_item', { id: g.id, key: o.key, action, ...extra }, action === 'move' ? 'Przeniesiono' : '');
+
+  function moveControl(g, o) {
+    const known = [...new Map(g.offers.filter(x => !x.out && x.var && x.var !== 'zakres' && x.var !== o.var).map(x => [x.var, x.label])).entries()];
+    const pick = el('select', { class: 'gr-move', 'aria-label': 'Zmień wariant: ' + o.name },
+      el('option', { value: '', text: 'Zmień wariant…' }),
+      ...known.map(([v, t]) => el('option', { value: v, text: t })),
+      el('option', { value: '?', text: 'inna gramatura…' }));
+    const own = el('input', { type: 'text', class: 'gr-own', hidden: true, placeholder: 'np. 500 g', maxlength: '20', 'aria-label': 'Gramatura' });
+    pick.addEventListener('change', () => {
+      if (pick.value === '?') { own.hidden = false; own.focus(); }
+      else if (pick.value) item(g, o, 'move', { var: pick.value });
+    });
+    own.addEventListener('change', () => { if (own.value.trim()) item(g, o, 'move', { var: own.value.trim() }); });
+    return [pick, own];
+  }
+
+  function offerRow(g, o) {
+    const btn = (text, fn) => { const b = el('button', { class: 'btn sm', type: 'button', text }); b.addEventListener('click', () => { b.disabled = true; fn(); }); return b; };
+    const buttons = el('div', { class: 'gr-btns' });
+    if (o.out) buttons.append(btn('Przywróć', () => item(g, o, 'reset')));
+    else {
+      if (o.warn) {
+        if (o.warn.var) buttons.append(btn('Przenieś do ' + o.warn.label, () => item(g, o, 'move', { var: o.warn.var })));
+        buttons.append(btn('Zostaw', () => item(g, o, 'keep')));
+      }
+      if (o.fixed) buttons.append(btn('Cofnij poprawkę', () => item(g, o, 'reset')));
+      buttons.append(...moveControl(g, o), armButton('Wypnij', () => item(g, o, 'out')));
+    }
+    return el('div', { class: 'gr-o' + (o.warn ? ' warn' : '') + (o.out ? ' off' : '') },
+      el('div', { class: 'gr-mmain' },
+        el('b', { text: o.name }),
+        el('small', { text: [o.shop, o.price, perUnit(o), o.fixed ? 'wariant ustawiony ręcznie' : '', o.out ? 'wypięte' : ''].filter(Boolean).join(' · ') }),
+        o.warn ? el('small', { class: 'gr-why', text: 'Sprawdź gramaturę: ' + o.warn.why + '. Do czasu decyzji bez oceny i historii.' }) : null),
+      buttons);
+  }
+
+  function variantBlock(g) {
+    const offers = filter === 'check' ? g.offers.filter(o => o.warn) : g.offers;
+    if (!offers.length) return [];
+    const by = new Map();
+    offers.forEach(o => { const k = o.out ? 'out' : o.var; (by.get(k) || by.set(k, []).get(k)).push(o); });
+    return [...by.entries()].sort((a, b) => (a[0] === 'out') - (b[0] === 'out')).map(([k, list]) => {
+      const priced = list.filter(o => o.value != null && !o.warn);
+      const best = priced.length ? priced.reduce((a, b) => (b.value < a.value ? b : a)) : null;
+      return el('div', { class: 'gr-var' },
+        el('h3', {}, el('span', { text: k === 'out' ? 'Wypięte' : list[0].label }), best && k !== 'out' ? el('small', { text: 'najtaniej ' + perUnit(best) }) : null),
+        ...list.map(o => offerRow(g, o)));
+    });
+  }
+
   function groupPanel(g) {
     const members = g.members.filter(m => filter === 'all' || (filter === 'ai' && m.method === 'ai') || (filter === 'manual' && m.method === 'manual') || (filter === 'check' && unchecked(m)));
     const pending = filter === 'manual' ? [] : g.pending;
-    if (filter !== 'all' && !members.length && !pending.length) return null;
+    const variants = filter === 'all' || filter === 'check' ? variantBlock(g) : [];
+    if (filter !== 'all' && !members.length && !pending.length && !variants.length) return null;
     const name = el('input', { type: 'text', value: g.name, maxlength: '160', 'aria-label': 'Nazwa produktu' });
     name.addEventListener('change', () => { if (name.value.trim()) act('group_update', { id: g.id, name: name.value.trim() }, 'Zmieniono nazwę'); });
     const auto = el('input', { type: 'checkbox' });
@@ -262,6 +317,8 @@ function create(ctx) {
       el('div', { class: 'gr-head' }, name,
         el('label', { class: 'gr-opt' }, auto, el('span', { text: 'agreguj przyszłe' })),
         armButton('Rozłącz grupę', () => act('group_delete', { id: g.id }, 'Rozłączono'))),
+      ...variants,
+      members.length || pending.length ? el('h4', { class: 'gr-sub', text: 'Nazwy sklepowe' }) : null,
       ...members.map(m => memberRow(g, m, false)),
       ...pending.map(m => memberRow(g, m, true)));
   }
@@ -270,7 +327,7 @@ function create(ctx) {
     if (!data) return;
     const all = data.groups.flatMap(g => g.members);
     const nAi = all.filter(m => m.method === 'ai').length;
-    const nCheck = data.groups.reduce((n, g) => n + g.pending.length + g.members.filter(unchecked).length, 0);
+    const nCheck = data.groups.reduce((n, g) => n + g.pending.length + g.members.filter(unchecked).length + g.offers.filter(o => o.warn).length, 0);
     tabReport.textContent = 'Połączone produkty' + (nCheck ? ' (' + nCheck + ' do sprawdzenia)' : '');
     const chips = [['all', 'Wszystkie'], ['ai', 'AI (' + nAi + ')'], ['manual', 'Ręcznie (' + (all.length - nAi) + ')'], ['check', 'Do sprawdzenia (' + nCheck + ')']]
       .map(([v, t]) => {

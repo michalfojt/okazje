@@ -115,4 +115,52 @@ ok(group_delete($gid) && groups_db()['groups'] === [] && promo('Awokado')['group
 file_put_contents("$data/groups.json", '{uszkodzony');
 try { group_merge(['name' => 'X', 'rows' => [row($b, 'Awokado Hass'), row($l, 'Awokado')]]); ok(false, 'uszkodzony plik'); }
 catch (RuntimeException $e) { ok(file_get_contents("$data/groups.json") === '{uszkodzony', 'uszkodzonego pliku nie nadpisujemy'); }
+
+// warianty i gramatury
+ok(count(merge_leaflet_items([['name' => 'Jogurt', 'size' => '150 g']], [['name' => 'Jogurt', 'size' => '500 g'], ['name' => 'Jogurt']])) === 2
+    && count(merge_leaflet_items([['name' => 'Jogurt']], [['name' => 'Jogurt', 'size' => '150 g']])) === 1, 'dwie gramatury tej samej nazwy zostają');
+jwrite('groups', ['v' => 2, 'groups' => [], 'log' => []]);
+jwrite('leaflets', ['leaflets' => []]);
+foreach (glob(data_dir() . '/arch-*.json') ?: [] as $f) unlink($f);
+$sig = fn(array $i) => qty_sig(norm_leaflet_item($i));
+ok($sig(['name' => 'Borówki 400 g']) === '400g' && $sig(['name' => 'Jogurt 4x125 g']) === '4x125g' && $sig(['name' => 'Mleko', 'size' => '1,5 l']) === '1500ml', 'ilość: g, wielopak, litry');
+ok($sig(['name' => 'Ananas', 'size' => '340/565 g']) === 'zakres' && $sig(['name' => 'Brokuł, szt.']) === '1szt' && $sig(['name' => 'Banany', 'price' => '4,99 zł/kg']) === 'kg' && $sig(['name' => 'Awokado']) === '', 'ilość: zakres, sztuka, na wagę, brak');
+ok(qty_same('124.2g', '125g') && !qty_same('250g', '300g') && !qty_same('4x125g', '500g') && qty_same('kg', '1000g'), 'tolerancja 2%');
+ok(group_family_name('Borówki amerykańskie (400 g)') === 'Borówki amerykańskie' && group_family_name('Brokuł, szt.') === 'Brokuł' && group_family_name('Mleko 2%') === 'Mleko 2%', 'nazwa rodziny bez gramatury');
+$c = fn(array $i) => qty_check(norm_leaflet_item($i), qty_sig(norm_leaflet_item($i)));
+ok($c(['name' => 'Borówki', 'size' => '300 g', 'price' => '14,99 zł', 'unit_price' => '49,97 zł/kg']) === null, 'cena zgodna z jednostkową');
+ok(($c(['name' => 'Borówki', 'size' => '400 g', 'price' => '14,99 zł', 'unit_price' => '49,97 zł/kg'])['var'] ?? '') === '300g', 'cena jednostkowa wskazuje 300 g');
+ok(($c(['name' => 'Borówki 400 g', 'size' => '300 g'])['var'] ?? '') === '300g', 'nazwa i pole gramatury różne');
+
+arch_put([leaflet('Lidl', $d(-20), $d(-14), [['name' => 'Borówki', 'size' => '400 g', 'price' => '24 zł'], ['name' => 'Borówki', 'size' => '250 g', 'price' => '10 zł']])]);
+$v = leaflet('Lidl', $d(0), $d(6), [['name' => 'Borówki', 'size' => '400 g', 'price' => '20 zł'], ['name' => 'Borówki', 'size' => '250 g', 'price' => '8 zł']]);
+$w = leaflet('Netto', $d(0), $d(6), [['name' => 'Borówka', 'size' => '300 g', 'price' => '18 zł'], ['name' => 'Borówka extra', 'size' => '400 g', 'price' => '14,99 zł', 'unit_price' => '49,97 zł/kg']]);
+put($v, $w);
+$r = group_merge(['name' => 'Borówki (400 g)', 'rows' => [row($v, 'Borówki'), row($w, 'Borówka'), row($w, 'Borówka extra')]]);
+ok(!empty($r['ok']), 'rodzina z trzech nazw');
+[$gid, $g] = only();
+ok($g['name'] === 'Borówki' && count($g['members']) === 3, 'nazwa bez wagi');
+$rows = array_values(array_filter(leaflet_promos(), fn($p) => $p['group'] !== null));
+$by = [];
+foreach ($rows as $p) $by[$p['name'] . ' ' . $p['variant']['label']] = $p;
+ok(count($rows) === 4 || count($rows) === 5, 'pozycje w rodzinie: ' . count($rows));
+ok($by['Borówki 400 g']['score']['n'] === 1 && $by['Borówki 250 g']['score']['n'] === 1, 'historia osobno dla wariantu');
+ok($by['Borówka 300 g']['score']['n'] === 0 && $by['Borówka 300 g']['variant']['value'] === 60.0, 'nowy wariant bez historii, cena za kg');
+ok($by['Borówka extra 400 g']['variant']['warn'] === true, 'podejrzana gramatura oznaczona');
+$of = groups_report()['groups'][0]['offers'];
+$bad = array_values(array_filter($of, fn($o) => $o['warn']))[0];
+ok($bad['warn']['var'] === '300g' && $bad['warn']['label'] === '300 g', 'propozycja przeniesienia');
+ok(group_item_action($gid, $bad['key'], 'move', '300 g'), 'przeniesienie');
+$of = array_column(groups_report()['groups'][0]['offers'], null, 'name');
+ok($of['Borówka extra']['var'] === '300g' && $of['Borówka extra']['warn'] === null && $of['Borówka extra']['fixed'], 'po przeniesieniu');
+ok(!group_item_action($gid, $bad['key'], 'move', 'dużo'), 'zła gramatura odrzucona');
+ok(group_item_action($gid, $of['Borówka']['key'], 'out'), 'wypięcie wariantu');
+ok(array_values(array_filter(leaflet_promos(), fn($p) => $p['name'] === 'Borówka'))[0]['group'] === null, 'wypięta pozycja poza rodziną');
+ok(group_item_action($gid, $of['Borówka']['key'], 'reset'), 'przywrócenie');
+arch_sync();
+$names = array_column(archive_view('leaflets')['items'], 'name');
+ok(count(preg_grep('/^Borówki · 400 g \(połączony/u', $names)) === 1 && count(preg_grep('/^Borówki · 250 g \(połączony/u', $names)) === 1, 'Archiwum: szereg na wariant: ' . implode('; ', $names));
+jwrite('groups', ['groups' => ['gold' => ['name' => 'Borówki amerykańskie (400 g)', 'auto' => true, 'members' => []]], 'log' => []]);
+ok(groups_db()['groups']['gold']['name'] === 'Borówki amerykańskie', 'migracja nazwy');
+
 echo "group_test: OK ($n sprawdzeń)\n";

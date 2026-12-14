@@ -52,3 +52,17 @@
 @keyframes gr-turn { to { transform: rotate(360deg); } }
 @keyframes gr-slide { to { background-position: 17px 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .gr-spin, .gr-tabs .btn.busy::after, .gr-prog-bar i { animation: none; } }
+
+.gr-var { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.gr-var h3 { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 4px; font-size: 14px; }
+.gr-var h3 small { color: var(--ac); font-weight: 600; font-size: 12.5px; }
+.gr-o { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; padding: 6px 0 6px 10px; }
+.gr-o .gr-mmain { flex: 1 1 260px; }
+.gr-o.warn { border-left: 3px solid var(--warn); background: var(--warn-bg); padding-right: 8px; }
+.gr-o.off { opacity: .65; }
+.gr-o .gr-btns { flex-wrap: wrap; align-items: center; }
+.gr-why { color: var(--warn) !important; }
+.gr-move, .gr-own { font: inherit; font-size: 12.5px; padding: 4px 6px; color: var(--tx); background: var(--s1); border: 1px solid var(--line2); border-radius: var(--r); max-width: 170px; }
+.gr-own[hidden] { display: none; }
+.gr-sub { margin: 14px 0 2px; font-size: 12.5px; color: var(--mut); font-weight: 650; }
+.gr-warn-tag { padding: 0 8px; border-radius: 999px; font-size: 12px; line-height: 20px; font-weight: 650; background: var(--warn-bg); color: var(--warn); }

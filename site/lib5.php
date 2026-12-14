@@ -262,6 +262,7 @@ function arch_put(array $leaflets): int {
         $seen = substr((string)($l['first_seen'] ?? date('c')), 0, 10);
         $month = substr((string)($l['valid_from'] ?? $seen), 0, 7);
         if ($lid === '' || !preg_match('/^\d{4}-\d{2}$/', $month)) continue;
+        $taken = []; // ta sama nazwa w dwóch gramaturach to dwa rekordy
         foreach ($l['items'] ?? [] as $it) {
             $name = (string)($it['name'] ?? '');
             if ($name === '') continue;
@@ -271,7 +272,11 @@ function arch_put(array $leaflets): int {
             foreach (['scope', 'applies_to', 'deal', 'price', 'old_price', 'brand', 'size', 'unit_price', 'notes'] as $k) {
                 if (($it[$k] ?? null) !== null && $it[$k] !== '') $rec[$k] = $it[$k];
             }
-            $byMonth[$month][arch_record_id($lid, $name)] = $rec;
+            $id = arch_record_id($lid, $name);
+            $sig = qty_sig($it);
+            if (isset($taken[$id]) && $taken[$id] !== $sig) $id = arch_record_id($lid, "$name $sig wariant");
+            $taken[$id] = $sig;
+            $byMonth[$month][$id] = $rec;
         }
     }
     $added = 0;
@@ -330,11 +335,7 @@ function arch_history(array $cur): array {
     $wanted = []; $byToken = []; $minFrom = null; $maxFrom = null;
     foreach ($cur as $i => $c) {
         if ($c['tk'] === '' || $c['val'] === null) continue;
-        foreach ($c['aliases'] ?? [$c['tk']] as $alias) {
-            $wanted[$c['u'] . '|' . $alias][] = $i;
-            // w grupie "sztuka" i cena bez gramatury to to samo
-            if (isset($c['aliases']) && $c['u'] === 'szt') $wanted['item|' . $alias][] = $i;
-        }
+        foreach ($c['aliases'] ?? [$c['tk']] as $alias) $wanted[$c['u'] . '|' . $alias][] = $i;
         $minFrom = $minFrom === null ? $c['from'] : min($minFrom, $c['from']);
         $maxFrom = $maxFrom === null ? $c['from'] : max($maxFrom, $c['from']);
     }
@@ -345,24 +346,41 @@ function arch_history(array $cur): array {
     }
     $floor = date('Y-m-d', strtotime($minFrom . ' -' . ARCH_LOOKBACK_DAYS . ' days'));
     $memo = [];
+    $db = groups_db();
+    $index = group_index($db);
+    $find = function (array $f) use (&$memo, $byToken): array {
+        $mk = $f['u'] . '|' . $f['tk'];
+        if (!isset($memo[$mk])) {
+            $cands = [];
+            foreach (explode(' ', $f['tk']) as $t) $cands += $byToken[$f['u'] . '|' . $t] ?? [];
+            $memo[$mk] = array_values(array_filter(array_keys($cands), fn($key) => tokens_match(explode('|', $key, 2)[1], $f['tk'])));
+        }
+        return $memo[$mk];
+    };
     foreach (arch_months() as $month) {
         if ($month < substr($floor, 0, 7) || $month > substr($maxFrom, 0, 7)) continue;
         foreach (jread("arch-$month", []) as $id => $r) {
             if (($r['to'] ?? '') >= $maxFrom || ($r['from'] ?? '') < $floor) continue;
-            $f = item_features($r);
-            if ($f['tk'] === '' || $f['val'] === null) continue;
-            $mk = $f['u'] . '|' . $f['tk'];
-            if (!isset($memo[$mk])) {
-                $cands = [];
-                foreach (explode(' ', $f['tk']) as $t) $cands += $byToken[$f['u'] . '|' . $t] ?? [];
-                $memo[$mk] = array_values(array_filter(array_keys($cands), fn($key) => tokens_match(explode('|', $key, 2)[1], $f['tk'])));
+            $plain = item_features($r);
+            if ($plain['tk'] === '') continue;
+            // dwa widoki rekordu: zwykły (pozycje niepołączone) i rodzinny (wariant, cena za jednostkę)
+            $place = isset($index[$plain['tk']]) ? group_place($db, $index, $r) : null;
+            $family = null; $var = null;
+            if ($place) {
+                if (!$place['warn']) { $family = group_value($r, $place); $var = $place['var']; }
+            } elseif (!isset($index[$plain['tk']])) {
+                $family = group_unit($plain); $var = qty_sig($r);
             }
-            foreach ($memo[$mk] as $key) {
-                foreach ($wanted[$key] as $i) {
-                    $from = $cur[$i]['from'];
-                    if ($r['to'] >= $from || $r['from'] < date('Y-m-d', strtotime($from . ' -' . ARCH_LOOKBACK_DAYS . ' days'))) continue;
-                    $g = isset($cur[$i]['aliases']) ? group_unit($f) : $f;
-                    $out[$i][(string)$id] = $g + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
+            foreach ([[$plain, false], [$family, true]] as [$f, $grouped]) {
+                if ($f === null || $f['val'] === null) continue;
+                foreach ($find($f) as $key) {
+                    foreach ($wanted[$key] as $i) {
+                        $c = $cur[$i];
+                        if (isset($c['gid']) !== $grouped) continue;
+                        if ($grouped && (($place && $place['gid'] !== $c['gid']) || !qty_same($var, $c['var']))) continue;
+                        if ($r['to'] >= $c['from'] || $r['from'] < date('Y-m-d', strtotime($c['from'] . ' -' . ARCH_LOOKBACK_DAYS . ' days'))) continue;
+                        $out[$i][(string)$id] = $f + ['id' => (string)$id, 'shop' => $r['shop'] ?? null, 'name' => $r['name'], 'from' => $r['from'], 'to' => $r['to']];
+                    }
                 }
             }
         }
@@ -470,8 +488,13 @@ function score_items(array $items): array {
     $index = group_index($db);
     foreach ($items as $k => $it) {
         $f = item_features($it);
-        $gid = ($it['scope'] ?? 'item') === 'item' ? ($index[$f['tk']] ?? null) : null;
-        if ($gid !== null) $f = group_unit($f) + ['aliases' => array_map('strval', array_keys($db['groups'][$gid]['members']))];
+        $place = group_place($db, $index, $it);
+        if ($place) {
+            // w rodzinie porównujemy tylko w obrębie wariantu; podejrzana ilość = brak oceny
+            $f = group_value($it, $place);
+            if ($place['warn']) $f['val'] = null;
+            $f += ['gid' => $place['gid'], 'var' => $place['var'], 'aliases' => array_map('strval', array_keys($db['groups'][$place['gid']]['members']))];
+        }
         $feat[$k] = $f + ['from' => (string)(($it['valid_from'] ?? null) ?: date('Y-m-d'))];
     }
     $hist = arch_history($feat);

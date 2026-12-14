@@ -792,6 +792,10 @@ async function viewLeaflets() {
     const sc = scoreView(r.score, refreshPromos, G.open.has(key), open => (open ? G.open.add(key) : G.open.delete(key)));
     const main = el('div', { class: 'pl-main' },
       gui && r.mergeable ? gui.checkbox('r|' + key, { row: r }, r.name) : null, el('b', { text: r.name }));
+    if (r.variant) {
+      main.append(el('span', { class: 'pr-tag', text: [r.variant.label, unitPrice(r.variant)].filter(Boolean).join(' · ') }));
+      if (r.variant.warn) main.append(el('span', { class: 'gr-warn-tag', text: 'sprawdź gramaturę' }));
+    }
     const tag = turboTag(r.score);
     if (tag) main.append(tag);
     if (r.scope === 'brand' || r.scope === 'category') main.append(el('span', { class: 'pr-tag', text: (r.scope === 'category' ? 'kategoria: ' : 'cała marka: ') + (r.applies_to || '') }));
@@ -804,8 +808,18 @@ async function viewLeaflets() {
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
     return el('div', { class: 'pl-row' + ((r.mine || []).length ? ' mine' : '') }, sc.badge, main, price, sc.box);
   };
+  const unitPrice = v => v.value == null ? '' : v.value.toFixed(2).replace('.', ',') + ' zł/' + (v.unit === 'item' ? 'szt' : v.unit);
+  /* Najtańsza za jednostkę, wśród jednostki, w której jest najwięcej ofert (kg i sztuk nie porównujemy). */
+  const cheapest = rows => {
+    const ok = rows.filter(x => x.variant && x.variant.value != null && !x.variant.warn);
+    const count = {};
+    ok.forEach(x => { count[x.variant.unit] = (count[x.variant.unit] || 0) + 1; });
+    const unit = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+    return ok.filter(x => x.variant.unit === unit).sort((a, b) => a.variant.value - b.variant.value)[0] || null;
+  };
   const groupUnit = u => {
-    const r = u.rows[0], g = r.group;
+    const best = cheapest(u.rows), r = best || u.rows[0], g = r.group;
+    const variants = [...new Set(u.rows.map(x => x.variant && x.variant.label).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pl', { numeric: true }));
     const shops = new Set(u.rows.map(x => x.shop).filter(Boolean)).size, n = u.rows.length;
     const sc = scoreView(r.score, refreshPromos, G.open.has('g|' + g.id), open => (open ? G.open.add('g|' + g.id) : G.open.delete('g|' + g.id)));
     const main = el('div', { class: 'pl-main' }, gui ? gui.checkbox('g|' + g.id, { group: g }, g.name) : null, el('b', { text: g.name }));
@@ -813,8 +827,10 @@ async function viewLeaflets() {
     if (tag) main.append(tag);
     if (u.rows.some(x => (x.mine || []).length)) main.append(el('span', { class: 'lf-hit-tag', text: 'Twój produkt' }));
     const per = period(r.valid_from, r.valid_to);
-    main.append(el('small', { text: 'najlepsza: ' + (r.shop || 'sklep') + ' · ' + r.name + (per ? ' · ' + per : '') }));
-    const kids = el('div', { class: 'gr-kids', hidden: !G.openG.has(g.id) }, ...u.rows.map(promoRow));
+    main.append(el('small', { text: (best ? 'najtaniej ' + unitPrice(best.variant) + ': ' + best.variant.label + ' · ' : 'najlepsza: ') + (r.shop || 'sklep') + ' · ' + r.name + (per ? ' · ' + per : '') }));
+    if (variants.length > 1) main.append(el('small', { text: 'warianty: ' + variants.join(', ') }));
+    const kids = el('div', { class: 'gr-kids', hidden: !G.openG.has(g.id) }, ...[...u.rows].sort((a, b) => ((a.variant && a.variant.label) || '').localeCompare((b.variant && b.variant.label) || '', 'pl', { numeric: true })
+      || ((a.variant && a.variant.value) ?? 1e9) - ((b.variant && b.variant.value) ?? 1e9)).map(promoRow));
     const more = el('button', { class: 'gr-more', type: 'button', 'aria-expanded': String(!kids.hidden),
       text: n + ' ' + plural(n, 'oferta', 'oferty', 'ofert') + ' w ' + shops + ' ' + plural(shops, 'sklepie', 'sklepach', 'sklepach') + ' ▾' });
     more.addEventListener('click', () => {
