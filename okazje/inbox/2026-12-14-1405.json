@@ -1,0 +1,1812 @@
+{
+ "run": "2026-12-14T14:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Anker, powerbank do laptopa 25000 mAh, 160 W",
+   "url": "https://link.amazon/B0dQ007Pq",
+   "price": "248 zł",
+   "original_price": "359 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/61hMSRRZG3L._AC_SL1500_.jpg",
+   "notes": "Duży powerbank, który zasili też laptopa przez USB-C. O 111 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN Nexode Pro, ładowarka GaN 160 W, 5 portów",
+   "url": "https://link.amazon/B07BUTkxH",
+   "price": "259 zł",
+   "original_price": "399 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61lv0YaYn5L._AC_SL1500_.jpg",
+   "notes": "Jedna ładowarka na biurko dla laptopa i telefonów. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker PowerCore 737, powerbank 24000 mAh, 140 W",
+   "url": "https://link.amazon/B04e2pKKD",
+   "price": "284 zł",
+   "original_price": "669 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61EUVVvuk1L._AC_SL1500_.jpg",
+   "notes": "Rabat z artykułu to ponad 50%, ale cena 669 zł wygląda na zawyżony punkt odniesienia i nie udało się jej potwierdzić. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Mini PC Lenovo M75q G2, Ryzen 3 5300GE, 16 GB / 256 GB (używany)",
+   "url": "https://www.pepper.pl/promocje/komputer-mini-pc-lenovo-m75q-g2-ryzen-3-5300ge-16gb-256-ssd-wifi-bt-w11p-uzywany-1414272",
+   "price": "869 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/HuERk/1414272_1/re/768x768/qt/60/1414272_1.jpg",
+   "notes": "Mały komputer na domowy serwer lub Home Assistant, z Wi-Fi i Windows 11 Pro. Sprzęt używany, gwarancja nie jest podana. Cena z tytułu wpisu Pepper.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Razer Ornata V3 X, klawiatura",
+   "url": "https://link.amazon/B08VlKub0",
+   "price": "139 zł",
+   "original_price": "199 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/811tYkpFXZL._AC_SL1500_.jpg",
+   "notes": "Niskoprofilowa klawiatura przewodowa, 60 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 15\" M5, 16 GB / 512 GB, srebrny",
+   "url": "https://link.amazon/B0ivIrgYe",
+   "price": "6 499 zł",
+   "original_price": "7 799 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Większy Air z obecnej generacji, 1 300 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M6, 16 GB RAM / 512 GB SSD",
+   "url": "https://link.amazon/B0j03u8Sp",
+   "price": "4 799 zł",
+   "original_price": "5 499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2024/10/apple-mac-mini-m4-pro-cena-w-polsce-main.jpg",
+   "notes": "Wariant z większym dyskiem, 700 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 18 Pro 256 GB, burgund",
+   "url": "https://thinkapple.pl/2026/12/14/apple-iphone-18-pro-w-niskiej-cenie-w-promocji-w-x-kom/",
+   "price": "5 953 zł",
+   "original_price": "6 299 zł",
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wraca z niższą ceną: poprzednio 5 991 zł. Wariant 512 GB kosztuje 6 864 zł. Cena z artykułu ThinkApple z dziś.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Magic Mouse USB-C, biała",
+   "url": "https://www.amazon.pl/Apple-Mysz-Magic-Mouse-Multi-Touch/dp/B0DL6YSGZ4",
+   "price": "316 zł",
+   "original_price": "399 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/51utTTF3AYL._AC_SL1500_.jpg",
+   "notes": "Mysz do Maca mini lub MacBooka, 83 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirTag 2. generacji, 4 sztuki",
+   "url": "https://www.amazon.pl/Apple-MFEA4ZM-A-AirTag-czteropak/dp/B0GJTMMWRS",
+   "price": "385 zł",
+   "original_price": "499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/03/611DjYhflAL._AC_SL1500_.jpg",
+   "notes": "Około 96 zł za sztukę, wobec 114 zł przy zakupie pojedynczo. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "eufy SoloCam S340, kamera solarna",
+   "url": "https://link.amazon/B096QcHTc",
+   "price": "404 zł",
+   "original_price": "899 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/08/61QJwdOcJqL._AC_SL1500_-2.jpg",
+   "notes": "Kamera zewnętrzna bez kabla zasilającego. Rabat ponad 50% liczony od 899 zł, której nie udało się potwierdzić. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee Lampa Stojąca 3 Lite",
+   "url": "https://link.amazon/B0fqGqYIJ",
+   "price": "409 zł",
+   "original_price": "549 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/71V11Cbo-1L._AC_SL1500_.jpg",
+   "notes": "Lampa podłogowa LED sterowana z aplikacji. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee, lampa stołowa LED",
+   "url": "https://www.amazon.pl/dp/B0D87LPS7T",
+   "price": "223 zł",
+   "original_price": "369 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/71HlTEqO1WL._AC_SL1500_.jpg",
+   "notes": "Lampka na biurko ze sterowaniem z aplikacji, 146 zł taniej. Cena z zestawienia ThinkApple z 14.12, na Amazonie jej nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug M Gen3, inteligentne gniazdko",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Shelly dobrze współpracuje z Home Assistant. Wpis Pepper nie jest oznaczony jako wygasły, ale nie ma daty końca, więc sprawdź cenę w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Mac Allister, wiertarko-wkrętarka udarowa 18 V, 75 Nm, akumulator 2 Ah",
+   "url": "https://www.castorama.pl/gazetka-castorama#mac-allister-18v-75nm",
+   "price": "198 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "23.12.2026",
+   "image_url": null,
+   "notes": "Tania wkrętarka udarowa z akumulatorem do drobnych prac. Oznaczona jako oferta limitowana, ceny sprzed promocji brak.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Erbauer G2 18 V, wiertarko-wkrętarka z 2 akumulatorami 2 Ah",
+   "url": "https://www.castorama.pl/gazetka-castorama#erbauer-g2-2x2ah",
+   "price": "478 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": "23.12.2026",
+   "image_url": null,
+   "notes": "Zestaw z ładowarką. Przy elektronarzędziu Erbauer 18 V za min. 400 zł szlifierka kątowa jest za 1 zł, i to ten dodatek czyni ofertę ciekawą.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02D, czujnik temperatury i wilgotności z ekranem",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-02d",
+   "price": "63,20 zł",
+   "original_price": "73,25 zł",
+   "shop": "homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/c/2/c272519384b20d8efa9233bf4fd9a277-snzb02d-1.webp",
+   "notes": "Czujnik z wyświetlaczem 2,8 cala, obsługiwany przez ZHA i Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF Hydro One BSP, zawór wody Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-hydro-one-bsp-inteligentny-zawor-wody-zigbee",
+   "price": "163,65 zł",
+   "original_price": "173,25 zł",
+   "shop": "homebrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/0/9/09207eca8c695d2df0dd400857892811-df9aa218ee162e8a535d497806cf8801-vyr-541-sonoff-water-valve-3.webp",
+   "notes": "Zawór do sterowania wodą, np. na działce. Rabat jest niewielki, zgodność z ZHA/Zigbee2MQTT sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-04PR2, czujnik otwarcia drzwi i okien",
+   "url": "https://sklep.sonoff.com.pl/pl/products/bezpieczenstwo-w-domu/czujnik-otwarcia-okien-i-drzwi-sonoff-snzb-04pr2-62210",
+   "price": "59 zł",
+   "original_price": null,
+   "shop": "sklep.sonoff.com.pl",
+   "promo_end": null,
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/f893ad48e555b9e8eb177d6cc47e9100/pol_ps_Czujnik-otwarcia-okien-i-drzwi-SONOFF-SNZB-04PR2-62210_1.jpg",
+   "notes": "Cena katalogowa, dostępny. Zigbee 3.0 z obsługą Home Assistant, sklep nie wymienia ZHA ani Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-05P, czujnik zalania",
+   "url": "https://www.neonet.pl/p/1347516-czujnik-inteligentny-sonoff-czujnik-zalania-wody-zigbee-snzb-05p.html",
+   "price": "60 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena katalogowa, bez potwierdzonej promocji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZB2GS-L, dwukanałowy przekaźnik bez przewodu neutralnego",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/inteligentne-sterowniki/inteligentny-przelacznik-sonoff-mini-zb2gs-l-zigbee",
+   "price": "84 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/95/9579188/SONOFF-MINI-ZB2GS-L-1.jpg",
+   "notes": "Cena katalogowa, o 5 zł niższa niż w sklepie Sonoff. Dla instalacji bez przewodu N.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF MINI-ZB2GS, dwukanałowy przekaźnik Zigbee",
+   "url": "https://www.morele.net/sonoff-dwukanalowy-mini-przelacznik-zigbee-mini-zb2gs-15749212/",
+   "price": "66 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15749212_0_i1064.jpg",
+   "notes": "Cena katalogowa z kopii strony z 16.11, więc może być nieaktualna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "DNP WCM Plus, bezprzewodowy print server",
+   "url": "https://www.altra.com.pl/en/software-and-accessories/2573-dnp-wcm-plus-wireless-print-server-4570109439699.html",
+   "price": "1 268,24 zł",
+   "original_price": "1 334,99 zł",
+   "shop": "altra.com.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: DNP WCM Plus - bezprzewodowy Print Server. Cena z angielskiej wersji tego samego sklepu, stanu magazynowego nie podano.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Google TV Streamer 4K",
+   "url": "https://www.x-kom.pl/p/1298156-odtwarzacz-multimedialny-google-tv-streamer-4k.html",
+   "price": "689 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Google TV Streamer 4K - odtwarzacz multimedialny. Najniższa cena według porównywarki Skąpiec, na stronie x-kom jej nie sprawdzono.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Rode Wireless PRO, system mikrofonowy",
+   "url": "https://www.x-kom.pl/p/1190167-mikrofon-rode-wireless-pro.html",
+   "price": "999 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Rode Wireless PRO - bezprzewodowy system mikrofonowy. Cena według porównywarki Skąpiec, dostępność niepotwierdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Nomad Tracking Card (Find My)",
+   "url": "https://www.morele.net/modul-gps-nomad-nomad-tracking-card-find-my-14416968/",
+   "price": "113,06 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Konkurent dla: NOMAD Tracking Card Air - karta lokalizująca, czarna. To starszy, inny model niż Air, o ok. 16 zł tańszy od ceny z notatki.",
+   "confidence": "medium"
+  }
+ ],
+ "images": [
+  {
+   "url": "https://link.amazon/B01Bw9Aay",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2024/10/apple-mac-mini-m4-pro-cena-w-polsce-main.jpg"
+  }
+ ],
+ "searched_products": [
+  "p51661d8c",
+  "p334ba01a",
+  "p0c8910e8",
+  "p73867935",
+  "p34d596c4",
+  "ped1b3ee1",
+  "p9682bec8",
+  "pd3e14cb4",
+  "p9edffea9",
+  "p5c9b10bf"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p34d596c4",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem \"christmas\", ok. 2,26 zł za sztukę. EAN niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p34d596c4",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "48,19 zł",
+   "original_price": null,
+   "shop": "DOZ",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Ok. 2,54 zł za sztukę. EAN i dostępność niepotwierdzone.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Kiwi",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "DANONE ACTIVIA Jogurt pitny różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Stąd takie Dobre! Ser Gouda w plastrach",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "Velvet Papier toaletowy",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "ŁOWICZ Ser Gouda",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "BRACIA SADOWNICY Sok tłoczony, różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "SADY WINCENTA Sok jabłkowy 100% tłoczony NFC, różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=e374b3c6a51ef503",
+   "item_name": "K Classic Papier toaletowy Miękki o zapachu rumianku 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p56a218bb",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Banany luzem",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś norweski filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś norweski filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś norweski filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kinder Chocolate Batoniki czekoladowe",
+   "alerted": true
+  },
+  {
+   "product_id": "p3225a299",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kinder Schoko Bons Cukierki czekoladowe",
+   "alerted": true
+  },
+  {
+   "product_id": "pa20f4481",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kinder Schoko Bons Cukierki czekoladowe",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kinder Schoko Bons Cukierki czekoladowe",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d13b79d",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kinder Schoko Bons Cukierki czekoladowe",
+   "alerted": true
+  },
+  {
+   "product_id": "pd3e14cb4",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Monte Deser mleczny różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "pd3e14cb4",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Monte Deser mleczny różne rodzaje (150 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pd3e14cb4",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Monte Deser mleczny różne rodzaje (wariant 3)",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Łosoś atlantycki wędzony na gorąco",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "DANONE ACTIVIA Jogurt pitny różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Stąd takie Dobre! Ser Gouda w plastrach",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Delicje Szampańskie Biszkopty z galaretką w czekoladzie różne rodzaje (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p41636dae",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Herbaty Lipton",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Velvet Papier toaletowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Ogórki gruntowe luzem",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Wszystkie piwa w puszkach w 4-pakach",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Wszystkie piwa w puszkach w 4-pakach",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Wszystkie ręczniki papierowe jednorolkowe",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Szynka cielęca najlepsza do pieczenia lub duszenia z warzywami",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Szynka Sołtysa wieprzowa",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "ŁOWICZ Ser Gouda",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Polędwiczki z fileta z piersi polskiego kurczaka",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Polędwiczki z fileta z piersi polskiego kurczaka",
+   "alerted": true
+  },
+  {
+   "product_id": "p41636dae",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Dilmah Herbata czarna ekspresowa Ceylon Gold, Earl Grey",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "BRACIA SADOWNICY Sok tłoczony, różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "BRACIA SADOWNICY Sok tłoczony, różne rodzaje (0,75 l)",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "SADY WINCENTA Sok jabłkowy 100% tłoczony NFC, różne rodzaje",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "K Classic Papier toaletowy 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p34d596c4",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Wszystkie chusteczki marki Pampers",
+   "alerted": true
+  },
+  {
+   "product_id": "pebdfd81a",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Wszystkie chusteczki marki Pampers",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Kaufland",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8376a7b63485c1ff",
+   "item_name": "Kiwi",
+   "alerted": true
+  },
+  {
+   "product_id": "p70458bd7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ser Gouda Włoszczowa plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ser Gouda Włoszczowa plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko UHT 3,2% Łaciate",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko UHT 3,2% Łaciate",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ser Gouda Miletto plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Tyskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Tyskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Papier toaletowy 2-warstwowy Samelle",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Czekolada Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ręcznik papierowy Turbo Velvet",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Szynka wieprzowa eksportowa Krakus plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Boorg Mocne/Jasne",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Boorg Mocne/Jasne",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Kiwi Gold",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Awokado",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Awokado",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Awokado",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Awokado",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Borówka",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Borówka",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Borówka",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Paski z fileta z piersi kurczaka Sztuka Mięsa",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Paski z fileta z piersi kurczaka Sztuka Mięsa",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Filet z piersi kurczaka chów bez antybiotyków Sztuka Mięsa",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Filet z piersi kurczaka chów bez antybiotyków Sztuka Mięsa",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na gorąco Premieur",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na gorąco Premieur",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na gorąco Premieur",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki Port Netto",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki Port Netto",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki Port Netto",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony mierzwiony Corsarro plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony mierzwiony Corsarro plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony mierzwiony Corsarro plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt pitny Twist Bakoma (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko Polskie 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko Polskie 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42c0ae",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pfaee46ba",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p9fee425c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p73867935",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "ped1b3ee1",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p9682bec8",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p9edffea9",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pb3c97f09",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pbba304f8",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p4a023d6f",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pd9deaed7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "pb32a60a7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty pitne typu Skyr Piątnica",
+   "alerted": true
+  },
+  {
+   "product_id": "p60b051a0",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie napoje roślinne Inka",
+   "alerted": true
+  },
+  {
+   "product_id": "pfaee46ba",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt typu skyr SBA Mlekovita (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p9fee425c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt typu skyr SBA Mlekovita (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p4a023d6f",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt typu skyr SBA Mlekovita (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "pd9deaed7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt typu skyr SBA Mlekovita (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "pb32a60a7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Jogurt typu skyr SBA Mlekovita (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p9edffea9",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wybrane jogurty naturalne",
+   "alerted": true
+  },
+  {
+   "product_id": "pbba304f8",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wybrane jogurty naturalne",
+   "alerted": true
+  },
+  {
+   "product_id": "p4693ce4f",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wybrane jogurty naturalne",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleka bez laktozy Łaciate i Łowicz UHT 3,2%",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleka bez laktozy Łaciate i Łowicz UHT 3,2%",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko świeże 2,0% Miletto",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Mleko świeże 2,0% Miletto",
+   "alerted": true
+  },
+  {
+   "product_id": "p9edffea9",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pbba304f8",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie jogurty 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ser Gouda Miletto plastry (2×250 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na zimno Premier plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na zimno Premier plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Łosoś atlantycki wędzony na zimno Premier plastry",
+   "alerted": true
+  },
+  {
+   "product_id": "p8060d80c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Szpinak rozdrobiony Hortex",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ogórki kanapkowe Tradycyjny Smak",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ogórki Krakus konserwowe, kaszubskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Figurka czekoladowa mikołaj Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Figurka czekoladowa mikołaj Kinder (110 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Figurka czekoladowa serce Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Figurka czekoladowa mikołaj Kinder (75 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Carlsberg 0,0% Pilsner",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Carlsberg 0,0% Pilsner",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Papier toaletowy Velvet",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Papier toaletowy rumiankowy Regina",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Papier toaletowy Velvet Excellence",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Kozel (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Kozel (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Lech Free",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Lech Free",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Perła (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Perła (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Žatecký (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Žatecký (różne rodzaje)",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Amber Natur Niepasteryzowany",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Amber Natur Niepasteryzowany",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Grodziska White IPA Browar Grodzisk",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Piwo Grodziska White IPA Browar Grodzisk",
+   "alerted": true
+  },
+  {
+   "product_id": "p772ed338",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Worki na śmieci Magnum Flex Jan Niezbędny",
+   "alerted": true
+  },
+  {
+   "product_id": "p23ca471d",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Wszystkie żele pod prysznic 500 ml Nivea",
+   "alerted": true
+  },
+  {
+   "product_id": "p5b4380b3",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Produkty Malizia i Tesori d'Oriente",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Szynka konserwowa Premium Sokołów",
+   "alerted": true
+  },
+  {
+   "product_id": "p3225a299",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodycze Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "pa20f4481",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodycze Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodycze Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d13b79d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodycze Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p3225a299",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodkie Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "pa20f4481",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodkie Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodkie Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d13b79d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie słodkie Kinder",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "PILOS Ser gouda w kawałku",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie ręczniki papierowe Floralys",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (147 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (wariant 3)",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (wariant 3)",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym (wariant 3)",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kiwi",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie (400 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie (400 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Borówki amerykańskie (400 g)",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "PIKOK OD KRAJANA Filet pieczony z piersi kurczaka",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "PIKOK OD KRAJANA Filet pieczony z piersi kurczaka",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "DANONE Jogurt pitny Activia",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Czekoladowa figurka Świętego Mikołaja, mała",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Czekoladowa figurka Świętego Mikołaja, duża",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Czekolada",
+   "alerted": true
+  },
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Pół metra czekolady",
+   "alerted": true
+  },
+  {
+   "product_id": "p3225a299",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Schoko-Bons",
+   "alerted": true
+  },
+  {
+   "product_id": "pa20f4481",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Schoko-Bons",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d13b79d",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Kinder Schoko-Bons",
+   "alerted": true
+  },
+  {
+   "product_id": "p945ead8f",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "MISTER CHOC Paluszki czekoladowe Juicy Splash",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku malinowym",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku malinowym",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Delicje Szampańskie o smaku malinowym",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "OLEOFARM Sok 100% tłoczony NFC czarny bez, żurawina lub granat",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Wszystkie ręczniki papierowe Floralys (wariant 2)",
+   "alerted": true
+  },
+  {
+   "product_id": "p772ed338",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "JAN NIEZBĘDNY Worki na śmieci z taśmą, 35 L, XXL",
+   "alerted": true
+  },
+  {
+   "product_id": "p772ed338",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "JAN NIEZBĘDNY Worki na śmieci z taśmą, 60 L, XXL",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "FLORALYS Papier toaletowy 4-warstwowy, XXL",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Mleka modyfikowane",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=8e040d6226eba9f8",
+   "item_name": "Mleka modyfikowane",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Netto",
+   "leaflet_url": "https://iulotka.pl/?gazetka=25901c0662dfcef5",
+   "item_name": "Ogórek długi",
+   "alerted": true
+  }
+ ]
+}
