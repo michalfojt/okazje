@@ -31,6 +31,7 @@ function create(ctx) {
   let st = null, stAt = 0;          // stan przebiegu AI z serwera i chwila odczytu
   let starting = false;             // kliknięto, a serwer jeszcze nie zgłosił przebiegu
   let timer = null, seq = 0;
+  let note = '';                    // wynik ostatniego kliknięcia, także gdy przebieg nie wystartował
   const isRunning = () => starting || !!(st && st.running);
 
   /* --- pasek wyboru --- */
@@ -115,7 +116,7 @@ function create(ctx) {
   function drawProg() {
     const busy = isRunning();
     const p = st && st.progress;
-    prog.hidden = !busy && !p;
+    prog.hidden = !busy && !p && !note;
     prog.classList.toggle('run', busy);
     tabReport.classList.toggle('busy', busy);
     if (prog.hidden) return;
@@ -129,6 +130,11 @@ function create(ctx) {
       const sec = live ? Math.max(0, st.now - live.started + Math.round((Date.now() - stAt) / 1000)) : 0;
       progText.textContent = !live ? 'Zbieram pozycje z aktualnych gazetek.'
         : [live.group ? '„' + live.group + '”' : '', live.batch ? 'paczka ' + live.batch + ' z ' + live.batches : '', ...counts(live), sec + ' s', live.model ? 'model: ' + live.model : ''].filter(Boolean).join(' · ');
+      return;
+    }
+    if (note) {
+      progTitle.textContent = note;
+      progText.textContent = p ? 'Ostatni przebieg ' + when(p.ended || p.updated) + ': ' + counts(p).join(' · ') : '';
       return;
     }
     const left = p.total - p.done;
@@ -151,6 +157,7 @@ function create(ctx) {
         st = next; stAt = Date.now();
         const p = st.progress, q = before && before.progress;
         const finished = before && before.running && !st.running;
+        if (st.running) note = '';
         const grew = st.running && p && q && p.added + p.pending > q.added + q.pending;
         drawProg();
         if (!before || before.running !== st.running) draw();
@@ -165,13 +172,21 @@ function create(ctx) {
 
   async function runAuto(manual) {
     if (isRunning()) return;
+    if (data && !data.groups.some(g => g.auto)) {
+      note = 'AI nie ma czego szukać: zaznacz „agreguj przyszłe” przy produkcie, który ma uzupełniać.';
+      drawProg(); toast(note, true); return;
+    }
+    note = '';
     starting = true; drawProg(); draw();
     timer = setTimeout(poll, 700);
     try {
       const { run } = await api('group_run', { method: 'POST', body: {} });
       if (run.added || run.pending) toast('AI: dodano ' + run.added + ', do sprawdzenia ' + run.pending);
       else if (run.error) toast(run.error, true);
-      else if (manual) toast(run.checked ? 'AI sprawdziło ' + run.checked + ' pozycji, nic nie pasuje' : 'Brak nowych pozycji do sprawdzenia');
+      else if (manual) {
+        note = run.checked ? 'AI sprawdziło ' + run.checked + ' ' + plural(run.checked, 'pozycję', 'pozycje', 'pozycji') + ', nic nie pasuje.' : 'Brak nowych pozycji do sprawdzenia.';
+        toast(note);
+      }
       if (run.added) await ctx.refresh();
     } catch (e) { toast(e.message, true); }
     starting = false;
@@ -203,8 +218,10 @@ function create(ctx) {
   }
 
   async function act(action, body, msg) {
+    note = '';
     try { await api(action, { method: 'POST', body }); } catch (e) { toast(e.message, true); return; }
     if (msg) toast(msg);
+    drawProg();
     await ctx.refresh();
     await loadReport();
   }
@@ -262,7 +279,7 @@ function create(ctx) {
         return b;
       });
     const run = el('button', { class: 'btn sm', type: 'button', text: isRunning() ? 'AI pracuje…' : 'Dopasuj teraz' });
-    run.disabled = isRunning() || !data.groups.some(g => g.auto);
+    run.disabled = isRunning() || !data.groups.length;
     run.addEventListener('click', () => runAuto(true));
     const panels = data.groups.map(groupPanel).filter(Boolean);
     const n = data.groups.length;
