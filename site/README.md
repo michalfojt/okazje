@@ -140,3 +140,9 @@ Zakładka Gazetki, przycisk „Wgraj PDF” (tylko właściciel). Przeglądarka 
 - Limit darmowych: 20 zapytań/min i dzienny. Odczytane strony są pamiętane w przeglądarce, więc ten sam plik można dokończyć później.
 - `pdfjs.php` pobiera bibliotekę w ustalonej wersji, sprawdza sha256 i trzyma w `data/pdfjs/`.
 - Kod: `lib9.php`, `gaz.php`, `pdfjs.php`, `assets/gaz.js`, `assets/gaz.css`. Test: `tests/gaz_test.php`.
+
+## Rozszerzenie Chrome (ext.php i katalog extension/)
+
+Sklepy bywają zablokowane dla serwera hostingu, więc braki uzupełnia przeglądarka użytkownika.
+`ext.php` (POST, token jak dla iPhone'a) oddaje pozycje bez zdjęcia lub ceny i przyjmuje wynik; stan prób w `data/ext.json`.
+Instalacja rozszerzenia: `extension/README.md`. Test: `node extension/test/run.mjs`.
