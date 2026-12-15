@@ -1,0 +1,103 @@
+{
+ "run": "2026-12-15T20:05:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 12 OLED 14\", Core Ultra 7 155U, 32 GB RAM, 1 TB SSD",
+   "url": "https://www.euro.com.pl/laptopy-i-netbooki/lenovo-laptop-lenovo-tp-14-x1-u7-32gb-1tb-w11p_1.bhtml",
+   "price": "15 099 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD",
+   "promo_end": null,
+   "image_url": "https://f00.esfr.pl/foto/6/149828024961/cad8708a1ac94132931677c213393197/lenovo-laptop-lenovo-tp-14-x1-u7-32gb-1tb-w11p_1,149828024961_5.webp",
+   "notes": "Gen 12, Intel Core Ultra 7 155U, 32 GB LPDDR5x wlutowane (potwierdzone na stronie), dysk 1 TB NVMe, gwarancja 36 mies. To nie poleasing i nie promocja, tylko cena katalogowa; stan nowy nie jest wprost napisany. Strona wspomina też wariant outletowy od 11 325 zł, ale nie ma do niego osobnej oferty, a dostępność jest ograniczona do wybranych sklepów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Disney 43292 Pua",
+   "url": "https://www.pepper.pl/promocje/lego-disney-43292-pua-dodatkowo-25-zl-na-przyszle-zakupy-1412861",
+   "price": "189,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/aWbaL/1412861_1/re/768x768/qt/60/1412861_1.jpg",
+   "notes": "Cena z wpisu Pepper, bez potwierdzenia na Amazon.pl i bez ceny sprzed obniżki. Wpis wspomina dodatkowe 25 zł na przyszłe zakupy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Arylic WiiM Mini, odtwarzacz sieciowy",
+   "url": "https://www.morele.net/wiim-wiim-mini-odtwarzacz-sieciowy-audio-14081351/",
+   "price": "478,05 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14081351_0_i1064.jpg",
+   "notes": "Z notatki: Arylic WiiM Mini - odtwarzacz sieciowy, czarny. Najniższa cena z Morele; porównywarka podaje inne sklepy od 498 zł, a najniższa notowana cena to 398 zł. Kolor czarny nie jest potwierdzony w ofercie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Arylic WiiM Mini, odtwarzacz sieciowy strumieniowy Hi-Res",
+   "url": "https://www.morele.net/wiim-wiim-mini-odtwarzacz-sieciowy-audio-14081351/",
+   "price": "478,05 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14081351_0_i1064.jpg",
+   "notes": "Z notatki: Arylic WiiM Mini - odtwarzacz sieciowy strumieniowy Hi-Res. Ten sam model co wyżej, cena z innego listingu Morele; nie potwierdzono, że link z notatki ma tę samą cenę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "GL.iNet Comet Pro (GL-RM10), KVM over Wi-Fi 6",
+   "url": "https://www.morele.net/konsola-kvm-kentix-gl-inet-gl-rm10-comet-pro-kvm-over-wi-fi-6-ekran-dotyk-4k-atx-32gb-16225801/",
+   "price": "1 169 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/16225801_0_i1064.jpg",
+   "notes": "Z notatki: GL.iNet Comet Pro. Cena z polskiego sklepu jest wyższa niż 789,79 zł z notatki (sklep zagraniczny, cena w euro). Innych polskich sklepów nie sprawdzono.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pe3e12692",
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8",
+  "p9ef5d82c",
+  "pd4e8b2fc",
+  "p23ca471d",
+  "pee578859",
+  "p11ef4c93",
+  "p143b7b6e"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p9ef5d82c",
+   "title": "Bounty Baton z nadzieniem kokosowym w polewie czekoladowej 57 g",
+   "url": "https://www.frisco.pl/pid,4235/n,bounty-baton-z-nadzieniem-kokosowym-w-polewie-czekoladowej/stn,product",
+   "price": "5,19 zł",
+   "original_price": null,
+   "shop": "Frisco.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena katalogowa, bez promocji; ceny w Biedronce nie potwierdzono.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p23ca471d",
+   "title": "Dove Hydrate odżywczy żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "11,60 zł",
+   "original_price": "14,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena wymaga kodu combi; data końca nieznana.",
+   "confidence": "medium"
+  }
+ ]
+}
