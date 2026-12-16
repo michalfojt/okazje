@@ -182,6 +182,8 @@ function notes_add(string $text, bool $fetchTitles = true): array {
             $meta = array_filter(['title' => $it['name'], 'price' => $it['price'], 'shop' => $it['shop'], 'section' => $it['section']], fn($v) => $v !== '');
             if (isset($at[$k])) {
                 $n = &$all[$at[$k]];
+                // link połączony z inną pozycją zostaje połączony (rozdzielić można tylko na stronie)
+                if (!empty($n['merged_into'])) { $r['known']++; unset($n); continue; }
                 if (!empty($n['removed']) && !$single) { $r['skipped']++; unset($n); continue; }
                 // ta sama cena wysłana ponownie zachowuje kurs z pierwszego zapisu
                 if (isset($meta['price'])) $meta['price'] = fx_same((string)($n['price'] ?? ''), $meta['price']) ? $n['price'] : fx_price($meta['price']);
@@ -296,14 +298,14 @@ function notes_sync_prices(): int {
         $all = notes_all(); $done = 0;
         foreach ($all as &$n) {
             if (!empty($n['removed']) || !empty($n['price'])) continue;
-            $names = array_filter(array_merge([$n['title'] ?? '', $n['title_src'] ?? ''], $n['title_old'] ?? []));
-            $url = norm_url((string)$n['url']);
+            $names = array_filter(array_merge([$n['title'] ?? '', $n['title_src'] ?? ''], $n['title_old'] ?? [], array_column($n['aliases'] ?? [], 'title')));
+            $urls = array_map('norm_url', array_merge([(string)$n['url']], array_column($n['aliases'] ?? [], 'url')));
             $best = null;
             foreach ($offers as $o) {
                 $note = (string)($o['notes'] ?? '');
                 // „Konkurent dla:” to inny produkt, więc jego cena się nie liczy
                 if (str_starts_with($note, 'Konkurent dla: ')) continue;
-                $same = norm_url((string)$o['url']) === $url;
+                $same = in_array(norm_url((string)$o['url']), $urls, true);
                 foreach ($names as $t) if (!$same && str_starts_with($note, "Z notatki: $t.")) $same = true;
                 if ($same && ($best === null || $o['price_num'] < $best['price_num'])) $best = $o;
             }

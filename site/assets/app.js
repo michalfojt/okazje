@@ -67,7 +67,7 @@ const S = {
   runs: [], cats: [], fav: new Set(), today: '', retention: 14,
   off: { run: 'latest', cat: '', q: '', sort: 'new', list: [], meta: null },
   fv: { cat: '', q: '', sort: 'added', list: [] },
-  na: {}, // filtry listy „notatki iPhone” w Kategoriach
+  na: { sel: new Set() }, // filtry listy „notatki iPhone” w Kategoriach
 };
 const catName = k => (S.cats.find(c => c.key === k) || {}).name || 'Inne';
 
@@ -371,7 +371,7 @@ function subRange(m) {
 /* ---------- karty produktów z notatek ---------- */
 const zl = s => { const m = /^\s*(\d[\d ]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s || ''); return m ? parseFloat(m[1].replace(/ /g, '').replace(',', '.')) : null; };
 /* nazwy, pod którymi mogły przyjść oferty: obecna i wcześniejsze */
-const noteNames = n => [n.title, ...(n.title_old || [])];
+const noteNames = n => [n.title, ...(n.title_old || []), ...(n.aliases || []).map(a => a.title)];
 const offerFor = (f, p, n) => noteNames(n).some(t => (f.notes || '').startsWith(p + t + '.'));
 /* cena pozycji: z notatki, a gdy jej nie ma, znaleziona (najniższa z wyszukiwania albo ze sklepu z linku) */
 const notePrice = n => n.price || (n.found && n.found.price) || '';
@@ -401,6 +401,8 @@ function noteCard(x, offers) {
       got ? el('p', { class: 'found' }, (got.via === 'search' ? 'najniższa znaleziona: ' : 'cena w sklepie: '),
         el('a', { href: safeHref(got.url), target: '_blank', rel: 'noopener noreferrer', text: got.shop || hostName(got.url) }), ', ' + fmtShort(got.at)) : null,
       line('Najtaniej znalezione', same), line('Zamiennik', other),
+      (x.aliases || []).length ? el('p', { class: 'found' }, 'Ten sam produkt w innych sklepach: ',
+        ...x.aliases.flatMap((a, i) => [i ? ', ' : '', el('a', { href: safeHref(a.url), target: '_blank', rel: 'noopener noreferrer', text: (a.shop || hostName(a.url)) + (a.price ? ' ' + a.price : '') })])) : null,
       el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),
         el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))));
 }
@@ -591,10 +593,30 @@ async function viewNotesAdmin() {
       el('span', { class: 'note', text: x.title_src && x.title_src !== x.title ? 'było: ' + x.title_src : '' }));
     return box;
   };
+  /* zaznaczanie pozycji do połączenia w jedną */
+  const sel = S.na.sel;
+  for (const id of [...sel]) if (!n.notes.some(x => x.id === id)) sel.delete(id);
+  const mergeBar = el('div', { class: 'merge-bar' });
+  const drawBar = () => {
+    mergeBar.hidden = sel.size < 2;
+    mergeBar.replaceChildren(el('span', { text: 'Zaznaczone: ' + sel.size }),
+      btn('Połącz w jedną', async () => {
+        try { const r = await api('note_merge', { method: 'POST', body: { ids: [...sel] } }); sel.clear(); toast('Połączono: ' + (r.merged + 1) + ' pozycje w jedną'); reload(); }
+        catch (ex) { toast(ex.message, true); }
+      }, 'primary'), btn('Odznacz', () => { sel.clear(); reload(); }));
+  };
+  drawBar();
+  const unmerge = x => btn('Rozdziel', async () => {
+    try { await api('note_unmerge', { method: 'POST', body: { id: x.id } }); reload(); } catch (ex) { toast(ex.message, true); }
+  });
   const row = x => el('div', { class: 'note-row' },
+    el('input', { type: 'checkbox', class: 'note-pick', 'aria-label': 'Zaznacz do połączenia: ' + x.title, checked: sel.has(x.id),
+      onchange: e => { e.target.checked ? sel.add(x.id) : sel.delete(x.id); drawBar(); } }),
     el('div', { class: 'src-main' },
       el('a', { class: 'host', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title }),
       el('div', { class: 'note', text: [notePrice(x), x.shop || host(x.url), 'dodano ' + fmtShort(x.added)].filter(Boolean).join(', ') }),
+      (x.aliases || []).length ? el('div', { class: 'note' }, 'Połączone z: ',
+        ...x.aliases.flatMap((a, i) => [i ? ', ' : '', el('a', { href: safeHref(a.url), target: '_blank', rel: 'noopener noreferrer', text: a.title })]), ' ', unmerge(x)) : null,
       nameBox(x),
       catSelect(x)),
     el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy', title: 'Usuń z listy', onclick: async () => {
@@ -602,6 +624,34 @@ async function viewNotesAdmin() {
     } }, icon('trash')));
   const addPanel = el('div', { class: 'panel' }, form);
   const list = noteList(n.notes, S.na, rows => el('div', { class: 'panel' }, ...rows.map(row)));
+
+  /* duplikaty: propozycje do decyzji i ustawienia automatu */
+  const d = n.dups;
+  const decide = (p, action) => btn(action === 'accept' ? 'Połącz' : 'To różne produkty', async () => {
+    try { await api('note_dups_decide', { method: 'POST', body: { id: p.id, action } }); reload(); } catch (ex) { toast(ex.message, true); }
+  }, action === 'accept' ? 'primary' : 'ghost');
+  const dupRows = d.proposals.map(p => el('div', { class: 'note-row dup' },
+    el('div', { class: 'src-main' },
+      ...p.items.map(i => el('div', {}, el('a', { class: 'host', href: safeHref(i.url), target: '_blank', rel: 'noopener noreferrer', text: i.title }),
+        el('span', { class: 'note', text: ' ' + [i.price, i.shop || host(i.url)].filter(Boolean).join(', ') }))),
+      el('div', { class: 'note', text: (p.score != null ? 'Ocena ' + p.score + '%. ' : '') + (p.reason || '') })),
+    el('div', { class: 'dup-act' }, decide(p, 'accept'), decide(p, 'reject'))));
+  const dupOn = el('input', { type: 'checkbox', checked: d.on });
+  dupOn.addEventListener('change', async () => {
+    try { await api('note_dups_save', { method: 'POST', body: { on: dupOn.checked } }); toast('Zapisano'); } catch (ex) { toast(ex.message, true); }
+  });
+  const dupRun = el('button', { class: 'btn sm', type: 'button', text: 'Szukaj duplikatów teraz' });
+  dupRun.addEventListener('click', async () => {
+    dupRun.disabled = true; dupRun.textContent = 'Szukam…';
+    try { const r = (await api('note_dups_run', { method: 'POST' })).result; toast(r.error || 'Połączone: ' + r.merged + ', do sprawdzenia: ' + r.proposed, !!r.error); }
+    catch (ex) { toast(ex.message, true); }
+    reload();
+  });
+  const dups = el('details', { class: 'panel note-connect', open: d.proposals.length > 0 },
+    el('summary', { text: 'Duplikaty: do sprawdzenia ' + d.proposals.length }),
+    el('div', { class: 'note-row' }, el('label', { class: 'note' }, dupOn, ' Łącz duplikaty automatycznie raz na dobę (pewne od ' + d.threshold + '%, resztę pokażę tutaj). Możesz też zaznaczyć pozycje na liście i połączyć je ręcznie.'), dupRun),
+    ...dupRows,
+    (d.info || d.error) ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: [d.info, d.error].filter(Boolean).join(' ') })) : null);
 
   const copyRow = (label, value) => el('div', { class: 'note-row' },
     el('div', { class: 'src-main' }, el('div', { class: 'note', text: label }), el('code', { class: 'wrap', text: value })),
@@ -639,7 +689,7 @@ async function viewNotesAdmin() {
     el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej ' + s.threshold + '%.'), run),
     form2, info ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })) : null);
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, list);
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, dups, mergeBar, list);
 }
 
 /* ---------- Kategorie ---------- */

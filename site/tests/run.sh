@@ -32,7 +32,7 @@ echo "<?php\nreturn ", var_export([
 ' "$DATA" > "$SITE/config.php"
 
 rc=0
-for f in ext lib lib3 lib4 lib5 lib6 lib7 lib8 lib9 lib10 lib13 lib14 lib15 fx gaz pdfjs add api api3 guest ocr ingest feed index snapshot users deploy; do
+for f in ext lib lib3 lib4 lib5 lib6 lib7 lib8 lib9 lib10 lib13 lib14 lib15 lib16 fx gaz pdfjs add api api3 guest ocr ingest feed index snapshot users deploy; do
     out="$(php -l "$SITE/$f.php" 2>&1)" || { echo "BŁĄD składni $f.php: $out"; rc=1; }
 done
 [ "$rc" -eq 0 ] || exit 1
@@ -60,6 +60,9 @@ php -d error_reporting=-1 "$HERE/fx_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 cp "$SITE/config.php" "$TMP/config.bak"
 php -d error_reporting=-1 "$HERE/name_test.php" "$SITE" "$DATA" || exit 1
+cp "$TMP/config.bak" "$SITE/config.php"
+rm -f "$DATA"/*.json
+php -d error_reporting=-1 "$HERE/merge_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
 rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/imgai_test.php" "$SITE" "$DATA" || exit 1

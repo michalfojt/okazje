@@ -142,6 +142,18 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     }
 }
 
+// duplikaty w „notatki iPhone”: raz na dobę model grupuje podobne pozycje, drugi ocenia
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        require_once __DIR__ . '/lib16.php';
+        $mr = merge_run(90);
+        if ($mr['merged'] || $mr['proposed']) $log("duplikaty z notatek: połączone {$mr['merged']}, do sprawdzenia {$mr['proposed']}");
+        if ($mr['error']) $log('duplikaty z notatek: ' . $mr['error']);
+    } catch (Throwable $ex) {
+        $log('duplikaty z notatek: ' . $ex->getMessage());
+    }
+}
+
 // brakujące zdjęcia: wyszukiwarka obrazów i darmowy model (najwyżej raz na godzinę)
 if (!$localOnly && !$pruneOnly) {
     try {

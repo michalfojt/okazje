@@ -21,7 +21,47 @@ function api3(string $a, string $method, array $body): void {
         // „notatki iPhone” (tylko właściciel, pilnuje tego api.php)
         case 'notes': {
             require_once __DIR__ . '/lib13.php';
-            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status()]);
+            require_once __DIR__ . '/lib16.php';
+            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status(), 'dups' => merge_status()]);
+        }
+
+        // łączenie duplikatów
+        case 'note_merge': {
+            $post();
+            require_once __DIR__ . '/lib16.php';
+            $ids = array_values(array_filter(array_map(fn($x) => text($x, 20), is_array($body['ids'] ?? null) ? array_slice($body['ids'], 0, 12) : [])));
+            $r = merge_manual($ids);
+            if (!$r) fail('Zaznacz co najmniej dwie pozycje z listy.');
+            out(['ok' => true] + $r);
+        }
+
+        case 'note_unmerge': {
+            $post();
+            require_once __DIR__ . '/lib16.php';
+            if (!merge_unmerge(text($body['id'] ?? '', 20))) fail('Nic do rozdzielenia.', 404);
+            out(['ok' => true]);
+        }
+
+        case 'note_dups_decide': {
+            $post();
+            require_once __DIR__ . '/lib16.php';
+            if (!merge_decide(text($body['id'] ?? '', 20), text($body['action'] ?? '', 10))) fail('Nie ma takiej propozycji.', 404);
+            out(['ok' => true]);
+        }
+
+        case 'note_dups_save': {
+            $post();
+            require_once __DIR__ . '/lib16.php';
+            merge_settings((bool)($body['on'] ?? true));
+            out(['ok' => true]);
+        }
+
+        case 'note_dups_run': {
+            $post();
+            require_once __DIR__ . '/lib16.php';
+            session_write_close();
+            set_time_limit(200);
+            out(['ok' => true, 'result' => merge_run(60, true)]);
         }
 
         case 'note_rename': {

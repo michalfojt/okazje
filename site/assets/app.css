@@ -333,3 +333,9 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .note-cat { margin-top: 6px; max-width: 100%; }
 .panel + .note-connect + div { margin-top: 18px; }
 .price.wait { font-size: 14px; font-weight: 500; color: var(--mut); }
+.note-pick { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; }
+.merge-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg, #fff); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.note-row .src-main { flex: 1 1 auto; min-width: 0; }
+.merge-bar[hidden] { display: none; }
+.note-row.dup { align-items: flex-start; flex-wrap: wrap; }
+.dup-act { display: flex; gap: 8px; flex-wrap: wrap; }
