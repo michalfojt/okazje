@@ -59,6 +59,63 @@ function gaz_free_models(): array {
     return $list;
 }
 
+/** Darmowe modele tekstowe z listy API (w pamięci 6 h): spore okno kontekstu, największe najpierw. */
+function or_text_models(): array {
+    $c = jread('or_text_models', []);
+    if (!empty($c['list']) && time() - (int)($c['at'] ?? 0) < 21600) return $c['list'];
+    $raw = http_get(gaz_base() . '/models', 6000000, 25);
+    $j = $raw ? json_decode($raw, true) : null;
+    $found = [];
+    foreach ((is_array($j['data'] ?? null) ? $j['data'] : []) as $m) {
+        $id = (string)($m['id'] ?? '');
+        $pr = $m['pricing'] ?? [];
+        $arch = $m['architecture'] ?? [];
+        if (!str_ends_with($id, ':free') || !gaz_valid_model($id) || preg_match('/guard|embed|safety|moderation|rerank|whisper|tts|image-gen/i', $id)) continue;
+        if ((float)($pr['prompt'] ?? 1) !== 0.0 || (float)($pr['completion'] ?? 1) !== 0.0) continue;
+        if (!in_array('text', (array)($arch['output_modalities'] ?? ['text']), true) || (int)($m['context_length'] ?? 0) < 16000) continue;
+        $found[$id] = (int)($m['context_length'] ?? 0);
+    }
+    if (!$found) return $c['list'] ?? [];
+    arsort($found);
+    $list = array_keys($found);
+    locked(fn() => jwrite('or_text_models', ['at' => time(), 'list' => $list]));
+    return $list;
+}
+
+/** Modele, które niedawno odmówiły (404 „niedostępny za darmo”, limit): pomijamy je przez jakiś czas. */
+function or_dead(): array {
+    $d = jread('or_dead', []);
+    return array_filter(is_array($d) ? $d : [], fn($t) => (int)$t > time());
+}
+
+function or_mark_dead(string $model, int $code, string $msg): void {
+    $secs = match (true) {
+        $code === 404 || ($code === 400 && preg_match('/no endpoints|not a valid model|unavailable/i', $msg)) => 43200,
+        $code === 429 => 1800,
+        default => 0,
+    };
+    if ($secs) locked(fn() => jwrite('or_dead', or_dead() + [$model => time() + $secs]));
+}
+
+/**
+ * Plan prób: najpierw wybrane modele (bez tych, które niedawno odmówiły), potem do $extra innych darmowych modeli z listy API.
+ * @param list<array{0:string,1:string}> $fixed @return list<array{0:string,1:string}> [model, tryb rozumowania; '' = nie przekazuj]
+ */
+function or_plan(array $fixed, int $extra = 3): array {
+    $dead = or_dead();
+    $plan = array_values(array_filter($fixed, fn($m) => !isset($dead[$m[0]])));
+    $have = array_column($fixed, 0);
+    $n = 0;
+    foreach (or_text_models() as $id) {
+        if ($n >= $extra) break;
+        if (in_array($id, $have, true) || isset($dead[$id])) continue;
+        $plan[] = [$id, '']; $n++;
+    }
+    // gdy wszystkie wybrane są chwilowo wykluczone, próbujemy ich mimo to na końcu
+    foreach ($fixed as $m) if (isset($dead[$m[0]])) $plan[] = $m;
+    return $plan;
+}
+
 function gaz_prompt(int $page): string {
     $today = date('Y-m-d');
     return <<<TXT

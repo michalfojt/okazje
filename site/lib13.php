@@ -130,7 +130,7 @@ TXT . "\nWEJŚCIE:\n" . json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCA
  */
 function name_ask(array $models, string $prompt, string $key, string $skip = ''): array {
     $errors = [];
-    foreach ($models as [$model, $reasoning]) {
+    foreach (or_plan($models) as [$model, $reasoning]) {
         if ($model === $skip) continue;
         $req = ['model' => $model, 'temperature' => 0, 'max_tokens' => 8000, 'messages' => [['role' => 'user', 'content' => $prompt]]];
         if ($reasoning !== '') $req['reasoning'] = $reasoning === 'off' ? ['enabled' => false] : ['effort' => $reasoning];
@@ -140,7 +140,7 @@ function name_ask(array $models, string $prompt, string $key, string $skip = '')
         if ($code === 401) return [null, 'OpenRouter odrzucił klucz (401).', true];
         if ($code === 402) return [null, 'Brak środków albo wyczerpany limit klucza (402).', true];
         if ($code === 429 && str_contains($msg . (string)($j['error']['metadata']['raw'] ?? ''), 'per-day')) return [null, 'Wyczerpany dzienny limit darmowych modeli.', true];
-        if ($code !== 200) { $errors[] = "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg"); continue; }
+        if ($code !== 200) { or_mark_dead($model, $code, $msg); $errors[] = "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg"); continue; }
         $t = (string)($j['choices'][0]['message']['content'] ?? '');
         $a = strpos($t, '{'); $b = strrpos($t, '}');
         $r = $a !== false && $b > $a ? json_decode(substr($t, $a, $b - $a + 1), true) : null;

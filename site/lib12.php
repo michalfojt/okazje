@@ -110,17 +110,17 @@ function class_todo(array $current, array $cache): array {
 /** Jedna paczka. @return array{0:?array,1:string,2:bool} [opisy, model lub błąd, czy przerwać przebieg] */
 function class_ask(array $chunk, string $key, int $timeout, ?callable $onModel = null): array {
     $errors = [];
-    foreach (CLS_MODELS as [$model, $reasoning]) {
+    foreach (or_plan(CLS_MODELS) as [$model, $reasoning]) {
         if ($onModel) $onModel($model);
         $req = ['model' => $model, 'temperature' => 0, 'max_tokens' => 16000, 'messages' => [['role' => 'user', 'content' => classify_prompt($chunk)]],
-            'reasoning' => $reasoning === 'off' ? ['enabled' => false] : ['effort' => $reasoning]];
+            ] + ($reasoning === '' ? [] : ['reasoning' => $reasoning === 'off' ? ['enabled' => false] : ['effort' => $reasoning]]);
         [$code, $j] = gaz_post('/chat/completions', $key, $req, $timeout);
         $msg = mb_substr((string)($j['error']['message'] ?? ''), 0, 150);
         if ($code === 200 && isset($j['error'])) $code = (int)($j['error']['code'] ?? 500);
         if ($code === 401) return [null, 'OpenRouter odrzucił klucz (401).', true];
         if ($code === 402) return [null, 'Brak środków albo wyczerpany limit klucza (402).', true];
         if ($code === 429 && str_contains($msg . (string)($j['error']['metadata']['raw'] ?? ''), 'per-day')) return [null, 'Wyczerpany dzienny limit darmowych modeli.', true];
-        if ($code !== 200) { $errors[] = "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg"); continue; }
+        if ($code !== 200) { or_mark_dead($model, $code, $msg); $errors[] = "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg"); continue; }
         $r = classify_parse((string)($j['choices'][0]['message']['content'] ?? ''), count($chunk));
         if (!$r) { $errors[] = "$model: odpowiedź bez poprawnego JSON"; continue; }
         return [$r, $model, false];

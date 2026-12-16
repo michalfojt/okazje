@@ -90,6 +90,16 @@ $ok(count($pr) >= 1, 'nowa propozycja');
 if ($pr) { $last = end($pr); merge_decide($last['id'], 'reject'); }
 $ok(!array_filter(merge_clusters(), fn($c) => in_array($by('/ab')['id'], $c, true) && in_array($by('ab2')['id'], $c, true)), 'odrzucona para nie wraca do kandydatów');
 
+// zapasowe darmowe modele: odmówiony model wypada, w jego miejsce wchodzą inne z listy API
+jwrite('or_text_models', ['at' => time(), 'list' => ['x/a:free', 'meta/muse-ember-1.1:free', 'x/b:free', 'x/c:free', 'x/d:free', 'x/e:free']]);
+$plan = array_column(or_plan(NAME_WRITERS), 0);
+$ok($plan === ['meta/muse-ember-1.1:free', 'nvidia/nemotron-3.5-super-vl:free', 'x/a:free', 'x/b:free', 'x/c:free'], 'plan: wybrane, potem 3 zapasowe ' . json_encode($plan));
+or_mark_dead('meta/muse-ember-1.1:free', 404, 'This model is unavailable for free');
+$plan = array_column(or_plan(NAME_WRITERS), 0);
+$ok(!in_array('meta/muse-ember-1.1:free', array_slice($plan, 0, 4), true) && $plan[0] === 'nvidia/nemotron-3.5-super-vl:free' && end($plan) === 'meta/muse-ember-1.1:free', 'odmówiony model na końcu');
+or_mark_dead('x/z:free', 500, 'boom');
+$ok(!isset(or_dead()['x/z:free']), 'błąd 500 nie wyklucza modelu');
+
 proc_terminate($srv);
 unlink("$site/merge_mock.php");
 echo $fail ? "merge_test: $fail błędów\n" : "merge_test: OK ($n sprawdzeń)\n";
