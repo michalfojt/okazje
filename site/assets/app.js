@@ -404,7 +404,25 @@ function noteCard(x, offers) {
       (x.aliases || []).length ? el('p', { class: 'found' }, 'Ten sam produkt w innych sklepach: ',
         ...x.aliases.flatMap((a, i) => [i ? ', ' : '', el('a', { href: safeHref(a.url), target: '_blank', rel: 'noopener noreferrer', text: (a.shop || hostName(a.url)) + (a.price ? ' ' + a.price : '') })])) : null,
       el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),
-        el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))));
+        el('span', { class: 'foot-act' }, noteTrash(x),
+          el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))))));
+}
+
+/* mały kosz na karcie: pierwsze kliknięcie prosi o potwierdzenie, drugie usuwa pozycję z listy */
+function noteTrash(x) {
+  let armed = null;
+  const b = el('button', { class: 'icon-btn trash-mini', type: 'button', 'aria-label': 'Usuń z listy: ' + x.title, title: 'Usuń z listy' }, icon('trash'));
+  b.addEventListener('click', async () => {
+    if (!armed) {
+      b.classList.add('armed'); b.replaceChildren(el('span', { text: 'Usunąć?' }));
+      armed = setTimeout(() => { armed = null; b.classList.remove('armed'); b.replaceChildren(icon('trash')); }, 3500);
+      return;
+    }
+    clearTimeout(armed);
+    try { await api('note_delete', { method: 'POST', body: { id: x.id } }); toast('Usunięto z listy'); viewOffers(); }
+    catch (ex) { toast(ex.message, true); }
+  });
+  return b;
 }
 
 /* cena z notatki jako liczba do sortowania; euro i dolary przeliczone orientacyjnie, tylko dla kolejności */
