@@ -1,0 +1,671 @@
+{
+ "run": "2026-12-16T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkCentre M720q, i3-8100T, 16 GB / 512 GB, poleasingowy",
+   "url": "https://www.morele.net/komputer-poleasingowy-lenovo-lenovo-thinkcentre-m720q-mff-i3-8100t-16-gb-512-gb-ssd-m-2-5xusb-a-usb-c-hdmi-dp-w11-pro-600025708/",
+   "price": "865,50 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca Netman)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i256/600025708_0_i256.jpg",
+   "notes": "Używany mini PC z czterordzeniowym i3 8. generacji i Windows 11 Pro. Wystarczy pod Home Assistant albo lekki serwer domowy. To cena z listy sklepu bez obniżki, a klasy stanu i gwarancji nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkCentre M720q, i3-8100T, 8 GB / 256 GB, poleasingowy",
+   "url": "https://www.morele.net/komputer-poleasingowy-lenovo-lenovo-thinkcentre-m720q-mff-i3-8100t-8-gb-256-gb-ssd-m-2-5xusb-a-usb-c-hdmi-dp-w11-pro-600025706/",
+   "price": "648,90 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca Netman)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i256/600025706_0_i256.jpg",
+   "notes": "Tańszy wariant tego samego komputera, sprzęt używany. RAM i dysk można później rozbudować. Cena bez obniżki, klasy stanu i gwarancji nie sprawdzono.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano, powerbank 5000 mAh, 22,5 W",
+   "url": "https://www.amazon.pl/dp/B0C6XK77HJ",
+   "price": "75 zł",
+   "original_price": "159 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2024/11/71vk828YYjL._AC_SL1500_-e1732618687763.jpg",
+   "notes": "Mały powerbank do telefonu na awaryjne doładowanie. Cena pochodzi z zestawienia ThinkApple z 15.12 i nie została potwierdzona na Amazon.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Baseus Picogo AM41, powerbank MagSafe 5000 mAh",
+   "url": "https://link.amazon/B05wuool7",
+   "price": "90 zł",
+   "original_price": "170 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/61EpDG0PR9L._AC_SL1500_.jpg",
+   "notes": "Magnetyczny powerbank przyczepiany do iPhone'a. Cena z zestawienia ThinkApple z 15.12, bez sprawdzenia na Amazon.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Anker Nano Travel Adapter, adapter podróżny",
+   "url": "https://www.amazon.pl/dp/B0DR2V76JV",
+   "price": "69 zł",
+   "original_price": "109 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/61tpKRn5jdL._AC_SL1500_.jpg",
+   "notes": "Adapter do gniazdek z innych krajów, przydatny w podróży z laptopem i telefonem. Cena z zestawienia ThinkApple z 15.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Ultra 4, czarny tytan, opaska Alpine burgundowa",
+   "url": "https://link.amazon/B03ymck4Q",
+   "price": "3 299 zł",
+   "original_price": "3 799 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/81AtICRrZ5L._AC_SL1500_.jpg",
+   "notes": "Ten wariant jest o 200 zł tańszy niż Ultra 4 z paskiem Ocean, który był tu wcześniej za 3499 zł. Cena i link z artykułu ThinkApple z 15.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Ultra 3, tytan naturalny, pasek Trail niebieski",
+   "url": "https://www.cortland.pl/produkt/30817-apple-watch-ultra-3gps-cellular49mmnatural-titanium-case-with-bluebright-b.html",
+   "price": "2 699 zł",
+   "original_price": "3 199 zł",
+   "shop": "Cortland",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/11/81FtXl2U9L._AC_SL1500_-3.jpg",
+   "notes": "Poprzednia generacja Ultra z GPS i LTE, 600 zł taniej od nowszej Ultra 4 za 3299 zł. Cena wg ThinkApple z 15.12, dostępność warto sprawdzić w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods Pro 3",
+   "url": "https://www.amazon.pl/Apple-Bezprzewodowe-sluchawki-sluchowego-przestrzenny/dp/B0FQF32239",
+   "price": "959 zł",
+   "original_price": "1 099 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/12/AirPods_Pro_3-cena-cyber-monday-2025.jpg",
+   "notes": "Słuchawki dokanałowe z ANC i pomiarem tętna. Cena z artykułu ThinkApple z 15.12, na Amazon może się zmienić z dnia na dzień.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch SE 3, 40 mm, północ",
+   "url": "https://link.amazon/B0ddVanFy",
+   "price": "949 zł",
+   "original_price": "1 099 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/71jKl7ozPqL._AC_SL1500_-3.jpg",
+   "notes": "Najtańszy zegarek w obecnej linii Apple. Cena z artykułu ThinkApple z 15.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Neo 256 GB",
+   "url": "https://thinkapple.pl/2026/12/15/apple-na-prezent-na-gwiazdke-pomysl-jaki-iphone-apple-watch-ipad-airpods-macbook/#macbook-neo",
+   "price": "3 229 zł",
+   "original_price": "3 699 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/12/619PNoEsnSL._AC_SL1500_-1.jpg",
+   "notes": "O 104 zł taniej niż wcześniejsze 3333 zł na Amazon. Artykuł pisze o wersji srebrnej, a link do sklepu prowadzi do koloru indygo, więc sprawdź kolor i cenę przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Pro M6, 16 GB RAM / 1 TB SSD",
+   "url": "https://thinkapple.pl/2026/12/15/apple-na-prezent-na-gwiazdke-pomysl-jaki-iphone-apple-watch-ipad-airpods-macbook/#macbook-pro-m6",
+   "price": "9 489 zł",
+   "original_price": "10 499 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Nowy MacBook Pro z M6 ponad 1000 zł poniżej ceny wyjściowej. Cena z artykułu ThinkApple, strony Media Expert nie udało się otworzyć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Aqara Presence Sensor FP2, czujnik obecności",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-obecnosci-aqara-ps-s02d-bialy-1490977.html",
+   "price": "372,49 zł",
+   "original_price": "413,88 zł",
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_139242512/fee_786_587_png",
+   "notes": "Radarowy czujnik obecności, który wykrywa też nieruchome osoby. Łączy się po Wi-Fi, działa z Apple Home, Alexą i Google. Obniżka to tylko 10%.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "TP-Link Tapo C225, kamera 4 MP",
+   "url": "https://www.pepper.pl/promocje/kamera-tapo-c225-4mp-30-fps-1411699",
+   "price": "177,99 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/GAx4P/1411699_1/re/768x768/qt/60/1411699_1.jpg",
+   "notes": "Kamera wewnętrzna 4 MP, 30 kl./s. Cena pochodzi z tytułu wpisu Pepper i nie ma potwierdzenia, że nadal obowiązuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Impact, zestaw 35 wierteł i bitów",
+   "url": "https://www.instalki.pl/news/agd/lidl-wyciaga-asy-z-rekawa-przed-swietami-te-sprzety-z-nowej-oferty-rozejda-sie-na-pniu/#bity-35",
+   "price": "44,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zestaw do wkrętarki udarowej, w sklepach od czwartku 17.12. Instalki podają 40% rabatu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance 20 V, wiertarko-wkrętarka, edycja limitowana Schwarzenegger",
+   "url": "https://www.instalki.pl/news/agd/lidl-wyciaga-asy-z-rekawa-przed-swietami-te-sprzety-z-nowej-oferty-rozejda-sie-na-pniu/#wkretarka-20v",
+   "price": "249 zł",
+   "original_price": "299 zł",
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Od 17.12, 50 zł taniej. Sprawdź w sklepie, czy w tej cenie jest akumulator i ładowarka, bo artykuł tego nie precyzuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside, akumulatorowa latarka warsztatowa LED",
+   "url": "https://blix.pl/sklep/lidl/gazetka/543168/#latarka",
+   "price": "19,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Tania latarka do warsztatu i na działkę, z gazetki od poniedziałku 21.12. Gazetka nie podaje ceny wcześniejszej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside, zestaw 13 kluczy nasadowych",
+   "url": "https://blix.pl/sklep/lidl/gazetka/543168/#klucze-13",
+   "price": "34,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mały zestaw na działkę, z gazetki od 21.12. Gazetka nie podaje ceny wcześniejszej ani rozmiarów nasadek.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "DJI Mic Mini, 2 nadajniki i odbiornik",
+   "url": "https://www.pepper.pl/promocje/mikrofon-dji-mic-mini-czarny-2-nadajniki-i-odbiornik-amazonde-4652eur-1413383",
+   "price": "207,46 zł",
+   "original_price": null,
+   "shop": "Amazon.de",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/oVV0w/1413383_1/re/768x768/qt/60/1413383_1.jpg",
+   "notes": "Bezprzewodowy zestaw mikrofonów do telefonu i aparatu. Cena 46,52 EUR przeliczona we wpisie Pepper, koszt dostawy i aktualność do sprawdzenia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-06P, czujnik obecności Zigbee 3.0",
+   "url": "https://www.pepper.pl/promocje/inteligentny-czujnik-obecnosci-ludzkiej-zigbee-30-sonoff-snzb-06p-1415452",
+   "price": "46 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/SIHEr/1415452_1/re/768x768/qt/60/1415452_1.jpg",
+   "notes": "Najniższa cena tego czujnika w ostatnich turach (wcześniej 65,35 zł). Cena z tytułu Pepper, dostępność do sprawdzenia; wymaga koordynatora Zigbee.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff S60ZBTPF, gniazdko Zigbee z pomiarem energii",
+   "url": "https://www.morele.net/sonoff-inteligentne-gniazdko-sonoff-s60zbtpf-zigbee-15538641/",
+   "price": "62,89 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15538641_0_i1064.jpg",
+   "notes": "Gniazdko z pomiarem zużycia, które działa też jako router Zigbee. Cena katalogowa, bez promocji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-05P, czujnik zalania Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-czujnik-wyciekow-wody-zigbee-snzb-05p",
+   "price": "od 55,75 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/a/f/afb222c9259d0b0eea9c0e47016a37c9-snzb-05p.webp",
+   "notes": "Czujnik wycieku pod pralkę lub zlew. Cena katalogowa, niższa niż 60 zł w Neonet.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-03PR2, czujnik ruchu Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-senseguard-motion-gen2-zigbee-czujnik-ruchu-snzb-03pr2",
+   "price": "73,10 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/6/9/69275c02eb5b08fadb2793e64be07a29-snzb-03pr2-main.webp",
+   "notes": "Nowsza generacja czujnika ruchu SNZB-03P. Cena katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-02UL, czujnik temperatury i wilgotności z ekranem E-Ink",
+   "url": "https://www.homebrainz.pl/p/sonoff-airguard-2-9-e-ink-zigbee-czujnik-temperatury-i-wilgotnosci-snzb-02ul",
+   "price": "98,15 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/e/e/ee9aabba27eb6550740612b448cb3462-snzb-02ul-01.webp",
+   "notes": "Czujnik z ekranem 2,9 cala typu E-Ink. Cena katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff ZBMINI R2, przekaźnik Zigbee 10 A",
+   "url": "https://www.homebrainz.pl/p/inteligentny-przelacznik-sonoff-zbmini-r2",
+   "price": "63,45 zł",
+   "original_price": "65,40 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://homebrainz.s30.cdn-upgates.com/_cache/e/6/e6d959753cfaddc1f3b5311d7d94ee05-61jibe6ceml-ac-uf1000-1000-ql80.jpg",
+   "notes": "Przekaźnik dopuszkowy, wymaga przewodu neutralnego. Obniżka tylko 3%; w sklep.sonoff.com.pl wariant ZBMINIR2 był wcześniej za 46,49 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Carrera GO!!!, tor wyścigowy 1:43",
+   "url": "https://blix.pl/sklep/lidl/gazetka/543168/#carrera",
+   "price": "189 zł",
+   "original_price": "249 zł",
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Tor samochodowy z gazetki od poniedziałku 21.12, jeszcze przed Wigilią. Cena wcześniejsza wg gazetkonosz.pl.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO Creator 3w1 31168, średniowieczny zamek rycerzy",
+   "url": "https://www.pepper.pl/promocje/lego-31168-creator-3w1-sredniowieczny-zamek-rycerzy-konnych-1415750",
+   "price": "333 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/az074/1415750_1/re/768x768/qt/60/1415750_1.jpg",
+   "notes": "Duży zestaw Creator z trzema wariantami budowy. Cena z tytułu Pepper, do tego 25 zł na przyszłe zakupy; dostawę przed 24.12 trzeba sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Lupilu, drewniana kuchnia lub sklep z akcesoriami",
+   "url": "https://www.pepper.pl/promocje/lupilu-drewniana-kuchnia-lub-sklep-z-akcesoriami-1410098",
+   "price": "99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/DhdW0/1410098_1/re/768x768/qt/60/1410098_1.jpg",
+   "notes": "Drewniana zabawka do zabawy w dom lub sklep. Cena z wpisu Pepper bez terminu, więc w sklepie może jej już nie być.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Arylic WiiM Mini, odtwarzacz sieciowy",
+   "url": "https://www.morele.net/wiim-wiim-mini-odtwarzacz-sieciowy-audio-14081351/",
+   "price": "478,05 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14081351_0_i1064.jpg",
+   "notes": "Z notatki: Arylic WiiM Mini - odtwarzacz sieciowy strumieniowy Hi-Res. Dostępny, cena katalogowa.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Jura J8 Twin Diamond Black (EA), ekspres",
+   "url": "https://www.okazje.info.pl/szukaj/jura-j8-twin-diamond-black-ea-ekspres-cisnieniowy/ceny.html",
+   "price": "9 399 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD (porównywarka okazje.info.pl)",
+   "promo_end": null,
+   "image_url": "https://www.okazje.info.pl/images/offer/m/4524/313354524-jura-j8-twin-diamond-black-ea-ekspres-cisnieniowy.jpg",
+   "notes": "Z notatki: Jura J8 Twin Diamond Black EA - ekspres. Najniższa cena na porównywarce to 9399 zł z darmową dostawą (RTV Euro AGD, ANIRAX, konesso.pl). To nie jest promocja.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Apple Magic Mouse USB-C, biała",
+   "url": "https://www.amazon.pl/Apple-Mysz-Magic-Mouse-Multi-Touch/dp/B0DL6YSGZ4",
+   "price": "316 zł",
+   "original_price": "399 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/07/51utTTF3AYL._AC_SL1500_.jpg",
+   "notes": "Z notatki: Apple Magic Mouse - mysz USB-C Multi-Touch, biała. Cena z artykułu ThinkApple z 15.12, bez sprawdzenia na Amazon.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pd94823cd",
+  "p32c0ecd9",
+  "p55df13cc",
+  "p4693ce4f",
+  "p9fee425c",
+  "pa20f4481",
+  "p9d396919",
+  "p1f719931",
+  "p2484fa55",
+  "p4ab37d75"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p32c0ecd9",
+   "title": "Frisco Fresh brokuł 500 g",
+   "url": "https://frisco.pl/pid,4042/n,frisco-fresh-brokul/stn,product",
+   "price": "5,99 zł",
+   "original_price": null,
+   "shop": "Frisco.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "11,98 zł/kg, cena z karty produktu; koszt dostawy nieznany.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - od czwartku 17.12 (Parkside, Livarno, Silvercrest)",
+   "url": "https://www.instalki.pl/news/agd/lidl-wyciaga-asy-z-rekawa-przed-swietami-te-sprzety-z-nowej-oferty-rozejda-sie-na-pniu/",
+   "valid_from": "2026-12-17",
+   "valid_to": null,
+   "cover_url": "https://www.instalki.pl/wp-content/uploads/2026/12/lidl-grudzien-2026-tyt.webp",
+   "items": [
+    {
+     "name": "Parkside Performance 20 V wiertarko-wkrętarka, edycja Schwarzenegger",
+     "brand": "Parkside",
+     "price": "249 zł",
+     "old_price": "299 zł",
+     "notes": "od 17.12",
+     "page": null
+    },
+    {
+     "name": "Parkside reflektor LED 20 V",
+     "brand": "Parkside",
+     "price": "199 zł",
+     "notes": "bez akumulatora",
+     "page": null
+    },
+    {
+     "name": "Parkside zestaw kluczy nasadowych",
+     "brand": "Parkside",
+     "price": "69 zł",
+     "notes": "rabat 27%",
+     "page": null
+    },
+    {
+     "name": "Parkside Impact zestaw 35 wierteł i bitów",
+     "brand": "Parkside",
+     "price": "44,99 zł",
+     "notes": "rabat 40%",
+     "page": null
+    },
+    {
+     "name": "Tronic laminator",
+     "brand": "Tronic",
+     "price": "39,99 zł",
+     "notes": "rabat 41%",
+     "page": null
+    },
+    {
+     "name": "Livarno pościel satynowa 140x200 cm",
+     "brand": "Livarno",
+     "price": "54,99 zł",
+     "page": null
+    },
+    {
+     "name": "Silvercrest zgrzewarka próżniowa 130 W",
+     "brand": "Silvercrest",
+     "price": "49 zł",
+     "old_price": "149 zł",
+     "notes": "z kuponem Lidl Plus",
+     "page": null
+    },
+    {
+     "name": "Silvercrest wyciskarka wolnoobrotowa 400 W",
+     "brand": "Silvercrest",
+     "price": "279 zł",
+     "old_price": "379 zł",
+     "page": null
+    },
+    {
+     "name": "Silvercrest robot do mycia okien",
+     "brand": "Silvercrest",
+     "price": "349 zł",
+     "old_price": "399 zł",
+     "notes": "od 19.12",
+     "page": null
+    },
+    {
+     "name": "Grundig odkurzacz pionowy 2 w 1, 18 V",
+     "brand": "Grundig",
+     "price": "299 zł",
+     "notes": "od 19.12",
+     "page": null
+    },
+    {
+     "name": "Silvercrest odkurzacz UV przeciw roztoczom",
+     "brand": "Silvercrest",
+     "price": "99 zł",
+     "old_price": "198 zł",
+     "page": null
+    }
+   ]
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Katalog od poniedziałku 21.12",
+   "url": "https://blix.pl/sklep/lidl/gazetka/543168/",
+   "valid_from": "2026-12-21",
+   "valid_to": "2026-12-23",
+   "cover_url": "https://imgproxy.blix.pl/image/leaflet/543486/68a8c4cf-c2eb-4247-b97f-b1551a8286c9.jpg?ext=webp&bucket=800",
+   "items": [
+    {
+     "name": "Parkside zestaw inspekcyjny 3 elementy",
+     "brand": "Parkside",
+     "price": "19,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside odkurzacz do pracy na sucho i mokro",
+     "brand": "Parkside",
+     "price": "129,00 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside akumulatorowa latarka warsztatowa LED",
+     "brand": "Parkside",
+     "price": "19,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside zestaw kluczy nasadowych 13 elementów",
+     "brand": "Parkside",
+     "price": "34,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside zestaw kluczy nasadowych 36 elementów",
+     "brand": "Parkside",
+     "price": "59,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside zestaw kluczy płasko-oczkowych z grzechotką 6 elementów",
+     "brand": "Parkside",
+     "price": "39,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside zestaw do demontażu tapicerki i radia",
+     "brand": "Parkside",
+     "price": "19,99 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside Performance zestaw z kluczem udarowym 20 V",
+     "brand": "Parkside",
+     "price": "309,00 zł",
+     "old_price": "415,00 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside Performance zestaw z wiertarko-wkrętarką udarową, akumulator 4 Ah",
+     "brand": "Parkside",
+     "price": "269,00 zł",
+     "old_price": "339,00 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside Performance zagłębiarka z akumulatorem 4 Ah",
+     "brand": "Parkside",
+     "price": "499,00 zł",
+     "old_price": "715,00 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside Performance zestaw startowy z wiertarko-wkrętarką",
+     "brand": "Parkside",
+     "price": "399,00 zł",
+     "old_price": "599,00 zł",
+     "page": null
+    },
+    {
+     "name": "Parkside leżanka montażowa i stołek 2 w 1",
+     "brand": "Parkside",
+     "price": "79,00 zł",
+     "page": null
+    },
+    {
+     "name": "Ultimate Speed kompresor akumulatorowy",
+     "brand": "Ultimate Speed",
+     "price": "99,00 zł",
+     "old_price": "149,00 zł",
+     "page": null
+    },
+    {
+     "name": "Ultimate Speed prostownik do akumulatorów",
+     "brand": "Ultimate Speed",
+     "price": "49,99 zł",
+     "page": null
+    },
+    {
+     "name": "Tronic listwa zasilająca",
+     "brand": "Tronic",
+     "price": "16,99 zł",
+     "page": null
+    },
+    {
+     "name": "Tronic magnetyczny uchwyt samochodowy na smartfon",
+     "brand": "Tronic",
+     "price": "14,99 zł",
+     "page": null
+    },
+    {
+     "name": "Pattex pochłaniacz wilgoci do samochodu 2-pak",
+     "brand": "Pattex",
+     "price": "12,99 zł",
+     "page": null
+    },
+    {
+     "name": "Sensiplast apteczka samochodowa 44 elementy",
+     "brand": "Sensiplast",
+     "price": "14,99 zł",
+     "page": null
+    },
+    {
+     "name": "Carrera GO!!! tor wyścigowy 1:43",
+     "brand": "Carrera",
+     "price": "189,00 zł",
+     "old_price": "249,00 zł",
+     "page": null
+    },
+    {
+     "name": "First Gerlach zestaw garnków ze stali nierdzewnej",
+     "brand": "Gerlach",
+     "price": "299,00 zł",
+     "page": null
+    },
+    {
+     "name": "Cien Beauty aeroprostownica z jonizacją",
+     "brand": "Cien Beauty",
+     "price": "169,00 zł",
+     "page": null
+    },
+    {
+     "name": "Cien Beauty trymer bezprzewodowy 8 w 1",
+     "brand": "Cien Beauty",
+     "price": "34,99 zł",
+     "page": null
+    },
+    {
+     "name": "Livarno pościel dwustronna 160x200 cm",
+     "brand": "Livarno",
+     "price": "49,99 zł",
+     "old_price": "69,99 zł",
+     "page": null
+    },
+    {
+     "name": "Livarno poduszka z pianki wiskoelastycznej",
+     "brand": "Livarno",
+     "price": "21,79 zł",
+     "old_price": "72,90 zł",
+     "page": null
+    },
+    {
+     "name": "Deluxe łosoś wędzony",
+     "brand": "Deluxe",
+     "price": "14,99 zł",
+     "page": null
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p4b41ea4d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://www.biedronka.pl/pl/gazetki",
+   "leaflet_title": "Biedronka - promocje na Kinder 16-19.12 (wg gazetki.pl)",
+   "item_name": "Czekolada Kinder Chocolate 50 g",
+   "price": "3,49 zł",
+   "old_price": null,
+   "deal": null,
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-16",
+   "valid_to": "2026-12-19",
+   "page": null,
+   "notes": "Cena z serwisu gazetki.pl, bez ceny regularnej i informacji o karcie.",
+   "alerted": false
+  }
+ ]
+}
