@@ -296,8 +296,8 @@ function name_mail_content(): array {
 function name_send(string $to, string $subject, string $body): bool {
     $host = (string)parse_url((string)cfg('base_url', 'https://michalfojt.pl/okazje/'), PHP_URL_HOST);
     $from = (string)cfg('mail_from', "okazje@$host");
-    $headers = "From: Okazje <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64";
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($body)), $headers, '-f' . $from);
+    $headers = "From: Okazje <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64";
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode(mail_text_html($body))), $headers, '-f' . $from);
 }
 
 /**

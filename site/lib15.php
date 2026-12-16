@@ -250,8 +250,8 @@ function rep_h(mixed $v): string { return htmlspecialchars(is_scalar($v) ? (stri
 function rep_table(array $head, array $rows): string {
     if (!$rows) return '';
     $more = count($rows) - REP_LIST;
-    $td = 'style="border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top"';
-    $h = '<table style="border-collapse:collapse;font-size:13px;margin:4px 0 8px"><tr>';
+    $td = 'style="border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top;color:#1a1a1a"';
+    $h = '<table style="border-collapse:collapse;font-size:13px;margin:4px 0 8px;background-color:#ffffff;color:#1a1a1a"><tr>';
     foreach ($head as $c) $h .= "<th $td>" . rep_h($c) . '</th>';
     $h .= '</tr>';
     foreach (array_slice($rows, 0, REP_LIST) as $r) {
@@ -348,7 +348,7 @@ function rep_render(array $f, array $ai, bool $daily, bool $rebuilt, array $hist
 
     $base = (string)cfg('base_url', 'https://michalfojt.pl/okazje/');
     $h .= '<p style="margin-top:18px;font-size:12px;color:#666">Ocena i propozycje: ' . rep_h($ai['model'] ?: 'brak') . '. Liczby i tabele liczy strona. '
-        . '<a href="' . rep_h($base) . '#/kategorie">Ustawienia raportów</a></p></div>';
+        . '<a style="color:#0b57d0" href="' . rep_h($base) . '#/kategorie">Ustawienia raportów</a></p></div>';
     return ['subject' => $subject, 'html' => $h];
 }
 
@@ -356,7 +356,7 @@ function rep_send(string $to, string $subject, string $html): bool {
     $host = (string)parse_url((string)cfg('base_url', 'https://michalfojt.pl/okazje/'), PHP_URL_HOST);
     $from = (string)cfg('mail_from', "okazje@$host");
     $headers = "From: Okazje <$from>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64";
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($html)), $headers, '-f' . $from);
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode(mail_page($html))), $headers, '-f' . $from);
 }
 
 /** Jeden raport za okres (from, to]. */

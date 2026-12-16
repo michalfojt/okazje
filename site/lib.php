@@ -811,3 +811,23 @@ function sources_list(): array {
     $s = jread('sources', []);
     return is_array($s) ? $s : [];
 }
+
+/** Wspólna oprawa maili: białe tło i ciemny tekst także w trybie ciemnym czytnika. */
+function mail_page(string $inner): string {
+    $c = 'background-color:#ffffff;color:#1a1a1a';
+    return '<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">'
+        . '<style>:root{color-scheme:light only}body{margin:0;padding:0;' . $c . '}</style></head>'
+        . '<body bgcolor="#ffffff" style="margin:0;padding:0;' . $c . '">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="' . $c . '">'
+        . '<tr><td bgcolor="#ffffff" style="padding:16px;font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.45;' . $c . '">'
+        . $inner . '</td></tr></table></body></html>';
+}
+
+/** Zwykły tekst jako HTML: łamanie wierszy i klikalne adresy. */
+function mail_text_html(string $text): string {
+    $h = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $h = preg_replace('~https?://[^\s<]+~', '<a href="$0" style="color:#0b57d0">$0</a>', $h);
+    return mail_page(nl2br($h));
+}
