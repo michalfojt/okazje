@@ -20,4 +20,5 @@ async function save() {
 })();
 $('save').onclick = async () => { await save(); $('save').textContent = 'Zapisano'; };
 $('run').onclick = async () => { await save(); chrome.runtime.sendMessage('run').catch(() => {}); };
+$('retry').onclick = async () => { await save(); chrome.runtime.sendMessage('retry').catch(() => {}); };
 chrome.storage.onChanged.addListener(show);

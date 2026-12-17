@@ -4,6 +4,7 @@ declare(strict_types=1);
 // POST z JSON-em {token, action}. Token ten sam co dla iPhone'a: Kategorie, „notatki iPhone”, „Połącz iPhone”.
 //   action=list  -> pozycje bez zdjęcia lub ceny
 //   action=save  -> {key, price, currency, image_b64, status}
+//   action=reset_images -> zeruje próby pozycji bez zdjęcia (przycisk „Ponów wszystkie bez zdjęcia”)
 //   action=candidates -> {key, items:[{url, b64}]}: obrazy z wyszukiwarki otwartej w Chrome, wybór robi model
 // Strony sklepów otwiera przeglądarka użytkownika, bo serwer hostingu bywa przez nie blokowany.
 define('OKZ', 1);
@@ -174,6 +175,17 @@ function ext_candidates(array $in): array {
     return ['image' => $r['status'] === 'found', 'status' => $r['status']];
 }
 
+/** Zeruje licznik i czas prób dla pozycji bez zdjęcia, żeby wtyczka wzięła je od razu. */
+function ext_reset_images(): array {
+    $keys = array_keys(array_filter(ext_targets(), fn($t) => $t['need_image']));
+    locked(function () use ($keys) {
+        $s = jread('ext', []);
+        foreach ($keys as $k) unset($s['items'][$k]);
+        jwrite('ext', $s);
+    });
+    return ['reset' => count($keys)];
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ext_out(['error' => 'Tylko POST.'], 405);
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 4500000) ext_out(['error' => 'Za duża paczka.'], 413);
 $in = json_decode((string)file_get_contents('php://input', false, null, 0, 4500000), true);
@@ -188,6 +200,7 @@ try {
         case 'list': ext_out(ext_batch(max(1, min(10, (int)($in['limit'] ?? 4)))));
         case 'save': ext_out(ext_save($in));
         case 'candidates': ext_out(ext_candidates($in));
+        case 'reset_images': ext_out(ext_reset_images());
         default: ext_out(['error' => 'Nieznana akcja.'], 400);
     }
 } catch (Throwable $e) {

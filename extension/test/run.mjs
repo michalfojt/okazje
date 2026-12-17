@@ -84,6 +84,12 @@ try {
   ok(by('/ld')?.image && fs.existsSync(path.join(site, by('/ld').image)), 'plik zdjęcia zapisany');
   const list = await (await post({ token, action: 'list', limit: 10 })).json();
   ok(!list.items.some(x => x.url.endsWith('/ld') || x.url.endsWith('/brak')), 'po próbie pozycja czeka');
+  // „Ponów wszystkie bez zdjęcia”: zdjęcie usunięte z jednej pozycji, reset wraca ją do listy mimo czasu oczekiwania
+  const all = notes(); const victim = all.find(n => n.url.endsWith('/micro')); victim.image = null; fs.writeFileSync(path.join(data, 'notes.json'), JSON.stringify(all));
+  ok(!(await (await post({ token, action: 'list', limit: 10 })).json()).items.some(x => x.url.endsWith('/micro')), 'bez resetu pozycja czeka 6 h');
+  const rs = await (await post({ token, action: 'reset_images' })).json();
+  ok(rs.reset >= 1, 'reset zgłasza pozycje ' + JSON.stringify(rs));
+  ok((await (await post({ token, action: 'list', limit: 10 })).json()).items.some(x => x.url.endsWith('/micro')), 'po resecie pozycja bez zdjęcia wraca na listę');
 } catch (e) { fail++; console.log(e); }
 finally { await ctx?.close(); server.kill(); shop.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(fail ? `ext_test: ${fail} błędów` : 'ext_test: OK');

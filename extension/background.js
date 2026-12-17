@@ -108,13 +108,15 @@ async function collectCandidates(found, cfg) {
 }
 
 async function run() {
-  if (running) return;
+  if (running) return 0;
   running = true;
+  let count = 0;
   try {
     const cfg = await settings();
-    if (!cfg.token) { await log('Brak tokenu: wpisz go w okienku rozszerzenia.'); return; }
+    if (!cfg.token) { await log('Brak tokenu: wpisz go w okienku rozszerzenia.'); return 0; }
     const { items, left } = await api(cfg, { action: 'list', limit: cfg.batch });
-    if (!items.length) { await log('Nie ma nic do uzupełnienia.'); return; }
+    if (!items.length) { await log('Nie ma nic do uzupełnienia.'); return 0; }
+    count = items.length;
     await log(`Start: ${items.length} z ${left} czekających.`);
     const blockedHosts = new Set();
     let searchBlocked = false;
@@ -158,6 +160,22 @@ async function run() {
   } finally {
     running = false;
   }
+  return count;
+}
+
+// „Ponów wszystkie bez zdjęcia”: serwer zeruje próby, potem przebiegi jeden za drugim, aż lista się opróżni (najwyżej 15)
+async function retryImages() {
+  if (running) { await log('Przebieg już trwa, spróbuj za chwilę.'); return; }
+  try {
+    const cfg = await settings();
+    if (!cfg.token) { await log('Brak tokenu: wpisz go w okienku rozszerzenia.'); return; }
+    const { reset } = await api(cfg, { action: 'reset_images' });
+    await log(`Ponawiam: ${reset} pozycji bez zdjęcia.`);
+    for (let i = 0; i < 15; i++) if (!(await run())) break;
+    await log('Ponawianie zakończone.');
+  } catch (e) {
+    await log('Błąd: ' + e.message);
+  }
 }
 
 async function schedule() {
@@ -171,5 +189,6 @@ chrome.runtime.onStartup.addListener(schedule);
 chrome.alarms.onAlarm.addListener(a => { if (a.name === 'okz') run(); });
 chrome.runtime.onMessage.addListener(m => {
   if (m === 'run') run();
+  if (m === 'retry') retryImages();
   if (m === 'schedule') schedule();
 });
