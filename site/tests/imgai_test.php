@@ -92,8 +92,30 @@ $ok($rows[0]['model'] === 'b/two:free' && $rows[0]['good'] === 5 && $rows[0]['ra
 $ok(str_contains($v, 'b/two:free') && str_contains($v, '5 dobrych zdjęć w 10 zapytaniach (50%)') && $rows[3]['model'] === 'd/badjson:free', 'wniosek ' . $v);
 $ok(imgai_status()['verdict'] === $v && imgai_status()['model_today'] === 'a/one:free', 'stan dla panelu zawiera model dnia i wniosek');
 
+// brak wyników: przyczyna zapisana przy pozycji i w dzienniku (Bing: pusta strona, DuckDuckGo: brak odpowiedzi)
+imgai_patch(function (array $s) { $s['cool'] = []; return $s; });
+$c = str_repeat('c', 12);
+$db = jread('offers', []); $db['offers'][$c] = $mk($c, 'pustka produkt Z9'); $db['batches'][0]['offer_ids'][] = $c; jwrite('offers', $db);
+$r = imgai_one("of:$c", imgai_targets()["of:$c"], gaz_settings()['key'], time() + 30);
+$it = imgai_state()['items']["of:$c"] ?? [];
+$ok($r['status'] === 'nocand' && str_contains((string)($it['diag'] ?? ''), 'bing: strona bez wyników') && str_contains((string)($it['diag'] ?? ''), 'duckduckgo: brak odpowiedzi HTTP'), 'przyczyna braku kandydatów ' . json_encode($it, JSON_UNESCAPED_UNICODE));
+$ev = array_values(array_filter(ev_read('img', time() - 60, time() + 60), fn($e) => ($e['key'] ?? '') === "of:$c"));
+$ok(count($ev) === 1 && str_contains((string)$ev[0]['err'], 'bing:'), 'przyczyna w dzienniku zdarzeń');
+$db = jread('offers', []); unset($db['offers'][$c]); $db['batches'][0]['offer_ids'] = array_values(array_diff($db['batches'][0]['offer_ids'], [$c])); jwrite('offers', $db);
+imgai_patch(function (array $s) use ($c) { unset($s['items']["of:$c"]); return $s; });
+
 $ok(!imgai_due(['n' => 8, 't' => time() - 7200], time()) && imgai_due(['n' => 8, 't' => time() - 90000], time()) && !imgai_due(['n' => 20, 't' => 0], time()), 'po 8 próbach raz na dobę, po 20 koniec');
 $ok(imgai_status()['last']['tried'] >= 1, 'stan dla panelu');
+
+// parser odpowiedzi modelu: ogrodzenia, tekst wokół, klamry w query, same liczby, śmieci
+$pa = fn(string $t) => imgai_parse_answer($t);
+$ok($pa('{"pick":2,"score":90,"query":""}') === ['pick' => 2, 'score' => 90, 'query' => ''], 'parser: czysty JSON');
+$ok(($pa("```json\n{\"pick\": 3, \"score\": 85, \"query\": \"\"}\n```")['pick'] ?? 0) === 3, 'parser: ogrodzenie ```json');
+$ok(($pa('Myślę... {"pick":1,"score":40,"query":"a"} Ostatecznie: {"pick":2,"score":88,"query":"x {y} z"}')['pick'] ?? 0) === 2, 'parser: ostatni obiekt i klamry w query');
+$x = $pa('Wybieram: pick: 2, score: 91, query: "lepsze hasło"');
+$ok($x !== null && $x['pick'] === 2 && $x['score'] === 91 && $x['query'] === 'lepsze hasło', 'parser: same liczby ' . json_encode($x));
+$ok($pa('{"pick":0,"score":150}')['score'] === 100 && $pa('{"pick":"2"}')['pick'] === 2, 'parser: zakres score i pick jako tekst');
+$ok($pa('') === null && $pa('Wybieram obraz drugi, bo ładniejszy.') === null && $pa('{"score":90}') === null, 'parser: brak pick to błąd');
 
 proc_terminate($srv);
 unlink("$site/imgai_mock.php");

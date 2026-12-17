@@ -1,6 +1,9 @@
 importScripts('extract.js');
 
-const DEFAULTS = { site: 'https://michalfojt.pl/okazje/', token: '', on: true, every: 20, batch: 4 };
+const DEFAULTS = { site: 'https://michalfojt.pl/okazje/', token: '', on: true, every: 20, batch: 4, bing: 'https://www.bing.com/images/search' };
+const CAND_MAX = 5;            // obrazów wysyłanych do wyboru
+const CAND_BYTES = 600000;     // bajtów jednego obrazu
+const CAND_TOTAL = 3000000;    // bajtów wszystkich obrazów w jednym żądaniu
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let running = false;
 
@@ -49,18 +52,59 @@ async function readPage(url) {
   }
 }
 
-async function imageBase64(url, cfg) {
+async function fetchB64(url, cfg, max) {
   if (!url || !allowed(url, cfg)) return '';
   try {
     const r = await fetch(url, { credentials: 'omit', headers: { Accept: 'image/webp,image/jpeg,image/png,image/*;q=0.8' } });
     if (!r.ok) return '';
     const blob = await r.blob();
-    if (!blob.type.startsWith('image/') || blob.size > 3000000) return '';
+    if (!blob.type.startsWith('image/') || blob.size > max) return '';
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let bin = '';
     for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
     return btoa(bin);
   } catch (e) { return ''; }
+}
+const imageBase64 = (url, cfg) => fetchB64(url, cfg, 3000000);
+
+// Bing Images w karcie w tle: adresy obrazów z wyników. CAPTCHA i blokad nie obchodzimy.
+async function searchImages(query, cfg) {
+  const u = new URL(cfg.bing);
+  u.searchParams.set('q', query);
+  u.searchParams.set('adlt', 'strict');
+  u.searchParams.set('first', '1');
+  const tab = await chrome.tabs.create({ url: u.href, active: false });
+  try {
+    for (let i = 0; i < 60; i++) {
+      if ((await chrome.tabs.get(tab.id)).status === 'complete') break;
+      await sleep(500);
+    }
+    let out = { status: 'error', items: [] };
+    for (let i = 0; i < 3; i++) {
+      await sleep(i ? 2000 : 1500);
+      const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: okzSearch });
+      out = res?.result || out;
+      if (out.status === 'ok' || out.status === 'blocked') break;
+    }
+    return out;
+  } finally {
+    await chrome.tabs.remove(tab.id).catch(() => {});
+  }
+}
+
+// Pobiera obrazy z wyników: pełny, a gdy hotlink jest zablokowany albo plik za duży, miniaturę Bing.
+async function collectCandidates(found, cfg) {
+  const out = [];
+  let total = 0;
+  for (const f of found) {
+    if (out.length >= CAND_MAX) break;
+    for (const u of [f.full, f.thumb]) {
+      if (!u) continue;
+      const b64 = await fetchB64(u, cfg, CAND_BYTES);
+      if (b64 && total + b64.length <= CAND_TOTAL * 1.4) { out.push({ url: f.full || f.thumb, b64 }); total += b64.length; break; }
+    }
+  }
+  return out;
 }
 
 async function run() {
@@ -73,18 +117,40 @@ async function run() {
     if (!items.length) { await log('Nie ma nic do uzupełnienia.'); return; }
     await log(`Start: ${items.length} z ${left} czekających.`);
     const blockedHosts = new Set();
+    let searchBlocked = false;
     for (const it of items) {
-      if (!allowed(it.url, cfg)) continue;
-      const host = new URL(it.url).hostname;
-      if (blockedHosts.has(host)) continue;
-      let data;
-      try { data = await readPage(it.url); } catch (e) { data = { status: 'error' }; }
-      if (data.status === 'blocked') blockedHosts.add(host); // CAPTCHA i blokad nie obchodzimy
+      // pozycja bez zdjęcia, której stronę już czytaliśmy: od razu wyszukiwarka obrazów
+      let data = { status: 'nodata' };
+      if (!it.skip_page) {
+        if (!allowed(it.url, cfg)) continue;
+        const host = new URL(it.url).hostname;
+        if (blockedHosts.has(host)) continue;
+        try { data = await readPage(it.url); } catch (e) { data = { status: 'error' }; }
+        if (data.status === 'blocked') blockedHosts.add(host); // CAPTCHA i blokad nie obchodzimy
+      }
       const image_b64 = it.need_image ? await imageBase64(data.image, cfg) : '';
       const saved = await api(cfg, { action: 'save', key: it.key, status: data.status,
         price: it.need_price ? data.price || '' : '', currency: data.currency || '', image_b64 });
-      const got = [saved.price && 'cena', saved.image && 'zdjęcie'].filter(Boolean).join(' i ');
-      await log(`${it.title.slice(0, 45)}: ${got || (data.status === 'blocked' ? 'sklep zablokował' : 'nic nie odczytano')}`);
+      let got = [saved.price && 'cena', saved.image && 'zdjęcie'].filter(Boolean).join(' i ');
+      let note = '';
+      if (it.need_image && !saved.image && it.query && !searchBlocked) {
+        try {
+          const found = await searchImages(it.query, cfg);
+          if (found.status === 'blocked') { searchBlocked = true; note = 'Bing zablokował wyszukiwanie'; }
+          else if (!found.items.length) note = 'Bing bez wyników';
+          else {
+            const cands = await collectCandidates(found.items, cfg);
+            if (!cands.length) note = 'nie pobrano żadnego obrazu z wyników';
+            else {
+              const res = await api(cfg, { action: 'candidates', key: it.key, items: cands });
+              if (res.image) got = (got ? got + ' i ' : '') + 'zdjęcie z wyszukiwarki';
+              else note = res.status === 'none' ? 'model: żaden obraz nie pasuje' : `wyszukiwarka: ${res.status}`;
+            }
+          }
+        } catch (e) { note = 'błąd wyszukiwania: ' + e.message; }
+        await sleep(2000);
+      }
+      await log(`${it.title.slice(0, 45)}: ${got || note || (data.status === 'blocked' ? 'sklep zablokował' : 'nic nie odczytano')}`);
       await sleep(4000);
     }
   } catch (e) {

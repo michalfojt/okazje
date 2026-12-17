@@ -79,3 +79,24 @@ function okzExtract() {
   try { image = image ? new URL(image, location.href).href : ''; } catch (e) { image = ''; }
   return { status: price || image ? 'ok' : 'nodata', price, currency, image };
 }
+
+// Wstrzykiwana na stronę wyników Bing Images. Samodzielna. Zwraca adresy pełnych obrazów (murl) i miniatur (turl).
+function okzSearch() {
+  const blockedRe = /access denied|captcha|are you a robot|verify you are|potwierdź, że jesteś człowiekiem|nie jestem robotem|unusual traffic/i;
+  const text = (document.title + ' ' + (document.body?.innerText || '').slice(0, 600));
+  const items = [];
+  const seen = new Set();
+  for (const a of document.querySelectorAll('a.iusc')) {
+    let m;
+    try { m = JSON.parse(a.getAttribute('m') || '{}'); } catch (e) { continue; }
+    const full = /^https?:/i.test(m.murl || '') ? m.murl : '';
+    const thumb = /^https?:/i.test(m.turl || '') ? m.turl : '';
+    const url = full || thumb;
+    if (!url || seen.has(url) || /(logo|sprite|placeholder|pinterest|facebook|instagram)/i.test(url)) continue;
+    seen.add(url);
+    items.push({ full, thumb });
+    if (items.length >= 12) break;
+  }
+  if (!items.length && blockedRe.test(text)) return { status: 'blocked', items };
+  return { status: items.length ? 'ok' : 'nodata', items };
+}

@@ -15,7 +15,7 @@ const site = path.join(tmp, 'site'), data = path.join(tmp, 'data');
 fs.cpSync(path.join(root, 'site'), site, { recursive: true });
 fs.mkdirSync(data);
 fs.writeFileSync(path.join(site, 'config.php'),
-  `<?php\nreturn ['user'=>'michal','pass_hash'=>'x','feed_token'=>'tok','data_dir'=>'${data}','retention_days'=>14,'github_inbox'=>null,'fx_url'=>'http://127.0.0.1:9/'];\n`);
+  `<?php\nreturn ['user'=>'michal','pass_hash'=>'x','feed_token'=>'tok','data_dir'=>'${data}','retention_days'=>14,'github_inbox'=>null,'fx_url'=>'http://127.0.0.1:9/','openrouter_base'=>'http://127.0.0.1:8795/or'];\n`);
 const php = code => execFileSync('php', ['-r',
   `define('OKZ',1); require '${site}/lib.php'; require '${site}/lib3.php'; require '${site}/lib4.php'; require '${site}/lib7.php'; ${code}`]).toString();
 
@@ -27,8 +27,16 @@ const pages = {
   '/blok': '<title>Just a moment...</title><h1>Just a moment...</h1>',
   '/brak': '<title>Kategoria</title><meta property="og:image" content="/logo.jpg"><h1>Kategoria</h1>',
 };
+const bing = '<html><body>' + [1, 2, 3].map(i => `<a class="iusc" m='${JSON.stringify({ murl: `http://127.0.0.1:8795/foto.jpg?${i}`, turl: `http://127.0.0.1:8795/foto.jpg?t${i}` })}'><img></a>`).join('') + '</body></html>';
+let asked = 0;
 const shop = http.createServer((q, s) => {
-  if (q.url === '/foto.jpg') { s.writeHead(200, { 'Content-Type': 'image/jpeg' }); return s.end(jpg); }
+  if (q.url.startsWith('/foto.jpg')) { s.writeHead(200, { 'Content-Type': 'image/jpeg' }); return s.end(jpg); }
+  if (q.url.startsWith('/bing')) { s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return s.end(bing); }
+  if (q.url === '/or/chat/completions') {
+    asked++;
+    let n = 0; q.on('data', c => n += c.length);
+    return q.on('end', () => { s.writeHead(200, { 'Content-Type': 'application/json' }); s.end(JSON.stringify({ choices: [{ message: { content: '```json\n{"pick":1,"score":95,"query":""}\n```' } }] })); });
+  }
   s.writeHead(pages[q.url] ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8' });
   s.end(pages[q.url] || '');
 });
@@ -40,6 +48,7 @@ const ok = (c, m) => { if (!c) { fail++; console.log('BŁĄD: ' + m); } };
 let ctx;
 try {
   php(`notes_add("http://127.0.0.1:8795/ld\\nhttp://127.0.0.2:8795/micro", false); notes_add("http://127.0.0.3:8795/blok", false); notes_add("http://127.0.0.1:8795/brak", false);`);
+  php(`jwrite('openrouter', ['key' => 'sk-or-' . str_repeat('a', 30)]); jwrite('or_models', ['at' => time(), 'list' => ['a/one:free']]);`);
   const token = php('echo notes_token();');
   const post = body => fetch('http://127.0.0.1:8796/ext.php', { method: 'POST', body: JSON.stringify(body) });
   await new Promise(r => setTimeout(r, 800));
@@ -55,20 +64,26 @@ try {
   await page.goto(`chrome-extension://${new URL(sw.url()).host}/popup.html`);
   await page.fill('#site', 'http://127.0.0.1:8796');
   await page.fill('#token', token);
+  await sw.evaluate(() => chrome.storage.local.set({ bing: 'http://127.0.0.1:8795/bing' }));
   await page.uncheck('#on');
   await page.click('#run');
   const notes = () => JSON.parse(fs.readFileSync(path.join(data, 'notes.json')));
   const done = () => { try { return Object.keys(JSON.parse(fs.readFileSync(path.join(data, 'ext.json'))).items).length; } catch { return 0; } };
-  for (let i = 0; i < 180 && done() < 4; i++) await new Promise(r => setTimeout(r, 1000));
-  await new Promise(r => setTimeout(r, 6000));
+  for (let i = 0; i < 240 && (done() < 4 || notes().filter(n => n.image).length < 4); i++) await new Promise(r => setTimeout(r, 1000));
+  await new Promise(r => setTimeout(r, 1500));
   console.log(await page.textContent('#log'));
   const by = p => notes().find(n => n.url.endsWith(p));
   ok(by('/ld')?.found?.price === '498,00 zł' && by('/ld')?.image, 'JSON-LD: cena i zdjęcie');
   ok(by('/micro')?.found?.price === '6 199,00 zł' && by('/micro')?.image, 'mikrodane: cena i zdjęcie');
-  ok(!by('/brak')?.image && !by('/brak')?.found, 'strona bez produktu: nic nie zapisane');
+  ok(!by('/brak')?.found, 'strona bez produktu: cena nie zapisana');
+  ok(by('/brak')?.image && fs.existsSync(path.join(site, by('/brak').image)), 'strona bez zdjęcia: obraz z Bing wybrany przez model');
+  ok(by('/blok')?.image, 'zablokowany sklep: zdjęcie mimo to z Bing');
+  ok(asked >= 2, 'model zapytany o wybór ' + asked);
+  const evs = fs.readdirSync(data).filter(f => f.startsWith('events-')).map(f => fs.readFileSync(path.join(data, f), 'utf8')).join('');
+  ok(/"via":"chrome"/.test(evs) && /"status":"found"/.test(evs), 'zdarzenia: wybór z Chrome w dzienniku');
   ok(by('/ld')?.image && fs.existsSync(path.join(site, by('/ld').image)), 'plik zdjęcia zapisany');
   const list = await (await post({ token, action: 'list', limit: 10 })).json();
-  ok(!list.items.some(x => x.url.endsWith('/ld') || x.url.endsWith('/brak')), 'po próbie pozycja czeka 20 h');
+  ok(!list.items.some(x => x.url.endsWith('/ld') || x.url.endsWith('/brak')), 'po próbie pozycja czeka');
 } catch (e) { fail++; console.log(e); }
 finally { await ctx?.close(); server.kill(); shop.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(fail ? `ext_test: ${fail} błędów` : 'ext_test: OK');

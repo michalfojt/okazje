@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Okazje: uzupełnianie",
-  "version": "1.0.0",
-  "description": "Uzupełnia brakujące ceny i zdjęcia na stronie z okazjami, otwierając strony sklepów w kartach w tle.",
+  "version": "1.1.0",
+  "description": "Uzupełnia brakujące ceny i zdjęcia na stronie z okazjami: czyta strony sklepów, a gdy brak zdjęcia, szuka go w Bing Images, w kartach w tle.",
   "permissions": ["alarms", "storage", "scripting", "tabs"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },

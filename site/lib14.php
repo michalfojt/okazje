@@ -192,22 +192,30 @@ function imgai_query(array $x, array $t): string {
 
 /** DuckDuckGo jako druga wyszukiwarka: token ze strony startowej, potem JSON z wynikami. @return list<string> */
 function imgai_ddg(string $query): array {
+    $GLOBALS['imgai_diag']['duckduckgo'] = 'brak odpowiedzi HTTP';
     $base = rtrim((string)cfg('ddg_base', 'https://duckduckgo.com'), '/');
     $ua = ['User-Agent: ' . BROWSER_UA, 'Accept-Language: pl-PL,pl;q=0.9'];
     $html = http_get($base . '/?q=' . rawurlencode($query) . '&iax=images&ia=images', 600000, 10, $ua, true);
-    if (!$html || !preg_match('/vqd=["\']?([\d-]+)/', $html, $m)) return [];
+    if (!$html) return [];
+    if (!preg_match('/vqd=["\']?([\d-]+)/', $html, $m)) { $GLOBALS['imgai_diag']['duckduckgo'] = 'strona bez tokenu (blokada?)'; return []; }
+    $GLOBALS['imgai_diag']['duckduckgo'] = 'brak JSON z wynikami';
     $raw = http_get($base . '/i.js?l=pl-pl&o=json&p=1&q=' . rawurlencode($query) . '&vqd=' . $m[1], 1500000, 10, array_merge($ua, ['Referer: ' . $base . '/']));
     $j = $raw ? json_decode($raw, true) : null;
     $out = [];
     foreach ((array)($j['results'] ?? []) as $r) if (is_string($r['image'] ?? null) && is_http_url($r['image'])) $out[] = $r['image'];
+    $GLOBALS['imgai_diag']['duckduckgo'] = $out ? 'ok' : 'JSON bez wyników';
     return array_slice($out, 0, 10);
 }
 
 function imgai_bing(string $query): array {
+    $GLOBALS['imgai_diag']['bing'] = 'brak odpowiedzi HTTP';
     $base = rtrim((string)cfg('bing_base', 'https://www.bing.com'), '/');
     $html = http_get($base . '/images/search?q=' . rawurlencode($query) . '&adlt=strict&first=1', 1500000, 10,
         ['User-Agent: ' . BROWSER_UA, 'Accept: text/html', 'Accept-Language: pl-PL,pl;q=0.9'], true);
-    return $html ? parse_search_images($html) : [];
+    if (!$html) return [];
+    $out = parse_search_images($html);
+    $GLOBALS['imgai_diag']['bing'] = $out ? 'ok' : 'strona bez wyników (blokada lub zmiana układu?)';
+    return $out;
 }
 
 /** Miniatura JPEG do wysłania modelowi. */
@@ -226,10 +234,11 @@ function imgai_thumb(array $im): ?string {
     return 'data:image/' . ($im['ext'] === 'jpg' ? 'jpeg' : $im['ext']) . ';base64,' . base64_encode($im['bin']);
 }
 
-/** Kandydaci z wyszukiwarek, już pobrani. @return array{list:list<array{url:string,im:array,thumb:string}>,found:int} */
+/** Kandydaci z wyszukiwarek, już pobrani. @return array{list:list<array{url:string,im:array,thumb:string}>,found:int,diag:string} */
 function imgai_candidates(array $x, array $t, int $deadline): array {
     $q = imgai_query($x, $t);
-    if ($q === '') return ['list' => [], 'found' => 0];
+    $GLOBALS['imgai_diag'] = [];
+    if ($q === '') return ['list' => [], 'found' => 0, 'diag' => 'puste hasło'];
     // naprzemiennie, która wyszukiwarka idzie pierwsza
     $engines = (int)($t['n'] ?? 0) % 2 ? ['imgai_ddg', 'imgai_bing'] : ['imgai_bing', 'imgai_ddg'];
     $urls = [];
@@ -244,7 +253,10 @@ function imgai_candidates(array $x, array $t, int $deadline): array {
         if (!$im || ($thumb = imgai_thumb($im)) === null) continue;
         $list[] = ['url' => $u, 'im' => $im, 'thumb' => $thumb];
     }
-    return ['list' => $list, 'found' => $found];
+    $diag = [];
+    foreach ((array)$GLOBALS['imgai_diag'] as $e => $d) $diag[] = "$e: $d";
+    if ($found && !$list) $diag[] = 'obrazów z wyników nie dało się pobrać (blokada hotlinków lub za małe)';
+    return ['list' => $list, 'found' => $found, 'diag' => implode('; ', $diag)];
 }
 
 function imgai_prompt(array $x, int $count): string {
@@ -256,6 +268,35 @@ function imgai_prompt(array $x, int $count): string {
         . "- Gdy nazwa jest ogólna (np. „banany”), wystarczy wyraźne zdjęcie tego rodzaju produktu.\n"
         . "- score: pewność od 0 do 100. Gdy pick = 0, w query podaj lepsze hasło do wyszukiwarki obrazów (najwyżej 8 słów).\n"
         . "Odpowiedz wyłącznie JSON: {\"pick\":0,\"score\":0,\"query\":\"\"}\nPRODUKT: $data";
+}
+
+/**
+ * Wyciąga {pick, score, query} z odpowiedzi modelu. Znosi ogrodzenia ```json, tekst wokół, klamry w polu query,
+ * a w ostateczności czyta same liczby („pick: 2, score: 90”). Null, gdy nie ma żadnego pick.
+ * @return array{pick:int,score:int,query:string}|null
+ */
+function imgai_parse_answer(string $t): ?array {
+    $t = trim($t);
+    if ($t === '') return null;
+    $starts = []; $ends = [];
+    for ($i = 0, $n = strlen($t); $i < $n; $i++) { if ($t[$i] === '{') $starts[] = $i; elseif ($t[$i] === '}') $ends[] = $i; }
+    $found = null;
+    // ostatni poprawny obiekt z kluczem pick wygrywa (model bywa, że najpierw rozumuje na głos)
+    foreach (array_slice(array_reverse($starts), 0, 20) as $a) {
+        foreach (array_slice(array_reverse($ends), 0, 20) as $b) {
+            if ($b <= $a) break;
+            $d = json_decode(substr($t, $a, $b - $a + 1), true);
+            if (is_array($d) && array_key_exists('pick', $d)) { $found = $d; break 2; }
+        }
+    }
+    if ($found === null) {
+        if (!preg_match_all('/["\']?pick["\']?\s*[:=]\s*["\']?(\d+)/iu', $t, $pm)) return null;
+        $found = ['pick' => end($pm[1])];
+        if (preg_match_all('/["\']?score["\']?\s*[:=]\s*["\']?(\d+)/iu', $t, $sm)) $found['score'] = end($sm[1]);
+        if (preg_match('/["\']?query["\']?\s*[:=]\s*"([^"]{1,90})"/u', $t, $qm)) $found['query'] = $qm[1];
+    }
+    return ['pick' => max(0, (int)$found['pick']), 'score' => max(0, min(100, (int)($found['score'] ?? 0))),
+        'query' => v3_str($found['query'] ?? null, 90) ?? ''];
 }
 
 /**
@@ -277,10 +318,12 @@ function imgai_ask(string $model, array $x, array $cands, string $key): array {
     if ($code === 429 && str_contains($msg . (string)($j['error']['metadata']['raw'] ?? ''), 'per-day')) return ['err' => 'Wyczerpany dzienny limit darmowych modeli.', 'stop' => true, 'kind' => 'rate'] + $r;
     if ($code === 429) return ['err' => "$model: HTTP 429 $msg", 'kind' => 'rate'] + $r;
     if ($code !== 200) return ['err' => "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg")] + $r;
-    $t = (string)($j['choices'][0]['message']['content'] ?? '');
-    if (!preg_match_all('/\{[^{}]*"pick"[^{}]*\}/u', $t, $m)) return ['err' => "$model: odpowiedź bez poprawnego JSON", 'kind' => 'json'] + $r;
-    $a = json_decode((string)end($m[0]), true);
-    if (!is_array($a)) return ['err' => "$model: odpowiedź bez poprawnego JSON", 'kind' => 'json'] + $r;
+    $msgo = $j['choices'][0]['message'] ?? [];
+    $t = (string)($msgo['content'] ?? '');
+    // modele z rozumowaniem czasem zostawiają content pusty, a wynik jest w polu rozumowania
+    if (trim($t) === '') $t = (string)($msgo['reasoning'] ?? $msgo['reasoning_content'] ?? '');
+    $a = imgai_parse_answer($t);
+    if ($a === null) return ['err' => "$model: odpowiedź bez poprawnego JSON", 'kind' => 'json'] + $r;
     return ['ok' => true, 'kind' => 'ok', 'pick' => (int)($a['pick'] ?? 0), 'score' => max(0, min(100, (int)($a['score'] ?? 0))),
         'query' => v3_str($a['query'] ?? null, 90) ?? ''] + $r;
 }
@@ -288,7 +331,7 @@ function imgai_ask(string $model, array $x, array $cands, string $key): array {
 /** Próba z zapisem w dzienniku zdarzeń (raporty e-mail). */
 function imgai_one(string $tkey, array $x, string $key, int $deadline): array {
     $r = imgai_try($tkey, $x, $key, $deadline);
-    ev_log('img', ['key' => $tkey, 'title' => $x['title'], 'status' => $r['status'], 'err' => $r['err'],
+    ev_log('img', ['key' => $tkey, 'title' => $x['title'], 'status' => $r['status'], 'err' => $r['err'] !== '' ? $r['err'] : (string)($r['diag'] ?? ''),
         'model' => in_array($r['status'], ['found', 'none'], true) ? (string)(imgai_state()['items'][$tkey]['model'] ?? '') : '']);
     return $r;
 }
@@ -299,32 +342,46 @@ function imgai_one(string $tkey, array $x, string $key, int $deadline): array {
  */
 function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
     $t = imgai_state()['items'][$tkey] ?? [];
-    $save = function (array $patch) use ($tkey) {
-        imgai_patch(function (array $s) use ($tkey, $patch) { $s['items'][$tkey] = array_merge($s['items'][$tkey] ?? [], $patch); return $s; });
-    };
+    $save = fn(array $patch) => imgai_save_item($tkey, $patch);
     // modele z przerwą po 429 / złym JSON są pomijane; bez żadnego dostępnego nie ma sensu szukać obrazów
     $models = imgai_available();
     if (!$models) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON (albo brak modeli z obsługą obrazów).', 'stop' => true];
     $c = imgai_candidates($x, $t, $deadline);
     $next = ['n' => (int)($t['n'] ?? 0) + 1, 't' => time(), 'title' => $x['title']];
     if (!$c['list']) {
-        $save($next + ['q' => '', 'last' => $c['found'] ? 'wyniki bez użytecznych obrazów' : 'wyszukiwarka nic nie zwróciła']);
-        return ['status' => 'nocand', 'err' => '', 'stop' => false];
+        $save($next + ['q' => '', 'diag' => $c['diag'], 'last' => $c['found'] ? 'wyniki bez użytecznych obrazów' : 'wyszukiwarka nic nie zwróciła']);
+        return ['status' => 'nocand', 'err' => '', 'stop' => false, 'diag' => $c['diag']];
     }
+    return imgai_choose($tkey, $x, $c['list'], $key, $deadline, $next, (int)($t['m'] ?? 0));
+}
+
+/** Zapis pól pozycji w imgai.json. */
+function imgai_save_item(string $tkey, array $patch): void {
+    imgai_patch(function (array $s) use ($tkey, $patch) { $s['items'][$tkey] = array_merge($s['items'][$tkey] ?? [], $patch); return $s; });
+}
+
+/**
+ * Wybór zdjęcia z gotowej listy kandydatów (z wyszukiwarki serwera albo z Chrome). Pierwsza próba zaczyna od modelu dnia ($start);
+ * po odpowiedzi „żaden nie pasuje” kolejna idzie następnym modelem. Błąd dostawcy (429, zły JSON) nie liczy się jako próba:
+ * model dostaje przerwę, idziemy do następnego. $next: pola zapisywane przy pozycji (n, t, title ...).
+ * @param list<array{url:string,im:array,thumb:string}> $list
+ * @return array{status:string,path?:string,err:string,stop:bool}
+ */
+function imgai_choose(string $tkey, array $x, array $list, string $key, int $deadline, array $next, int $start): array {
+    $models = imgai_available();
+    if (!$models) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.', 'stop' => true];
+    $save = fn(array $patch) => imgai_save_item($tkey, $patch);
     $count = count($models);
-    // pierwsza próba zaczyna od modelu dnia; po odpowiedzi „żaden nie pasuje” kolejna idzie następnym modelem.
-    // Błąd dostawcy (429, zły JSON) nie liczy się jako próba: model dostaje przerwę, idziemy do następnego.
-    $start = (int)($t['m'] ?? 0);
     $err = '';
     for ($i = 0; $i < min(3, $count); $i++) {
         if ($i > 0 && time() >= $deadline) break;
         $model = $models[($start + $i) % $count];
-        $r = imgai_ask($model, $x, $c['list'], $key);
+        $r = imgai_ask($model, $x, $list, $key);
         if ($r['kind'] !== '') imgai_mark($model, $r['kind']);
         if ($r['stop']) return ['status' => 'error', 'err' => $r['err'], 'stop' => true];
         if (!$r['ok']) { $err = $r['err']; continue; }
         $next['m'] = $start + $i + 1;
-        $pick = $c['list'][$r['pick'] - 1] ?? null;
+        $pick = $list[$r['pick'] - 1] ?? null;
         $path = ($pick && $r['score'] >= IMGAI_MIN_SCORE) ? save_image($pick['im'], $x['file']) : null;
         if ($path) {
             imgai_credit($model, 'found');
@@ -332,7 +389,7 @@ function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
             $save($next + ['q' => '', 'img' => $pick['url'], 'model' => $model, 'score' => $r['score'], 'last' => 'znalezione']);
             return ['status' => 'found', 'path' => $path, 'err' => '', 'stop' => false];
         }
-        $save($next + ['q' => $r['query'], 'model' => $model, 'last' => 'żaden obraz nie pasuje']);
+        $save($next + ['q' => $r['query'], 'model' => $model, 'score' => $r['score'], 'last' => 'żaden obraz nie pasuje']);
         return ['status' => 'none', 'err' => '', 'stop' => false];
     }
     // wszystkie zapytane modele zawiodły: następny przebieg zacznie od kolejnych
