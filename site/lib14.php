@@ -14,11 +14,122 @@ const IMGAI_HOURLY_TRIES = 8;  // tyle prób co godzinę, dalej raz na dobę
 const IMGAI_TRIES_MAX = 20;
 const IMGAI_CANDIDATES = 5;
 const IMGAI_MIN_SCORE = 80;
+const IMGAI_COOLDOWN = 3600;   // s: model po błędzie 429 lub złym JSON dostaje jedną próbę na godzinę
+const IMGAI_EXP_MODELS = 6;    // tyle modeli bierze udział w teście „model dnia”
+const IMGAI_STATS_DAYS = 30;
+const IMGAI_MIN_CALLS = 5;     // tyle zapytań musi mieć model, żeby wchodził do wniosku
 
 function imgai_state(): array {
     $s = jread('imgai', []);
     $s = is_array($s) ? $s : [];
-    return $s + ['on' => true, 'at' => 0, 'items' => [], 'last' => null];
+    return $s + ['on' => true, 'at' => 0, 'items' => [], 'last' => null, 'cool' => [], 'exp' => ['start' => '', 'order' => [], 'log' => []], 'stats' => []];
+}
+
+/* ---------- modele: kolejność, przerwy po błędach, statystyki ---------- */
+
+function imgai_blank(): array { return ['calls' => 0, 'ok' => 0, 'found' => 0, 'bad' => 0, 'rate' => 0, 'json' => 0, 'http' => 0]; }
+
+/**
+ * Modele do zdjęć w kolejności prób na dziś. Test „model dnia”: każdego dnia pierwszy jest inny darmowy model
+ * (dzień 1 = pierwszy z listy, czyli Nemotron), reszta idzie za nim w stałej kolejności. Wyniki zbiera imgai_mark().
+ * @return list<string>
+ */
+function imgai_order(): array {
+    $free = gaz_free_models();
+    if (!$free) return [];
+    $s = imgai_state();
+    $exp = $s['exp'] + ['start' => '', 'order' => [], 'log' => []];
+    $order = array_values(array_filter((array)$exp['order'], fn($m) => in_array($m, $free, true)));
+    foreach ($free as $m) if (count($order) < IMGAI_EXP_MODELS && !in_array($m, $order, true)) $order[] = $m;
+    $today = date('Y-m-d');
+    $start = $exp['start'] !== '' ? (string)$exp['start'] : $today;
+    $days = (int)(new DateTime($start))->diff(new DateTime($today))->days;
+    $first = $order[$days % count($order)];
+    if ($exp['start'] === '' || $order !== $exp['order'] || ($exp['log'][$today] ?? '') !== $first) {
+        imgai_patch(function (array $s) use ($order, $start, $today, $first) {
+            $e = $s['exp'] + ['log' => []];
+            $e['start'] = $start; $e['order'] = $order; $e['log'][$today] = $first;
+            ksort($e['log']); $e['log'] = array_slice($e['log'], -IMGAI_STATS_DAYS, null, true);
+            $s['exp'] = $e;
+            return $s;
+        });
+    }
+    return array_values(array_unique(array_merge([$first], $order, $free)));
+}
+
+/** Modele z przerwą po 429 / złym JSON: model => do kiedy (znacznik czasu). */
+function imgai_cool(): array {
+    $now = time();
+    return array_filter((array)imgai_state()['cool'], fn($t) => (int)$t > $now);
+}
+
+/** Modele, które mogą teraz dostać zapytanie (w kolejności prób). @return list<string> */
+function imgai_available(): array {
+    $cool = imgai_cool();
+    return array_values(array_filter(imgai_order(), fn($m) => !isset($cool[$m])));
+}
+
+/**
+ * Zapis wyniku jednego zapytania do modelu. $kind: ok (poprawna odpowiedź) | rate (429) | json | http. Przyjęcie zdjęcia dopisuje imgai_credit().
+ * Po rate i json model czeka IMGAI_COOLDOWN; poprawna odpowiedź zdejmuje przerwę.
+ */
+function imgai_mark(string $model, string $kind): void {
+    $day = date('Y-m-d');
+    imgai_patch(function (array $s) use ($model, $kind, $day) {
+        $c = ($s['stats'][$day][$model] ?? []) + imgai_blank();
+        $c['calls']++;
+        if ($kind === 'ok') $c['ok']++; elseif (isset($c[$kind])) $c[$kind]++;
+        $s['stats'][$day][$model] = $c;
+        ksort($s['stats']);
+        $s['stats'] = array_slice($s['stats'], -IMGAI_STATS_DAYS, null, true);
+        $s['cool'] = array_filter((array)$s['cool'], fn($t) => (int)$t > time());
+        if ($kind === 'rate' || $kind === 'json') $s['cool'][$model] = time() + IMGAI_COOLDOWN;
+        elseif ($kind === 'ok') unset($s['cool'][$model]);
+        return $s;
+    });
+}
+
+/** Dopisanie zdarzenia do dzisiejszych statystyk modelu bez nowego zapytania: found (zdjęcie przyjęte) albo bad („złe zdjęcie?” po fakcie). */
+function imgai_credit(string $model, string $field): void {
+    $day = date('Y-m-d');
+    imgai_patch(function (array $s) use ($model, $field, $day) {
+        $c = ($s['stats'][$day][$model] ?? []) + imgai_blank();
+        $c[$field]++;
+        $s['stats'][$day][$model] = $c;
+        return $s;
+    });
+}
+
+/** Statystyki modeli z całego testu. @return list<array> od najlepszego (zdjęcia przyjęte i niecofnięte na zapytanie) */
+function imgai_model_stats(): array {
+    $s = imgai_state();
+    $tot = [];
+    foreach ($s['stats'] as $models) foreach ($models as $m => $c) {
+        $t = $tot[$m] ?? imgai_blank();
+        foreach (imgai_blank() as $k => $_) $t[$k] += (int)($c[$k] ?? 0);
+        $tot[$m] = $t;
+    }
+    $days = [];
+    foreach ((array)($s['exp']['log'] ?? []) as $m) $days[$m] = ($days[$m] ?? 0) + 1;
+    $rows = [];
+    foreach ($tot as $m => $c) {
+        $good = max(0, $c['found'] - $c['bad']);
+        $rows[] = ['model' => $m, 'days_first' => $days[$m] ?? 0, 'good' => $good, 'rate_pct' => $c['calls'] ? (int)round(100 * $good / $c['calls']) : 0,
+            'err_pct' => $c['calls'] ? (int)round(100 * ($c['rate'] + $c['json'] + $c['http']) / $c['calls']) : 0] + $c;
+    }
+    usort($rows, fn($a, $b) => [$b['calls'] >= IMGAI_MIN_CALLS, $b['rate_pct'], $a['err_pct'], $b['calls']] <=> [$a['calls'] >= IMGAI_MIN_CALLS, $a['rate_pct'], $b['err_pct'], $a['calls']]);
+    return $rows;
+}
+
+/** Jedno zdanie wniosku z testu modeli. */
+function imgai_verdict(array $rows): string {
+    $ready = array_values(array_filter($rows, fn($r) => $r['calls'] >= IMGAI_MIN_CALLS));
+    if (count($ready) < 2) {
+        $n = array_sum(array_column($rows, 'calls'));
+        return "Za mało danych na wniosek: $n zapytań, każdy z co najmniej dwóch modeli potrzebuje " . IMGAI_MIN_CALLS . '.';
+    }
+    $b = $ready[0];
+    return "Na razie najlepszy: {$b['model']}: {$b['good']} dobrych zdjęć w {$b['calls']} zapytaniach ({$b['rate_pct']}%), błędy dostawcy {$b['err_pct']}%.";
 }
 
 function imgai_patch(callable $fn): void {
@@ -148,10 +259,10 @@ function imgai_prompt(array $x, int $count): string {
 }
 
 /**
- * Jedno zapytanie o wybór. @return array{ok:bool,pick:int,score:int,query:string,err:string,stop:bool}
+ * Jedno zapytanie o wybór. @return array{ok:bool,pick:int,score:int,query:string,err:string,stop:bool,kind:string}  kind: ok | rate | json | http | '' (błąd klucza, bez wpisu do statystyk)
  */
 function imgai_ask(string $model, array $x, array $cands, string $key): array {
-    $r = ['ok' => false, 'pick' => 0, 'score' => 0, 'query' => '', 'err' => '', 'stop' => false];
+    $r = ['ok' => false, 'pick' => 0, 'score' => 0, 'query' => '', 'err' => '', 'stop' => false, 'kind' => 'http'];
     $content = [['type' => 'text', 'text' => imgai_prompt($x, count($cands))]];
     foreach ($cands as $i => $c) {
         $content[] = ['type' => 'text', 'text' => 'Obraz ' . ($i + 1) . ':'];
@@ -161,15 +272,16 @@ function imgai_ask(string $model, array $x, array $cands, string $key): array {
         'messages' => [['role' => 'user', 'content' => $content]]], 45);
     $msg = mb_substr((string)($j['error']['message'] ?? ''), 0, 120);
     if ($code === 200 && isset($j['error'])) $code = (int)($j['error']['code'] ?? 500);
-    if ($code === 401) return ['err' => 'OpenRouter odrzucił klucz (401).', 'stop' => true] + $r;
-    if ($code === 402) return ['err' => 'Brak środków albo wyczerpany limit klucza (402).', 'stop' => true] + $r;
-    if ($code === 429 && str_contains($msg . (string)($j['error']['metadata']['raw'] ?? ''), 'per-day')) return ['err' => 'Wyczerpany dzienny limit darmowych modeli.', 'stop' => true] + $r;
+    if ($code === 401) return ['err' => 'OpenRouter odrzucił klucz (401).', 'stop' => true, 'kind' => ''] + $r;
+    if ($code === 402) return ['err' => 'Brak środków albo wyczerpany limit klucza (402).', 'stop' => true, 'kind' => ''] + $r;
+    if ($code === 429 && str_contains($msg . (string)($j['error']['metadata']['raw'] ?? ''), 'per-day')) return ['err' => 'Wyczerpany dzienny limit darmowych modeli.', 'stop' => true, 'kind' => 'rate'] + $r;
+    if ($code === 429) return ['err' => "$model: HTTP 429 $msg", 'kind' => 'rate'] + $r;
     if ($code !== 200) return ['err' => "$model: " . ($code === 0 ? 'brak odpowiedzi' : "HTTP $code $msg")] + $r;
     $t = (string)($j['choices'][0]['message']['content'] ?? '');
-    if (!preg_match_all('/\{[^{}]*"pick"[^{}]*\}/u', $t, $m)) return ['err' => "$model: odpowiedź bez poprawnego JSON"] + $r;
+    if (!preg_match_all('/\{[^{}]*"pick"[^{}]*\}/u', $t, $m)) return ['err' => "$model: odpowiedź bez poprawnego JSON", 'kind' => 'json'] + $r;
     $a = json_decode((string)end($m[0]), true);
-    if (!is_array($a)) return ['err' => "$model: odpowiedź bez poprawnego JSON"] + $r;
-    return ['ok' => true, 'pick' => (int)($a['pick'] ?? 0), 'score' => max(0, min(100, (int)($a['score'] ?? 0))),
+    if (!is_array($a)) return ['err' => "$model: odpowiedź bez poprawnego JSON", 'kind' => 'json'] + $r;
+    return ['ok' => true, 'kind' => 'ok', 'pick' => (int)($a['pick'] ?? 0), 'score' => max(0, min(100, (int)($a['score'] ?? 0))),
         'query' => v3_str($a['query'] ?? null, 90) ?? ''] + $r;
 }
 
@@ -190,27 +302,32 @@ function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
     $save = function (array $patch) use ($tkey) {
         imgai_patch(function (array $s) use ($tkey, $patch) { $s['items'][$tkey] = array_merge($s['items'][$tkey] ?? [], $patch); return $s; });
     };
+    // modele z przerwą po 429 / złym JSON są pomijane; bez żadnego dostępnego nie ma sensu szukać obrazów
+    $models = imgai_available();
+    if (!$models) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON (albo brak modeli z obsługą obrazów).', 'stop' => true];
     $c = imgai_candidates($x, $t, $deadline);
     $next = ['n' => (int)($t['n'] ?? 0) + 1, 't' => time(), 'title' => $x['title']];
     if (!$c['list']) {
         $save($next + ['q' => '', 'last' => $c['found'] ? 'wyniki bez użytecznych obrazów' : 'wyszukiwarka nic nie zwróciła']);
         return ['status' => 'nocand', 'err' => '', 'stop' => false];
     }
-    $models = gaz_free_models();
     $count = count($models);
-    if (!$count) return ['status' => 'error', 'err' => 'Brak darmowych modeli z obsługą obrazów.', 'stop' => true];
-    // start od kolejnego modelu; błąd dostawcy (np. 429) nie liczy się jako próba, idziemy do następnego
+    // pierwsza próba zaczyna od modelu dnia; po odpowiedzi „żaden nie pasuje” kolejna idzie następnym modelem.
+    // Błąd dostawcy (429, zły JSON) nie liczy się jako próba: model dostaje przerwę, idziemy do następnego.
     $start = (int)($t['m'] ?? 0);
     $err = '';
     for ($i = 0; $i < min(3, $count); $i++) {
         if ($i > 0 && time() >= $deadline) break;
         $model = $models[($start + $i) % $count];
         $r = imgai_ask($model, $x, $c['list'], $key);
+        if ($r['kind'] !== '') imgai_mark($model, $r['kind']);
         if ($r['stop']) return ['status' => 'error', 'err' => $r['err'], 'stop' => true];
         if (!$r['ok']) { $err = $r['err']; continue; }
         $next['m'] = $start + $i + 1;
         $pick = $c['list'][$r['pick'] - 1] ?? null;
-        if ($pick && $r['score'] >= IMGAI_MIN_SCORE && ($path = save_image($pick['im'], $x['file']))) {
+        $path = ($pick && $r['score'] >= IMGAI_MIN_SCORE) ? save_image($pick['im'], $x['file']) : null;
+        if ($path) {
+            imgai_credit($model, 'found');
             locked(fn() => $x['apply']($path));
             $save($next + ['q' => '', 'img' => $pick['url'], 'model' => $model, 'score' => $r['score'], 'last' => 'znalezione']);
             return ['status' => 'found', 'path' => $path, 'err' => '', 'stop' => false];
@@ -219,7 +336,7 @@ function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
         return ['status' => 'none', 'err' => '', 'stop' => false];
     }
     // wszystkie zapytane modele zawiodły: następny przebieg zacznie od kolejnych
-    $save(['m' => $start + 3, 't' => time(), 'title' => $x['title'], 'last' => 'modele niedostępne']);
+    $save(['m' => $start + $i, 't' => time(), 'title' => $x['title'], 'last' => 'modele niedostępne']);
     return ['status' => 'error', 'err' => $err, 'stop' => false];
 }
 
@@ -233,6 +350,8 @@ function imgai_run(int $seconds = 150, bool $force = false, ?callable $log = nul
     if (!$force && (!$s['on'] || time() - (int)$s['at'] < IMGAI_EVERY)) return ['skipped' => true] + $out;
     $key = gaz_settings()['key'];
     if ($key === '') return ['error' => 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).'] + $out;
+    // wszystkie modele po 429 / złym JSON: nie ruszamy pozycji ani licznika godzinnego, następny przebieg sprawdzi znowu
+    if (!imgai_available()) return ['error' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.'] + $out;
     $lock = fopen(data_dir() . '/.imgai.lock', 'c');
     if (!flock($lock, LOCK_EX | LOCK_NB)) return ['error' => 'Szukanie już trwa.'] + $out;
     try {
@@ -282,6 +401,12 @@ function imgai_reject(string $id): bool {
     foreach (glob(__DIR__ . "/img/$id.*") ?: [] as $f) @unlink($f);
     imgai_patch(function (array $s) use ($id) {
         $t = $s['items']["of:$id"] ?? [];
+        if (($m = (string)($t['model'] ?? '')) !== '' && isset($t['img'])) {
+            // odrzucone zdjęcie obciąża model, który je wybrał (dzień jego wyboru nie jest zapisany, więc dzisiejszy wpis)
+            $c = ($s['stats'][date('Y-m-d')][$m] ?? []) + imgai_blank();
+            $c['bad']++;
+            $s['stats'][date('Y-m-d')][$m] = $c;
+        }
         if (isset($t['img'])) $t['bad'] = array_slice(array_merge($t['bad'] ?? [], [$t['img']]), -10);
         unset($t['img']);
         $t['t'] = 0;
@@ -302,6 +427,10 @@ function imgai_status(): array {
         if ($t) $rows[] = ['title' => $x['title'], 'n' => (int)($t['n'] ?? 0), 'last' => (string)($t['last'] ?? ''), 't' => (int)($t['t'] ?? 0)];
     }
     usort($rows, fn($a, $b) => $b['t'] <=> $a['t']);
+    $order = imgai_order();
+    $stats = imgai_model_stats();
+    $cool = array_map(fn($t) => (int)ceil(($t - time()) / 60), imgai_cool());
     return ['on' => (bool)$s['on'], 'last' => $s['last'], 'waiting' => $waiting, 'gave_up' => $gave,
-        'rows' => array_slice($rows, 0, 15), 'key' => gaz_settings()['key'] !== ''];
+        'rows' => array_slice($rows, 0, 15), 'key' => gaz_settings()['key'] !== '',
+        'model_today' => $order[0] ?? '', 'cool' => $cool, 'models' => $stats, 'verdict' => imgai_verdict($stats)];
 }

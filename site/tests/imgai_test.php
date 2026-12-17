@@ -38,12 +38,59 @@ $url = $t['img'];
 $ok(imgai_reject($b) && empty(jread('offers', [])['offers'][$b]['image']) && !is_file("$site/img/$b.png"), 'odrzucone zdjęcie znika');
 $ok(in_array($url, imgai_state()['items']["of:$b"]['bad'], true), 'odrzucony adres zapamiętany');
 $ok(!imgai_reject($b), 'bez zdjęcia nie ma czego odrzucać');
-// model niedostępny (429): próbujemy następnego i próba się nie marnuje
+// model niedostępny (429) i model z błędnym JSON: próbujemy następnych, próba się nie marnuje, oba dostają godzinę przerwy
 imgai_patch(function (array $s) use ($b) { $s['at'] = 0; $s['items']["of:$b"]['m'] = 2; return $s; });
 file_put_contents("$site/imgai_models.log", '');
 $r = imgai_run(60);
 $used = file("$site/imgai_models.log", FILE_IGNORE_NEW_LINES);
-$ok($used[0] === 'c/down:free' && count($used) >= 2, 'po 429 następny model ' . json_encode($used));
+$ok($used[0] === 'c/down:free' && $used[1] === 'd/badjson:free' && count($used) >= 3, 'po 429 i złym JSON następny model ' . json_encode($used));
+$cool = imgai_cool();
+$ok(isset($cool['c/down:free'], $cool['d/badjson:free']) && !isset($cool['a/one:free']) && $cool['c/down:free'] - time() > 3500, 'przerwa godzinna po 429 i złym JSON ' . json_encode($cool));
+$st = imgai_state()['stats'][date('Y-m-d')];
+$ok($st['c/down:free']['rate'] === 1 && $st['d/badjson:free']['json'] === 1 && $st['a/one:free']['ok'] >= 3 && $st['a/one:free']['found'] === 2, 'statystyki modeli ' . json_encode($st));
+$ok(imgai_state()['stats'][date('Y-m-d')]['b/two:free']['bad'] === 1, 'odrzucone zdjęcie obciąża model, który je wybrał');
+
+// w czasie przerwy model nie dostaje zapytań
+imgai_patch(function (array $s) use ($b) { $s['at'] = 0; $s['items']["of:$b"]['t'] = 0; $s['items']["of:$b"]['m'] = 2; return $s; });
+file_put_contents("$site/imgai_models.log", '');
+imgai_run(60);
+$used = file("$site/imgai_models.log", FILE_IGNORE_NEW_LINES);
+$ok($used && !in_array('c/down:free', $used, true) && !in_array('d/badjson:free', $used, true), 'modele po przerwie pominięte ' . json_encode($used));
+// po godzinie model znów dostaje jedną próbę
+imgai_patch(function (array $s) { $s['cool']['c/down:free'] = time() - 1; return $s; });
+$ok(in_array('c/down:free', imgai_available(), true) && !in_array('d/badjson:free', imgai_available(), true), 'po godzinie model wraca');
+// wszystkie modele w przerwie: przebieg nic nie rusza
+imgai_patch(function (array $s) use ($b) { foreach (['a/one:free', 'b/two:free', 'c/down:free', 'd/badjson:free'] as $m) $s['cool'][$m] = time() + 600; $s['at'] = 0; $s['items']["of:$b"]['t'] = 0; return $s; });
+$before = imgai_state()['items']["of:$b"]['n'];
+$r = imgai_run(60);
+$ok($r['tried'] === 0 && $r['error'] !== '' && imgai_state()['at'] === 0 && imgai_state()['items']["of:$b"]['n'] === $before, 'bez dostępnych modeli przebieg nic nie liczy ' . json_encode($r));
+imgai_patch(function (array $s) { $s['cool'] = []; return $s; });
+
+// model dnia: kolejny dzień testu zaczyna od kolejnego modelu, reszta za nim
+$ex = imgai_state()['exp'];
+$ok($ex['start'] === date('Y-m-d') && $ex['order'] === ['a/one:free', 'b/two:free', 'c/down:free', 'd/badjson:free'] && imgai_order()[0] === 'a/one:free', 'dzień 1 zaczyna od pierwszego modelu');
+imgai_patch(function (array $s) { $s['exp']['start'] = date('Y-m-d', strtotime('-2 days')); return $s; });
+$o = imgai_order();
+$ok($o[0] === 'c/down:free' && count($o) === 4 && count(array_unique($o)) === 4, 'dzień 3 zaczyna od trzeciego modelu ' . json_encode($o));
+imgai_patch(function (array $s) { $s['exp']['start'] = date('Y-m-d'); return $s; });
+
+// wniosek z testu: poprawne zdjęcia na zapytanie, za mało zapytań = brak wniosku
+$rows = imgai_model_stats();
+$ok(str_starts_with(imgai_verdict($rows), 'Za mało danych'), 'bez danych brak wniosku ' . imgai_verdict($rows));
+imgai_patch(function (array $s) {
+    $d = date('Y-m-d');
+    $s['stats'] = [$d => [
+        'a/one:free' => ['calls' => 10, 'ok' => 10, 'found' => 3] + imgai_blank(),
+        'b/two:free' => ['calls' => 10, 'ok' => 9, 'found' => 6, 'bad' => 1, 'json' => 1] + imgai_blank(),
+        'c/down:free' => ['calls' => 10, 'ok' => 2, 'found' => 2, 'rate' => 8] + imgai_blank(),
+        'd/badjson:free' => ['calls' => 2, 'ok' => 2, 'found' => 2] + imgai_blank()]];
+    return $s;
+});
+$rows = imgai_model_stats();
+$v = imgai_verdict($rows);
+$ok($rows[0]['model'] === 'b/two:free' && $rows[0]['good'] === 5 && $rows[0]['rate_pct'] === 50 && $rows[0]['err_pct'] === 10, 'ranking modeli ' . json_encode($rows[0]));
+$ok(str_contains($v, 'b/two:free') && str_contains($v, '5 dobrych zdjęć w 10 zapytaniach (50%)') && $rows[3]['model'] === 'd/badjson:free', 'wniosek ' . $v);
+$ok(imgai_status()['verdict'] === $v && imgai_status()['model_today'] === 'a/one:free', 'stan dla panelu zawiera model dnia i wniosek');
 
 $ok(!imgai_due(['n' => 8, 't' => time() - 7200], time()) && imgai_due(['n' => 8, 't' => time() - 90000], time()) && !imgai_due(['n' => 20, 't' => 0], time()), 'po 8 próbach raz na dobę, po 20 koniec');
 $ok(imgai_status()['last']['tried'] >= 1, 'stan dla panelu');

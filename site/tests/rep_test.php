@@ -27,7 +27,8 @@ $send = function (string $to, string $s, string $h) use (&$mails) { $mails[] = [
 jwrite('openrouter', ['key' => 'sk-or-' . str_repeat('a', 30)]);
 jwrite('notes', [['id' => 'a', 'url' => 'https://x.invalid/a', 'title' => 'Nowa nazwa', 'title_old' => ['stara nazwa'],
     'nm' => ['st' => 'applied', 'score' => 91, 'at' => '2026-12-14T11:00:00+01:00', 'writer' => 'w']]]);
-jwrite('imgai', ['on' => true, 'at' => 0, 'last' => null, 'items' => ['no:a' => ['n' => 1, 't' => strtotime('2026-12-14 14:00'), 'title' => 'Rzecz', 'last' => 'żaden obraz nie pasuje', 'model' => 'm1']]]);
+jwrite('imgai', ['on' => true, 'at' => 0, 'last' => null, 'items' => ['no:a' => ['n' => 1, 't' => strtotime('2026-12-14 14:00'), 'title' => 'Rzecz', 'last' => 'żaden obraz nie pasuje', 'model' => 'm1']],
+    'stats' => ['2026-12-14' => ['m1' => ['calls' => 6, 'ok' => 5, 'found' => 2, 'bad' => 0, 'rate' => 1, 'json' => 0, 'http' => 0]]]]);
 file_put_contents("$data/ingest-test.log", "2026-12-14 07:00:00 zdjęcia AI: HTTP 429\n2026-12-14 07:15:00 ok\n");
 
 $at = fn(string $t) => (int)strtotime($t);
@@ -39,6 +40,7 @@ $ok(str_contains($mails[1][2], 'stara nazwa') && str_contains($mails[1][2], 'Now
 $ok(str_contains($mails[1][2], '&lt;b&gt;z atrapy') && !str_contains($mails[1][2], 'MYSL'), 'tekst modelu zabezpieczony, bez przemyśleń');
 $ok(rep_run($at('2026-12-14 15:15'), $send) === 0, 'bez powtórek');
 $ok(rep_run($at('2026-12-14 16:30'), $send) === 1 && str_contains($mails[2][2], 'żaden obraz nie pasował') && !str_contains($mails[2][1], 'odtworzony'), 'raport 16:30');
+$ok(str_contains($mails[2][2], 'Test modeli do zdjęć') && str_contains($mails[2][2], '>m1<') && str_contains($mails[2][2], 'Za mało danych'), 'tabela testu modeli w raporcie');
 $ok(rep_run($at('2026-12-14 21:20'), $send) === 1 && str_contains($mails[3][1], 'raport dnia') && str_contains($mails[3][2], 'MYSL'), 'raport dnia z przemyśleniami');
 $ok(isset(rep_state()['history']['2026-12-14']), 'historia dnia');
 $d = rep_due(rep_state(), $at('2026-12-15 08:31'));

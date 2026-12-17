@@ -546,6 +546,9 @@ function imgaiPanel() {
     box.replaceChildren(el('summary', { text: 'Zdjęcia AI: bez zdjęcia ' + (s.waiting + s.gave_up) + (s.gave_up ? ', z tego po 20 próbach ' + s.gave_up : '') }),
       el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Szukaj brakujących zdjęć w tle (co godzinę).'), run),
       el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })),
+      el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Model dnia (pierwszy w kolejce): ' + (s.model_today || '-') + '. ' + (s.verdict || '')
+        + (Object.keys(s.cool || {}).length ? ' Przerwa po 429 / złym JSON: ' + Object.entries(s.cool).map(([m, min]) => m + ' (jeszcze ' + min + ' min)').join(', ') + '.' : '') })),
+      ...(s.models || []).map(m => el('div', { class: 'note-row' }, el('div', { class: 'note', text: m.model + ': zapytań ' + m.calls + ', dobre zdjęcia ' + m.good + ' (' + m.rate_pct + '%), 429: ' + m.rate + ', zły JSON: ' + m.json + ', inne błędy: ' + m.http + ', dni jako pierwszy: ' + m.days_first }))),
       ...s.rows.map(r => el('div', { class: 'note-row' }, el('div', { class: 'note', text: r.title + ' (próby: ' + r.n + ', ' + r.last + ')' }))));
   };
   load();

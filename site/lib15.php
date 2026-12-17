@@ -97,8 +97,11 @@ function rep_images(int $from, int $to): array {
     $targets = imgai_targets();
     $gave = 0;
     foreach ($targets as $k => $_) if ((int)($st['items'][$k]['n'] ?? 0) >= IMGAI_TRIES_MAX) $gave++;
+    $ms = imgai_model_stats();
     return ['attempts' => count($rows), 'counts' => $c, 'models' => $models, 'rows' => $rows,
-        'missing_now' => count($targets), 'gave_up' => $gave, 'enabled' => (bool)$st['on']];
+        'missing_now' => count($targets), 'gave_up' => $gave, 'enabled' => (bool)$st['on'],
+        'model_test' => ['today' => (imgai_order()[0] ?? ''), 'verdict' => imgai_verdict($ms), 'rows' => array_slice($ms, 0, 8),
+            'cooling' => array_keys(imgai_cool())]];
 }
 
 /** Wszystkie fakty z okresu (from, to]. */
@@ -318,6 +321,13 @@ function rep_render(array $f, array $ai, bool $daily, bool $rebuilt, array $hist
     $c = $im['counts'];
     $h .= $h2("Ustalanie zdjęć: prób {$im['attempts']}, znalezione {$c['found']}, niepasujące {$c['none']}, bez obrazów {$c['nocand']}, błędy {$c['error']}" . ($im['enabled'] ? '' : ' (WYŁĄCZONE)'));
     $h .= rep_table(['Model', 'Ocenił prób', 'Znalazł'], array_map(fn($m, $v) => [$m, $v['tries'], $v['found']], array_keys($im['models']), array_values($im['models'])));
+    $mt = $im['model_test'];
+    if ($mt['rows']) {
+        $h .= $p('Test modeli do zdjęć (każdego dnia pierwszy jest inny model; dziś ' . $mt['today'] . '). ' . $mt['verdict']
+            . ($mt['cooling'] ? ' Po 429 lub złym JSON czekają godzinę: ' . implode(', ', $mt['cooling']) . '.' : ''));
+        $h .= rep_table(['Model', 'Zapytań', 'Dobre zdjęcia', 'Skuteczność', '429', 'Zły JSON', 'Inne błędy', 'Dni jako pierwszy'],
+            array_map(fn($r) => [$r['model'], $r['calls'], $r['good'], $r['rate_pct'] . '%', $r['rate'], $r['json'], $r['http'], $r['days_first']], $mt['rows']));
+    }
     $h .= rep_table(['Pozycja', 'Wynik', 'Godzina'], array_map(fn($r) => [mb_substr($r['title'], 0, 90), ($label[$r['status']] ?? $r['status']) . ($r['err'] !== '' ? ': ' . mb_substr($r['err'], 0, 90) : ''), date('H:i', $r['t'])], $im['rows']));
 
     $h .= $h2('Ceny dla pozycji bez ceny: znalezione ' . count($f['prices']['found']) . ', nadal bez ceny ' . $f['prices']['without_now']);
