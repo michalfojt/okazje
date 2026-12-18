@@ -1,0 +1,132 @@
+{
+ "run": "2026-12-18T20:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Konsola retro Pegasus z 620 grami i 2 padami",
+   "url": "https://www.pepper.pl/promocje/konsola-retro-pegasus-z-620-grami-i-2-padami-za-3059-zl-1414549",
+   "price": "30,59 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Klon konsoli NES z 620 grami i dwoma padami. Cena z wpisu Pepper, bez potwierdzenia dostępności i stanu u sprzedawcy. Zabawka na sentyment, nie sprzęt do poważnego retro grania.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 15\" Apple M5, 10 CPU/10 GPU, 32 GB RAM, 1 TB SSD, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/g1ls2ze/a",
+   "price": "9 649 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony przez Apple, z gwarancją Apple. Cena ze strony Apple Odnowiony (kopia z 08.12), dostępności sztuki nie potwierdzono. Brak ceny wyjściowej do porównania.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Hama, gniazdko Wi-Fi z pomiarem 16 A 3680 W, Matter",
+   "url": "https://www.x-kom.pl/p/1337692-gniazdo-smart-plug-hama-gniazdko-wifi-z-pomiarem-16a-3680-matter.html",
+   "price": "79,90 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Gniazdko z Matterem i pomiarem energii, dobre pod Home Assistant. To cena bieżąca, bez przekreślonej ceny i terminu; strona mogła być z cache, więc sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Motion Sensor P1, czujnik ruchu i oświetlenia Zigbee 3.0",
+   "url": "https://www.komputronik.pl/product/773399/aqara-czujnik-ruchu-i-oswietlenia-p1.html",
+   "price": "86,40 zł",
+   "original_price": "96 zł",
+   "shop": "Komputronik",
+   "promo_end": "2026-12-31",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQAMSS02-1.jpg",
+   "notes": "Cena z kodem 10AQARA, ważnym do 31.12 lub do wyczerpania zapasów. Zigbee 3.0, wymaga huba (Aqara albo koordynator ZHA / Zigbee2MQTT; zgodności nie potwierdzono na stronie). Strona pokazuje też najniższą cenę z 30 dni: 73,80 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Twelve South BookArc Flex, aluminiowa podstawka do MacBooka, czarna",
+   "url": "https://www.komputronik.pl/product/944633/podstawka-chlodzaca-do-laptopa-twelve-south-bookarc-flex-czarny-.html",
+   "price": "139,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Twelve South BookArc Flex - aluminiowa podstawka do MacBooka, czarna. Najtańsza znaleziona pewna oferta, na stanie. MediaMarkt ma ten sam model za 149 zł, link z notatki (idream.pl) był niedostępny.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "M5Stack M5StickS3, moduł deweloperski IoT ESP32-S3-PICO-1",
+   "url": "https://elecena.pl/product/29834420/m5sticks3-esp32s3",
+   "price": "107,15 zł",
+   "original_price": null,
+   "shop": "Elecena (The Pi Hut)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: M5Stack M5StickS3 - moduł deweloperski IoT ESP32-S3-PICO-1. Najniższa potwierdzona cena w PLN, dostępności nie sprawdzono. Cena 26,90 zł z notatki jest niezweryfikowana (strona Botland zablokowana), a botland.store podaje 23,90 EUR.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667",
+  "p1d42c0ae",
+  "p69990b0b",
+  "p70458bd7",
+  "pc8901b65",
+  "pfaee46ba",
+  "p8d116323"
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka od poniedziałku 14.12",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1323",
+   "valid_from": "2026-12-14",
+   "valid_to": "2026-12-19",
+   "items": [
+    {
+     "name": "Schab lub szynka z beskidzkiej wędzarni Kraina Wędlin 150 g",
+     "brand": "Kraina Wędlin",
+     "size": "150 g",
+     "price": "5,99 zł",
+     "old_price": "8,99 zł",
+     "scope": "item",
+     "valid_from": "2026-12-14",
+     "valid_to": "2026-12-19",
+     "page": null,
+     "notes": "Źródło: mojagazetka.com; jedno źródło, daty z gazetki Biedronki 14-19.12."
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1323",
+   "leaflet_title": "Biedronka od poniedziałku 14.12",
+   "item_name": "Schab lub szynka z beskidzkiej wędzarni Kraina Wędlin 150 g",
+   "price": "5,99 zł",
+   "old_price": "8,99 zł",
+   "deal": null,
+   "applies_to": null,
+   "match": "item",
+   "valid_from": "2026-12-14",
+   "valid_to": "2026-12-19",
+   "page": null,
+   "notes": "Jedno źródło (mojagazetka.com), do sprawdzenia w sklepie.",
+   "alerted": false
+  }
+ ]
+}
