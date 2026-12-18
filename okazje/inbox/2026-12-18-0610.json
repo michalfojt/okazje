@@ -1,0 +1,258 @@
+{
+ "run": "2026-12-18T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14\" Apple M4 Pro, 24 GB RAM, 1 TB SSD, srebrny",
+   "url": "https://www.apple.com/pl/shop/product/fx2f3ze/a/Odnowiony-14%E2%80%91calowy-MacBook-Pro-z-czipem-Apple-M4-Pro-14%E2%80%91rdzeniowym-CPU-i-20%E2%80%91rdzeniowym-GPU-srebrny",
+   "price": "10 999 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m4-silver-202502?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1737391457758",
+   "notes": "Sprzęt odnowiony przez Apple z roczną gwarancją. M4 Pro (14-rdzeniowy CPU, 20-rdzeniowy GPU) z 24 GB RAM. Strona nie podaje ceny nowego modelu, więc oszczędność nie jest policzona. Cena z zapisu strony z 11.12, warto sprawdzić dostępność.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13\" Apple M5, 24 GB RAM, 512 GB SSD, błękitny",
+   "url": "https://www.apple.com/pl/shop/product/g1l91ze/a",
+   "price": "7 099 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mba13-m5-blue-202606?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1776416775380",
+   "notes": "Odnowiony Air z M5, 24 GB RAM i roczną gwarancją Apple. Cena z zapisu strony z 28.11, dostępność mogła się zmienić.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Watch Ultra 4 49 mm, czarny tytan, opaska Alpine burgundowa",
+   "url": "https://thinkapple.pl/2026/12/15/apple-watch-ultra-4-w-bardzo-niskiej-cenie-w-promocji-amazon-polska/",
+   "price": "3 299 zł",
+   "original_price": "3 799 zł",
+   "shop": "Amazon Polska (wg thinkapple.pl)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Obniżka 500 zł wg artykułu thinkapple.pl z 15.12, także RTV Euro AGD i Media Expert. Dane z artykułu, sklepu nie sprawdzono; wariant paska wpływa na cenę (inne opcje 3499 zł). Data końca nieznana.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple iPhone 17e 256 GB",
+   "url": "https://www.gsmmaniak.pl/1706507/apple-iphone-17e-256-gb-promocja-nizsza-cena/amp/",
+   "price": "2 949 zł",
+   "original_price": "3 499 zł",
+   "shop": "Allegro (sklep Apple)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Promocja według wpisu gsmmaniak.pl, cena u innych sprzedawców 3499 zł. Oferty na Allegro nie sprawdzono, kolor nieokreślony, brak daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Gniazdko Smart Matter Wi-Fi NOUS A8M-1r, 3 szt.",
+   "url": "https://www.pepper.pl/promocje/gniazdko-smart-matter-wifi-nous-a8m-1r-przy-zakupie-4-szt-1415395",
+   "price": "89,44 zł (ok. 31,48 zł/szt.)",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Wgevw/1415395_1/re/768x768/qt/60/1415395_1.jpg",
+   "notes": "Gniazdka Wi-Fi z Matterem i pomiarem energii, dobre do Home Assistant. Cena tylko z wpisu Pepper, strony Amazon nie sprawdzono; status oferty nieznany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Inteligentne gniazdko Shelly Plug M Gen3",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Wtyczka Wi-Fi Shelly Gen3, dobrze współpracuje z Home Assistant. Cena z tytułu wpisu Pepper, na stronie sklepu nie sprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Zestaw bitów Bosch 25 szt.",
+   "url": "https://www.castorama.pl/zestaw-bitow-bosch-25-szt-/3165140416214_CAPL.prd",
+   "price": "20 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "24 bity i magnetyczny uchwyt, ok. 0,80 zł za sztukę. Strona podaje „do wyczerpania zapasów”, bez ceny sprzed obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Lampa LED panelowa Ulanzi VL49 z akumulatorem, RGB, 2500-9000 K",
+   "url": "https://www.morele.net/lampa-studyjna-ulanzi-ulanzi-vl49-lampa-led-panelowa-z-akumulatorem-rgb-wb-2500-k-9000-k-biala-14204651/",
+   "price": "98,59 zł",
+   "original_price": null,
+   "shop": "Morele (sprzedawca SekcjaMedialna)",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14204651_0_i1064.jpg",
+   "notes": "Kieszonkowa lampa wideo z akumulatorem i regulacją barwy. Cena odczytana ze strony, ostatnie sztuki; ceny regularnej brak.",
+   "confidence": "high"
+  },
+  {
+   "category": "foto",
+   "title": "Statyw K&F Concept S254A3 z głowicą BV07",
+   "url": "https://www.x-kom.pl/p/1630039-statyw-kf-concept-s254a3-z-glowica-bv07.html",
+   "price": "209 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://cdn.x-kom.pl/i/produkt/product-new-big,{SEO},2026/11/1796028304031_0.jpg",
+   "notes": "Statyw z głowicą kulową, dostępny. Nośności i materiału strona nie podaje, brak ceny sprzed obniżki.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Fresh 'n Rebel Smart Finder (lokalizator)",
+   "url": "https://www.action.com/pl-pl/p/3221957/inteligentny-lokalizator-fresh-n-rebel/",
+   "price": "19,95 zł",
+   "original_price": "29,95 zł",
+   "shop": "Action",
+   "promo_end": "2026-12-22",
+   "image_url": null,
+   "notes": "Z notatki: Fresh 'n Rebel Lokalizator - Android. W notatce 24,95-25,95 zł, w Action taniej w promocji tygodniowej 16-22.12. Zgodny z Androidem i Apple.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Microsoft Xbox Heart Breaker Special Edition (kontroler bezprzewodowy)",
+   "url": "https://mediamarkt.pl/pl/product/_kontroler-bezprzewodowy-microsoft-edycja-specjalna-heart-breaker-wielokolorowy-1499806.html",
+   "price": "350 zł",
+   "original_price": null,
+   "shop": "MediaMarkt (sprzedawca Action S.A. PL)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Xbox Heart Breaker Special Edition - bezprzewodowy kontroler. Najniższa znaleziona cena, darmowa dostawa; oferta marketplace.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Microsoft Xbox Heart Breaker Special Edition (kontroler bezprzewodowy)",
+   "url": "https://www.komputronik.pl/product/990632/ms-xbox-heart-breaker-specials-edition.html",
+   "price": "369 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Xbox Heart Breaker Special Edition - bezprzewodowy kontroler. Dostępny w magazynie głównym.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Canon SELPHY CP1500 czarna",
+   "url": "https://www.okazje.info.pl/szukaj/canon-drukarka-selphy-cp1500-czarny/ceny.html",
+   "price": "779 zł",
+   "original_price": null,
+   "shop": "Empik (wg okazje.info.pl)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Canon SELPHY CP1500 - czarna drukarka. Cena z notatki (555 zł) nie potwierdzona: nowe sztuki kosztują 740-779 zł, a w Komputroniku i Neonecie (599 zł) chwilowo niedostępne.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p4b41ea4d",
+  "p3d587938",
+  "pdbe132aa",
+  "p5b4380b3",
+  "p34d596c4",
+  "p51661d8c",
+  "p334ba01a",
+  "p0c8910e8",
+  "p73867935",
+  "ped1b3ee1"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p34d596c4",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem „christmas”, dostawa 6,90 zł. EAN nie potwierdzony na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p34d596c4",
+   "title": "Pampers Night Pants 6 (15+ kg), 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "46,59 zł",
+   "original_price": null,
+   "shop": "DOZ.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "EAN nie potwierdzony, koszt wysyłki nieznany (odbiór w aptece 0 zł od 25 zł).",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p73867935",
+   "title": "Zott Jogobella Skyr 150 g",
+   "url": "https://www.carrefour.pl/mleko-nabial-jaja/jogurt-kefir-maslanka-serki-homogenizowane/jogurty-owocowe/zott-jogobella-skyr-jogurt-typu-islandzkiego-150-g",
+   "price": "3,55 zł",
+   "original_price": null,
+   "shop": "Carrefour.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "23,67 zł/kg; dostępność i dostawa nieczytelne na stronie.",
+   "confidence": "high"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Każdego dnia tanio 27.11-31.12",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-gazetka-kazdego-dnia-tanio-od-piatku-27-11-2026-150992/",
+   "valid_from": "2026-11-27",
+   "valid_to": "2026-12-31",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - Podaruj chwile pełne radości 3.12-24.12",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-gazetka-podaruj-chwile-pelne-radosci-od-czwartku-03-12-2026-151235/",
+   "valid_from": "2026-12-03",
+   "valid_to": "2026-12-24",
+   "items": []
+  },
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - katalog od poniedziałku 21.12",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-katalog-od-poniedzialku-21-12-2026-151461/",
+   "valid_from": "2026-12-21",
+   "valid_to": "2027-01-03",
+   "items": []
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Hity i inspiracje 07-19.12",
+   "url": "https://mpromocje.pl/gazetki-promocyjne/biedronka/biedronka-07-12-26-19-12-26-kohtl/1",
+   "valid_from": "2026-12-07",
+   "valid_to": "2026-12-19",
+   "items": []
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - lada tradycyjna od czwartku 17.12",
+   "url": "https://mojagazetka.com/gazetki-promocyjne/biedronka/biedronka-17-12-26-23-12-26-bomrw/1",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-23",
+   "items": []
+  }
+ ]
+}
