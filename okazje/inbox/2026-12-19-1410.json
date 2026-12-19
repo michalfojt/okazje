@@ -1,0 +1,89 @@
+{
+ "run": "2026-12-19T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Apple AirPods Pro 3 ANC",
+   "url": "https://www.x-kom.pl/p/1362333-sluchawki-apple-airpods-pro-3-anc.html",
+   "price": "999,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Nowe słuchawki z ANC, dostępne od ręki, limit 30 szt. na zamówienie. Cena bez wyraźnej przeceny: x-kom podaje tylko -30 zł przy płatności PayPo. Strona z kopii, sprawdź cenę przed zakupem.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug M Gen3 - inteligentne gniazdko",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Gniazdko Wi-Fi z Matterem i pomiarem energii, czarne lub białe. Cena z tytułu wpisu Pepper, nie widać daty końca ani statusu oferty, więc jest niepewna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Wiertarko-wkrętarka akumulatorowa 21V VERTEX VWK2130 + 24 akcesoria",
+   "url": "https://www.leroymerlin.pl/produkty/wiertarko-wkretarka-akumulatorowa-21v-2x1-5ah-vwk2130-vertex-24-akcesoria-90076416.html",
+   "price": "199,00 zł",
+   "original_price": null,
+   "shop": "Leroy Merlin",
+   "promo_end": null,
+   "image_url": "https://media.adeo.com/media/4368095/media.png",
+   "notes": "Zestaw z dwoma akumulatorami 1,5 Ah i 24 akcesoriami. Niska cena bazowa, ale bez widocznej promocji, dostępność niepotwierdzona. Marka budżetowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Latarka XLINE FL201 Laser LED USB-C, aluminiowa",
+   "url": "https://www.mediaexpert.pl/sport-i-rekreacja/turystyka/latarki/latarka-xline-fl201-laser-led-usb-c-aluminiowa",
+   "price": "49,99 zł",
+   "original_price": "99,99 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/72/7281284/Latarka-XLINE-FL201-1.jpg",
+   "notes": "Aluminiowa latarka ładowana przez USB-C. Cena wyjściowa to cena sugerowana producenta, więc obniżka może być pozorna. Z kontem Plus 42,49 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Synology DS925+ - 4-bay, bez dysków",
+   "url": "https://www.x-kom.pl/p/1334597-dysk-sieciowy-nas-synology-ds925.html",
+   "price": "4399,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Synology DS925+ - 4-bay, bez dysków. Najtańsza znaleziona nowa sztuka, dostępna, limit 2 szt. Morele 4508,54 zł. Dane ze strony z kopii, cena do sprawdzenia.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "SwitchBot Termometr i higrometr Plus (Meter Plus)",
+   "url": "https://www.x-kom.pl/p/1300987-czujnik-switchbot-termometr-i-higrometr-plus.html",
+   "price": "64,90 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://cdn.x-kom.pl/i/setup/images/prod/big/product-new-big,,2024/12/pr_2024_12_17_10_50_40_301_02.jpg",
+   "notes": "Z notatki: SwitchBot Meter Plus - czujnik temperatury i wilgotności. Dane z kopii strony x-kom z września, aktualność ceny niepotwierdzona. Komputronik 79,90 zł (niedostępny).",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p143b7b6e",
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8",
+  "pd94823cd",
+  "p9fee425c",
+  "pa20f4481",
+  "p9d396919",
+  "p1f719931",
+  "p2484fa55"
+ ]
+}
