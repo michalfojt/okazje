@@ -5,7 +5,7 @@ declare(strict_types=1);
 $port = 8797;
 $base = "http://127.0.0.1:$port";
 $cfg = require "$site/config.php";
-file_put_contents("$site/config.php", "<?php\nreturn " . var_export(['openrouter_base' => $base, 'bing_base' => $base, 'ddg_base' => $base, 'allow_private_hosts' => true] + $cfg, true) . ";\n");
+file_put_contents("$site/config.php", "<?php\nreturn " . var_export(['openrouter_base' => $base, 'bing_base' => $base, 'ddg_base' => $base, 'allow_private_hosts' => true, 'imgai_gap' => 0] + $cfg, true) . ";\n");
 copy(__DIR__ . '/imgai_mock.php', "$site/imgai_mock.php");
 $srv = proc_open([PHP_BINARY, '-S', "127.0.0.1:$port", "$site/imgai_mock.php"], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $p);
 usleep(500000);
@@ -66,12 +66,12 @@ $r = imgai_run(60);
 $ok($r['tried'] === 0 && $r['error'] !== '' && imgai_state()['at'] === 0 && imgai_state()['items']["of:$b"]['n'] === $before, 'bez dostępnych modeli przebieg nic nie liczy ' . json_encode($r));
 imgai_patch(function (array $s) { $s['cool'] = []; return $s; });
 
-// model dnia: kolejny dzień testu zaczyna od kolejnego modelu, reszta za nim
+// model dnia: w teście biorą udział dwa pierwsze modele, kolejny dzień zaczyna od drugiego, reszta idzie za nim jako zapas
 $ex = imgai_state()['exp'];
-$ok($ex['start'] === date('Y-m-d') && $ex['order'] === ['a/one:free', 'b/two:free', 'c/down:free', 'd/badjson:free'] && imgai_order()[0] === 'a/one:free', 'dzień 1 zaczyna od pierwszego modelu');
-imgai_patch(function (array $s) { $s['exp']['start'] = date('Y-m-d', strtotime('-2 days')); return $s; });
+$ok($ex['start'] === date('Y-m-d') && $ex['order'] === ['a/one:free', 'b/two:free'] && imgai_order()[0] === 'a/one:free', 'dzień 1 zaczyna od pierwszego modelu ' . json_encode($ex));
+imgai_patch(function (array $s) { $s['exp']['start'] = date('Y-m-d', strtotime('-1 day')); return $s; });
 $o = imgai_order();
-$ok($o[0] === 'c/down:free' && count($o) === 4 && count(array_unique($o)) === 4, 'dzień 3 zaczyna od trzeciego modelu ' . json_encode($o));
+$ok($o[0] === 'b/two:free' && count($o) === 4 && count(array_unique($o)) === 4, 'dzień 2 zaczyna od drugiego modelu ' . json_encode($o));
 imgai_patch(function (array $s) { $s['exp']['start'] = date('Y-m-d'); return $s; });
 
 // wniosek z testu: poprawne zdjęcia na zapytanie, za mało zapytań = brak wniosku
@@ -116,6 +116,10 @@ $x = $pa('Wybieram: pick: 2, score: 91, query: "lepsze hasło"');
 $ok($x !== null && $x['pick'] === 2 && $x['score'] === 91 && $x['query'] === 'lepsze hasło', 'parser: same liczby ' . json_encode($x));
 $ok($pa('{"pick":0,"score":150}')['score'] === 100 && $pa('{"pick":"2"}')['pick'] === 2, 'parser: zakres score i pick jako tekst');
 $ok($pa('') === null && $pa('Wybieram obraz drugi, bo ładniejszy.') === null && $pa('{"score":90}') === null, 'parser: brak pick to błąd');
+
+// kolejność z prób: Nemotron, Muse Ember, Gemma; nieznane modele za nimi
+jwrite('or_models', ['at' => time(), 'list' => ['x/other:free', 'google/gemma-4-31b-it:free', 'meta/muse-ember-1.1:free', 'nvidia/nemotron-3.5-super-vl:free']]);
+$ok(imgai_models() === ['nvidia/nemotron-3.5-super-vl:free', 'meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free', 'x/other:free'], 'kolejność modeli ' . json_encode(imgai_models()));
 
 proc_terminate($srv);
 unlink("$site/imgai_mock.php");

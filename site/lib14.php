@@ -15,7 +15,13 @@ const IMGAI_TRIES_MAX = 20;
 const IMGAI_CANDIDATES = 5;
 const IMGAI_MIN_SCORE = 80;
 const IMGAI_COOLDOWN = 3600;   // s: model po błędzie 429 lub złym JSON dostaje jedną próbę na godzinę
-const IMGAI_EXP_MODELS = 6;    // tyle modeli bierze udział w teście „model dnia”
+const IMGAI_EXP_MODELS = 2;    // tyle modeli bierze udział w teście „model dnia”: tylko te, które w próbach odpowiadały poprawnie
+const IMGAI_GAP = 3;           // s: najmniejszy odstęp między zapytaniami do OpenRouter (darmowy limit minutowy)
+// Kolejność z prób: Nemotron i Muse Ember odpowiadały poprawnie, Gemma 4 często kończyła się 429 u dostawcy.
+const IMGAI_PREF = ['nvidia/nemotron-3.5-super-vl:free', 'meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free'];
+// Rozumowanie: modele rozumujące zjadały limit tokenów i oddawały pustą albo ucięta odpowiedź (zły JSON).
+const IMGAI_REASONING = ['nvidia/nemotron-3.5-super-vl:free' => 'off', 'meta/muse-ember-1.1:free' => 'low',
+    'google/gemma-4-31b-it:free' => 'off', 'google/gemma-4-26b-a4b-it:free' => 'off'];
 const IMGAI_STATS_DAYS = 30;
 const IMGAI_MIN_CALLS = 5;     // tyle zapytań musi mieć model, żeby wchodził do wniosku
 
@@ -34,8 +40,15 @@ function imgai_blank(): array { return ['calls' => 0, 'ok' => 0, 'found' => 0, '
  * (dzień 1 = pierwszy z listy, czyli Nemotron), reszta idzie za nim w stałej kolejności. Wyniki zbiera imgai_mark().
  * @return list<string>
  */
-function imgai_order(): array {
+/** Darmowe modele z obsługą obrazów: najpierw te sprawdzone (IMGAI_PREF), reszta za nimi. @return list<string> */
+function imgai_models(): array {
     $free = gaz_free_models();
+    $pref = array_values(array_filter(IMGAI_PREF, fn($m) => in_array($m, $free, true)));
+    return array_merge($pref, array_values(array_diff($free, $pref)));
+}
+
+function imgai_order(): array {
+    $free = imgai_models();
     if (!$free) return [];
     $s = imgai_state();
     $exp = $s['exp'] + ['start' => '', 'order' => [], 'log' => []];
@@ -309,8 +322,14 @@ function imgai_ask(string $model, array $x, array $cands, string $key): array {
         $content[] = ['type' => 'text', 'text' => 'Obraz ' . ($i + 1) . ':'];
         $content[] = ['type' => 'image_url', 'image_url' => ['url' => $c['thumb']]];
     }
-    [$code, $j] = gaz_post('/chat/completions', $key, ['model' => $model, 'temperature' => 0, 'max_tokens' => 4000,
-        'messages' => [['role' => 'user', 'content' => $content]]], 45);
+    static $lastAsk = 0.0;
+    $wait = (float)cfg('imgai_gap', IMGAI_GAP) - (microtime(true) - $lastAsk);
+    if ($wait > 0) usleep((int)($wait * 1e6));
+    $req = ['model' => $model, 'temperature' => 0, 'max_tokens' => 4000, 'messages' => [['role' => 'user', 'content' => $content]]];
+    $rs = IMGAI_REASONING[$model] ?? '';
+    if ($rs !== '') $req['reasoning'] = $rs === 'off' ? ['enabled' => false] : ['effort' => $rs];
+    [$code, $j] = gaz_post('/chat/completions', $key, $req, 45);
+    $lastAsk = microtime(true);
     $msg = mb_substr((string)($j['error']['message'] ?? ''), 0, 120);
     if ($code === 200 && isset($j['error'])) $code = (int)($j['error']['code'] ?? 500);
     if ($code === 401) return ['err' => 'OpenRouter odrzucił klucz (401).', 'stop' => true, 'kind' => ''] + $r;
