@@ -962,7 +962,7 @@ async function viewLeaflets() {
       el('p', { class: 'hint', text: 'Strony sklepów, z których zadanie wyszukujące czyta aktualne gazetki. Wyłączony sklep zostaje na liście, ale jego gazetki nie są sprawdzane.' }),
       shopsPanel,
     ]));
-  view.replaceChildren(head, ...(pdf ? [pdf.panel] : []), ...(gui ? [gui.tabs, gui.report] : []), promoMain, ...(gui ? [gui.bar] : []));
+  view.replaceChildren(head, ...(pdf ? [pdf.panel] : []), ...(O.paidPanel ? [O.paidPanel()] : []), ...(gui ? [gui.tabs, gui.report] : []), promoMain, ...(gui ? [gui.bar] : []));
   fillShopSel(); drawPromos(); drawShops(); drawLeaflets();
 }
 

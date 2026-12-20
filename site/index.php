@@ -109,6 +109,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <div id="toasts" role="status"></div>
 <script src="assets/app.js?v=<?= $v('app.js') ?>"></script>
 <?php if ($owner): ?><script src="assets/gaz.js?v=<?= $v('gaz.js') ?>"></script><?php endif; ?>
+<?php if ($owner): ?><script src="assets/paid.js?v=<?= $v('paid.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/groups.js?v=<?= $v('groups.js') ?>"></script><?php endif; ?>
 <script src="assets/app3.js?v=<?= $v('app3.js') ?>"></script>
 <?php if ($owner): ?><script src="assets/arch.js?v=<?= $v('arch.js') ?>"></script><?php endif; ?>

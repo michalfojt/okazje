@@ -79,6 +79,12 @@ Pełny opis pól i reguły importu są w `docs/v3-spec.md`. Przykład z danymi z
 - „Wgraj PDF”: po odczycie gaz.php `skipmask` sprawdza nazwy i oznaczone pozycje są w tabeli importu odznaczone (można je zaznaczyć z powrotem).
 - Limit pozycji na gazetkę: `LEAFLET_ITEMS_MAX` = 800.
 
+## Zgoda na płatny model (lib9.php, assets/paid.js, data/paid_consent.json)
+
+- Panel „Płatny model AI” (Gazetki, Kategorie, lista notatek iPhone): pole „Włącz płatny model”, lista modeli z cennikiem, „Zgoda na 1 h / 2 h / 6 h” i „Zatwierdź”. Zgoda jest jedna dla całej strony, tylko dla właściciela (API `paid_state`, `paid_models`, `paid_set`, `paid_off`).
+- Dopóki zgoda trwa, `paid_consent()` zwraca model, a funkcje AI w tle pytają go jako pierwszy, darmowe zostają zapasem: `or_plan()` (nazwy, duplikaty, opisy produktów), `group_ask()` (łączenie produktów), `imgai_choose()` (zdjęcia AI), `rep_ask()` (raporty). Wgrywanie PDF ma własny przycisk płatnego modelu i zgody nie używa.
+- Koszt każdego płatnego zapytania (usage.cost z odpowiedzi OpenRoutera) dopisuje `gaz_post()` do data/or_spend.log; panel pokazuje sumę od początku zgody.
+
 ## Cron
 
 Import działa co 15 minut:

@@ -230,7 +230,8 @@ function rep_ask(string $prompt): array {
     if ($key === '') return ['a' => null, 'model' => '', 'error' => 'brak klucza OpenRouter'];
     $errors = [];
     $deadline = time() + 200;
-    foreach (REP_MODELS as [$model, $reasoning]) {
+    $paid = paid_consent();
+    foreach (array_merge($paid ? [[$paid['model'], '']] : [], REP_MODELS) as [$model, $reasoning]) {
         if (time() >= $deadline) break;
         $req = ['model' => $model, 'temperature' => 0.2, 'max_tokens' => 8000, 'messages' => [['role' => 'user', 'content' => $prompt]]];
         if ($reasoning !== '') $req['reasoning'] = $reasoning === 'off' ? ['enabled' => false] : ['effort' => $reasoning];

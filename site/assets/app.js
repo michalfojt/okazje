@@ -710,7 +710,7 @@ async function viewNotesAdmin() {
     el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej ' + s.threshold + '%.'), run),
     form2, info ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })) : null);
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, dups, mergeBar, list);
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), names, dups, mergeBar, list);
 }
 
 /* ---------- Kategorie ---------- */
@@ -854,7 +854,7 @@ async function viewCats() {
   drawSources();
 
   if (location.hash === NOTES_HASH) return;
-  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), imgaiPanel(), reportsPanel()]), list,
+  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), imgaiPanel(), reportsPanel()]), list,
     el('div', { class: 'section-title' }, el('h2', { text: 'Strony do przeszukiwania' }), sub),
     el('p', { class: 'hint', text: 'Adresy z tej listy trafiają do zadania wyszukującego jako dodatkowe źródła obok standardowych sklepów i serwisów. Wyłączona strona zostaje na liście, ale nie jest przeszukiwana.' }),
     srcPanel);

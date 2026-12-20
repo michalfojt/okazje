@@ -521,7 +521,8 @@ function group_parse(string $text, int $n): ?array {
 /** Jedno zapytanie z próbą kilku darmowych modeli. @return array{0:?array,1:string,2:bool} [oceny, model lub błąd, czy przerwać przebieg] */
 function group_ask(string $prompt, int $n, string $key, int $timeout, ?callable $onModel = null): array {
     $errors = [];
-    foreach (array_slice(gaz_free_models(), 0, GAZ_ATTEMPTS) as $model) {
+    $paid = paid_consent();
+    foreach (array_merge($paid ? [$paid['model']] : [], array_slice(gaz_free_models(), 0, GAZ_ATTEMPTS)) as $model) {
         if ($onModel) $onModel((string)$model);
         [$code, $j] = gaz_post('/chat/completions', $key, ['model' => $model, 'temperature' => 0, 'max_tokens' => 4000,
             'messages' => [['role' => 'user', 'content' => $prompt]]], $timeout);

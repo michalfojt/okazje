@@ -170,6 +170,55 @@ function or_text_models(): array {
     return $list;
 }
 
+/* ---------- zgoda na płatny model (czasowa, wspólna dla funkcji AI w tle) ---------- */
+
+const PAID_HOURS = [1, 2, 6];
+
+/** Aktywna zgoda: ['model','from','until','hours'] albo null. Bez klucza OpenRouter zgoda nie działa. */
+function paid_consent(): ?array {
+    $c = jread('paid_consent', []);
+    if (!is_array($c) || !is_string($c['model'] ?? null) || (int)($c['until'] ?? 0) <= time() || !gaz_valid_model($c['model'])) return null;
+    if (str_ends_with($c['model'], ':free') || gaz_settings()['key'] === '') return null;
+    return ['model' => $c['model'], 'from' => (int)($c['from'] ?? 0), 'until' => (int)$c['until'], 'hours' => (int)($c['hours'] ?? 0)];
+}
+
+/** @return ?string błąd */
+function paid_consent_set(string $model, int $hours): ?string {
+    if (!in_array($hours, PAID_HOURS, true)) return 'Zgoda może trwać 1, 2 albo 6 godzin.';
+    if (gaz_settings()['key'] === '') return 'Najpierw zapisz klucz OpenRouter (Gazetki, „Ustawienia OpenRouter”).';
+    if (!in_array($model, array_column(gaz_paid_models(), 'id'), true)) return 'Tego modelu nie ma na liście płatnych.';
+    $now = time();
+    locked(fn() => jwrite('paid_consent', ['model' => $model, 'from' => $now, 'until' => $now + $hours * 3600, 'hours' => $hours]));
+    @chmod(data_dir() . '/paid_consent.json', 0600);
+    ev_log('paid', ['on' => true, 'model' => $model, 'hours' => $hours]);
+    return null;
+}
+
+function paid_consent_off(): void {
+    if (paid_consent()) ev_log('paid', ['on' => false]);
+    locked(fn() => jwrite('paid_consent', []));
+}
+
+/** Koszt (USD) zapłacony od chwili $from, wg odpowiedzi OpenRoutera (data/or_spend.log). */
+function paid_spent(int $from): float {
+    $f = data_dir() . '/or_spend.log';
+    if (!is_file($f)) return 0.0;
+    $sum = 0.0;
+    foreach (@file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $r = json_decode($line, true);
+        if (is_array($r) && (int)($r['t'] ?? 0) >= $from) $sum += (float)($r['cost'] ?? 0);
+    }
+    return round($sum, 4);
+}
+
+/** Dopisuje koszt płatnego zapytania. Bez locked(), bo gaz_post bywa wołany z różnych miejsc. */
+function paid_log_cost(string $model, mixed $cost): void {
+    if (!is_numeric($cost) || (float)$cost <= 0 || str_ends_with($model, ':free')) return;
+    $f = data_dir() . '/or_spend.log';
+    if (is_file($f) && filemtime($f) < time() - 40 * 86400) @unlink($f);
+    @file_put_contents($f, json_encode(['t' => time(), 'model' => $model, 'cost' => (float)$cost]) . "\n", FILE_APPEND | LOCK_EX);
+}
+
 /** Modele, które niedawno odmówiły (404 „niedostępny za darmo”, limit): pomijamy je przez jakiś czas. */
 function or_dead(): array {
     $d = jread('or_dead', []);
@@ -193,6 +242,7 @@ function or_plan(array $fixed, int $extra = 3): array {
     $dead = or_dead();
     $plan = array_values(array_filter($fixed, fn($m) => !isset($dead[$m[0]])));
     $have = array_column($fixed, 0);
+    if ($paid = paid_consent()) array_unshift($plan, [$paid['model'], '']); // zgoda na płatny model: najpierw on, darmowe jako zapas
     $n = 0;
     foreach (or_text_models() as $id) {
         if ($n >= $extra) break;
@@ -258,6 +308,7 @@ function gaz_post(string $path, string $key, ?array $body, int $timeout): array 
     $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
     $j = is_string($raw) ? json_decode($raw, true) : null;
+    if ($code === 200 && is_array($j) && is_array($body) && is_string($body['model'] ?? null)) paid_log_cost($body['model'], $j['usage']['cost'] ?? null);
     return [$code, is_array($j) ? $j : null];
 }
 

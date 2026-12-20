@@ -364,7 +364,7 @@ function imgai_try(string $tkey, array $x, string $key, int $deadline): array {
     $save = fn(array $patch) => imgai_save_item($tkey, $patch);
     // modele z przerwą po 429 / złym JSON są pomijane; bez żadnego dostępnego nie ma sensu szukać obrazów
     $models = imgai_available();
-    if (!$models) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON (albo brak modeli z obsługą obrazów).', 'stop' => true];
+    if (!$models && !paid_consent()) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON (albo brak modeli z obsługą obrazów).', 'stop' => true];
     $c = imgai_candidates($x, $t, $deadline);
     $next = ['n' => (int)($t['n'] ?? 0) + 1, 't' => time(), 'title' => $x['title']];
     if (!$c['list']) {
@@ -388,18 +388,21 @@ function imgai_save_item(string $tkey, array $patch): void {
  */
 function imgai_choose(string $tkey, array $x, array $list, string $key, int $deadline, array $next, int $start): array {
     $models = imgai_available();
-    if (!$models) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.', 'stop' => true];
+    $paid = paid_consent();
+    if (!$models && !$paid) return ['status' => 'error', 'err' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.', 'stop' => true];
     $save = fn(array $patch) => imgai_save_item($tkey, $patch);
     $count = count($models);
+    $pd = $paid ? 1 : 0; // zgoda na płatny model: pierwsza próba idzie do niego, darmowe krążą jak dotąd
     $err = '';
-    for ($i = 0; $i < min(3, $count); $i++) {
+    for ($i = 0; $i < min(3, $count + $pd); $i++) {
         if ($i > 0 && time() >= $deadline) break;
-        $model = $models[($start + $i) % $count];
+        if ($paid && $i === 0) $model = $paid['model'];
+        else $model = $models[($start + $i - $pd) % $count];
         $r = imgai_ask($model, $x, $list, $key);
         if ($r['kind'] !== '') imgai_mark($model, $r['kind']);
         if ($r['stop']) return ['status' => 'error', 'err' => $r['err'], 'stop' => true];
         if (!$r['ok']) { $err = $r['err']; continue; }
-        $next['m'] = $start + $i + 1;
+        $next['m'] = $start + $i + 1 - $pd;
         $pick = $list[$r['pick'] - 1] ?? null;
         $path = ($pick && $r['score'] >= IMGAI_MIN_SCORE) ? save_image($pick['im'], $x['file']) : null;
         if ($path) {
@@ -412,7 +415,7 @@ function imgai_choose(string $tkey, array $x, array $list, string $key, int $dea
         return ['status' => 'none', 'err' => '', 'stop' => false];
     }
     // wszystkie zapytane modele zawiodły: następny przebieg zacznie od kolejnych
-    $save(['m' => $start + $i, 't' => time(), 'title' => $x['title'], 'last' => 'modele niedostępne']);
+    $save(['m' => $start + max(0, $i - $pd), 't' => time(), 'title' => $x['title'], 'last' => 'modele niedostępne']);
     return ['status' => 'error', 'err' => $err, 'stop' => false];
 }
 
@@ -427,7 +430,7 @@ function imgai_run(int $seconds = 150, bool $force = false, ?callable $log = nul
     $key = gaz_settings()['key'];
     if ($key === '') return ['error' => 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).'] + $out;
     // wszystkie modele po 429 / złym JSON: nie ruszamy pozycji ani licznika godzinnego, następny przebieg sprawdzi znowu
-    if (!imgai_available()) return ['error' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.'] + $out;
+    if (!imgai_available() && !paid_consent()) return ['error' => 'Każdy darmowy model czeka godzinę po błędzie 429 albo złym JSON.'] + $out;
     $lock = fopen(data_dir() . '/.imgai.lock', 'c');
     if (!flock($lock, LOCK_EX | LOCK_NB)) return ['error' => 'Szukanie już trwa.'] + $out;
     try {

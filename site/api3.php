@@ -111,6 +111,28 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'token' => notes_token(true)]);
         }
 
+        // zgoda na płatny model dla funkcji AI w tle (tylko właściciel); lista modeli dopiero na życzenie
+        case 'paid_state': case 'paid_models': case 'paid_set': case 'paid_off': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            require_once __DIR__ . '/lib9.php';
+            if ($a === 'paid_set') {
+                $post();
+                $err = paid_consent_set(text($body['model'] ?? '', 100), (int)($body['hours'] ?? 0));
+                if ($err !== null) fail($err);
+            } elseif ($a === 'paid_off') {
+                $post();
+                paid_consent_off();
+            }
+            $c = paid_consent();
+            $s = gaz_settings();
+            $o = ['consent' => $c ? $c + ['spent' => paid_spent($c['from'])] : null, 'has_key' => $s['key'] !== '', 'now' => time(), 'hours' => PAID_HOURS];
+            if ($a === 'paid_models') {
+                @set_time_limit(60);
+                $o += ['models' => gaz_paid_models(), 'balance' => $s['key'] !== '' ? gaz_balance($s['key']) : null, 'usd_pln' => fx_rates()['USD'] ?? null];
+            }
+            out($o);
+        }
+
         case 'imgai': case 'imgai_run': case 'imgai_on': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             require_once __DIR__ . '/lib14.php';

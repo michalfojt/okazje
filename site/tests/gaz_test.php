@@ -54,6 +54,25 @@ ok(count($l) === 1 && str_starts_with($l[0]['url'], 'https://iulotka.pl/') && $l
 gaz_import($in);
 ok(count(leaflets_db()['leaflets']) === 1, 'ten sam plik drugi raz');
 
+// zgoda na płatny model (1/2/6 h)
+ok(paid_consent() === null, 'zgoda: domyślnie brak');
+ok(paid_consent_set('google/gemini-x-flash-lite', 3) !== null, 'zgoda: tylko 1, 2 albo 6 h');
+ok(paid_consent_set('drogi/model', 1) !== null, 'zgoda: model spoza listy płatnych');
+ok(paid_consent_set('google/gemini-x-flash-lite', 2) === null, 'zgoda: zapis');
+$c = paid_consent();
+ok($c !== null && $c['model'] === 'google/gemini-x-flash-lite' && $c['until'] - $c['from'] === 7200, 'zgoda: model i czas');
+$plan = or_plan([['meta/muse-ember-1.1:free', 'low']]);
+ok($plan[0][0] === 'google/gemini-x-flash-lite' && $plan[1][0] === 'meta/muse-ember-1.1:free', 'zgoda: płatny model pierwszy, darmowe zapasem');
+paid_log_cost('google/gemini-x-flash-lite', 0.0125);
+paid_log_cost('meta/muse-ember-1.1:free', 0.5);
+paid_log_cost('google/gemini-x-flash-lite', 0.0075);
+ok(abs(paid_spent($c['from']) - 0.02) < 1e-9, 'zgoda: suma kosztów liczy tylko płatne');
+jwrite('paid_consent', ['model' => 'google/gemini-x-flash-lite', 'from' => time() - 8000, 'until' => time() - 800, 'hours' => 2]);
+ok(paid_consent() === null && or_plan([['meta/muse-ember-1.1:free', 'low']])[0][0] === 'meta/muse-ember-1.1:free', 'zgoda: po czasie wraca do darmowych');
+paid_consent_set('google/gemini-x-flash-lite', 1);
+paid_consent_off();
+ok(paid_consent() === null, 'zgoda: cofnięcie');
+
 // „nie interesuje mnie”
 ok(skip_key('Masło Łaciate (wariant 2)') === skip_key('masło łaciate'), 'klucz bez sufiksu wariantu');
 ok(skip_set(['Karma dla psa Pedigree 1 kg'], true) === 1 && skip_set(['karma dla psa pedigree 1 kg'], true) === 0, 'oznaczenie jest idempotentne (wielkość liter)');
