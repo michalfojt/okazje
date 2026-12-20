@@ -67,9 +67,9 @@ ok(skip_set(['MASŁO'], false) === 1 && leaflet_promos()[0]['skip'] === false, '
 
 // import 1000 pozycji naraz
 $big = ['hash' => str_repeat('b', 16), 'shop' => 'Lidl', 'valid_from' => date('Y-m-d'), 'valid_to' => date('Y-m-d', time() + 86400 * 5),
-    'items' => array_map(fn($i) => ['name' => "Towar numer $i", 'price' => '1,' . ($i % 90 + 10) . ' zł'], range(1, 1000))];
+    'items' => array_map(fn($i) => ['name' => "Towar numer $i", 'price' => '1,' . ($i % 90 + 10) . ' zł'], range(1, 800))];
 $r = gaz_import($big);
-ok(($r['ok'] ?? false) === true && $r['items'] === 1000, 'import 1000 pozycji');
+ok(($r['ok'] ?? false) === true && $r['items'] === 800, 'import 800 pozycji');
 $big['items'][] = ['name' => 'Za dużo', 'price' => '1 zł'];
-ok(isset(gaz_import(['hash' => str_repeat('c', 16)] + $big)['error']), 'powyżej 1000 pozycji odrzucone');
+ok(isset(gaz_import(['hash' => str_repeat('c', 16)] + $big)['error']), 'powyżej 800 pozycji odrzucone');
 echo "OK ($n sprawdzeń)\n";

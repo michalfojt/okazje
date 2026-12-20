@@ -86,10 +86,10 @@ foreach (['1234567', '1234567890', 'abcdefgh', '123456789012345'] as $e) {
 [$n] = norm_product(['name' => str_repeat('ą', 200)], null, []);
 eq(160, mb_strlen($n['name']), 'nazwa produktu przycięta do 160');
 
-// gazetka: limit 1000 pozycji, nieparsowalne daty
-$items = array_map(fn($i) => ['name' => "Produkt $i", 'valid_from' => 'zły', 'valid_to' => '01.12.2026'], range(1, 1050));
+// gazetka: limit 800 pozycji, nieparsowalne daty
+$items = array_map(fn($i) => ['name' => "Produkt $i", 'valid_from' => 'zły', 'valid_to' => '01.12.2026'], range(1, 850));
 $nl = norm_leaflet(['url' => 'https://example.com/g', 'title' => 'T', 'valid_to' => 'xx', 'items' => $items], []);
-eq(1000, count($nl['items']), 'limit 1000 pozycji w gazetce');
+eq(800, count($nl['items']), 'limit 800 pozycji w gazetce');
 eq(null, $nl['items'][0]['valid_from'], 'pozycja: nieparsowalna data -> null');
 eq('2026-12-01', $nl['items'][0]['valid_to'], 'pozycja: data DD.MM.RRRR');
 eq(null, norm_leaflet(['url' => 'javascript:alert(1)', 'title' => 'x'], []), 'gazetka z błędnym adresem odrzucona');
