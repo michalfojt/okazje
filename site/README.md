@@ -72,6 +72,13 @@ Pełny opis pól i reguły importu są w `docs/v3-spec.md`. Przykład z danymi z
 - Rozwijanie skrótów, rozpoznawanie marek i słowa kluczowe to listy w `lib6.php`.
 - Nie wrzucaj prawdziwych paragonów do repo (test `receipt_test.php` ma dane zmyślone).
 
+## „Nie interesuje mnie” (lib3.php, data/skip.json)
+
+- Przycisk z przekreślonym okiem przy pozycji (i przy grupie) na liście „Promocje w gazetkach” oznacza produkt flagą (API `promo_skip`, wspólne dla kont z edycją; gość nie widzi przycisku). Klucz to `skip_key()`: nazwa po `slug()` bez sufiksu „(wariant N)”, więc flaga działa też w kolejnych gazetkach. JS ma tę samą funkcję (`skipKey` w app3.js).
+- Oznaczone pozycje znikają z listy; przełącznik „Pokaż produkty, które mnie nie interesują” dokłada je na koniec listy z przyciskiem „Przywróć”. Domyślnie wyłączony.
+- „Wgraj PDF”: po odczycie gaz.php `skipmask` sprawdza nazwy i oznaczone pozycje są w tabeli importu odznaczone (można je zaznaczyć z powrotem).
+- Limit pozycji na gazetkę: `LEAFLET_ITEMS_MAX` = 1000.
+
 ## Cron
 
 Import działa co 15 minut:

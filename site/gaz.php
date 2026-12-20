@@ -54,6 +54,11 @@ try {
         if (gaz_image($img) === null) gaz_out(['error' => 'Zły obraz strony.'], 400);
         gaz_out(gaz_page($img, max(1, min(999, (int)($body['page'] ?? 1))), (string)($body['model'] ?? 'auto'), (string)($body['prefer'] ?? '')));
     }
+    if ($a === 'skipmask') {
+        // które pozycje z odczytanej gazetki są oznaczone jako „nie interesuje mnie”
+        $names = is_array($body['names'] ?? null) ? $body['names'] : [];
+        gaz_out(['mask' => skip_mask($names)]);
+    }
     if ($a === 'import') {
         @set_time_limit(120);
         $r = gaz_import($body);

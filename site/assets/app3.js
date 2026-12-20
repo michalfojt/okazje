@@ -11,6 +11,7 @@ Object.assign(O.ICON, {
   package: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
   newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'eye-off': '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
 });
 
@@ -566,7 +567,7 @@ async function viewProducts() {
 /* =====================================================================
    Gazetki
    ===================================================================== */
-const G = { shops: [], leaflets: [], promos: [], hitCount: {}, pname: {}, endedOpen: false, q: '', pshop: load('pshop', ''), psort: load('psort', 'best'), pmine: false, pturbo: false, pmore: 1, open: new Set(), openG: new Set() };
+const G = { shops: [], leaflets: [], promos: [], hitCount: {}, pname: {}, endedOpen: false, q: '', pshop: load('pshop', ''), psort: load('psort', 'best'), pmine: false, pturbo: false, pskip: false, pmore: 1, open: new Set(), openG: new Set() };
 
 function leafletCard(l, ctx) {
   const st = leafStatus(l);
@@ -787,7 +788,39 @@ async function viewLeaflets() {
   };
   const promoMain = el('div');
   let gui = null;
-  const promoRow = r => {
+
+  /* „nie interesuje mnie”: klucz musi dawać to samo co skip_key() w lib3.php */
+  const skipKey = n => String(n || '').replace(/\s*\(wariant \d+\)\s*$/, '').toLowerCase()
+    .replace(/[ąćęłńóśźż]/g, c => ({ ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' })[c])
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const setSkip = async (names, skip) => {
+    const keys = new Set(names.map(skipKey));
+    const touched = G.promos.filter(r => keys.has(skipKey(r.name)));
+    touched.forEach(r => { r.skip = skip; });
+    drawPromos();
+    try { await api('promo_skip', { method: 'POST', body: { names, skip } }); return true; }
+    catch (e) { touched.forEach(r => { r.skip = !skip; }); drawPromos(); toast(e.message, true); return false; }
+  };
+  const hideRows = async (names, label) => {
+    if (!(await setSkip(names, true))) return;
+    const undo = el('button', { type: 'button', class: 'pl-undo', text: 'Cofnij' });
+    const t = el('div', { class: 'toast' }, el('span', { text: 'Ukryto: ' + (label.length > 40 ? label.slice(0, 40) + '…' : label) + ' ' }), undo);
+    undo.addEventListener('click', () => { t.remove(); setSkip(names, false); });
+    document.getElementById('toasts').append(t);
+    setTimeout(() => t.remove(), 6000);
+  };
+  const skipBtn = (names, label) => {
+    if (O.GUEST) return null;
+    const b = el('button', { class: 'icon-btn pl-skip', type: 'button', title: 'Nie interesuje mnie', 'aria-label': 'Nie interesuje mnie: ' + label }, icon('eye-off'));
+    b.addEventListener('click', () => hideRows(names, label));
+    return b;
+  };
+  const restoreBtn = r => {
+    const b = el('button', { class: 'btn sm pl-skip', type: 'button', text: 'Przywróć', 'aria-label': 'Przywróć: ' + r.name });
+    b.addEventListener('click', () => setSkip([r.name], false));
+    return b;
+  };
+  const promoRow = (r, restore = false) => {
     const key = r.leaflet_id + '|' + r.name;
     const sc = scoreView(r.score, refreshPromos, G.open.has(key), open => (open ? G.open.add(key) : G.open.delete(key)));
     const main = el('div', { class: 'pl-main' },
@@ -806,7 +839,8 @@ async function viewLeaflets() {
     if (r.deal) price.append(el('b', { text: r.deal }));
     if (r.price) price.append(el('span', { text: r.price }));
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
-    return el('div', { class: 'pl-row' + ((r.mine || []).length ? ' mine' : '') }, sc.badge, main, price, sc.box);
+    const act = restore ? restoreBtn(r) : skipBtn([r.name], r.name);
+    return el('div', { class: 'pl-row' + ((r.mine || []).length ? ' mine' : '') + (act ? ' sk' : '') + (restore ? ' skipped' : '') }, sc.badge, main, price, act, sc.box);
   };
   const unitPrice = v => v.value == null ? '' : v.value.toFixed(2).replace('.', ',') + ' zł/' + (v.unit === 'item' ? 'szt' : v.unit);
   /* Najtańsza za jednostkę, wśród jednostki, w której jest najwięcej ofert (kg i sztuk nie porównujemy). */
@@ -830,7 +864,7 @@ async function viewLeaflets() {
     main.append(el('small', { text: (best ? 'najtaniej ' + unitPrice(best.variant) + ': ' + best.variant.label + ' · ' : 'najlepsza: ') + (r.shop || 'sklep') + ' · ' + r.name + (per ? ' · ' + per : '') }));
     if (variants.length > 1) main.append(el('small', { text: 'warianty: ' + variants.join(', ') }));
     const kids = el('div', { class: 'gr-kids', hidden: !G.openG.has(g.id) }, ...[...u.rows].sort((a, b) => ((a.variant && a.variant.label) || '').localeCompare((b.variant && b.variant.label) || '', 'pl', { numeric: true })
-      || ((a.variant && a.variant.value) ?? 1e9) - ((b.variant && b.variant.value) ?? 1e9)).map(promoRow));
+      || ((a.variant && a.variant.value) ?? 1e9) - ((b.variant && b.variant.value) ?? 1e9)).map(x => promoRow(x)));
     const more = el('button', { class: 'gr-more', type: 'button', 'aria-expanded': String(!kids.hidden),
       text: n + ' ' + plural(n, 'oferta', 'oferty', 'ofert') + ' w ' + shops + ' ' + plural(shops, 'sklepie', 'sklepach', 'sklepach') + ' ▾' });
     more.addEventListener('click', () => {
@@ -843,16 +877,28 @@ async function viewLeaflets() {
     if (r.deal) price.append(el('b', { text: r.deal }));
     if (r.price) price.append(el('span', { text: r.price }));
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
-    return el('div', { class: 'gr-unit' }, el('div', { class: 'pl-row' }, sc.badge, main, price, sc.box), kids);
+    const act = skipBtn(u.rows.map(x => x.name), g.name);
+    return el('div', { class: 'gr-unit' }, el('div', { class: 'pl-row' + (act ? ' sk' : '') }, sc.badge, main, price, act, sc.box), kids);
   };
+  const skipSw = switchEl(G.pskip, 'Pokaż produkty, które mnie nie interesują');
+  const skipLabel = el('span', { text: 'Pokaż produkty, które mnie nie interesują (0)' });
+  const skipWrap = el('label', { class: 'pl-mine', hidden: true }, skipSw.node, skipLabel);
+  skipSw.cb.addEventListener('change', () => { G.pskip = skipSw.cb.checked; G.pmore = 1; drawPromos(); });
   const drawPromos = () => {
     const q = fold(input.value).trim();
-    const rows = sortPromos(G.promos.filter(r => (!G.pshop || r.shop === G.pshop) && (!G.pmine || (r.mine || []).length) && (!G.pturbo || r.score.turbo)
-      && (q.length < 2 || fold((r.name || '') + ' ' + (r.applies_to || '') + ' ' + (r.deal || '') + ' ' + (r.shop || '') + ' ' + (r.group ? r.group.name : '')).includes(q))), G.psort);
-    promoSub.textContent = G.promos.length ? rows.length + ' z ' + G.promos.length : 'brak';
-    if (!rows.length) {
+    const passes = r => (!G.pshop || r.shop === G.pshop) && (!G.pmine || (r.mine || []).length) && (!G.pturbo || r.score.turbo)
+      && (q.length < 2 || fold((r.name || '') + ' ' + (r.applies_to || '') + ' ' + (r.deal || '') + ' ' + (r.shop || '') + ' ' + (r.group ? r.group.name : '')).includes(q));
+    const skippedAll = G.promos.filter(r => r.skip);
+    const wanted = G.promos.length - skippedAll.length;
+    const rows = sortPromos(G.promos.filter(r => !r.skip && passes(r)), G.psort);
+    const hidden = G.pskip ? sortPromos(skippedAll.filter(passes), G.psort) : [];
+    promoSub.textContent = G.promos.length ? rows.length + ' z ' + wanted : 'brak';
+    skipLabel.textContent = 'Pokaż produkty, które mnie nie interesują (' + skippedAll.length + ')';
+    skipWrap.hidden = !skippedAll.length && !G.pskip;
+    if (!rows.length && !hidden.length) {
       promoList.replaceChildren(el('div', { class: 'empty lf-empty' }, el('h2', { text: G.promos.length ? 'Nic nie pasuje' : 'Brak zapisanych promocji' }),
         el('p', { text: !G.promos.length ? 'Promocje pojawią się po przebiegu zadania, które odczyta aktualne gazetki.'
+          : !wanted && !G.pskip ? 'Wszystkie produkty są oznaczone jako „nie interesuje mnie”. Włącz ich podgląd przełącznikiem poniżej.'
           : G.pturbo ? 'Nie ma teraz turbo okazji. Wymagają co najmniej 3 wcześniejszych promocji z minimum 4 tygodni.' : 'Zmień filtry albo szukaną frazę.' })));
       promoMore.replaceChildren();
       return;
@@ -864,10 +910,14 @@ async function viewLeaflets() {
       if (!u) { u = { group: true, rows: [] }; byGroup.set(r.group.id, u); units.push(u); }
       u.rows.push(r);
     });
-    const n = Math.min(units.length, PAGE * G.pmore);
-    promoList.replaceChildren(...units.slice(0, n).map(u => (u.group ? groupUnit(u) : promoRow(u.rows[0]))));
-    if (n < units.length) {
-      const b = el('button', { class: 'btn sm', type: 'button', text: 'Pokaż więcej (' + (units.length - n) + ')' });
+    // produkty „nie interesuje mnie” (tylko gdy włączono podgląd) idą na koniec tej samej listy
+    const all = units.map(u => ({ u })).concat(hidden.map((r, i) => ({ r, first: i === 0 })));
+    const n = Math.min(all.length, PAGE * G.pmore);
+    promoList.replaceChildren(...all.slice(0, n).flatMap(x => (x.r
+      ? [x.first ? el('h3', { class: 'pl-skiphead', text: 'Nie interesują mnie (' + hidden.length + ')' }) : null, promoRow(x.r, true)]
+      : [x.u.group ? groupUnit(x.u) : promoRow(x.u.rows[0])])).filter(Boolean));
+    if (n < all.length) {
+      const b = el('button', { class: 'btn sm', type: 'button', text: 'Pokaż więcej (' + (all.length - n) + ')' });
       b.addEventListener('click', () => { G.pmore++; drawPromos(); });
       promoMore.replaceChildren(b);
     } else promoMore.replaceChildren();
@@ -890,7 +940,8 @@ async function viewLeaflets() {
   mineSw.cb.addEventListener('change', () => { G.pmine = mineSw.cb.checked; G.pmore = 1; drawPromos(); });
   const promoTools = el('div', { class: 'pl-tools' }, el('div', { class: 'search lf-search' }, icon('search'), input), shopSel, sortSel,
     O.GUEST ? null : el('label', { class: 'pl-mine' }, mineSw.node, el('span', { text: 'Tylko moje produkty' })),
-    el('label', { class: 'pl-mine' }, turboSw.node, el('span', { text: 'Tylko turbo okazje' })));
+    el('label', { class: 'pl-mine' }, turboSw.node, el('span', { text: 'Tylko turbo okazje' })),
+    O.GUEST ? null : skipWrap);
 
   async function reload() {
     await fetchGazetki();

@@ -48,3 +48,5 @@
 @keyframes gz-pulse { 50% { opacity: .35; } }
 @media (max-width: 760px) { .gz-split { grid-template-columns: minmax(0, 1fr); } .gz-pic img { max-height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .gz-pic.scan::after, .gz-pg.now { animation: none; } .gz-pic.scan::after { display: none; } }
+.gz-skip td { opacity: .6; }
+.gz-skiptag { color: var(--mut); font-style: italic; }

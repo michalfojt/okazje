@@ -30,7 +30,7 @@ Kto co robi:
 - `lid` = `substr(sha1(norm_url(url) . '|' . valid_from), 0, 12)`.
 - Ponowny import tej samej gazetki nadpisuje `items`, `title`, daty, `last_seen`; `first_seen` zostaje.
 - `shop_id`: z partii; gdy brak, dopasowanie po nazwie sklepu (`slug(name)`), inaczej `null`.
-- `items`: max 400 na gazetkę; `name` wymagane (max 200), `price`/`old_price` max 40, daty `RRRR-MM-DD` albo null, `page` int albo null, `notes` max 200.
+- `items`: max 1000 na gazetkę; `name` wymagane (max 200), `price`/`old_price` max 40, daty `RRRR-MM-DD` albo null, `page` int albo null, `notes` max 200.
 - Okładka: `cover_url` z partii pobierana jak zdjęcie oferty (`image_from_url($src, 120)` + zapis pod nazwą `lf-<lid>`; `save_image()` przyjmuje dowolne id, więc wystarczy `save_image($im, 'lf-' . $lid)`). Nie pobieraj ponownie, gdy plik już jest.
 - Czyszczenie: gazetka znika 7 dni po `valid_to`; bez `valid_to` - 21 dni po `last_seen`. Razem z nią plik okładki.
 

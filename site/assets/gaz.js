@@ -7,6 +7,8 @@ const { el, icon, toast } = O;
 const CSRF = document.querySelector('meta[name="csrf"]').content;
 const GAP = 3500; // darmowe modele: 20 zapytań na minutę
 const jobs = [];
+const autoSkip = new WeakSet(); // pozycje oznaczone na stronie jako „nie interesuje mnie” (odznaczone przy imporcie)
+const skipChecked = new WeakSet();
 let cfg = null, running = false, prefer = '', model = 'auto', onDone = null, root = null, lastCall = 0;
 let paidOn = false, paidInfo = null, paidErr = '', paidLoading = false, paidPick = ''; // płatne modele: tylko na wyraźne życzenie
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -168,13 +170,37 @@ async function readJob(job) {
   }
 }
 
+const itemsOf = job => Object.keys(job.pages).map(Number).sort((a, b) => a - b).flatMap(n => job.pages[n].items);
+
+/* Pozycje, które na liście Gazetek oznaczyłeś jako „nie interesuje mnie”, są na starcie odznaczone w tabeli importu. */
+async function markSkipped(job) {
+  const items = itemsOf(job);
+  const fresh = items.filter(it => !skipChecked.has(it));
+  if (!fresh.length) return;
+  try {
+    const r = await call('skipmask', { names: fresh.map(it => it.name || '') });
+    fresh.forEach((it, i) => {
+      skipChecked.add(it);
+      if (!r.mask[i]) return;
+      autoSkip.add(it);
+      const idx = items.indexOf(it);
+      if (idx >= 0) job.removed.add(idx);
+    });
+  } catch (e) { /* bez tego import też działa, pozycje zostają zaznaczone */ }
+}
+
 async function run() {
   if (running) return;
   running = true;
   let job;
   while ((job = jobs.find(j => j.status === 'w kolejce'))) {
     try {
+      // indeksy odznaczonych pozycji zmieniają się, gdy dopisują się brakujące strony, więc pilnujemy samych pozycji
+      const before = itemsOf(job), off = [...job.removed].map(i => before[i]);
       const ok = await readJob(job);
+      const after = itemsOf(job);
+      job.removed = new Set(after.map((it, i) => (off.includes(it) ? i : -1)).filter(i => i >= 0));
+      await markSkipped(job);
       const missing = job.total - Object.keys(job.pages).length;
       job.paid = '';
       job.status = missing ? 'nieodczytane strony: ' + missing : 'gotowe do sprawdzenia';
@@ -189,8 +215,6 @@ async function run() {
   running = false;
   draw();
 }
-
-const itemsOf = job => Object.keys(job.pages).map(Number).sort((a, b) => a - b).flatMap(n => job.pages[n].items);
 
 function card(job) {
   const items = itemsOf(job);
@@ -232,11 +256,13 @@ function card(job) {
     field('Sklep', 'shop', 'text', { list: 'gz-shops' }), field('Od', 'valid_from', 'date'), field('Do', 'valid_to', 'date'),
     field('Adres gazetki (opcjonalnie)', 'url', 'url')));
 
+  const nSkip = items.filter(it => autoSkip.has(it)).length;
   const rows = items.map((it, i) => {
     const x = el('input', { type: 'checkbox', 'aria-label': 'Importuj ' + it.name });
     x.checked = !job.removed.has(i);
     x.addEventListener('change', () => { x.checked ? job.removed.delete(i) : job.removed.add(i); draw(); });
-    return el('tr', {}, el('td', {}, x), el('td', { text: String(it.page || '') }), el('td', { text: it.name + (it.size ? ' · ' + it.size : '') }),
+    return el('tr', { class: autoSkip.has(it) ? 'gz-skip' : '' }, el('td', {}, x), el('td', { text: String(it.page || '') }),
+      el('td', {}, it.name + (it.size ? ' · ' + it.size : ''), autoSkip.has(it) ? el('small', { class: 'gz-skiptag', text: ' nie interesuje mnie' }) : null),
       el('td', { text: it.price || '' }), el('td', { text: it.old_price || '' }), el('td', { text: it.deal || '' }));
   });
   const det = el('details', {}, el('summary', { text: 'Pozycje (odznacz błędne)' }),
@@ -260,6 +286,7 @@ function card(job) {
     }
   });
   if (live && !job.view) live.open = false; // po odczycie najważniejsza jest tabela
+  if (nSkip) box.append(el('p', { class: 'hint', text: 'Odznaczono ' + nSkip + ' ' + (nSkip === 1 ? 'pozycję' : 'pozycji') + ' oznaczonych wcześniej jako „nie interesuje mnie”. Zaznacz je w tabeli, jeśli jednak mają się zaimportować.' }));
   box.append(det, err, imp);
   return box;
 }

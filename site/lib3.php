@@ -11,7 +11,7 @@ const PRODUCT_OFFER_DAYS = 30;
 const PRODUCT_LIMIT = 200;
 const SHOP_LIMIT = 40;
 const PRODUCT_SITES_MAX = 15;
-const LEAFLET_ITEMS_MAX = 400;
+const LEAFLET_ITEMS_MAX = 1000;
 const EXTRAS_FILES_KEEP = 300;
 const LEAFLET_PROMOS_MAX = 6000;
 
@@ -1098,6 +1098,43 @@ function rematch_hits(): int {
 }
 
 
+/* ---------- „nie interesuje mnie” (data/skip.json) ---------- */
+
+/** Klucz produktu bez sufiksu „(wariant N)”, który dopisuje import przy powtórzonej nazwie. */
+function skip_key(string $name): string {
+    return slug((string)preg_replace('/\s*\(wariant \d+\)\s*$/u', '', $name));
+}
+
+/** @return array<string,array{name:string,t:string}> klucz => dane */
+function skip_all(): array {
+    $d = jread('skip', []);
+    return is_array($d['keys'] ?? null) ? $d['keys'] : [];
+}
+
+/** Oznacza (albo przywraca) produkty o podanych nazwach. @return int liczba zmienionych kluczy */
+function skip_set(array $names, bool $skip): int {
+    $names = array_slice(array_values(array_filter($names, 'is_string')), 0, 500);
+    return (int)locked(function () use ($names, $skip) {
+        $all = skip_all();
+        $n = 0;
+        foreach ($names as $name) {
+            $k = skip_key($name);
+            if ($k === '') continue;
+            if ($skip && !isset($all[$k])) { $all[$k] = ['name' => mb_substr(trim($name), 0, 200), 't' => date('c')]; $n++; }
+            if (!$skip && isset($all[$k])) { unset($all[$k]); $n++; }
+        }
+        if ($n) jwrite('skip', ['keys' => $all]);
+        return $n;
+    });
+}
+
+/** Dla listy nazw: które są oznaczone jako „nie interesuje mnie”. @return list<bool> */
+function skip_mask(array $names): array {
+    $all = skip_all();
+    return array_map(fn($x) => is_string($x) && ($k = skip_key($x)) !== '' && isset($all[$k]), array_slice($names, 0, 3000));
+}
+
+
 /* ---------- ocena atrakcyjności promocji ---------- */
 
 /**
@@ -1115,6 +1152,7 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
         $my[$k][] = ['product_id' => (string)$h['product_id'], 'name' => $names[(string)$h['product_id']] ?? null, 'match' => $h['match'] ?? 'item'];
     }
     $out = []; $raw = [];
+    $skipped = skip_all();
     $gdb = groups_db();
     $gindex = group_index($gdb);
     foreach (leaflets_db()['leaflets'] as $l) {
@@ -1144,6 +1182,7 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
                 'valid_from' => $from, 'valid_to' => $it['valid_to'] ?? ($l['valid_to'] ?? null),
                 'discount' => deal_score($it['deal'] ?? null, $it['price'] ?? null, $it['old_price'] ?? null),
                 'mine' => $my[$k] ?? [],
+                'skip' => isset($skipped[skip_key($name)]),
             ];
         }
     }

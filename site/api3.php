@@ -207,6 +207,14 @@ function api3(string $a, string $method, array $body): void {
             out(['promos' => leaflet_promos()]);
         }
 
+        // „nie interesuje mnie”: flaga na produkcie (wspólna dla kont z edycją; gość nie dociera tu, bo guest.php odrzuca POST)
+        case 'promo_skip': {
+            $post();
+            $names = is_array($body['names'] ?? null) ? array_map(fn($x) => text($x, 200), array_slice($body['names'], 0, 500)) : [];
+            if (!$names) fail('Brak nazw produktów.');
+            out(['ok' => true, 'changed' => skip_set($names, (bool)($body['skip'] ?? true))]);
+        }
+
         case 'hist_split': {
             $post();
             if (!arch_split_set(text($body['pair'] ?? '', 40), (bool)($body['split'] ?? true))) fail('Nieprawidłowe porównanie.');

@@ -53,4 +53,23 @@ $l = array_values(leaflets_db()['leaflets']);
 ok(count($l) === 1 && str_starts_with($l[0]['url'], 'https://iulotka.pl/') && $l[0]['shop_id'] !== null, 'zapisana gazetka');
 gaz_import($in);
 ok(count(leaflets_db()['leaflets']) === 1, 'ten sam plik drugi raz');
+
+// „nie interesuje mnie”
+ok(skip_key('Masło Łaciate (wariant 2)') === skip_key('masło łaciate'), 'klucz bez sufiksu wariantu');
+ok(skip_set(['Karma dla psa Pedigree 1 kg'], true) === 1 && skip_set(['karma dla psa pedigree 1 kg'], true) === 0, 'oznaczenie jest idempotentne (wielkość liter)');
+ok(skip_mask(['Karma dla psa Pedigree 1 kg (wariant 2)', 'Masło', '']) === [true, false, false], 'maska nazw');
+$p = leaflet_promos();
+ok(count($p) === 1 && $p[0]['skip'] === false, 'promocja bez flagi');
+skip_set(['Masło'], true);
+$p = leaflet_promos();
+ok($p[0]['skip'] === true, 'promocja z flagą ma skip=true');
+ok(skip_set(['MASŁO'], false) === 1 && leaflet_promos()[0]['skip'] === false, 'przywrócenie');
+
+// import 1000 pozycji naraz
+$big = ['hash' => str_repeat('b', 16), 'shop' => 'Lidl', 'valid_from' => date('Y-m-d'), 'valid_to' => date('Y-m-d', time() + 86400 * 5),
+    'items' => array_map(fn($i) => ['name' => "Towar numer $i", 'price' => '1,' . ($i % 90 + 10) . ' zł'], range(1, 1000))];
+$r = gaz_import($big);
+ok(($r['ok'] ?? false) === true && $r['items'] === 1000, 'import 1000 pozycji');
+$big['items'][] = ['name' => 'Za dużo', 'price' => '1 zł'];
+ok(isset(gaz_import(['hash' => str_repeat('c', 16)] + $big)['error']), 'powyżej 1000 pozycji odrzucone');
 echo "OK ($n sprawdzeń)\n";

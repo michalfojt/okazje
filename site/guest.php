@@ -36,7 +36,7 @@ function guest_api(string $a, string $method): never {
             out(['shops' => [], 'leaflets' => array_map(fn($l) => ['hits_count' => 0] + $l, $v['leaflets'])]);
         }
         case 'promos': {
-            out(['promos' => array_map(fn($r) => ['mine' => []] + $r, leaflet_promos())]);
+            out(['promos' => array_map(fn($r) => ['mine' => [], 'skip' => false] + $r, leaflet_promos())]);
         }
         case 'leaflet': {
             $id = (string)($_GET['id'] ?? '');
