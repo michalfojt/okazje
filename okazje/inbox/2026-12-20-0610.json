@@ -1,0 +1,89 @@
+{
+ "run": "2026-12-20T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "dzialka",
+   "title": "Wiertarko-wkrętarka udarowa bezszczotkowa 20V 60 Nm, 2 akumulatory 2 Ah",
+   "url": "https://www.pepper.pl/promocje/wiertarko-wkretarka-udarowa-bezszczotkowa-20v-60nm-2x2ah-1412574",
+   "price": "128,25 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/JhXZL/1412574_1/re/768x768/qt/60/1412574_1.jpg",
+   "notes": "Bezszczotkowa wiertarko-wkrętarka z udarem, 60 Nm i dwoma akumulatorami 2 Ah, w tej cenie to tani zestaw na działkę. Cena pochodzi z wpisu Pepper i nie została sprawdzona na stronie Allegro; termin promocji i dostępność nieznane. Marka nie jest podana w tytule.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff Zigbee 3.0 USB Dongle Plus-E (koordynator)",
+   "url": "https://www.morele.net/sonoff-bramka-zigbee-zigbee-3-0-usb-dongle-plus-e-12923240/",
+   "price": "99,90 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/12923240_0_i1064.jpg",
+   "notes": "Koordynator Zigbee 3.0 na USB. Strona Morele wymienia Home Assistant i Zigbee2MQTT, ZHA nie jest wymienione. To cena katalogowa bez potwierdzonej promocji; według zapisanej kopii z 16.12 zostawała ostatnia sztuka.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Apple Ładowarka MagSafe (1 m)",
+   "url": "https://www.apple.com/pl/shop/product/MGD74ZM/A/%C5%82adowarka-magsafe-1-m",
+   "price": "199,00 zł",
+   "original_price": null,
+   "shop": "Apple (apple.com/pl)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: MagSafe Chargers. Oficjalna ładowarka MagSafe w sklepie Apple, dostępna, bez promocji. Alternatywy innych marek nie były porównywane.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Ugreen Nexode 100W, ładowarka sieciowa 3x USB-C + USB",
+   "url": "https://mediamarkt.pl/pl/product/_ladowarka-sieciowa-ugreen-nexode-air-100w-szary-158457600.html",
+   "price": "154,99 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: GaN Charger 100 W. Moc 100 W i 4 porty potwierdzone na stronie, technologia GaN nie jest wprost podana. Dostawa 23.12. Anker A2688 kosztuje 359 zł, więc jest droższy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Insta360 Luna Ultra Standard Bundle (czarny)",
+   "url": "https://www.euro.com.pl/kamery-sportowe/insta360-luna-ultra-standard-bundle-cosmic-czarny.bhtml?link=lp",
+   "price": "2599,00 zł",
+   "original_price": null,
+   "shop": "euro.com.pl",
+   "promo_end": null,
+   "image_url": "https://f00.esfr.pl/foto/9/192293080129/3c11320e279765d9fe58a18c19dc529e/insta360-luna-ultra-standard-bundle-cosmic-czarny,192293080129_5.webp",
+   "notes": "Z notatki: Insta360 Luna Ultra & Luna Pro - kompaktowe gimbale kieszonkowe 8K. Cena Luna Ultra w polskim sklepie; polskiej ceny Luna Pro nie znaleziono. Stan nowy nie jest wprost potwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Google TV Streamer (4K) 2024, biały",
+   "url": "https://www.morele.net/google-tv-streamer-4k-2024-14446207/",
+   "price": "790,60 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14446207_0_i1064.jpg",
+   "notes": "Z notatki: Google TV Streamer 4K - odtwarzacz multimedialny, biały. Cena do porównania z Media Expert (link z notatki był niedostępny przy sprawdzaniu); w magazynie 1 sztuka.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pb99eee15",
+  "p3843a80d",
+  "pd9deaed7",
+  "p772ed338",
+  "p162963a5",
+  "p5f9689ce",
+  "p410b43d6",
+  "p05e4aa68",
+  "p8d806d0e",
+  "pb32a60a7"
+ ]
+}
