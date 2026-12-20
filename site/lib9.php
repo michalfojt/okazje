@@ -59,6 +59,94 @@ function gaz_free_models(): array {
     return $list;
 }
 
+// Szacunek kosztu jednej strony gazetki (obraz 2000 px + polecenie, odpowiedź z listą pozycji).
+// To rząd wielkości: obrazy liczą się u różnych modeli różnie, a modele z „myśleniem” kosztują więcej.
+const GAZ_EST_IN = 2700;       // tokenów wejścia na stronę
+const GAZ_EST_OUT = 3000;      // tokenów odpowiedzi na stronę
+const GAZ_PAID_SHOW = 4;       // ile płatnych modeli pokazać
+const GAZ_PAID_MAX100 = 3.0;   // USD za 100 stron: droższych nie proponujemy
+const GAZ_PAID_VENDORS = ['google', 'openai', 'anthropic', 'qwen', 'mistralai', 'x-ai', 'meta-llama', 'meta'];
+
+/** Szacunkowy koszt jednej strony w USD wg cennika modelu z API. Null, gdy brak ceny. */
+function gaz_page_cost(array $m): ?float {
+    $pr = (array)($m['pricing'] ?? []);
+    if (!is_numeric($pr['prompt'] ?? null) || !is_numeric($pr['completion'] ?? null)) return null;
+    $in = (float)$pr['prompt']; $out = (float)$pr['completion'];
+    $img = is_numeric($pr['image'] ?? null) ? (float)$pr['image'] : 0.0;
+    // cena „za obraz” zastępuje tokeny obrazu; wolimy wyższy z dwóch szacunków
+    $byTokens = GAZ_EST_IN * $in + GAZ_EST_OUT * $out;
+    $byImage = $img > 0 ? 700 * $in + $img + GAZ_EST_OUT * $out : 0.0;
+    return max($byTokens, $byImage);
+}
+
+/**
+ * Z listy modeli API wybiera kilka tanich płatnych modeli czytających obrazy.
+ * Po jednym z każdego znanego dostawcy (najtańszy), od najtańszego; model Google jest zawsze w wyborze.
+ * @return list<array{id:string,name:string,in_m:float,out_m:float,page:float,est100:float}>
+ */
+function gaz_paid_pick(array $data, int $max = GAZ_PAID_SHOW): array {
+    $best = [];
+    foreach ($data as $m) {
+        if (!is_array($m)) continue;
+        $id = (string)($m['id'] ?? '');
+        if (!gaz_valid_model($id) || str_contains($id, ':')) continue;
+        if (preg_match('/thinking|reason|deep-research|audio|search|online|guard|safety|moderation|embed|tts|whisper|image-gen|-r1|\/o\d/i', $id)) continue;
+        $arch = (array)($m['architecture'] ?? []);
+        $mods = (array)($arch['input_modalities'] ?? []);
+        $outm = (array)($arch['output_modalities'] ?? ['text']);
+        if (!in_array('image', $mods, true) || !in_array('text', $outm, true) || in_array('image', $outm, true)) continue;
+        if ((int)($m['context_length'] ?? 0) < 32000) continue;
+        $pr = (array)($m['pricing'] ?? []);
+        if ((float)($pr['prompt'] ?? 0) <= 0 || (float)($pr['completion'] ?? 0) <= 0) continue;
+        $cost = gaz_page_cost($m);
+        if ($cost === null || $cost * 100 > GAZ_PAID_MAX100) continue;
+        $vendor = strtolower(explode('/', $id)[0]);
+        if (!in_array($vendor, GAZ_PAID_VENDORS, true)) continue;
+        if (!isset($best[$vendor]) || $cost < $best[$vendor]['page']) {
+            $best[$vendor] = ['id' => $id, 'name' => (string)($m['name'] ?? $id), 'in_m' => (float)$pr['prompt'] * 1e6,
+                'out_m' => (float)$pr['completion'] * 1e6, 'page' => $cost, 'est100' => $cost * 100];
+        }
+    }
+    uasort($best, fn($a, $b) => $a['page'] <=> $b['page']);
+    $list = array_values($best);
+    $g = $best['google'] ?? null;
+    $list = array_slice($list, 0, $max);
+    if ($g && !in_array($g['id'], array_column($list, 'id'), true)) $list[count($list) - 1] = $g;
+    return $list;
+}
+
+/** Płatne modele do wyboru (lista z API, w pamięci 6 h) oraz ręcznie zapisany płatny model z ustawień. */
+function gaz_paid_models(): array {
+    $c = jread('or_paid', []);
+    $list = null;
+    if (is_array($c['list'] ?? null) && time() - (int)($c['at'] ?? 0) < 21600) $list = $c['list'];
+    $all = [];
+    if ($list === null) {
+        $raw = http_get(gaz_base() . '/models', 6000000, 25);
+        $j = $raw ? json_decode($raw, true) : null;
+        $all = is_array($j['data'] ?? null) ? $j['data'] : [];
+        $list = $all ? gaz_paid_pick($all) : (is_array($c['list'] ?? null) ? $c['list'] : []);
+        if ($all) locked(fn() => jwrite('or_paid', ['at' => time(), 'list' => $list]));
+    }
+    $pin = gaz_settings()['paid_model'];
+    if ($pin !== '' && !in_array($pin, array_column($list, 'id'), true)) {
+        $row = null;
+        foreach ($all as $m) if (($m['id'] ?? '') === $pin) { $cost = gaz_page_cost($m); $pr = (array)$m['pricing'];
+            $row = ['id' => $pin, 'name' => (string)($m['name'] ?? $pin), 'in_m' => (float)($pr['prompt'] ?? 0) * 1e6, 'out_m' => (float)($pr['completion'] ?? 0) * 1e6,
+                'page' => $cost ?? 0.0, 'est100' => ($cost ?? 0.0) * 100]; }
+        array_unshift($list, $row ?? ['id' => $pin, 'name' => $pin, 'in_m' => 0.0, 'out_m' => 0.0, 'page' => 0.0, 'est100' => 0.0]);
+    }
+    return $list;
+}
+
+/** Saldo konta OpenRouter w USD (kredyty minus zużycie). Null, gdy API nie odpowie. */
+function gaz_balance(string $key): ?float {
+    $raw = http_get(gaz_base() . '/credits', 20000, 10, ['Authorization: Bearer ' . $key]);
+    $j = $raw ? json_decode($raw, true) : null;
+    $d = is_array($j['data'] ?? null) ? $j['data'] : null;
+    return ($d && is_numeric($d['total_credits'] ?? null) && is_numeric($d['total_usage'] ?? null)) ? round((float)$d['total_credits'] - (float)$d['total_usage'], 2) : null;
+}
+
 /** Darmowe modele tekstowe z listy API (w pamięci 6 h): spore okno kontekstu, największe najpierw. */
 function or_text_models(): array {
     $c = jread('or_text_models', []);
@@ -185,7 +273,7 @@ function gaz_page(string $dataUrl, int $page, string $model, string $prefer = ''
         // zaczynamy od modelu, który odczytał poprzednią stronę: nieudane próby też liczą się do limitu
         if (in_array($prefer, $free, true)) $free = array_values(array_unique(array_merge([$prefer], $free)));
         $chain = array_slice($free, 0, GAZ_ATTEMPTS);
-    } elseif (in_array($model, $free, true) || ($model !== '' && $model === $s['paid_model'])) {
+    } elseif (in_array($model, $free, true) || ($model !== '' && ($model === $s['paid_model'] || in_array($model, array_column(gaz_paid_models(), 'id'), true)))) {
         $chain = [$model];
     } else {
         return ['status' => 'stop', 'error' => 'Tego modelu nie ma na liście.'];
@@ -219,7 +307,8 @@ function gaz_page(string $dataUrl, int $page, string $model, string $prefer = ''
         if ($r === null) { $errors[] = "$m: odpowiedź bez poprawnego JSON"; continue; }
         foreach ($r['items'] as &$it) $it['page'] = $page;
         unset($it);
-        return ['status' => 'ok', 'model' => $m] + $r;
+        $cost = is_numeric($j['usage']['cost'] ?? null) ? (float)$j['usage']['cost'] : null;
+        return ['status' => 'ok', 'model' => $m, 'cost' => $cost] + $r;
     }
     return ['status' => 'retry', 'wait' => 20, 'error' => implode(' | ', $errors) ?: 'Przekroczony czas.'];
 }

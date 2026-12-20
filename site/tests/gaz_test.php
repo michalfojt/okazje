@@ -17,6 +17,30 @@ ok(gaz_save('sk-or-v1-' . str_repeat('a', 40), '') === null && gaz_settings()['k
 jwrite('or_models', ['at' => time(), 'list' => ['a/b:free']]);
 ok(gaz_page('data:image/jpeg;base64,AAAA', 1, 'drogi/model')['status'] === 'stop', 'płatny model spoza ustawień');
 
+// płatne modele: wybór z cennika API, koszt strony, brak płatnego modelu bez wyboru
+$mk = fn(string $id, float $in, float $out, array $mods = ['text', 'image'], array $outm = ['text'], int $ctx = 128000) => ['id' => $id, 'name' => "N $id", 'context_length' => $ctx,
+    'architecture' => ['input_modalities' => $mods, 'output_modalities' => $outm], 'pricing' => ['prompt' => (string)$in, 'completion' => (string)$out]];
+$api = [
+    $mk('google/gemini-x-flash-lite', 1e-7, 4e-7), $mk('google/gemini-x-pro', 2e-6, 1.2e-5), $mk('openai/gpt-x-mini', 4e-7, 1.6e-6),
+    $mk('qwen/qwen-x-vl', 2e-7, 8e-7), $mk('anthropic/claude-x-haiku', 1e-6, 5e-6), $mk('mistralai/mistral-x-small', 2e-7, 6e-7),
+    $mk('google/gemini-x-flash:free', 0, 0), $mk('google/gemini-x-flash:thinking', 1e-7, 4e-7), $mk('openai/gpt-x-image', 1e-7, 4e-7, ['text', 'image'], ['image']),
+    $mk('obcy/tani-model', 1e-9, 1e-9), $mk('openai/gpt-x-text', 1e-7, 1e-7, ['text']), $mk('openai/gpt-x-krotki', 1e-7, 1e-7, ['text', 'image'], ['text'], 8000),
+    $mk('qwen/qwen-x-r1', 1e-7, 1e-7), $mk('openai/gpt-x-drogi', 5e-5, 5e-5),
+];
+$pick = gaz_paid_pick($api);
+$ids = array_column($pick, 'id');
+ok(count($pick) === 4 && $ids[0] === 'google/gemini-x-flash-lite', 'płatne: 4 pozycje, najtańszy pierwszy');
+ok(!array_intersect($ids, ['google/gemini-x-pro', 'google/gemini-x-flash:free', 'google/gemini-x-flash:thinking', 'openai/gpt-x-image', 'obcy/tani-model', 'openai/gpt-x-text', 'openai/gpt-x-krotki', 'qwen/qwen-x-r1', 'openai/gpt-x-drogi']), 'płatne: odrzucone warianty');
+ok(abs($pick[0]['est100'] - 100 * (GAZ_EST_IN * 1e-7 + GAZ_EST_OUT * 4e-7)) < 1e-9 && $pick[0]['est100'] > 0.1 && $pick[0]['est100'] < 0.2, 'płatne: koszt 100 stron');
+ok(in_array('google/gemini-x-flash-lite', array_column(gaz_paid_pick($api, 2), 'id'), true), 'płatne: Google zawsze w wyborze');
+jwrite('or_paid', ['at' => time(), 'list' => $pick]);
+ok(array_column(gaz_paid_models(), 'id') === $ids, 'płatne: lista z pamięci');
+$r = gaz_page('data:image/jpeg;base64,AAAA', 1, 'drogi/model');
+ok($r['status'] === 'stop' && str_contains($r['error'], 'nie ma na liście'), 'płatny model spoza listy');
+$r = gaz_page('data:image/jpeg;base64,AAAA', 1, 'google/gemini-x-flash-lite');
+ok(!str_contains((string)($r['error'] ?? ''), 'nie ma na liście'), 'płatny model z listy jest dozwolony');
+ok(gaz_page('data:image/jpeg;base64,AAAA', 1, 'auto')['status'] !== 'ok', 'auto nie używa płatnych');
+
 $u = gaz_unique_names([['name' => 'Sok', 'price' => '3 zł', 'size' => '1 l'], ['name' => 'Sok', 'price' => '2 zł', 'size' => '0,5 l'], ['name' => 'Sok', 'price' => '3 zł', 'size' => '1 l']]);
 ok(count($u) === 2 && $u[1]['name'] === 'Sok (0,5 l)', 'te same nazwy');
 
