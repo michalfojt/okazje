@@ -220,10 +220,10 @@ function card(job) {
   const items = itemsOf(job);
   const busy = job.status === 'w kolejce' || job.status.startsWith('strona');
   const done = Object.keys(job.pages).length;
-  const box = el('div', { class: 'gz-job' },
-    el('div', { class: 'gz-head' }, el('b', { text: job.file.name }),
-      el('span', { class: 'sub', text: job.status + (job.total ? ' · odczytane ' + done + '/' + job.total : '') + ' · pozycji ' + (items.length - job.removed.size)
-      + (job.paid ? ' · płatny model: ' + short(job.paid) : '') + (job.cost ? ' · koszt ok. ' + usd(job.cost) : '') })));
+  const subText = () => job.status + (job.total ? ' · odczytane ' + done + '/' + job.total : '') + ' · pozycji ' + (items.length - job.removed.size)
+    + (job.paid ? ' · płatny model: ' + short(job.paid) : '') + (job.cost ? ' · koszt ok. ' + usd(job.cost) : '');
+  const sub = el('span', { class: 'sub', text: subText() });
+  const box = el('div', { class: 'gz-job' }, el('div', { class: 'gz-head' }, el('b', { text: job.file.name }), sub));
   if (job.total) box.append(el('progress', { max: job.total, value: done }));
   if (job.error) box.append(el('p', { class: 'form-err', text: job.error }));
   if (job.imported) return box;
@@ -260,7 +260,8 @@ function card(job) {
   const rows = items.map((it, i) => {
     const x = el('input', { type: 'checkbox', 'aria-label': 'Importuj ' + it.name });
     x.checked = !job.removed.has(i);
-    x.addEventListener('change', () => { x.checked ? job.removed.delete(i) : job.removed.add(i); draw(); });
+    // bez przerysowania panelu, żeby lista nie wracała na początek
+    x.addEventListener('change', () => { x.checked ? job.removed.delete(i) : job.removed.add(i); sub.textContent = subText(); });
     return el('tr', { class: autoSkip.has(it) ? 'gz-skip' : '' }, el('td', {}, x), el('td', { text: String(it.page || '') }),
       el('td', {}, it.name + (it.size ? ' · ' + it.size : ''), autoSkip.has(it) ? el('small', { class: 'gz-skiptag', text: ' nie interesuje mnie' }) : null),
       el('td', { text: it.price || '' }), el('td', { text: it.old_price || '' }), el('td', { text: it.deal || '' }));
