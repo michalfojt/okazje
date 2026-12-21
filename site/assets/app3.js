@@ -815,6 +815,24 @@ async function viewLeaflets() {
     b.addEventListener('click', () => hideRows(names, label));
     return b;
   };
+  const addBtn = r => {
+    if (O.GUEST) return null;
+    const label = r.scope === 'item' || !r.applies_to ? r.name : r.applies_to;
+    const b = el('button', { class: 'icon-btn pl-add', type: 'button', title: 'Dodaj do moich produktów', 'aria-label': 'Dodaj do moich produktów: ' + label }, icon('plus'));
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        const x = await api('prod_from_promo', { method: 'POST', body: { name: r.name, brand: r.brand, scope: r.scope, applies_to: r.applies_to } });
+        toast(x.existed ? 'Już jest w moich produktach: ' + label : 'Dodano do moich produktów: ' + label);
+        await refreshPromos();
+      } catch (e) { toast(e.message, true); b.disabled = false; }
+    });
+    return b;
+  };
+  const rowActs = (r, skip) => {
+    const a = [addBtn(r), skip].filter(Boolean);
+    return a.length ? el('div', { class: 'pl-acts' }, ...a) : null;
+  };
   const restoreBtn = r => {
     const b = el('button', { class: 'btn sm pl-skip', type: 'button', text: 'Przywróć', 'aria-label': 'Przywróć: ' + r.name });
     b.addEventListener('click', () => setSkip([r.name], false));
@@ -839,7 +857,7 @@ async function viewLeaflets() {
     if (r.deal) price.append(el('b', { text: r.deal }));
     if (r.price) price.append(el('span', { text: r.price }));
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
-    const act = restore ? restoreBtn(r) : skipBtn([r.name], r.name);
+    const act = restore ? restoreBtn(r) : rowActs(r, skipBtn([r.name], r.name));
     return el('div', { class: 'pl-row' + ((r.mine || []).length ? ' mine' : '') + (act ? ' sk' : '') + (restore ? ' skipped' : '') }, sc.badge, main, price, act, sc.box);
   };
   const unitPrice = v => v.value == null ? '' : v.value.toFixed(2).replace('.', ',') + ' zł/' + (v.unit === 'item' ? 'szt' : v.unit);
@@ -877,7 +895,7 @@ async function viewLeaflets() {
     if (r.deal) price.append(el('b', { text: r.deal }));
     if (r.price) price.append(el('span', { text: r.price }));
     if (r.old_price) price.append(el('span', { class: 'orig', text: r.old_price }));
-    const act = skipBtn(u.rows.map(x => x.name), g.name);
+    const act = rowActs(r, skipBtn(u.rows.map(x => x.name), g.name));
     return el('div', { class: 'gr-unit' }, el('div', { class: 'pl-row' + (act ? ' sk' : '') }, sc.badge, main, price, act, sc.box), kids);
   };
   const skipSw = switchEl(G.pskip, 'Pokaż produkty, które mnie nie interesują');

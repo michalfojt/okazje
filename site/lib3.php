@@ -170,6 +170,25 @@ function product_save(array $in): array {
     });
 }
 
+/**
+ * Dodaje do „Moich produktów” pozycję z listy gazetek. Pozycja „cała marka”/„kategoria” daje produkt o nazwie marki/kategorii.
+ * Ta sama nazwa (po slug) nie jest dodawana drugi raz.
+ * @return array{ok?:true,product?:array,existed?:bool,err?:string,code?:int}
+ */
+function product_from_promo(array $in): array {
+    $scope = (string)($in['scope'] ?? 'item');
+    $applies = v3_str($in['applies_to'] ?? null, 160);
+    $name = ($scope === 'brand' || $scope === 'category') && $applies !== null ? $applies : v3_str($in['name'] ?? null, 160);
+    if ($name === null) return ['err' => 'Brak nazwy produktu.', 'code' => 400];
+    $brand = $scope === 'category' ? '' : (v3_str($in['brand'] ?? null, 60) ?? ($scope === 'brand' ? $name : ''));
+    $key = slug($name);
+    foreach (products() as $p) {
+        if (slug((string)($p['name'] ?? '')) === $key) return ['ok' => true, 'product' => $p, 'existed' => true];
+    }
+    $r = product_save(['name' => $name, 'brand' => $brand, 'keywords' => $scope === 'category' ? $name : '']);
+    return $r;
+}
+
 function product_set_active(string $id, bool $active): bool {
     return (bool)locked(function () use ($id, $active) {
         $list = products();
@@ -1177,7 +1196,7 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
                 'variant' => $variant,
                 'group' => $gid === null ? null : ['id' => $gid, 'name' => $gdb['groups'][$gid]['name'], 'method' => $gdb['groups'][$gid]['members'][$gkey]['method'] ?? 'manual'],
                 'leaflet_id' => (string)$l['id'], 'shop' => $l['shop'] ?? null, 'title' => $l['title'] ?? null, 'url' => $l['url'] ?? null,
-                'name' => $name, 'scope' => $it['scope'] ?? 'item', 'applies_to' => $it['applies_to'] ?? null, 'deal' => $it['deal'] ?? null,
+                'name' => $name, 'brand' => $it['brand'] ?? null, 'scope' => $it['scope'] ?? 'item', 'applies_to' => $it['applies_to'] ?? null, 'deal' => $it['deal'] ?? null,
                 'price' => $it['price'] ?? null, 'old_price' => $it['old_price'] ?? null, 'notes' => $it['notes'] ?? null,
                 'valid_from' => $from, 'valid_to' => $it['valid_to'] ?? ($l['valid_to'] ?? null),
                 'discount' => deal_score($it['deal'] ?? null, $it['price'] ?? null, $it['old_price'] ?? null),

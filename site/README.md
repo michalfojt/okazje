@@ -72,6 +72,9 @@ Pełny opis pól i reguły importu są w `docs/v3-spec.md`. Przykład z danymi z
 - Rozwijanie skrótów, rozpoznawanie marek i słowa kluczowe to listy w `lib6.php`.
 - Nie wrzucaj prawdziwych paragonów do repo (test `receipt_test.php` ma dane zmyślone).
 
+## „+” na liście gazetek (lib3.php `product_from_promo`, akcja `prod_from_promo`)
+Przycisk „+” przy pozycji promocji dodaje ją do „Moich produktów” (nazwa pozycji, marka z gazetki). Pozycja „cała marka” daje produkt o nazwie marki, „kategoria” produkt ze słowem kluczowym. Ta sama nazwa nie jest dodawana drugi raz. Usuwanie: przycisk „Usuń” przy produkcie w Moje produkty (`prod_delete`, kasuje też jego oferty i trafienia).
+
 ## „Nie interesuje mnie” (lib3.php, data/skip.json)
 
 - Przycisk z przekreślonym okiem przy pozycji (i przy grupie) na liście „Promocje w gazetkach” oznacza produkt flagą (API `promo_skip`, wspólne dla kont z edycją; gość nie widzi przycisku). Klucz to `skip_key()`: nazwa po `slug()` bez sufiksu „(wariant N)”, więc flaga działa też w kolejnych gazetkach. JS ma tę samą funkcję (`skipKey` w app3.js).

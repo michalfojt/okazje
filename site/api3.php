@@ -183,6 +183,13 @@ function api3(string $a, string $method, array $body): void {
             $res($r, ['result' => array_diff_key($r, ['ok' => 1])]);
         }
 
+        case 'prod_from_promo': {
+            $post();
+            $r = product_from_promo($body);
+            if (!empty($r['ok']) && empty($r['existed'])) rematch_hits();
+            $res($r, ['product' => $r['product'] ?? null, 'existed' => !empty($r['existed'])]);
+        }
+
         case 'prod_toggle': {
             $post();
             if (!product_set_active(text($body['id'] ?? '', 20), (bool)($body['active'] ?? false))) fail('Nie ma takiego produktu.', 404);

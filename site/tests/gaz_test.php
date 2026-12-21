@@ -91,4 +91,18 @@ $r = gaz_import($big);
 ok(($r['ok'] ?? false) === true && $r['items'] === 800, 'import 800 pozycji');
 $big['items'][] = ['name' => 'Za dużo', 'price' => '1 zł'];
 ok(isset(gaz_import(['hash' => str_repeat('c', 16)] + $big)['error']), 'powyżej 800 pozycji odrzucone');
+// z gazetki do „Moich produktów”: pozycja, cała marka, kategoria, brak duplikatów
+require_once "$site/lib3.php";
+$before = count(products());
+$r = product_from_promo(['name' => 'Dove żel pod prysznic 250 ml', 'brand' => 'Dove', 'scope' => 'item']);
+ok(!empty($r['ok']) && empty($r['existed']) && $r['product']['name'] === 'Dove żel pod prysznic 250 ml' && $r['product']['brand'] === 'Dove', 'z gazetki: pozycja trafia do produktów');
+$r = product_from_promo(['name' => 'dove żel POD prysznic 250 ml', 'scope' => 'item']);
+ok(!empty($r['existed']) && count(products()) === $before + 1, 'z gazetki: ta sama nazwa nie dubluje');
+$r = product_from_promo(['name' => 'Nivea - wszystkie produkty', 'scope' => 'brand', 'applies_to' => 'Nivea']);
+ok($r['product']['name'] === 'Nivea' && $r['product']['brand'] === 'Nivea', 'z gazetki: cała marka → produkt o nazwie marki');
+$r = product_from_promo(['name' => '-30% na kosmetyki', 'scope' => 'category', 'applies_to' => 'żele pod prysznic']);
+ok($r['product']['name'] === 'żele pod prysznic' && $r['product']['brand'] === '' && $r['product']['keywords'] === 'żele pod prysznic', 'z gazetki: kategoria → słowa kluczowe');
+ok(isset(product_from_promo(['name' => ''])['err']), 'z gazetki: pusta nazwa odrzucona');
+ok(product_delete($r['product']['id']) && count(products()) === $before + 2, 'usunięcie produktu z listy');
+
 echo "OK ($n sprawdzeń)\n";
