@@ -225,13 +225,30 @@ function historyBox(h) {
 }
 const isBack = o => !!o.hist && o.hist.state !== 'worse';
 
+/* ---------- filtr „Kwota do” ---------- */
+/* cena w zł z opisu ceny; przed przeliczeniem waluty stoi kwota w złotych, np. „855,70 zł (199 €)” */
+function zlValue(s) {
+  const num = '\\d{1,3}(?:[ \\u00a0\\u202f.]\\d{3})+(?!\\d)(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?';
+  const m = new RegExp('(' + num + ')\\s*(?:zł|pln)', 'i').exec(s || '') || new RegExp('(' + num + ')').exec(s || '');
+  if (!m) return null;
+  const v = parseFloat(m[1].replace(/[ \u00a0\u202f]|\.(?=\d{3})/g, '').replace(',', '.'));
+  if (!(v > 0)) return null;
+  return /zł|pln/i.test(s) ? v : v * (/€|eur/i.test(s) ? 4.3 : /\$|usd/i.test(s) ? 3.7 : 1);
+}
+const maxValue = f => { const v = parseFloat(String(f.max || '').replace(/\s|zł/gi, '').replace(',', '.')); return v >= 0 ? v : null; };
+/* bez ustalonej ceny pozycja nie przechodzi, gdy filtr jest włączony */
+const underMax = (max, price) => max == null || (price != null && price <= max);
+const maxInput = (f, repaint) => el('label', { class: 'max-price' }, 'Kwota do',
+  el('input', { type: 'text', inputmode: 'decimal', value: f.max || '', oninput: e => { f.max = e.target.value; repaint(); } }), 'zł');
+
 /* ---------- wspólne: filtry i siatka ---------- */
 const byName = (a, b) => String(a || '').localeCompare(String(b || ''), 'pl', { sensitivity: 'base', numeric: true });
 // w obrębie kategorii domyślnie po nazwie, dopóki nie wybierzesz innego sortowania
 const effSort = f => (f.sortPicked || !f.cat ? f.sort : 'name');
 function applyFilters(list, f) {
   const q = f.q.trim().toLowerCase();
-  let out = list.filter(o => (!f.cat || o.category === f.cat) && (!f.back || isBack(o)) &&
+  const max = maxValue(f);
+  let out = list.filter(o => (!f.cat || o.category === f.cat) && (!f.back || isBack(o)) && underMax(max, o.price ? zlValue(o.price) : o.price_num) &&
     (!q || (o.title + ' ' + (o.shop || '') + ' ' + (o.notes || '')).toLowerCase().includes(q)));
   const num = (o, k) => (o[k] == null ? Infinity : o[k]);
   const sorters = {
@@ -245,7 +262,7 @@ function applyFilters(list, f) {
   return out.sort(sorters[effSort(f)] || sorters.new);
 }
 
-function filterBar(f, list, repaint, sortOpts) {
+function filterBar(f, list, repaint, sortOpts, withMax) {
   const counts = {};
   list.forEach(o => { counts[o.category] = (counts[o.category] || 0) + 1; });
   const catRow = el('div', { class: 'cats' });
@@ -263,7 +280,7 @@ function filterBar(f, list, repaint, sortOpts) {
   const back = (backs || f.back) ? el('button', { class: 'chip back-toggle' + (f.back ? ' on' : ''), type: 'button', 'aria-pressed': String(!!f.back), onclick: e => {
     f.back = !f.back; back.classList.toggle('on', f.back); back.setAttribute('aria-pressed', String(f.back)); repaint();
   } }, 'Wracają w dobrej cenie', el('small', { text: String(backs) })) : null;
-  return el('div', { class: 'filters' }, search, catRow, ...(back ? [back] : []), sort);
+  return el('div', { class: 'filters' }, search, ...(withMax ? [maxInput(f, repaint)] : []), catRow, ...(back ? [back] : []), sort);
 }
 
 function grid(list, emptyMsg, onUnfav) {
@@ -342,7 +359,7 @@ async function viewOffers() {
       : S.runs.length ? ['Brak ofert w tym zakresie', 'Wybierz inny dzień albo wyszukiwanie.']
         : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
   };
-  const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
+  const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']], true) : null;
   if (!notesOnly) {
     view.replaceChildren(...[head, bar, runRow, filters, holder].filter(Boolean));
     paint();
@@ -355,8 +372,9 @@ async function viewOffers() {
   const show = () => {
     tabs.replaceChildren(chip('mine', 'Moje produkty', mine.length), chip('found', 'Znalezione okazje', o.list.length));
     if (o.noteTab === 'found') { body.replaceChildren(...[filters, holder].filter(Boolean)); paint(); return; }
-    $('#sub').textContent = mine.length + ' ' + plural(mine.length, 'produkt', 'produkty', 'produktów') + ' z notatek';
-    body.replaceChildren(noteBoard(mine, o.list, o));
+    body.replaceChildren(noteBoard(mine, o.list, o, n => {
+      $('#sub').textContent = n + (n === mine.length ? '' : ' z ' + mine.length) + ' ' + plural(mine.length, 'produkt', 'produkty', 'produktów') + ' z notatek';
+    }));
   };
   view.replaceChildren(head, bar, tabs, body);
   show();
@@ -433,8 +451,16 @@ function noteNum(s) {
   return v * (/zł|pln/i.test(s) ? 1 : /€|eur/i.test(s) ? 4.3 : /\$|usd/i.test(s) ? 3.7 : 1);
 }
 
-/* lista z filtrem kategorii, szukaniem i sortowaniem; draw dostaje wybrane pozycje */
-function noteList(notes, state, draw) {
+/* najniższa znana cena pozycji: z karty, z ofert tego samego produktu i z innych sklepów (bez zamienników) */
+function noteLowest(x, offers) {
+  const all = [zlValue(notePrice(x)), ...(x.aliases || []).map(a => zlValue(a.price)),
+    ...offers.filter(f => offerFor(f, 'Z notatki: ', x)).map(f => zlValue(f.price))].filter(v => v != null);
+  return all.length ? Math.min(...all) : null;
+}
+
+/* lista z filtrem kategorii, szukaniem i sortowaniem; draw dostaje wybrane pozycje.
+   opt.price włącza filtr „Kwota do”, opt.count dostaje liczbę pokazanych pozycji */
+function noteList(notes, state, draw, opt = {}) {
   const keys = [...S.cats.filter(c => !c.virtual && c.key !== 'notatki-iphone').map(c => c.key), 'inne'];
   const used = [...new Set(keys)].filter(k => notes.some(x => x.cat === k));
   if (!used.includes(state.ncat)) state.ncat = '';
@@ -453,8 +479,10 @@ function noteList(notes, state, draw) {
   };
   const paint = () => {
     const q = (state.nq || '').trim().toLowerCase();
-    const rows = notes.filter(x => (!state.ncat || x.cat === state.ncat) && (!q || (x.title + ' ' + (x.shop || '') + ' ' + x.url).toLowerCase().includes(q)))
+    const max = opt.price ? maxValue(state) : null;
+    const rows = notes.filter(x => (!state.ncat || x.cat === state.ncat) && (max == null || underMax(max, opt.price(x))) && (!q || (x.title + ' ' + (x.shop || '') + ' ' + x.url).toLowerCase().includes(q)))
       .sort(sorters[state.nsort] || sorters.name);
+    if (opt.count) opt.count(rows.length);
     chips.replaceChildren(...[['', 'Wszystkie', notes.length], ...used.map(k => [k, catName(k), notes.filter(x => x.cat === k).length])].map(([k, name, count]) =>
       el('button', { type: 'button', class: 'chip' + ((state.ncat || '') === k ? ' on' : ''), onclick: () => { state.ncat = k; paint(); } }, name, el('small', { text: String(count) }))));
     holder.replaceChildren(rows.length ? draw(rows)
@@ -467,10 +495,11 @@ function noteList(notes, state, draw) {
     ...[['name', 'Nazwa A-Z'], ['new', 'Ostatnio dodane'], ['old', 'Najstarsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco']]
       .map(([v, label]) => el('option', { value: v, text: label, selected: (state.nsort || 'name') === v })));
   paint();
-  return el('div', {}, el('div', { class: 'filters' }, search, chips, sort), holder);
+  return el('div', {}, el('div', { class: 'filters' }, search, ...(opt.price ? [maxInput(state, paint)] : []), chips, sort), holder);
 }
 
-const noteBoard = (notes, offers, state) => noteList(notes, state, rows => el('div', { class: 'grid' }, ...rows.map(x => noteCard(x, offers))));
+const noteBoard = (notes, offers, state, count) => noteList(notes, state, rows => el('div', { class: 'grid' }, ...rows.map(x => noteCard(x, offers))),
+  { price: x => noteLowest(x, offers), count });
 
 /* ---------- Wybrane ---------- */
 async function viewFav() {

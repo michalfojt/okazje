@@ -152,6 +152,8 @@ input[type="text"], input[type="url"], input[type="password"], select, textarea 
   transition: border-color .15s;
 }
 .search input { padding-left: 34px; }
+.max-price { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--mut); white-space: nowrap; }
+.max-price input[type="text"] { width: 90px; color: var(--tx); }
 textarea { height: auto; min-height: 84px; padding: 9px 12px; resize: vertical; line-height: 1.5; }
 input::placeholder, textarea::placeholder { color: var(--faint); }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-bg); }
