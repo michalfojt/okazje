@@ -18,6 +18,7 @@ const LEAFLET_PROMOS_MAX = 6000;
 require_once __DIR__ . '/lib5.php';
 require_once __DIR__ . '/lib6.php';
 require_once __DIR__ . '/lib10.php';
+require_once __DIR__ . '/lib17.php';
 
 /* ---------- pomocnicze ---------- */
 
@@ -405,6 +406,11 @@ function norm_leaflet_item(mixed $it): ?array {
     if (!is_array($it)) return null;
     $name = v3_str($it['name'] ?? null, 200);
     if ($name === null) return null;
+    // czyszczenie nazwy regułami i marka ze słownika marek własnych; oryginał zostaje w name_raw
+    $rawName = $name;
+    $brandIn = lfn_brand_canon(v3_str($it['brand'] ?? null, 60));
+    $name = lfn_rules($name, $brandIn);
+    [, $nameBrand] = lfn_brands_fix($name);
     $page = $it['page'] ?? null;
     $page = (is_int($page) || (is_string($page) && ctype_digit($page))) && (int)$page > 0 && (int)$page < 100000 ? (int)$page : null;
     // promocja na całą markę lub kategorię: applies_to mówi, czego dotyczy ("wszystkie produkty Dove")
@@ -423,14 +429,28 @@ function norm_leaflet_item(mixed $it): ?array {
         'applies_to' => $appliesTo,
         'deal'       => v3_str($it['deal'] ?? null, 80),
         'scope'      => $scope,
-        'brand'      => v3_str($it['brand'] ?? null, 60),
+        'brand'      => $brandIn ?? $nameBrand,
         'size'       => v3_str($it['size'] ?? null, 40),
         'unit_price' => fx_price(v3_str($it['unit_price'] ?? null, 40)),
-    ];
+    ] + ($rawName !== $name ? ['name_raw' => $rawName] : []);
 }
 
 /** Łączy pozycje po nazwie i ilości: ta sama nazwa w dwóch gramaturach to dwie pozycje; brak ilości nie tworzy duplikatu. */
 function merge_leaflet_items(array $old, array $new): array {
+    // pozycja zapisana pod poprawioną nazwą: ten sam import ze starym zapisem (name_raw) trafia na nią, nie tworzy duplikatu
+    $alias = [];
+    foreach ($old as $o) {
+        foreach ([(string)($o['name'] ?? ''), (string)($o['name_raw'] ?? '')] as $v) if ($v !== '') $alias[slug($v)] ??= $o;
+    }
+    foreach ($new as $i => $it) {
+        $hit = $alias[slug((string)($it['name_raw'] ?? $it['name'] ?? ''))] ?? $alias[slug((string)($it['name'] ?? ''))] ?? null;
+        if ($hit === null) continue;
+        if ($hit['name'] !== $it['name']) {
+            $new[$i]['name_raw'] = $hit['name_raw'] ?? $it['name_raw'] ?? $it['name'];
+            $new[$i]['name'] = $hit['name'];
+        }
+        if (isset($hit['nm'])) $new[$i]['nm'] = $hit['nm'];
+    }
     $by = [];
     foreach (array_merge($old, $new) as $it) {
         $name = slug((string)($it['name'] ?? ''));

@@ -53,7 +53,8 @@ ok(count($merged) === 1 && count($merged[0]['pts']) >= 4, 'Archiwum: jeden produ
 // kolejna gazetka z tą samą nazwą trafia do grupy sama
 $k = leaflet('Kaufland', $d(1), $d(7), [['name' => 'AWOKADO HASS', 'price' => '3 zł']]);
 put($k);
-ok(promo('AWOKADO HASS')['group']['id'] === $gid, 'ta sama nazwa w nowej gazetce');
+$kp = array_values(array_filter(leaflet_promos(), fn($p) => $p['shop'] === 'Kaufland' && $p['name'] === 'Awokado hass')); // nazwa kapitalikami jest czyszczona przy imporcie
+ok($kp && $kp[0]['group']['id'] === $gid, 'ta sama nazwa w nowej gazetce');
 
 // filtr
 $it = fn(string $name, string $size = '') => ['key' => group_key(['name' => $name]), 'u' => parse_qty("$name $size")[1] ?? '', 'q' => null];

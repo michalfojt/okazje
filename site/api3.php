@@ -22,7 +22,7 @@ function api3(string $a, string $method, array $body): void {
         case 'notes': {
             require_once __DIR__ . '/lib13.php';
             require_once __DIR__ . '/lib16.php';
-            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status(), 'dups' => merge_status()]);
+            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status(), 'lfnames' => lfn_status() + ['brands' => lfn_brands_text()], 'dups' => merge_status()]);
         }
 
         // łączenie duplikatów
@@ -85,6 +85,34 @@ function api3(string $a, string $method, array $body): void {
             session_write_close();
             set_time_limit(200);
             out(['ok' => true, 'result' => name_run(45)]);
+        }
+
+        // nazwy pozycji gazetek (reguły, słownik marek, model)
+        case 'lf_names_save': {
+            $post();
+            lfn_settings_set(['on' => (bool)($body['on'] ?? true)]);
+            out(['ok' => true]);
+        }
+
+        case 'lf_names_run': {
+            $post();
+            require_once __DIR__ . '/lib13.php';
+            session_write_close();
+            set_time_limit(200);
+            out(['ok' => true, 'result' => ['rules' => lfn_sweep()] + lfn_run(45)]);
+        }
+
+        case 'lf_names_decide': {
+            $post();
+            if (!lfn_decide(text($body['key'] ?? '', 300), (bool)($body['accept'] ?? false))) fail('Nie można zmienić tej nazwy (kolizja z inną pozycją albo pozycji już nie ma).');
+            out(['ok' => true]);
+        }
+
+        case 'lf_brands_save': {
+            $post();
+            [$n, $err] = lfn_brands_save(text($body['text'] ?? '', 20000));
+            if ($err !== null) fail($err);
+            out(['ok' => true, 'count' => $n]);
         }
 
         case 'note_add': {

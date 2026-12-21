@@ -62,6 +62,9 @@ cp "$SITE/config.php" "$TMP/config.bak"
 php -d error_reporting=-1 "$HERE/name_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
 rm -f "$DATA"/*.json
+php -d error_reporting=-1 "$HERE/lfn_test.php" "$SITE" "$DATA" || exit 1
+cp "$TMP/config.bak" "$SITE/config.php"
+rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/merge_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
 rm -f "$DATA"/*.json

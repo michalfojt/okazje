@@ -710,7 +710,44 @@ async function viewNotesAdmin() {
     el('div', { class: 'note-row' }, el('label', { class: 'note' }, on, ' Poprawiaj nazwy w tle (co 15 min). Zmiana sama tylko przy ocenie powyżej ' + s.threshold + '%.'), run),
     form2, info ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: info })) : null);
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), names, dups, mergeBar, list);
+  /* --- nazwy pozycji gazetek --- */
+  const lf = n.lfnames;
+  const lfOn = el('input', { type: 'checkbox', checked: lf.on });
+  lfOn.addEventListener('change', async () => {
+    try { await api('lf_names_save', { method: 'POST', body: { on: lfOn.checked } }); toast('Zapisano'); reload(); } catch (ex) { toast(ex.message, true); }
+  });
+  const lfRun = el('button', { class: 'btn sm', type: 'button', text: 'Sprawdź teraz' });
+  lfRun.addEventListener('click', async () => {
+    lfRun.disabled = true; lfRun.textContent = 'Sprawdzam…';
+    try {
+      const r = (await api('lf_names_run', { method: 'POST' })).result;
+      toast(r.error || 'Reguły: ' + r.rules + ', model: ' + r.applied + ', do sprawdzenia: ' + r.review, !!r.error);
+    } catch (ex) { toast(ex.message, true); }
+    reload();
+  });
+  const lfDecide = async (key, accept) => {
+    try { await api('lf_names_decide', { method: 'POST', body: { key, accept } }); reload(); } catch (ex) { toast(ex.message, true); }
+  };
+  const lfRows = lf.review_rows.map(r => el('div', { class: 'note-row' },
+    el('div', { class: 'note' }, (r.shop ? r.shop + ': ' : '') + r.name + '  →  ' + (r.suggest || 'brak propozycji') + (r.score != null ? '  (' + r.score + '%' + (r.reason ? ', ' + r.reason : '') + ')' : (r.reason ? '  (' + r.reason + ')' : ''))),
+    r.suggest ? el('button', { class: 'btn sm primary', type: 'button', text: 'Przyjmij', onclick: () => lfDecide(r.key, true) }) : null,
+    el('button', { class: 'btn sm', type: 'button', text: 'Zostaw', onclick: () => lfDecide(r.key, false) })));
+  const brands = el('textarea', { rows: '6', maxlength: '20000', 'aria-label': 'Własne marki', placeholder: 'Marka | Sklep | wariant, wariant (po jednej w wierszu)' });
+  brands.value = lf.brands;
+  const brandsSave = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz słownik marek' });
+  brandsSave.addEventListener('click', async () => {
+    try { const r = await api('lf_brands_save', { method: 'POST', body: { text: brands.value } }); toast('Zapisano wpisów: ' + r.count); } catch (ex) { toast(ex.message, true); }
+  });
+  const lfInfo = [lf.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).', lf.error].filter(Boolean).join(' ');
+  const lfNames = el('details', { class: 'panel note-connect', open: lf.review > 0 },
+    el('summary', { text: 'Nazwy z gazetek: czeka ' + lf.waiting + ', poprawione ' + lf.applied + ', do sprawdzenia ' + lf.review }),
+    el('div', { class: 'note-row' }, el('label', { class: 'note' }, lfOn, ' Poprawiaj nazwy pozycji gazetek w tle. Reguły i słownik marek działają przy każdym imporcie, model zmienia nazwę sam tylko przy ocenie powyżej ' + lf.threshold + '%.'), lfRun),
+    lfInfo ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: lfInfo })) : null,
+    ...lfRows,
+    el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Własne marki sklepów (dopisują się do wbudowanych: SilverCrest, Parkside, Livarno, Pilos, K-Classic, Carrefour Bio i inne). Warianty zapisu z odstępem i łącznikiem są rozpoznawane same.' })),
+    brands, el('div', { class: 'note-row' }, brandsSave));
+
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), names, lfNames, dups, mergeBar, list);
 }
 
 /* ---------- Kategorie ---------- */

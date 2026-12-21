@@ -112,6 +112,15 @@ $removed = locked(function () {
 });
 if ($removed > 0) $log("usunięto starych ofert: $removed");
 
+// nazwy pozycji gazetek: reguły i słownik marek na tym, co już zapisane (przed dopasowaniem trafień i archiwum)
+if (!$pruneOnly && !$imagesOnly) {
+    try {
+        if (($sw = lfn_sweep()) > 0) $log("nazwy z gazetek (reguły): poprawione $sw");
+    } catch (Throwable $ex) {
+        $log('nazwy z gazetek (reguły): ' . $ex->getMessage());
+    }
+}
+
 if (!$pruneOnly && !$imagesOnly && ($nh = rematch_hits()) > 0) $log("nowe trafienia w gazetkach (dopasowanie po marce i słowach): $nh");
 
 if (!$pruneOnly && ($na = arch_sync()) > 0) $log("archiwum gazetek: nowych pozycji $na");
@@ -139,6 +148,18 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     } catch (Throwable $ex) {
         $log('nazwy z notatek: ' . $ex->getMessage());
         ev_log('err', ['task' => 'nazwy z notatek', 'msg' => $ex->getMessage()]);
+    }
+}
+
+// nazwy pozycji gazetek: model proponuje poprawną polszczyznę, drugi ocenia
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        $lr = lfn_run(100);
+        if ($lr['applied'] || $lr['review']) $log("nazwy z gazetek (model): poprawione {$lr['applied']}, do sprawdzenia {$lr['review']}");
+        if ($lr['error']) { $log('nazwy z gazetek (model): ' . $lr['error']); ev_log('err', ['task' => 'nazwy z gazetek', 'msg' => $lr['error']]); }
+    } catch (Throwable $ex) {
+        $log('nazwy z gazetek (model): ' . $ex->getMessage());
+        ev_log('err', ['task' => 'nazwy z gazetek', 'msg' => $ex->getMessage()]);
     }
 }
 
