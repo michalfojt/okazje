@@ -1,0 +1,301 @@
+{
+ "run": "2026-12-21T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Świąteczny cashback Lenovo - zwrot do 2000 zł",
+   "url": "https://www.chip.pl/2026/12/lenovo-swiateczny-cashback-promocja",
+   "price": "zwrot od 60 zł",
+   "original_price": null,
+   "shop": "Lenovo i partnerzy (x-kom, Morele, Media Expert, RTV Euro AGD i inni)",
+   "promo_end": "06.01.2027",
+   "image_url": null,
+   "notes": "Trzeba kupić dwa urządzenia Lenovo za łącznie min. 500 zł i zgłosić zakup w formularzu; za każde 500 zł wraca 60 zł. Sprzęt z Windows Professional jest wyłączony, więc dotyczy to wielu ThinkPadów - sprawdź regulamin.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "iVANKY, stacja ładująca 4 w 1 (MagSafe 15 W)",
+   "url": "https://www.amazon.pl/dp/B0DBYYTRD3",
+   "price": "116 zł",
+   "original_price": "299 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Stacja na biurko dla kilku urządzeń naraz, obniżka o ok. 61%. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu. Przy tak dużym rabacie sprawdź cenę i sprzedawcę przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Logitech MX Master 4, mysz bezprzewodowa",
+   "url": "https://link.amazon/B09RnAwJz",
+   "price": "399 zł",
+   "original_price": "449 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Aktualny flagowy model myszy Logitecha. Obniżka jest niewielka (50 zł). Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "INIU, mini powerbank 5000 mAh, 20 W",
+   "url": "https://link.amazon/B0260PAWo",
+   "price": "116 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Mały powerbank do kieszeni, 33 zł taniej. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Neo 13\" 8/256 GB, indygo",
+   "url": "https://www.pepper.pl/promocje/laptop-notebook-apple-macbook-neo-13-8gb256gbindygo-1419584",
+   "price": "2 887 zł",
+   "original_price": "3 699 zł",
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/iK2PF/1419584_1/re/768x768/qt/60/1419584_1.jpg",
+   "notes": "Najniższa cena tego modelu w ostatnich zestawieniach (wcześniej 3229-3339 zł). Cena pochodzi z tytułu wpisu Pepper, sprawdź sprzedawcę i dostępność. Cena wyjściowa to cena 256 GB z zestawienia ThinkApple.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Air 13,6\" M5, 16/512 GB, Sky Blue",
+   "url": "https://www.pepper.pl/promocje/apple-macbook-air-2026-136-m5-16gb-ram-512gb-ssd-sky-blue-1419020",
+   "price": "5 532,87 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Ty3gK/1419020_1/re/768x768/qt/60/1419020_1.jpg",
+   "notes": "Lżejszy wariant Aira z 16 GB RAM i 512 GB. Cena z tytułu wpisu Pepper, bez ceny wyjściowej; sprawdź sprzedawcę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M6, 24 GB RAM / 512 GB SSD",
+   "url": "https://link.amazon/B0eTGsJb4",
+   "price": "6 199 zł",
+   "original_price": "6 499 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wariant z większą pamięcią, tylko 300 zł taniej. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple, przewód USB-C 240 W, 2 m",
+   "url": "https://www.amazon.pl/dp/B0DCNZGSHV",
+   "price": "91 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Oryginalny kabel do ładowania MacBooka, ok. 39% taniej. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Tucano Nido, etui do MacBooka Pro 13\"",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2454852",
+   "price": "77 zł",
+   "original_price": "127,99 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Twarde etui na starszy MacBook Pro 13 - sprawdź zgodność z modelem. Cena z dzisiejszego przeglądu i.pl; druga kwota to najniższa cena z 30 dni.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Reolink RLC-520A, kamera zewnętrzna PoE 5 MP",
+   "url": "https://inteligentnydom.co/bezpieczenstwo/monitoring/kamery-zewnetrzne/kamera-reolink-rlc-520a-5mpix-4k-poe-ze-sledzeniem-ludzi-pojazdow/",
+   "price": "237,15 zł",
+   "original_price": "319,99 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Kamera po kablu z wykrywaniem ludzi i pojazdów, dobrze znana w instalacjach z Home Assistant. Cena z listy promocji sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Reolink E1 Outdoor, obrotowa kamera Wi-Fi",
+   "url": "https://inteligentnydom.co/bezpieczenstwo/monitoring/kamera-wifi-reolink-e1-outdoor/",
+   "price": "415,65 zł",
+   "original_price": "529 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Obrotowa kamera zewnętrzna Wi-Fi, ok. 21% taniej. Cena z listy promocji sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Govee RGBIC Uplighter Ripple, lampa podłogowa",
+   "url": "https://link.amazon/B0bp1ntkt",
+   "price": "609 zł",
+   "original_price": "899 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Lampa podłogowa z efektem światła na suficie, ok. 32% taniej. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Stanley TLM50, dalmierz laserowy (STHT1-77409)",
+   "url": "https://www.morele.net/dalmierz-laserowy-stanley-tlm50-3312161/",
+   "price": "230,26 zł",
+   "original_price": "251,89 zł",
+   "shop": "morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/3312161_0_i1064.jpg",
+   "notes": "Przydaje się do mierzenia działki i pomieszczeń. Obniżka skromna (ok. 9%), sklep pokazuje ostatnie sztuki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Philips Sonicare For Kids, szczoteczka soniczna od 3 lat",
+   "url": "https://link.amazon/B03iNM6w7",
+   "price": "115 zł",
+   "original_price": "169 zł",
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szczoteczka dla przedszkolaka, ok. 32% taniej. Cena z dzisiejszego zestawienia ThinkApple, nie z karty sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Door and Window Sensor T1, czujnik otwarcia Zigbee",
+   "url": "https://www.komputronik.pl/product/867173/aqara-czujnik-otwarcia-zamkniecia-dw-s03d.html",
+   "price": "53,10 zł",
+   "original_price": "59 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQADWS03D-1.jpg",
+   "notes": "Cena z kodem 10AQARA, taniej niż poprzednie 59,99 zł. Wymaga bramki Zigbee; sklep nie podaje zgodności z ZHA / Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-06P, czujnik obecności Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-obecnosci-sonoff-snzb-06p-zigbee-bialy-148833383.html",
+   "price": "58 zł",
+   "original_price": null,
+   "shop": "MediaMarkt (sprzedawca Digit PL)",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_148833396?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+   "notes": "Taniej niż dzisiejsze rano 64,95 zł, plus dostawa 9,90 zł. Cena katalogowa bez oznaczonej promocji; działa z ZHA i Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara H1 EU, przełącznik ścienny bez N, 1 przycisk (WS-EUK01)",
+   "url": "https://inteligentnydom.co/bezpieczenstwo/przelaczniki-bezpieczenstwo/aqara-przelacznik-swiatel-h1-eu-bez-n-jeden-przycisk-ws-euk01/",
+   "price": "135,15 zł",
+   "original_price": "185 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Przełącznik do puszki bez przewodu neutralnego, ok. 27% taniej. Działa w Zigbee2MQTT i ZHA.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Philips Hue LightStrip Plus V4, zestaw 2 m",
+   "url": "https://inteligentnydom.co/oswietlenie/tasmy-led/zestaw-startowy-tasma-led-philips-hue-rgbw-2m-1600lm/",
+   "price": "279,65 zł",
+   "original_price": "359 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Taśma LED z Zigbee i Bluetooth, ok. 22% taniej. Można ją parować bezpośrednio z koordynatorem w ZHA / Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara DJT11LM, czujnik drgań Zigbee",
+   "url": "https://inteligentnydom.co/bezpieczenstwo/inteligentne-czujniki/czujniki-ruchu/czujnik-wibracji-aqara-djt11lm/",
+   "price": "79 zł",
+   "original_price": "89 zł",
+   "shop": "inteligentnydom.co",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wykrywa drgania i przechylenie, np. okna albo pralki. Niewielka obniżka; obsługiwany w ZHA i Zigbee2MQTT.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p34d596c4",
+  "p4b41ea4d",
+  "p3d587938",
+  "pdbe132aa",
+  "p5b4380b3",
+  "p51661d8c",
+  "p334ba01a",
+  "p0c8910e8",
+  "p73867935",
+  "ped1b3ee1"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p34d596c4",
+   "title": "Pampers Night Pants rozmiar 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem SALE, dostawa 6,90-12,90 zł. Sklep nie podaje EAN, więc wariant nie jest potwierdzony.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=503f3256767100dc",
+   "leaflet_title": "Gazetka Biedronka",
+   "item_name": "ŁOSOŚ Polędwica z dorsza Ocean Blu 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=503f3256767100dc",
+   "leaflet_title": "Gazetka Biedronka",
+   "item_name": "ŁOSOŚ Polędwica z dorsza Ocean Blu 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=503f3256767100dc",
+   "leaflet_title": "Gazetka Biedronka",
+   "item_name": "ŁOSOŚ Polędwica z dorsza Ocean Blu 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pee578859",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=503f3256767100dc",
+   "leaflet_title": "Gazetka Biedronka",
+   "item_name": "Ziemniaki gotowe w mundurkach Vital 500 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=410250ed2fa83d86",
+   "leaflet_title": "Gazetka Lidl",
+   "item_name": "Sok 100% tłoczone na zimno",
+   "alerted": true
+  }
+ ]
+}
