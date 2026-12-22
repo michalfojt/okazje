@@ -125,7 +125,7 @@ $ok(lfn_brand_add('Mleczna Kraina', 'Biedronka', 'ml. kraina') === null && lfn_b
 $ok(lfn_brand_add('x', '', '') !== null, 'za krótka nazwa marki');
 $ok(in_array('Mleczna Kraina', lfn_brands_in('Masło MLECZNA KRAINA 200 g'), true), 'marka rozpoznana w nazwie');
 $ok(lfn_brand_lost('Ser Mleczna Kraina', 'Ser mleczny') === 'Mleczna Kraina', 'zgubiona marka');
-$ok(in_array('Mleczna Kraina', lfn_brands_for(['Biedronka'])['Biedronka'], true) && !isset(lfn_brands_for(['Biedronka'])['Lidl']), 'marki tylko sklepów z paczki');
+$ok(str_contains(json_encode(lfn_brands_for(['Biedronka'])['Biedronka'], JSON_UNESCAPED_UNICODE), 'Mleczna Kraina') && !isset(lfn_brands_for(['Biedronka'])['Lidl']), 'marki tylko sklepów z paczki');
 $ok(str_contains(lfn_prompt_write([], lfn_brands_for(['Biedronka'])), 'Mleczna Kraina'), 'marki w podpowiedzi dla modelu');
 $ok(isset(lfn_vocab([])['kraina']), 'słowa z marek są znane');
 $ok(lfn_brand_remove('Marinero') && !isset(lfn_brand_db()['Marinero']) && in_array('Marinero', lfn_brand_list()['hidden'], true), 'usunięcie wbudowanej');
@@ -135,6 +135,9 @@ $ok(lfn_brand_remove('Mleczna Kraina') && !isset(lfn_brand_db()['Mleczna Kraina'
 $ok(lfn_brand_db()['Tola']['cat'] === 'Nabiał' && lfn_brand_db()['Tola']['shop'] === 'Biedronka', 'lista z kategoriami');
 $ok(lfn_brand_db()['Fin Carré']['cat'] === 'Słodycze' && !isset(lfn_brand_db()['Fin Carre']), 'jeden wpis na markę');
 $ok(isset(lfn_brand_db()['Pieczywo']) && lfn_brands_in('Pieczywo pszenne BIO') === [], 'zwykłe słowa nie są sprawdzane');
+$ok(lfn_brand_unadd(['name' => 'Tuńczyki w oleju'], 'Tuńczyk w oleju Kraina Mięsa') === 'Tuńczyk w oleju', 'dopisana marka jest usuwana');
+$ok(lfn_brand_unadd(['name' => 'Ser Mleczna Dolna'], 'Ser Mleczna Dolina') === 'Ser Mleczna Dolina', 'poprawka pisowni marki zostaje');
+$ok(lfn_brand_unadd(['name' => 'Parówki', 'brand' => 'Kraina Wędlin'], 'Parówki Kraina Wędlin') === 'Parówki Kraina Wędlin', 'marka z pola zostaje');
 $ok(lfn_brand_add('Tola', 'Biedronka', '') === null && lfn_brand_db()['Tola']['cat'] === 'Nabiał', 'edycja bez kategorii zachowuje ją');
 $ok(lfn_brand_remove('Tola') && !isset(lfn_brand_db()['Tola']), 'usunięcie marki z listy');
 

@@ -339,15 +339,35 @@ function lfn_brand_lost(string $old, string $new): ?string {
     return null;
 }
 
-/** Marki sklepów z paczki, do promptu modelu. @param list<string> $shops @return array<string,list<string>> */
+/** Usuwa z propozycji markę z bazy, której nie ma ani w starej nazwie, ani w polu „marka” (także w przekręconej formie). */
+function lfn_brand_unadd(array $it, string $new): string {
+    $have = lfn_brands_in((string)$it['name'] . ' ' . (string)($it['brand'] ?? ''));
+    $db = null;
+    $out = $new;
+    foreach (lfn_brands_in($new) as $b) {
+        if (in_array($b, $have, true)) continue;
+        preg_match_all('/\p{L}{3,}/u', $b, $m);
+        if (!$m[0] || count(lfn_added($it, $b)) !== count($m[0])) continue; // część słów marki była w starej nazwie: to poprawka pisowni
+        $db ??= lfn_brand_db();
+        foreach (array_merge([$b], $db[$b]['alias'] ?? []) as $sp) {
+            $out = (string)preg_replace('/(?<![\p{L}\p{N}])' . preg_quote((string)$sp, '/') . '(?![\p{L}\p{N}])/iu', '', $out);
+        }
+    }
+    if ($out === $new) return $new;
+    $out = trim((string)preg_replace('/\s+/u', ' ', $out), " \t-,");
+    return $out === '' ? $new : $out;
+}
+
+/** Marki sklepów z paczki, do promptu modelu. @param list<string> $shops @return array<string,array<string,list<string>>> sklep => kategoria => marki */
 function lfn_brands_for(array $shops): array {
     $want = [];
     foreach ($shops as $s) $want[lfn_brand_id($s)] = $s;
     $out = [];
     foreach (lfn_brand_db() as $name => $b) {
         if ($b['generic']) continue;
-        if (isset($want[lfn_brand_id($b['shop'])])) $out[$b['shop']][] = (string)$name;
-        elseif ($b['shop'] === '' && $b['custom']) $out['inne'][] = (string)$name;
+        $cat = $b['cat'] !== '' ? $b['cat'] : 'inne';
+        if (isset($want[lfn_brand_id($b['shop'])])) $out[$b['shop']][$cat][] = (string)$name;
+        elseif ($b['shop'] === '' && $b['custom']) $out['bez sieci'][$cat][] = (string)$name;
     }
     return $out;
 }

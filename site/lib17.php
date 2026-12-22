@@ -19,7 +19,7 @@ const LFN_BATCH = 10;
 const LFN_TRIES_MAX = 3;
 const LFN_NAME_MAX = 200;
 /** Wersja reguł sprawdzania: po jej podniesieniu propozycje w kolejce i podejrzane nazwy są sprawdzane od nowa. */
-const LFN_VER = 3;
+const LFN_VER = 4;
 require_once __DIR__ . '/lib19.php';
 
 /** Słowa, których w polskim nie ma, a odczyt gazetek je wymyśla. Tylko pewne przypadki: zamiana idzie bez pytania. */
@@ -120,7 +120,7 @@ const LFN_BRANDS = [
     // Biedronka
     'Pewni Dobrego' => ['Biedronka', ['pewni dobrege']], 'Chata Polska' => ['Biedronka', []], 'Mleczna Dolina' => ['Biedronka', []],
     'Światowid' => ['Biedronka', ['swiatowid']], 'Fruvita' => ['Biedronka', []], 'Kraina Wędlin' => ['Biedronka', ['kraina wedlin']],
-    'Kraina Mięs' => ['Biedronka', ['kraina mies']], 'Marinero' => ['Biedronka', []], 'Bonitki' => ['Biedronka', []], 'Cafe d\'Or' => ['Biedronka', ['cafe dor']],
+    'Kraina Mięs' => ['Biedronka', ['kraina mies', 'kraina mięsa']], 'Marinero' => ['Biedronka', []], 'Bonitki' => ['Biedronka', []], 'Cafe d\'Or' => ['Biedronka', ['cafe dor']],
     'Meltié' => ['Biedronka', ['meltie']], 'BakaD\'Or' => ['Biedronka', ['bakador', 'baka dor']], 'Baitz' => ['Biedronka', []], 'Go Active' => ['Biedronka', []],
     'Go Vege' => ['Biedronka', []], 'goBIO' => ['Biedronka', []], 'Vital Fresh' => ['Biedronka', []], 'Niteo' => ['Biedronka', []], 'Smukee' => ['Biedronka', []],
     'Hoffen' => ['Biedronka', []], 'Tom & Rose' => ['Biedronka', []], 'Swojska Chata' => ['Biedronka', []], 'Be Beauty' => ['Biedronka', []],
@@ -410,7 +410,7 @@ function lfn_sweep(int $limit = 600): int {
                 $vocab ??= lfn_vocab();
                 $cur = (string)($ld['leaflets'][$lid]['items'][$i]['name'] ?? '');
                 $nm = ['v' => LFN_VER] + $it['nm'];
-                if ($st === 'review' || lfn_odd($cur, $vocab)) { $nm['redo'] = true; $nm['tries'] = 0; }
+                if ($st === 'review' || lfn_odd($cur, $vocab) || lfn_brands_in($cur . ' ' . (string)($it['brand'] ?? ''))) { $nm['redo'] = true; $nm['tries'] = 0; }
                 $ld['leaflets'][$lid]['items'][$i]['nm'] = $nm;
                 $marked = true;
             }
@@ -466,6 +466,7 @@ function lfn_status(): array {
                 $c['review']++;
                 $score = $it['nm']['score'] ?? null;
                 $sug = (string)($it['nm']['suggest'] ?? '');
+                if ($sug !== '') $sug = lfn_brand_unadd($it, $sug);
                 // propozycji ocenionej poniżej 50% nie pokazujemy: to zwykle zmyślone słowa albo inny produkt
                 $weak = ($score !== null && $score < 50) || ($sug !== '' && lfn_brand_lost((string)$it['name'], $sug) !== null);
                 $sug = $weak || $sug === '' ? lfn_rules((string)$it['name'], $it['brand'] ?? null) : lfn_rules($sug, $it['brand'] ?? null);
@@ -492,7 +493,7 @@ ZASADY
 - Jeśli "marka" to zwykłe słowo niepasujące do produktu (np. "Mąka" przy filecie z ryby), nie dopisuj go.
 - Popraw ortografię, polskie znaki, wielkość liter, spacje i odmianę. Nazwa ma brzmieć jak zapis na półce sklepowej, np. "Masło extra 200 g".
 - Marki i nazwy własne pisz tak, jak pisze producent (SilverCrest, Parkside, Pilos). Nie tłumacz ich.
-- MARKI_SKLEPOW to marki własne marketów. To nazwy marek, a nie produkty ani błędy: "Mleczna Dolina" czy "Kraina Mięs" zostają jako marka. Nie zamieniaj ich na inne słowa i nie dopisuj marki, której nie ma w nazwie ani w polu "marka". Przekręcony zapis marki popraw na zapis z listy.
+- MARKI_SKLEPOW to marki własne marketów, pogrupowane po kategoriach: marka pasuje tylko do produktów ze swojej kategorii (marka mięsna nie dotyczy ryb). To nazwy marek, a nie produkty ani błędy: "Mleczna Dolina" czy "Kraina Mięs" zostają jako marka. Nie zamieniaj ich na inne słowa i nie dopisuj marki, której nie ma w nazwie ani w polu "marka". Przekręcony zapis marki popraw na zapis z listy.
 - Zostaw bez zmian wszystkie liczby, gramatury, pojemności, moc i liczby sztuk.
 - Niczego nie dodawaj od siebie: żadnych marek, parametrów ani cech, których nie ma w danych. Nie usuwaj marki.
 - Pozycje typu "Wszystkie ..." albo "drugi tańszy ..." zostaw w tej samej treści, popraw tylko zapis.
@@ -553,6 +554,8 @@ function lfn_store(array $asked, array $results): array {
                     else $ld['leaflets'][$lid]['items'][$i]['nm'] = $keep;
                     continue;
                 }
+                if ($r['name'] === (string)$it['name']) { $ld['leaflets'][$lid]['items'][$i]['nm'] = $keep + ['st' => 'applied', 'score' => $r['score'], 'suggest' => $r['name'], 'reason' => 'bez zmian']; continue; }
+                $r['name'] = lfn_brand_unadd($it, $r['name']);
                 if ($r['name'] === (string)$it['name']) { $ld['leaflets'][$lid]['items'][$i]['nm'] = $keep + ['st' => 'applied', 'score' => $r['score'], 'suggest' => $r['name'], 'reason' => 'bez zmian']; continue; }
                 $why = lfn_guard($it, $r['name'], array_filter($l['items'], fn($o, $j) => $j !== $i, ARRAY_FILTER_USE_BOTH));
                 $sure = $why === null && $r['score'] > NAME_THRESHOLD;
