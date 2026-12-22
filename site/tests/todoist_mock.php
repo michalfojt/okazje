@@ -33,9 +33,11 @@ if ($path === '/sync') {
     foreach (json_decode($_POST['commands'], true) as $c) {
         $a = $c['args']; $u = $c['uuid']; $id = (string)($a['id'] ?? '');
         if (isset($s['uuids'][$u])) { $st[$u] = 'ok'; continue; }
-        if ($c['type'] === 'item_add') {
+        if ($c['type'] === 'item_reorder') { foreach ($a['items'] as $o) $s['tasks'][$o['id']]['child_order'] = $o['child_order']; }
+        elseif ($c['type'] === 'item_add') {
             $id = 't' . $s['next']++;
-            $s['tasks'][$id] = ['id' => $id, 'content' => $a['content'], 'description' => $a['description'] ?? '', 'project_id' => $a['project_id'], 'section_id' => $a['section_id'] ?? null, 'checked' => false];
+            $s['tasks'][$id] = ['id' => $id, 'content' => $a['content'], 'description' => $a['description'] ?? '', 'project_id' => $a['project_id'], 'section_id' => $a['section_id'] ?? null, 'checked' => false, 'parent_id' => null,
+                'order_key' => !empty($s['nokeys']) ? null : ($a['order_key'] ?? 'b' . sprintf('%02d', $s['next'])), 'child_order' => 1000 + $s['next']];
             $map[$c['temp_id']] = $id;
         } elseif (!isset($s['tasks'][$id])) { $st[$u] = ['error' => 'Item not found', 'error_code' => 22, 'http_code' => 404]; continue; }
         elseif ($c['type'] === 'item_close') $s['tasks'][$id]['checked'] = true;

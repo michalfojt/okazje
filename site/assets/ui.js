@@ -152,7 +152,8 @@ async function viewList() {
     return el('div', { class: 'ui-row ui-item' + (x.done ? ' done' : '') },
       el('label', { class: 'ui-check' }, cb),
       el('div', { class: 'ui-main' }, el('b', { text: x.name }), x.note ? el('small', { text: x.note }) : null,
-        x.ends ? el('small', { class: late ? 'ui-warn' : '', text: late ? 'promocja skończyła się ' + dm(x.ends) : 'do ' + dm(x.ends) }) : null),
+        x.ends ? el('small', { class: late ? 'ui-warn' : '', text: late ? 'promocja skończyła się ' + dm(x.ends) : 'do ' + dm(x.ends) }) : null,
+        ...(x.more || []).map(o => el('small', { class: 'ui-also', text: 'także ' + [o.shop, o.price && o.size ? o.price + ' (' + o.size + ')' : o.price, o.note, o.ends ? 'do ' + dm(o.ends) : null].filter(Boolean).join(', ') }))),
       el('div', { class: 'ui-price' }, x.price ? el('b', { text: x.price }) : null, x.old_price ? el('s', { text: x.old_price }) : null),
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy: ' + x.name, title: 'Usuń', onclick: () => change('list_remove', { id: x.id }) }, icon('trash')));
   };
@@ -164,6 +165,11 @@ async function viewList() {
       else { await navigator.clipboard.writeText(text); toast('Skopiowano listę'); }
     } catch (e) { if (e.name !== 'AbortError') toast('Nie udało się udostępnić', true); }
   };
+  /* serwer oddaje pozycje ułożone wg grup towarowych; nagłówek grupy tylko, gdy w sklepie jest ich kilka */
+  const byGroup = list => {
+    const many = new Set(list.map(x => x.group)).size > 1;
+    return list.flatMap((x, i) => [many && (!i || list[i - 1].group !== x.group) ? el('div', { class: 'ui-group', text: x.group }) : null, row(x)]).filter(Boolean);
+  };
   /* pole „Dodaj” jest stałe: odświeżenie po synchronizacji nie kasuje wpisywanej nazwy */
   const adder = addForm(async () => { items = (await api('list_get')).items; draw(); });
   function draw() {
@@ -173,7 +179,7 @@ async function viewList() {
     items.forEach(x => { const p = num(x.price); if (p == null) return; const o = num(x.old_price); now += p; before += o && o > p ? o : p; });
     const done = items.filter(x => x.done).length;
     holder.replaceChildren(...[
-      ...shops.map(s => section(s || 'Bez sklepu', null, box(...items.filter(x => (x.shop || '') === s).map(row)))),
+      ...shops.map(s => section(s || 'Bez sklepu', null, box(...byGroup(items.filter(x => (x.shop || '') === s))))),
       items.length ? null : box(none('Lista jest pusta. Dodaj pozycje z gazetek albo wpisz nazwę poniżej.')),
       adder,
       now ? el('div', { class: 'ui-box ui-sum' }, el('div', {}, el('span', { text: 'Razem, po 1 szt.' }), el('b', { text: money(now) })),
@@ -284,7 +290,7 @@ async function viewIntegrations() {
   }
   draw();
   view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Integracje', 'Połączenia z innymi usługami. Każde konto ma własne.'), card,
-    el('p', { class: 'sub ui-int-note', text: 'Dodanie, odhaczenie i usunięcie działa w obie strony. Zmiany ze strony trafiają do Todoist od razu, zmiany z Todoist widać po otwarciu listy zakupów, a w tle co 15 minut. Sklep, cena i data końca promocji są w opisie zadania. Zadanie wpisane w Todoist, a usunięte tutaj, zostaje tam odhaczone, więc można je przywrócić.' })));
+    el('p', { class: 'sub ui-int-note', text: 'Dodanie, odhaczenie i usunięcie działa w obie strony. Zmiany ze strony trafiają do Todoist od razu, zmiany z Todoist widać po otwarciu listy zakupów, a w tle co 15 minut. Sklep, cena i data końca promocji są w opisie zadania i zmieniają się razem z gazetkami; opisu poprawionego ręcznie w Todoist program nie rusza. Zadania ze strony są ułożone wg sklepu i grupy towarowej. Zadanie wpisane w Todoist, a usunięte tutaj, zostaje tam odhaczone, więc można je przywrócić.' })));
   if (st.has_token) loadLists();
 }
 

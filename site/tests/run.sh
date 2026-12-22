@@ -83,6 +83,8 @@ php -d error_reporting=-1 "$HERE/sane_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/list_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
+php -d error_reporting=-1 "$HERE/listpromo_test.php" "$SITE" "$DATA" || exit 1
+rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/todoist_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
 rm -f "$DATA"/*.json

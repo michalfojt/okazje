@@ -39,8 +39,9 @@ if (($n = purge_search_images()) > 0) $log("usunięto zdjęcia z wyszukiwarki: $
 if (!$pruneOnly && !$imagesOnly && !$localOnly) {
     try {
         require_once __DIR__ . '/lib20.php';
+        list_refresh_all();
         td_sync_all($log);
-    } catch (Throwable $ex) { $log('Todoist: ' . $ex->getMessage()); }
+    } catch (Throwable $ex) { $log('lista zakupów: ' . $ex->getMessage()); }
 }
 
 if (!$pruneOnly && !$imagesOnly) {

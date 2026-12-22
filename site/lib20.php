@@ -8,7 +8,10 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 //   del: pozycje usunięte z listy na stronie; op: delete | close | none, at: kiedy wysłano (0 = jeszcze nie)
 // Pozycja listy (data/shoplist.json) połączona z zadaniem ma pole td:
 //   id, name (treść zadania widziana ostatnio), done (stan znany Todoist), src (true = zadanie powstało w Todoist),
-//   at (kiedy coś ostatnio wysłano), dirty (opis do ponownego wysłania)
+//   at (kiedy coś ostatnio wysłano), desc (opis wysłany ostatnio; null = opis użytkownika, nie ruszamy)
+//   Opis zmieniony ręcznie w Todoist nie jest nadpisywany.
+// Kolejność: zadania ze strony tworzą blok ułożony jak list_sort(); ord = kolejność ostatnio wysłana,
+//   więc ręczne przestawienie w Todoist zostaje do następnej zmiany na liście.
 //
 // Zapytania sieciowe idą poza locked(), bo ta blokada wstrzymuje całą stronę.
 
@@ -24,7 +27,7 @@ function td_all(): array { $d = jread('todoist', []); return is_array($d) ? $d :
 
 function td_settings(string $user): array {
     $s = td_all()[$user] ?? [];
-    return (is_array($s) ? $s : []) + ['token' => '', 'project' => '', 'section' => '', 'label' => '', 'last' => null, 'msg' => null, 'del' => []];
+    return (is_array($s) ? $s : []) + ['token' => '', 'project' => '', 'section' => '', 'label' => '', 'last' => null, 'msg' => null, 'del' => [], 'ord' => ''];
 }
 
 /** Zapis ustawień konta. Wołać wewnątrz locked(). */
@@ -113,7 +116,7 @@ function td_save_token(string $user, string $token): array {
         // token innego konta: poprzednio wybranej listy tam nie ma
         if ($s['project'] !== '' && !in_array($cur, array_column($lists, 'id'), true)) {
             td_unlink_items($user);
-            $s = ['project' => '', 'section' => '', 'label' => '', 'last' => null, 'del' => []] + $s;
+            $s = ['project' => '', 'section' => '', 'label' => '', 'last' => null, 'del' => [], 'ord' => ''] + $s;
         }
         td_put($user, ['token' => $token, 'msg' => null] + $s);
     });
@@ -146,7 +149,7 @@ function td_select(string $user, string $list): void {
     [$project, $section] = td_split($list) ?? throw new TdError('Nieprawidłowa lista.');
     locked(function () use ($user, $project, $section, $row) {
         $s = td_settings($user);
-        if ([$s['project'], $s['section']] !== [$project, $section]) { td_unlink_items($user); $s['del'] = []; $s['last'] = null; }
+        if ([$s['project'], $s['section']] !== [$project, $section]) { td_unlink_items($user); $s['del'] = []; $s['last'] = null; $s['ord'] = ''; }
         td_put($user, ['project' => $project, 'section' => $section, 'label' => $row['name'], 'msg' => null] + $s);
     });
 }
@@ -172,12 +175,52 @@ function td_name(string $content): string {
     return mb_substr(trim(str_replace(['**', '__', '`'], '', $t)), 0, 200);
 }
 
-/** Opis zadania: sklep, cena, warunek i koniec promocji. */
-function td_desc(array $x): string {
-    $price = $x['price'] ?? null;
-    if ($price && !empty($x['old_price'])) $price .= ' (zamiast ' . $x['old_price'] . ')';
-    $ends = !empty($x['ends']) ? 'do ' . substr($x['ends'], 8, 2) . '.' . substr($x['ends'], 5, 2) : null;
-    return implode(', ', array_filter([$x['shop'] ?? null, $price, $x['note'] ?? null, $ends]));
+/** Następny klucz kolejności (fractional indexing: litera = długość części całkowitej, cyfry w systemie 62). null = nieznany format. */
+function td_key_next(string $key): ?string {
+    if (!preg_match('/^[A-Za-z][0-9A-Za-z]+$/D', $key)) return null;
+    $h = $key[0];
+    $len = $h >= 'a' ? ord($h) - ord('a') + 2 : ord('Z') - ord($h) + 2;
+    if (strlen($key) < $len) return null;
+    $abc = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    $d = substr($key, 1, $len - 1);
+    for ($i = strlen($d) - 1; $i >= 0; $i--) {
+        $v = strpos($abc, $d[$i]) + 1;
+        if ($v < 62) { $d[$i] = $abc[$v]; return $h . $d; }
+        $d[$i] = '0';
+    }
+    if ($h === 'Z') return 'a0';
+    if ($h === 'z') return null;
+    $h = chr(ord($h) + 1);
+    return $h . ($h > 'a' ? $d . '0' : substr($d, 0, -1));
+}
+
+/**
+ * Kolejność zadań ze strony: sklep, grupa towarowa, nazwa. Zadania wpisane w Todoist nie są ruszane.
+ * @param list<array> $rows otwarte pozycje w docelowej kolejności, z polem tid ('' = dopiero dodawana)
+ * @param array<string,array> $remote zadania brane pod uwagę
+ * @return ?array{keys:array<string,string>,reorder:list<array>} klucze wg id pozycji albo pełna lista dla item_reorder; null = spróbować przy następnej synchronizacji
+ */
+function td_order(array $rows, array $remote, string $section): ?array {
+    $where = fn(array $t) => ($t['section_id'] ?? '') . '|' . ($t['parent_id'] ?? '');
+    $sets = [];
+    foreach ($rows as $x) $sets[$x['tid'] === '' ? $section . '|' : $where($remote[$x['tid']])][] = $x;
+    $out = ['keys' => [], 'reorder' => []];
+    foreach ($sets as $w => $set) {
+        $sib = array_filter($remote, fn($t) => $where($t) === (string)$w);
+        $keyed = !array_filter($sib, fn($t) => !is_string($t['order_key'] ?? null) || td_key_next($t['order_key']) === null);
+        uasort($sib, fn($a, $b) => $keyed ? strcmp($a['order_key'], $b['order_key']) : ($a['child_order'] ?? 0) <=> ($b['child_order'] ?? 0));
+        $now = array_map('strval', array_keys($sib));
+        $want = array_column($set, 'tid');
+        $new = in_array('', $want, true);
+        // już obok siebie i po kolei
+        if (!$new && array_slice($now, (int)array_search($want[0], $now, true), count($want)) === $want) continue;
+        if ($keyed) {
+            $k = $sib ? end($sib)['order_key'] : 'Zz';
+            foreach ($set as $x) { $k = td_key_next($k); if ($k === null) return null; $out['keys'][$x['id']] = $k; }
+        } elseif ($new) return null;
+        else foreach (array_merge(array_values(array_diff($now, $want)), $want) as $i => $id) $out['reorder'][] = ['id' => $id, 'child_order' => $i + 1];
+    }
+    return $out;
 }
 
 /** Stały identyfikator polecenia: powtórzone po zerwanym połączeniu nie doda zadania drugi raz. */
@@ -240,6 +283,7 @@ function td_sync(string $user): array {
 /** @return ?string ostrzeżenie do pokazania (nie wszystko się udało) */
 function td_sync_run(string $user, array $s): ?string {
     [$token, $project, $section] = [$s['token'], $s['project'], $s['section']];
+    list_refresh($user);
     $items = list_items($user); // migawka; wynik nakładany jest na aktualny stan pod blokadą
     $start = time();
     $complete = true;
@@ -265,7 +309,8 @@ function td_sync_run(string $user, array $s): ?string {
         if (!$full) $gone = array_filter($gone, fn($x) => isset($bought[$x['td']['id']]));
     }
 
-    $patch = []; $drop = []; $cmd = []; $on = [];
+    $patch = []; $drop = []; $cmd = []; $on = []; $adds = []; $rows = [];
+    $flat = fn(?string $t) => trim((string)preg_replace('/\s+/u', ' ', (string)$t));
     $add = function (string $type, array $args, callable $done, ?string $uuid = null, ?string $temp = null) use (&$cmd, &$on): void {
         $uuid ??= td_uuid($type, json_encode($args), bin2hex(random_bytes(8)));
         $cmd[] = ['type' => $type, 'uuid' => $uuid, 'args' => $args] + ($temp ? ['temp_id' => $temp] : []);
@@ -282,19 +327,23 @@ function td_sync_run(string $user, array $s): ?string {
             if ($done) continue;
             $k = array_search(slug((string)$x['name']), $freeNames, true);
             if ($k !== false) {
-                $patch[$id]['td'] = ['id' => (string)$k, 'name' => (string)$free[$k]['content'], 'done' => false, 'src' => false, 'at' => 0];
+                $patch[$id]['td'] = ['id' => (string)$k, 'name' => (string)$free[$k]['content'], 'done' => false, 'src' => false, 'at' => 0,
+                    'desc' => $flat($free[$k]['description'] ?? '') === '' ? '' : null];
+                $rows[] = ['tid' => (string)$k] + $x;
                 unset($free[$k], $freeNames[$k]);
                 continue;
             }
             $try = (int)($x['td_n'] ?? 0);
             $uuid = td_uuid('add', $user, $id, $project, $section, (string)$try);
             $temp = td_uuid('temp', $uuid);
-            $args = ['content' => $x['name'], 'description' => td_desc($x), 'project_id' => $project] + ($section !== '' ? ['section_id' => $section] : []);
+            $args = ['content' => $x['name'], 'description' => list_desc($x), 'project_id' => $project] + ($section !== '' ? ['section_id' => $section] : []);
             $add('item_add', $args, function (bool $ok, array $map) use (&$patch, $id, $temp, $x, $try, $start) {
-                if (isset($map[$temp])) $patch[$id]['td'] = ['id' => (string)$map[$temp], 'name' => $x['name'], 'done' => false, 'src' => false, 'at' => $start];
+                if (isset($map[$temp])) $patch[$id]['td'] = ['id' => (string)$map[$temp], 'name' => $x['name'], 'done' => false, 'src' => false, 'at' => $start, 'desc' => list_desc($x)];
                 // polecenie wykonane już wcześniej: następna synchronizacja połączy po nazwie albo doda od nowa
                 elseif ($ok) $patch[$id]['td_n'] = $try + 1;
             }, $uuid, $temp);
+            $adds[$id] = count($cmd) - 1;
+            $rows[] = ['tid' => ''] + $x;
             continue;
         }
         $td = $x['td']; $tid = (string)$td['id']; $was = !empty($td['done']); $r = $remote[$tid] ?? null;
@@ -310,7 +359,19 @@ function td_sync_run(string $user, array $s): ?string {
             } else $patch[$id]['td'] = ['done' => $done] + $td;
             continue;
         }
-        if ($fresh($td) && empty($td['dirty'])) continue;
+        if ($r && !$done && empty($td['src'])) {
+            $rows[] = ['tid' => $tid] + $x;
+            $want = list_desc($x);
+            $theirs = $flat($r['description'] ?? '');
+            // starsze pozycje nie mają zapamiętanego opisu: ten w Todoist pochodzi ze strony
+            $last = array_key_exists('desc', $td) ? $td['desc'] : $theirs;
+            if ($last !== null && $theirs === $flat($last) && $flat($want) !== $theirs) {
+                $add('item_update', ['id' => $tid, 'description' => $want], function (bool $ok) use (&$patch, $id, $td, $want, $start) {
+                    if ($ok) $patch[$id]['td'] = ['desc' => $want, 'at' => $start] + ($patch[$id]['td'] ?? $td);
+                });
+            }
+        }
+        if ($fresh($td)) continue;
         if (!$r) {
             if (!$done && isset($gone[$ix])) {
                 if (isset($bought[$tid])) { $patch[$id]['done'] = true; $patch[$id]['td'] = ['done' => true] + $td; }
@@ -327,11 +388,25 @@ function td_sync_run(string $user, array $s): ?string {
         if (!empty($td['src'])) {
             $note = v3_str($r['description'] ?? null, 200);
             if ($note !== ($x['note'] ?? null)) $patch[$id]['note'] = $note;
-        } elseif (!empty($td['dirty'])) {
-            $add('item_update', ['id' => $tid, 'description' => td_desc($x)], function (bool $ok) use (&$patch, $id, $td, $start) {
-                $patch[$id]['td'] = ['dirty' => false, 'at' => $start] + $td;
-            });
         }
+    }
+
+    // kolejność: tylko gdy zmienił się skład listy, sklepy albo grupy
+    $rows = list_sort($rows);
+    $ord = sha1(implode(',', array_column($rows, 'id')));
+    if ($rows && $ord !== $s['ord']) {
+        // zadania właśnie zamykane lub kasowane nie liczą się jako sąsiedzi
+        $leaving = array_flip(array_column($s['del'], 'id'));
+        foreach ($items as $x) if (!empty($x['done']) && isset($x['td'])) $leaving[$x['td']['id']] = true;
+        $o = td_order($rows, array_diff_key($remote, $leaving), $section);
+        if ($o === null) $ord = $s['ord'];
+        $none = function () { return null; };
+        $tids = array_column($rows, 'tid', 'id');
+        foreach ($o['keys'] ?? [] as $id => $k) {
+            if (isset($adds[$id])) $cmd[$adds[$id]]['args']['order_key'] = $k;
+            else $add('item_update', ['id' => $tids[$id], 'order_key' => $k], $none);
+        }
+        if (!empty($o['reorder'])) $add('item_reorder', ['items' => $o['reorder']], $none);
     }
 
     // usunięte na stronie
@@ -355,7 +430,7 @@ function td_sync_run(string $user, array $s): ?string {
             'ends' => null, 'done' => false, 'added' => date('c'), 'td' => ['id' => (string)$tid, 'name' => (string)$t['content'], 'done' => false, 'src' => true, 'at' => 0]];
     }
 
-    $skipped = locked(function () use ($user, $s, $items, $patch, $drop, $import, $sent, $start) {
+    $skipped = locked(function () use ($user, $s, $items, $patch, $drop, $import, $sent, $start, $ord) {
         $now = td_settings($user);
         if ([$now['token'], $now['project'], $now['section']] !== [$s['token'], $s['project'], $s['section']]) return 0; // w trakcie zmieniono listę
         $snap = array_column($items, null, 'id');
@@ -368,7 +443,6 @@ function td_sync_run(string $user, array $s): ?string {
             $p = $patch[$id] ?? [];
             if (!$same) unset($p['done']); // odhaczone w międzyczasie: wygrywa nowszy stan ze strony
             if (array_key_exists('td', $p) && $p['td'] === null) { unset($x['td'], $p['td']); }
-            elseif (isset($p['td']) && $old !== null && td_desc($old) !== td_desc($x)) $p['td']['dirty'] = true;
             $rows[] = $p + $x;
         }
         // pozycja usunięta, zanim Todoist zdążył potwierdzić jej dodanie
@@ -384,6 +458,7 @@ function td_sync_run(string $user, array $s): ?string {
             if (!$d['at'] || time() - $d['at'] < 2 * TD_GRACE) $del[] = $d;
         }
         $now['del'] = $del;
+        $now['ord'] = $ord;
         td_put($user, $now);
         return max(0, count($import) - $room);
     });

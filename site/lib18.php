@@ -6,6 +6,7 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // Lista zakupów: data/shoplist.json, osobna dla każdego konta.
 
 require_once __DIR__ . '/lib3.php';
+require_once __DIR__ . '/lib21.php';
 
 const LIST_MAX = 300;
 const TODAY_ROWS = 8;
@@ -51,21 +52,29 @@ function list_add(string $user, array $in): array {
         'done'      => false,
         'added'     => date('c'),
     ];
+    $offer = array_flip(['shop', 'price', 'old_price', 'note', 'ends']);
     $existed = false;
-    $items = list_change($user, function (array $items) use ($row, &$existed) {
+    $items = list_change($user, function (array $items) use ($row, $offer, &$existed) {
         foreach ($items as $i => $x) {
-            if (empty($x['done']) && slug((string)$x['name']) === slug($row['name']) && slug((string)($x['shop'] ?? '')) === slug((string)$row['shop'])) {
-                $existed = true;
-                if (!empty($x['td']['src'])) return $items; // wpis z Todoist zostaje bez zmian
-                $items[$i] = ['id' => $x['id'], 'added' => $x['added']] + $row + array_intersect_key($x, ['td_n' => 1]);
-                if (isset($x['td'])) $items[$i]['td'] = ['dirty' => true] + $x['td'];
-                return $items;
-            }
+            if (!empty($x['done']) || slug((string)$x['name']) !== slug($row['name'])) continue;
+            // wpis z Todoist zostaje bez zmian; ten sam produkt z gazetki dostaje własną pozycję
+            if (!empty($x['td']['src'])) { if ($row['shop'] !== null) continue; $existed = true; return $items; }
+            $existed = true;
+            if ($row['shop'] === null) return $items;
+            // ta sama nazwa: jedna pozycja z promocjami wszystkich wskazanych sklepów
+            $own = $x['own'] ?? (empty($x['shop']) ? [] : [array_intersect_key($x, $offer)]);
+            $new = array_intersect_key($row, $offer);
+            $at = array_search(slug($row['shop']), array_map(fn($o) => slug((string)$o['shop']), $own), true);
+            if ($at === false) $own[] = $new; else $own[$at] = $new;
+            $items[$i] = ['own' => $own, 'added' => $row['added'], 'chk' => ''] + $x;
+            if (empty($x['shop'])) $items[$i] = $new + $items[$i];
+            return $items;
         }
         $items[] = $row;
         return $items;
     });
-    return ['items' => $items, 'existed' => $existed];
+    list_refresh($user);
+    return ['items' => list_items($user), 'existed' => $existed];
 }
 
 /** Ile połączeń w „Połączonych produktach” czeka na sprawdzenie (liczone jak na tamtej zakładce). */

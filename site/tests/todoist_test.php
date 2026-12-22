@@ -32,7 +32,7 @@ function mark(string $name, bool $done): void { $id = item($name)['id']; list_ch
 function drop(string $name): void { $id = item($name)['id']; list_change('michal', fn($i) => array_filter($i, fn($x) => $x['id'] !== $id)); }
 function err(callable $fn): string { try { $fn(); } catch (TdError $e) { return $e->getMessage(); } return ''; }
 
-$task = fn(string $id, string $c, string $p = 'p2', ?string $sec = null, string $d = '') => ['id' => $id, 'content' => $c, 'description' => $d, 'project_id' => $p, 'section_id' => $sec, 'checked' => false];
+$task = fn(string $id, string $c, string $p = 'p2', ?string $sec = null, string $d = '') => ['id' => $id, 'content' => $c, 'description' => $d, 'project_id' => $p, 'section_id' => $sec, 'checked' => false, 'parent_id' => null, 'order_key' => 'a' . substr($id, 1), 'child_order' => (int)substr($id, 1)];
 file_put_contents($state, json_encode(['tasks' => ['x1' => $task('x1', 'Mleko'), 'x2' => $task('x2', '[Chleb](https://x.pl) **żytni**', 'p2', null, 'z ziarnem'), 'x3' => $task('x3', 'Raport', 'p1'), 'x4' => $task('x4', 'masło')],
     'projects' => [['id' => 'p0', 'name' => 'Inbox', 'inbox_project' => true], ['id' => 'p1', 'name' => 'Praca'], ['id' => 'p2', 'name' => 'Zakupy'], ['id' => 'p3', 'name' => 'Dom'], ['id' => 'p4', 'name' => 'Stare', 'is_archived' => true]],
     'sections' => [['id' => 's1', 'project_id' => 'p3', 'name' => 'Do kupienia']]]));
@@ -50,7 +50,7 @@ ok(!str_contains(json_encode(td_status('michal')), 'aaaa'), 'status nie zawiera 
 ok((fileperms("$data/todoist.json") & 0777) === 0600, 'prawa pliku z tokenem');
 ok(!td_on('michal') && !td_on('klaudia'), 'bez listy integracja nie działa');
 
-list_add('michal', ['name' => 'Masło', 'shop' => 'Lidl', 'price' => '4,99 zł', 'old_price' => '6,99 zł', 'ends' => '2026-12-24']);
+list_add('michal', ['name' => 'Masło', 'shop' => 'Lidl', 'price' => '4,99 zł', 'old_price' => '6,99 zł', 'ends' => '2099-12-24']);
 list_add('michal', ['name' => 'Jabłka']);
 list_add('klaudia', ['name' => 'Kawa']);
 ok(td_preview('michal', 'p2') === ['in' => 2, 'out' => 1, 'same' => 1], 'podgląd przed połączeniem');
@@ -62,17 +62,54 @@ ok(names() === ['Chleb żytni', 'Jabłka', 'Masło', 'Mleko'], 'zadania z Todois
 ok(count(remote()) === 4 && in_array('Jabłka', remote(), true), 'pozycje ze strony w Todoist, bez dubla');
 ok(item('Chleb żytni')['note'] === 'z ziarnem', 'opis zadania jako notatka');
 ok(names('klaudia') === ['Kawa'], 'inne konto bez zmian');
+sync(); // opis przy zadaniu połączonym po nazwie
+ok(st()['tasks']['x4']['description'] === 'Lidl, 4,99 zł (zamiast 6,99 zł), do 24.12', 'pusty opis połączonego zadania uzupełniony');
 $log = count(st()['uuids']); sync();
 ok(count(st()['uuids']) === $log, 'bez zmian nic nie jest wysyłane');
 
 // dodanie z gazetki i aktualizacja opisu
-list_add('michal', ['name' => 'Ser', 'shop' => 'Lidl', 'price' => '9,99', 'old_price' => '14,99', 'note' => '2+1', 'ends' => '2026-12-24']); sync();
+list_add('michal', ['name' => 'Ser', 'shop' => 'Lidl', 'price' => '9,99', 'old_price' => '14,99', 'note' => '2+1', 'ends' => '2099-12-24']); sync();
 $desc = fn($name) => array_column(st()['tasks'], 'description', 'content')[$name] ?? null;
 ok($desc('Ser') === 'Lidl, 9,99 zł (zamiast 14,99 zł), 2+1, do 24.12', 'opis zadania');
 list_add('michal', ['name' => 'Ser', 'shop' => 'Lidl', 'price' => '7,99']);
 ok(isset(item('Ser')['td']), 'ponowne dodanie nie zrywa połączenia');
 sync();
 ok($desc('Ser') === 'Lidl, 7,99 zł' && count(array_keys(remote(), 'Ser')) === 1, 'nowa cena w opisie, bez dubla');
+
+// opis zmieniony ręcznie w Todoist zostaje
+$sid = item('Ser')['td']['id'];
+st(function (&$s) use ($sid) { $s['tasks'][$sid]['description'] = 'dla babci'; });
+list_add('michal', ['name' => 'Ser', 'shop' => 'Lidl', 'price' => '6,99']); sync();
+ok($desc('Ser') === 'dla babci', 'opis użytkownika nie jest nadpisywany');
+// koniec promocji: w opisie zostaje sklep
+st(function (&$s) use ($sid) { $s['tasks'][$sid]['description'] = 'Lidl, 7,99 zł'; });
+sync();
+ok($desc('Ser') === 'Lidl, 6,99 zł', 'po przywróceniu opisu znów aktualizowany');
+$db = jread('shoplist', []);
+foreach ($db['michal'] as &$q) if ($q['name'] === 'Ser') { $q['own'][0]['ends'] = '2020-01-01'; $q['chk'] = ''; }
+unset($q); jwrite('shoplist', $db); sync();
+ok($desc('Ser') === 'Lidl' && in_array('Ser', remote(), true), 'po końcu promocji sama nazwa sklepu');
+
+// kolejność: zadania ze strony obok siebie wg sklepu i grupy, wpisane w Todoist na swoich miejscach
+$order = function (string $by = 'order_key', ?string $sec = null): array {
+    $t = array_filter(st()['tasks'], fn($t) => !$t['checked'] && $t['project_id'] === ($sec ? 'p3' : 'p2') && $t['section_id'] === $sec);
+    usort($t, fn($a, $b) => is_int($a[$by]) ? $a[$by] <=> $b[$by] : strcmp($a[$by], $b[$by]));
+    return array_column($t, 'content');
+};
+foreach ([['Cukier', 'Lidl'], ['Dove szampon', 'Biedronka'], ['Jogurt naturalny', 'Lidl'], ['Chleb', 'Lidl']] as [$nm, $sh]) list_add('michal', ['name' => $nm, 'shop' => $sh, 'price' => '1,99']);
+sync();
+$want = ['Mleko', '[Chleb](https://x.pl) **żytni**', 'Dove szampon', 'Chleb', 'Jogurt naturalny', 'masło', 'Ser', 'Cukier', 'Jabłka'];
+ok($order() === $want, 'kolejność: ' . implode(' | ', $order()));
+$c = count(st()['uuids']); sync();
+ok(count(st()['uuids']) === $c, 'ułożona lista nie jest wysyłana ponownie');
+$jog = item('Jogurt naturalny')['td']['id'];
+st(function (&$s) use ($jog) { $s['tasks'][$jog]['order_key'] = 'a0'; }); sync();
+ok($order()[0] === 'Jogurt naturalny', 'ręczne przestawienie zostaje');
+list_add('michal', ['name' => 'Kefir', 'shop' => 'Lidl', 'price' => '2,99']); sync();
+array_splice($want, 5, 0, ['Kefir']);
+ok($order() === $want, 'po dodaniu pozycji znów po kolei: ' . implode(' | ', $order()));
+foreach (['Dove szampon', 'Jogurt naturalny', 'Chleb', 'Cukier', 'Kefir'] as $nm) drop($nm);
+sync();
 
 // odhaczanie w obie strony
 mark('Mleko', true); sync();
@@ -133,11 +170,19 @@ st(function (&$s) { [$s['projects'], $s['tasks']] = $s['bak']; }); $r = sync();
 ok($r['msg'] === null && names() === $before, 'po przywróceniu działa dalej');
 
 // zmiana listy: cudze zadania zostają w Todoist
-st(function (&$s) { $s['tasks']['x9'] = ['id' => 'x9', 'content' => 'Z telefonu', 'description' => '', 'project_id' => 'p2', 'section_id' => null, 'checked' => false]; }); sync();
+st(function (&$s) { $s['tasks']['x9'] = ['id' => 'x9', 'content' => 'Z telefonu', 'description' => '', 'project_id' => 'p2', 'section_id' => null, 'checked' => false, 'parent_id' => null, 'order_key' => 'a9', 'child_order' => 9]; }); sync();
 ok(item('Z telefonu') !== [], 'zadanie z telefonu');
 td_select('michal', 'p3:s1'); sync();
 ok(item('Z telefonu') === [] && in_array('Z telefonu', remote(), true), 'nie jest przenoszone na nową listę');
 ok(count(array_filter(st()['tasks'], fn($x) => $x['section_id'] === 's1')) === count($before), 'pozycje ze strony w wybranej sekcji');
+
+// zadania bez order_key: przez item_reorder
+st(function (&$s) { $s['nokeys'] = true; foreach ($s['tasks'] as &$t) $t['order_key'] = null; });
+list_add('michal', ['name' => 'Żel do prania', 'shop' => 'Aldi', 'price' => '9']); list_add('michal', ['name' => 'Banany', 'shop' => 'Aldi', 'price' => '3']);
+sync(); sync();
+ok(array_slice($order('child_order', 's1'), 0, 2) === ['Banany', 'Żel do prania'], 'item_reorder: ' . implode(' | ', $order('child_order', 's1')));
+drop('Banany'); drop('Żel do prania'); sync();
+ok(td_key_next('a0') === 'a1' && td_key_next('az') === 'b00' && td_key_next('a1V') === 'a2' && td_key_next('Zz') === 'a0' && td_key_next('bzz') === 'c000' && td_key_next('Yzz') === 'Z0' && td_key_next('x!') === null, 'klucze kolejności');
 
 // więcej niż jedna paczka poleceń i limit strony
 list_change('michal', fn($i) => array_merge($i, array_map(fn($k) => ['id' => sprintf('%08x', $k), 'name' => "Poz $k", 'done' => false, 'added' => date('c')], range(1, 130))));

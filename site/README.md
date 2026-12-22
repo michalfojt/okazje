@@ -184,3 +184,10 @@ Więcej, „Integracje” (właściciel i konta dodatkowe, każde osobno). Użyt
 - Pozycja usunięta na stronie: zadanie utworzone przez stronę jest kasowane, zadanie wpisane w Todoist odhaczane.
 - Błąd API, brak listy albo niepełna odpowiedź nie usuwają pozycji ze strony.
 - Test: `tests/todoist_test.php` z atrapą `todoist_mock.php`.
+- Opis zadania powstaje z aktualnych promocji (`list_desc()`); opisu zmienionego ręcznie w Todoist program nie nadpisuje.
+- Zadania ze strony tworzą blok ułożony wg sklepu i grupy towarowej (`td_order()`, pole `order_key`, zapasowo `item_reorder`).
+
+## Lista zakupów: promocje i grupy (lib21.php)
+
+`list_refresh()` (cron, otwarcie listy, synchronizacja) wylicza dla pozycji dodanych z gazetek trwające promocje w sklepie dodania i w innych. Ten sam produkt to „połączony produkt” z Gazetek albo ta sama nazwa i gramatura. Po końcu promocji zostaje nazwa sklepu.
+Grupa towarowa: `kategoria` z opisu modelu (`data/groups-class.json`), a gdy jej nie ma, reguły `LIST_CAT_RULES`. Test: `tests/listpromo_test.php`.

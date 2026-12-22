@@ -294,7 +294,8 @@ function api3(string $a, string $method, array $body): void {
         case 'list_get': {
             require_once __DIR__ . '/lib18.php';
             require_once __DIR__ . '/lib20.php';
-            out(['items' => list_items((string)auth_user()), 'todoist' => td_status((string)auth_user())]);
+            list_refresh((string)auth_user());
+            out(['items' => list_view(list_items((string)auth_user())), 'todoist' => td_status((string)auth_user())]);
         }
 
         // Todoist: token i lista osobne dla każdego konta (gość tu nie dociera, bo guest.php ma zamkniętą listę akcji)
@@ -313,7 +314,7 @@ function api3(string $a, string $method, array $body): void {
                 elseif ($a === 'td_lists') $r = ['lists' => td_lists(td_settings($u)['token'])];
                 elseif ($a === 'td_preview') out(td_preview($u, $list));
                 elseif ($a === 'td_select') { td_select($u, $list); td_sync($u); $r = []; }
-                else { td_sync($u); $r = ['items' => list_items($u)]; }
+                else { td_sync($u); $r = ['items' => list_view(list_items($u))]; }
             } catch (TdError $e) { fail($e->getMessage()); }
             out(['ok' => true, 'todoist' => td_status($u)] + $r);
         }
@@ -324,6 +325,7 @@ function api3(string $a, string $method, array $body): void {
             $r = list_add((string)auth_user(), $body);
             if (isset($r['err'])) fail($r['err']);
             require_once __DIR__ . '/lib20.php';
+            $r['items'] = list_view($r['items']);
             out(['ok' => true, 'sync' => td_on((string)auth_user())] + $r);
         }
 
@@ -338,7 +340,7 @@ function api3(string $a, string $method, array $body): void {
                 return array_map(fn($x) => ($x['id'] ?? '') === $id ? ['done' => $done] + $x : $x, $items);
             });
             require_once __DIR__ . '/lib20.php';
-            out(['ok' => true, 'items' => $items, 'sync' => td_on((string)auth_user())]);
+            out(['ok' => true, 'items' => list_view($items), 'sync' => td_on((string)auth_user())]);
         }
 
         case 'promos': {
