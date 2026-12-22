@@ -141,6 +141,15 @@ $ok(lfn_brand_unadd(['name' => 'Parówki', 'brand' => 'Kraina Wędlin'], 'Parów
 $ok(lfn_brand_add('Tola', 'Biedronka', '') === null && lfn_brand_db()['Tola']['cat'] === 'Nabiał', 'edycja bez kategorii zachowuje ją');
 $ok(lfn_brand_remove('Tola') && !isset(lfn_brand_db()['Tola']), 'usunięcie marki z listy');
 
+// „N-elementowy” z danych „N elementów”
+$ez = ['name' => 'Parkside Zestaw kluczy nasadowych 13 elementów', 'brand' => 'Parkside'];
+$ok(lfn_guard($ez, 'Parkside Zestaw kluczy nasadowych 13-elementowy') === null, '13-elementowy przechodzi');
+$ok(lfn_guard($ez, 'Parkside Zestaw kluczy nasadowych 3-elementowy') !== null, 'inna liczba elementów odrzucona');
+$ld = leaflets_db(); $lid = array_key_first($ld['leaflets']);
+$ld['leaflets'][$lid]['items'][] = $ez + ['nm' => ['v' => LFN_VER, 'st' => 'review', 'score' => 95, 'suggest' => 'Parkside Zestaw kluczy nasadowych 13-elementowy', 'reason' => 'w danych nie ma „13-elementowy”']];
+jwrite('leaflets', $ld);
+$ok(lfn_sweep() === 1 && $find('13-elementowy')['nm']['st'] === 'applied', 'wcześniej odrzucona propozycja przyjęta bez modelu');
+
 proc_terminate($srv);
 unlink("$site/lfn_mock.php");
 echo $fail ? "lfn_test: $fail błędów\n" : "lfn_test: OK ($n sprawdzeń)\n";

@@ -92,6 +92,8 @@ function name_guard(string $name, array $evidence): ?string {
     $src = $flat(implode(' ', $evidence));
     foreach (preg_split('/[\s\/()|,;]+/u', $name) ?: [] as $w) {
         if (!preg_match('/\d/', $w)) continue;
+        // „3-elementowy” to ten sam zapis co „3 elementy” w danych
+        if (preg_match('/^(\d+)-element\p{L}*$/iu', $w, $m) && preg_match('/(?<![\d.,])' . $m[1] . '[\s-]*(element|elem\b|el\b)/iu', implode(' | ', $evidence))) continue;
         if (!str_contains($src, $flat($w))) return "w danych nie ma „{$w}”";
     }
     return null;

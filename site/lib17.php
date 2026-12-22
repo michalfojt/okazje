@@ -400,6 +400,19 @@ function lfn_sweep(int $limit = 600): int {
                 if (lfn_rename_in($ld, (string)$lid, $i, $new)) { $n++; $touched[(string)$lid] = true; }
             }
         }
+        // propozycje „N-elementowy” odrzucone przez starszą kontrolę: przyjmowane bez ponownego pytania modelu
+        foreach ($ld['leaflets'] as $lid => $l) {
+            foreach ($l['items'] ?? [] as $i => $it) {
+                $nm = $it['nm'] ?? [];
+                if (($nm['st'] ?? '') !== 'review' || !preg_match('/^w danych nie ma „\d+-element/u', (string)($nm['reason'] ?? ''))) continue;
+                $new = (string)($nm['suggest'] ?? '');
+                if ((int)($nm['score'] ?? 0) <= NAME_THRESHOLD || lfn_guard($it, $new, array_filter($ld['leaflets'][$lid]['items'], fn($o, $j) => $j !== $i, ARRAY_FILTER_USE_BOTH)) !== null) continue;
+                if (!lfn_rename_in($ld, (string)$lid, $i, $new)) continue;
+                $ld['leaflets'][$lid]['items'][$i]['nm'] = ['st' => 'applied', 'reason' => 'zapis „N-elementowy”'] + $nm;
+                $touched[(string)$lid] = true;
+                $n++;
+            }
+        }
         // po zmianie reguł: propozycje w kolejce i podejrzane nazwy idą do ponownego sprawdzenia
         $marked = false;
         $vocab = null;
