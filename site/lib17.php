@@ -363,6 +363,7 @@ function lfn_rename_in(array &$ld, string $lid, int $idx, string $new): bool {
         if (($h['leaflet_id'] ?? '') === $lid && slug((string)($h['item_name'] ?? '')) === slug($old)) { $hd['hits'][$k]['item_name'] = $new; $ch = true; }
     }
     if ($ch) jwrite('hits', $hd);
+    lfn_list_rename([slug((string)($l['shop'] ?? '')) . '|' . slug($old) => $new]);
     if (slug($old) === slug($new)) return true; // pozostałe klucze się nie zmieniły (wielkość liter, ogonki, interpunkcja)
 
     $sk = skip_all();
@@ -389,6 +390,61 @@ function lfn_rename_in(array &$ld, string $lid, int $idx, string $new): bool {
         }
     }
     return true;
+}
+
+/**
+ * Poprawiona nazwa trafia też na listy zakupów (pozycje dodane z gazetki tego sklepu). Pole ren każe
+ * lib20.php zmienić nazwę zadania w Todoist. Wpisów z Todoist i pozycji bez sklepu nie rusza. Pod locked().
+ * @param array<string,string> $map „slug sklepu|slug starej nazwy” => nowa nazwa
+ * @param bool $rules poprawić przy okazji nazwy z listy regułami
+ */
+function lfn_list_rename(array $map, bool $rules = false): int {
+    $db = jread('shoplist', []);
+    if (!is_array($db)) return 0;
+    $n = 0;
+    foreach ($db as $user => $rows) {
+        foreach (is_array($rows) ? $rows : [] as $k => $x) {
+            $shop = (string)($x['own'][0]['shop'] ?? $x['shop'] ?? '');
+            if ($shop === '' || !empty($x['td']['src'])) continue;
+            $old = (string)($x['name'] ?? '');
+            $new = $map[slug($shop) . '|' . slug($old)] ?? ($rules ? lfn_rules($old, $x['it']['brand'] ?? null) : '');
+            if ($new === '' || $new === $old) continue;
+            $db[$user][$k]['name'] = $new;
+            $db[$user][$k]['ren'] = true;
+            $db[$user][$k]['chk'] = '';
+            if (isset($x['it'])) $db[$user][$k]['it']['name'] = $new;
+            $n++;
+        }
+    }
+    if ($n) jwrite('shoplist', $db);
+    return $n;
+}
+
+/** Nazwy poprawione wcześniej (name_raw): listy, na których została stara nazwa. */
+function lfn_list_sync(array $ld): int {
+    $map = []; $live = [];
+    foreach ($ld['leaflets'] as $l) {
+        $shop = slug((string)($l['shop'] ?? ''));
+        foreach ($l['items'] ?? [] as $it) {
+            $name = (string)($it['name'] ?? '');
+            $live[$shop . '|' . slug($name)] = true;
+            if (!empty($it['name_raw']) && $it['name_raw'] !== $name) $map[$shop . '|' . slug((string)$it['name_raw'])] = $name;
+        }
+    }
+    // stara nazwa, która nadal jest czyjąś obecną nazwą w tym sklepie, zostaje (poza samą zmianą pisowni)
+    foreach ($map as $key => $name) {
+        if (isset($live[$key]) && substr($key, strpos($key, '|') + 1) !== slug($name)) unset($map[$key]);
+    }
+    return lfn_list_rename($map, true);
+}
+
+/** Od razu wysyła do Todoist poprawione nazwy, bez czekania na następne uruchomienie crona. */
+function lfn_list_push(): void {
+    foreach (jread('shoplist', []) as $user => $rows) {
+        if (!array_filter(is_array($rows) ? $rows : [], fn($x) => !empty($x['ren']) && empty($x['done']) && isset($x['td']))) continue;
+        require_once __DIR__ . '/lib20.php';
+        if (td_on((string)$user)) td_sync((string)$user);
+    }
 }
 
 /** Reguły na pozycjach już zapisanych. Pozycje poprawione ręcznie zostają. @return int liczba zmienionych nazw */
@@ -437,6 +493,7 @@ function lfn_sweep(int $limit = 600): int {
         }
         if ($n || $marked) jwrite('leaflets', $ld);
         if ($n) arch_put(array_intersect_key($ld['leaflets'], $touched));
+        lfn_list_sync($ld);
         return $n;
     });
 }

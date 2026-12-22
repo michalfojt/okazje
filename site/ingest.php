@@ -179,6 +179,11 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     }
 }
 
+// nazwy poprawione w tym przebiegu od razu do Todoist
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try { lfn_list_push(); } catch (Throwable $ex) { $log('lista zakupów: ' . $ex->getMessage()); }
+}
+
 // duplikaty w „notatki iPhone”: raz na dobę model grupuje podobne pozycje, drugi ocenia
 if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     try {

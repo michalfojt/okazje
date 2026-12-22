@@ -101,13 +101,17 @@ function api3(string $a, string $method, array $body): void {
             require_once __DIR__ . '/lib13.php';
             session_write_close();
             set_time_limit(200);
-            out(['ok' => true, 'result' => ['rules' => lfn_sweep()] + lfn_run(45)]);
+            $result = ['rules' => lfn_sweep()] + lfn_run(45);
+            lfn_list_push();
+            out(['ok' => true, 'result' => $result]);
         }
 
         case 'lf_names_decide': {
             $post();
             if (!is_owner()) fail('Brak dostępu.', 403);
             if (!lfn_decide(text($body['key'] ?? '', 300), (bool)($body['accept'] ?? false), text($body['name'] ?? '', 200))) fail('Nie można zmienić tej nazwy (kolizja z inną pozycją albo pozycji już nie ma).');
+            session_write_close();
+            lfn_list_push();
             out(['ok' => true]);
         }
 

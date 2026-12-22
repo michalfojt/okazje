@@ -361,6 +361,16 @@ function td_sync_run(string $user, array $s): ?string {
         }
         if ($r && !$done && empty($td['src'])) {
             $rows[] = ['tid' => $tid] + $x;
+            // nazwa poprawiona na stronie (lib17.php): idzie do Todoist, o ile nikt jej tam nie zmienił
+            if (!empty($x['ren'])) {
+                $name = (string)$x['name'];
+                if ((string)$r['content'] !== (string)$td['name'] || (string)$r['content'] === $name) $patch[$id]['ren'] = false;
+                else $add('item_update', ['id' => $tid, 'content' => $name], function (bool $ok) use (&$patch, $id, $td, $name, $start) {
+                    if (!$ok) return;
+                    $patch[$id]['ren'] = false;
+                    $patch[$id]['td'] = ['name' => $name, 'at' => $start] + ($patch[$id]['td'] ?? $td);
+                });
+            }
             $want = list_desc($x);
             $theirs = $flat($r['description'] ?? '');
             // starsze pozycje nie mają zapamiętanego opisu: ten w Todoist pochodzi ze strony
@@ -442,6 +452,7 @@ function td_sync_run(string $user, array $s): ?string {
             if (isset($drop[$id]) && $same) continue;
             $p = $patch[$id] ?? [];
             if (!$same) unset($p['done']); // odhaczone w międzyczasie: wygrywa nowszy stan ze strony
+            if ($old !== null && ($old['name'] ?? null) !== ($x['name'] ?? null)) unset($p['ren']); // nazwa poprawiona w międzyczasie: pójdzie następnym razem
             if (array_key_exists('td', $p) && $p['td'] === null) { unset($x['td'], $p['td']); }
             $rows[] = $p + $x;
         }

@@ -184,6 +184,24 @@ ok(array_slice($order('child_order', 's1'), 0, 2) === ['Banany', 'Żel do prania
 drop('Banany'); drop('Żel do prania'); sync();
 ok(td_key_next('a0') === 'a1' && td_key_next('az') === 'b00' && td_key_next('a1V') === 'a2' && td_key_next('Zz') === 'a0' && td_key_next('bzz') === 'c000' && td_key_next('Yzz') === 'Z0' && td_key_next('x!') === null, 'klucze kolejności');
 
+// nazwa poprawiona w gazetce: trafia na listę i do zadania w Todoist
+require_once "$site/lib17.php";
+list_add('michal', ['name' => 'Filet z dorsu', 'shop' => 'Lidl', 'price' => '9']); sync();
+list_add('michal', ['name' => 'Chleb z orkami', 'shop' => 'Lidl', 'price' => '5']); sync();
+$tid = item('Filet z dorsu')['td']['id'];
+$tid2 = item('Chleb z orkami')['td']['id'];
+st(function (&$s) use ($tid2) { $s['tasks'][$tid2]['content'] = 'Chleb dla mamy'; }); // zmienione ręcznie w Todoist
+ok(locked(fn() => lfn_list_rename(['lidl|' . slug('Filet z dorsu') => 'Filet z dorsza', 'lidl|' . slug('Chleb z orkami') => 'Chleb z orkiszem'])) === 2, 'nowe nazwy na liście');
+sync();
+ok(st()['tasks'][$tid]['content'] === 'Filet z dorsza' && item('Filet z dorsza')['td']['name'] === 'Filet z dorsza' && empty(item('Filet z dorsza')['ren']), 'nazwa zadania poprawiona w Todoist');
+ok(st()['tasks'][$tid2]['content'] === 'Chleb dla mamy' && item('Chleb dla mamy') !== [] && empty(item('Chleb dla mamy')['ren']), 'ręczna nazwa z Todoist wygrywa');
+$log = count(st()['uuids']); sync();
+ok(count(st()['uuids']) === $log, 'po poprawce nic więcej nie jest wysyłane');
+ok(locked(fn() => lfn_list_sync(['leaflets' => ['g' => ['shop' => 'Lidl', 'items' => [['name' => 'Filet z mintaja', 'name_raw' => 'Filet z dorsza']]]]])) === 1 && item('Filet z mintaja') !== [], 'wcześniejsze poprawki z name_raw');
+later(); lfn_list_push();
+ok(st()['tasks'][$tid]['content'] === 'Filet z mintaja', 'wysłane od razu, bez crona');
+drop('Filet z mintaja'); drop('Chleb dla mamy'); sync();
+
 // więcej niż jedna paczka poleceń i limit strony
 list_change('michal', fn($i) => array_merge($i, array_map(fn($k) => ['id' => sprintf('%08x', $k), 'name' => "Poz $k", 'done' => false, 'added' => date('c')], range(1, 130))));
 $r = td_sync('michal');
