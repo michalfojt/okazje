@@ -23,7 +23,6 @@ main input[type="search"] { width: 100%; background: var(--s1); border: 1px soli
 a.ui-row, button.ui-row { cursor: pointer; }
 a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 .ui-row:first-child { border-top: 0; }
-a.ui-box.ui-row { border: 1px solid var(--line); }
 .ui-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .ui-main b { font-weight: 600; }
 .ui-main small, .ui-price small, .ui-sum small { color: var(--mut); font-size: 13px; }

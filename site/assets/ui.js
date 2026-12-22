@@ -15,7 +15,7 @@ const num = s => { const m = /(\d[\d \u00a0]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s ||
 const money = v => v.toFixed(2).replace('.', ',') + ' zł';
 const has = (text, q) => String(text || '').toLowerCase().includes(q);
 
-const box = (...rows) => el('div', { class: 'ui-box' }, ...rows);
+const box = (...rows) => el('div', { class: 'ui-box' }, ...rows.filter(Boolean));
 const none = text => el('p', { class: 'ui-none', text });
 const section = (title, link, body) => el('section', { class: 'ui-sec' }, el('div', { class: 'ui-sec-h' }, el('h2', { text: title }), link), body);
 const moreLink = (hash, text) => el('a', { class: 'ui-link', href: hash, text });
@@ -83,12 +83,12 @@ async function viewToday() {
       el('div', { class: 'ui-price' }, el('b', { text: x.price || '' }), el('small', { class: 'ui-good', text: String(x.pct).replace('.', ',') + '% mniej' })))))
       : box(none('Żadna oferta z ostatniego wyszukiwania nie jest tańsza niż wcześniej.')));
 
-  const total = d.decide.leaflet_names + d.decide.note_names + d.decide.merges;
-  const decide = total ? el('a', { class: 'ui-box ui-row', href: '#/kategorie?notatki' },
-    el('div', { class: 'ui-main' }, el('b', { text: total + ' ' + plural(total, 'sprawa czeka', 'sprawy czekają', 'spraw czeka') + ' na decyzję' }),
-      el('small', { text: [d.decide.leaflet_names ? 'nazwy z gazetek: ' + d.decide.leaflet_names : null, d.decide.note_names ? 'nazwy produktów: ' + d.decide.note_names : null,
-        d.decide.merges ? 'połączenia produktów: ' + d.decide.merges : null].filter(Boolean).join(', ') })),
-    icon('next')) : null;
+  const names = d.decide.leaflet_names + d.decide.note_names + d.decide.merges, total = names + d.decide.matches;
+  const todo = (hash, title, sub) => el('a', { class: 'ui-row', href: hash }, el('div', { class: 'ui-main' }, el('b', { text: title }), el('small', { text: sub })), icon('next'));
+  const decide = total ? section(total + ' ' + plural(total, 'sprawa czeka', 'sprawy czekają', 'spraw czeka') + ' na decyzję', null, box(
+    names ? todo('#/kategorie?notatki', 'Nazwy i duplikaty: ' + names, [d.decide.leaflet_names ? 'nazwy z gazetek: ' + d.decide.leaflet_names : null,
+      d.decide.note_names ? 'nazwy produktów: ' + d.decide.note_names : null, d.decide.merges ? 'duplikaty notatek: ' + d.decide.merges : null].filter(Boolean).join(', ')) : '',
+    d.decide.matches ? todo('#/gazetki', 'Połączenia produktów: ' + d.decide.matches, 'Gazetki, zakładka „Połączone produkty”') : '')) : null;
 
   view.replaceChildren(
     head('Dziś', sub, el('a', { class: 'icon-btn ui-mob', href: '#/szukaj', 'aria-label': 'Szukaj wszędzie' }, icon('search'))),

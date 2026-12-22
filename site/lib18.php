@@ -62,6 +62,19 @@ function list_add(string $user, array $in): array {
     return ['items' => $items, 'existed' => $existed];
 }
 
+/** Ile połączeń w „Połączonych produktach” czeka na sprawdzenie (liczone jak na tamtej zakładce). */
+function matches_to_check(): int {
+    require_once __DIR__ . '/lib10.php';
+    $db = groups_db();
+    $n = 0;
+    foreach ($db['groups'] as $g) {
+        $n += count($g['pending'] ?? []);
+        foreach ($g['members'] ?? [] as $m) if (($m['method'] ?? 'manual') === 'ai' && empty($m['checked'])) $n++;
+    }
+    foreach (group_offers($db) as $rows) foreach ($rows as $o) if (!empty($o['warn'])) $n++;
+    return $n;
+}
+
 /** Dane ekranu „Dziś”. Konto bez Ofert dostaje tylko gazetki. */
 function today_view(bool $owner): array {
     $today = date('Y-m-d');
@@ -104,6 +117,6 @@ function today_view(bool $owner): array {
 
     require_once __DIR__ . '/lib13.php';
     require_once __DIR__ . '/lib16.php';
-    $out['decide'] = ['leaflet_names' => (int)lfn_status()['review'], 'note_names' => (int)name_status()['review'], 'merges' => count(merge_status()['proposals'])];
+    $out['decide'] = ['leaflet_names' => (int)lfn_status()['review'], 'note_names' => (int)name_status()['review'], 'merges' => count(merge_status()['proposals']), 'matches' => matches_to_check()];
     return $out;
 }
