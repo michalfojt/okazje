@@ -1,0 +1,178 @@
+{
+ "run": "2026-12-22T20:20:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad Thunderbolt 4 Dock 40B00300EU (używana, 300 W)",
+   "url": "https://allegro.pl/oferta/lenovo-thinkpad-thunderbolt-4-dock-40b0-40b00300eu-14403715024",
+   "price": "699,99 zł",
+   "original_price": null,
+   "shop": "Allegro (electronic_sales)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Używana stacja dokująca Thunderbolt 4 do ThinkPadów. Gwarancji sprzedawcy na stronie nie widać, jest tylko ochrona Allegro. Cena nie jest porównana z ceną sprzed obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac Studio 2022 M1 Max, 64 GB RAM, 2 TB SSD",
+   "url": "https://mackfan.pl/sklep/mac-studio-2022-m1-max/",
+   "price": "12 345,00 zł",
+   "original_price": null,
+   "shop": "mackfan.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Najtańsza z trzech ofert mackfan.pl spełniających wymóg 64 GB RAM. Sklep nie podaje stanu (nowy, używany, odnowiony), więc trzeba go sprawdzić przed zakupem. Brak informacji o promocji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac Studio 2023 M2 Max, 64 GB RAM, 1 TB SSD",
+   "url": "https://mackfan.pl/sklep/mac-studio-2023-m2-max/",
+   "price": "13 200,00 zł",
+   "original_price": null,
+   "shop": "mackfan.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "M2 Max, 12-rdzeniowy CPU, 30-rdzeniowy GPU. Stan nie jest podany w ofercie, promocji nie ma. Cena odczytana ze strony kategorii.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac Studio 2023 M2 Max, 96 GB RAM, 2 TB SSD",
+   "url": "https://mackfan.pl/sklep/mac-studio-2023-m2-max-4/",
+   "price": "16 499,00 zł",
+   "original_price": null,
+   "shop": "mackfan.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wariant 96 GB RAM i 2 TB, 38-rdzeniowy GPU. Stan nie jest podany, brak informacji o promocji. Drogo, ale to jedyna oferta z ponad 64 GB RAM.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Hama SMART WiFi Gniazdo z Matterem (powystawowe)",
+   "url": "https://allegro.pl/oferta/hama-smart-home-inteligentne-gniazdko-wifi-hama-kwadratowe-matter-3680w-18468707158",
+   "price": "20,00 zł",
+   "original_price": "44,95 zł",
+   "shop": "Allegro (Outlet_Akcesoria)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Gniazdko Wi-Fi z Matterem, 3680 W, egzemplarz powystawowy. Nowe kosztuje u innych sprzedawców 44,95 zł. Termin oferty nieznany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Zestaw Erbauer 18 V: wiertarko-wkrętarka + szlifierka kątowa",
+   "url": "https://www.castorama.pl/zestaw-wiertarko-wkretarka-szlifierka-katowa-erbauer-18-v/5059340111902_CAPL.prd",
+   "price": "698,00 zł",
+   "original_price": null,
+   "shop": "Castorama",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Komplet dwóch narzędzi akumulatorowych w jednej cenie. Strona nie podaje ceny sprzed obniżki ani terminu, więc to cena katalogowa.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Wiertarko-wkrętarka udarowa bezszczotkowa 20 V, 60 Nm, 2 akumulatory 2 Ah",
+   "url": "https://www.pepper.pl/promocje/wiertarko-wkretarka-udarowa-bezszczotkowa-20v-60nm-2x2ah-1412574",
+   "price": "128,25 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/JhXZL/1412574_1/re/768x768/qt/60/1412574_1.jpg",
+   "notes": "Cena z wpisu Pepper, strona nie potwierdza, czy oferta nadal trwa. Marka nieznana, więc jakość trzeba sprawdzić w opisie aukcji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Mikrofon Shure MV7X XLR",
+   "url": "https://www.pepper.pl/promocje/mikrofon-shure-mv7x-xlr-kupon-25zl-do-podcastow-i-nagrywania-wokalu-metalowa-konstrukcja-kompatybilny-ze-statywem-1420235",
+   "price": "650,50 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/DDZ3S/1420235_1/re/768x768/qt/60/1420235_1.jpg",
+   "notes": "Dynamiczny mikrofon XLR do podcastów i wokalu. Cena z tytułu wpisu Pepper, wspomniany kupon 25 zł ma nieznane warunki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Filtr UV Hoya HD MkII 82 mm",
+   "url": "https://www.pepper.pl/promocje/filtr-na-obiektyw-hoya-hd-mkii-uv-82mm-1413470",
+   "price": "254,15 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/cHCqn/1413470_1/re/768x768/qt/60/1413470_1.jpg",
+   "notes": "Cena z tytułu wpisu Pepper, bez potwierdzenia na stronie sklepu i bez ceny sprzed obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "LEGO 60509 Portowy pociąg towarowy",
+   "url": "https://www.pepper.pl/promocje/smyk-lego-60509-portowy-pociag-towarowy-1416959",
+   "price": "329 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/ixVWD/1416959_1/re/768x768/qt/60/1416959_1.jpg",
+   "notes": "Cena z wpisu Pepper. Brak ceny regularnej i terminu, więc realność rabatu nie jest potwierdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Fisher-Price Muzyczny Stolik DJ-a (zabawka edukacyjna)",
+   "url": "https://www.pepper.pl/promocje/fisher-price-muzyczny-stolik-dj-a-zabawka-edukacyjna-1413757",
+   "price": "199,99 zł",
+   "original_price": null,
+   "shop": "Smyk",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/3HjDT/1413757_1/re/768x768/qt/60/1413757_1.jpg",
+   "notes": "Wpis wspomina zwrot 50 zł na voucher, nieuwzględniony w cenie. Brak ceny regularnej.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p143b7b6e",
+  "pd94823cd",
+  "p9fee425c",
+  "pa20f4481",
+  "p9d396919",
+  "p1f719931",
+  "p2484fa55",
+  "pfb9bd03c",
+  "p41636dae",
+  "pbba304f8"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p9fee425c",
+   "title": "Piątnica Skyr jogurt pitny waniliowy 330 ml",
+   "url": "https://www.carrefour.pl/mleko-nabial-jaja/jogurt-kefir-maslanka-serki-homogenizowane/jogurty-pitne/piatnica-skyr-jogurt-pitny-typu-islandzkiego-wanilia-330-ml",
+   "price": "5,49 zł",
+   "shop": "Carrefour (online)",
+   "notes": "Cena bez promocji. Opakowanie 330 ml, produkt na liście ma 330 g.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pa20f4481",
+   "title": "Kinder Schoko-Bons 100 g",
+   "url": "https://zakupy.auchan.pl/products/schoko-bons-cukierki-z-mlecznej-czekolady-z-nadzieniem-mlecznym-i-orzechami-kinder-100-g/00782291",
+   "price": "11,49 zł",
+   "shop": "Auchan (online)",
+   "notes": "Cena bez promocji, 114,90 zł/kg.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p9d396919",
+   "title": "Carrefour Bon appétit! Lunchbox cezar 200 g",
+   "url": "https://www.carrefour.pl/ryby-i-owoce-morza/salatki-rybne/carrefour-bon-appetit-lunchbox-cezar-200-g",
+   "price": "8,89 zł",
+   "shop": "Carrefour (online)",
+   "notes": "Cena bez promocji, 44,45 zł/kg.",
+   "confidence": "high"
+  }
+ ]
+}
