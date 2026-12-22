@@ -117,6 +117,46 @@ function deal_score(?string $deal, mixed $price = null, mixed $old = null): ?arr
     return ['pct' => $pct, 'upto' => $upto, 'rating' => $rating, 'basis' => $basis];
 }
 
+/** Tekst ceny albo null, gdy to brak danych, procent albo gramatura ("400 ml", "100 g x 15,54"). */
+function price_clean(mixed $v): ?string {
+    if (is_int($v) || is_float($v)) $v = (string)$v;
+    if (!is_string($v)) return null;
+    $t = trim($v);
+    if ($t === '' || preg_match('/^(null|undefined|none|brak|n\/a|-)$/i', $t) || str_contains($t, '%') || str_contains($t, '=')) return null;
+    if (preg_match('/^[\d.,]+(\s*[-–x×]\s*[\d.,]+)?\s*(kg|g|ml|l|litr\p{L}*|szt\p{L}*|m|rolek|rolki|rolka|tabletek|tabletki)(?![\p{L}])\.?(?!\s*(zł|pln))/iu', $t)) return null;
+    if (preg_match('/zł\s*[-–]\s*\d/iu', $t)) return null; // przedział, nie jedna cena
+    return $v;
+}
+
+/**
+ * Poprawia oczywiste błędy odczytu gazetki (tylko do wyświetlania i oceny, zapisane dane zostają).
+ * Dokłada 'check' (co się nie zgadza) i 'cap' (bardzo duży rabat bez potwierdzenia w warunku).
+ */
+function item_sane(array $it): array {
+    if (array_key_exists('check', $it)) return $it;
+    foreach (['price', 'old_price'] as $k) {
+        if (array_key_exists($k, $it)) $it[$k] = price_clean($it[$k]);
+    }
+    $it['check'] = null;
+    $p = money_num($it['price'] ?? null); $o = money_num($it['old_price'] ?? null);
+    if ($p === null || $o === null || $p <= 0 || $o <= $p || price_suffix($it['price']) !== price_suffix($it['old_price'])) return $it;
+    $calc = 100 * ($o - $p) / $o;
+    $d = deal_parse($it['deal'] ?? null);
+    $printed = match ($d['type']) { 'pct', 'multi' => $d['pct'], 'nth_pct' => $d['x'], default => null };
+    if ($printed !== null) {
+        $bad = !empty($d['upto']) ? $calc - $printed > 8
+            : ($d['type'] === 'pct' ? abs($calc - $printed) > 8 : $calc - $printed > 12);
+        if ($bad) {
+            $it['check'] = 'Z cen wychodzi ' . (int)round($calc) . '%, a w gazetce ' . (int)round($printed) . '%. Stara cena pominięta.';
+            $it['old_price'] = null;
+        }
+    } elseif ($d['type'] === 'none' && $calc > 65) {
+        $it['check'] = 'Rabat ' . (int)round($calc) . '% wynika tylko z cen, gazetka go nie podaje.';
+        $it['cap'] = true;
+    }
+    return $it;
+}
+
 /** Punkty 2-10 za realny rabat. */
 function score_from_pct(float $pct): int {
     $e = (int)round($pct);
@@ -361,6 +401,7 @@ function arch_history(array $cur): array {
         if ($month < substr($floor, 0, 7) || $month > substr($maxFrom, 0, 7)) continue;
         foreach (jread("arch-$month", []) as $id => $r) {
             if (($r['to'] ?? '') >= $maxFrom || ($r['from'] ?? '') < $floor) continue;
+            $r = item_sane($r);
             $plain = item_features($r);
             if ($plain['tk'] === '') continue;
             // dwa widoki rekordu: zwykły (pozycje niepołączone) i rodzinny (wariant, cena za jednostkę)
@@ -472,6 +513,11 @@ function score_one(array $it, array $f, array $history, array $splits): array {
     else { $v = SCORE_UNKNOWN; $unsure = true; $why[] = 'Brak rabatu i historii, nie ma podstaw do oceny'; }
     if ($n === 0 && $base !== null) $why[] = 'Brak wcześniejszych promocji w archiwum';
     if ($fake) { $v = min($v, 5); $why[] = 'Pozorna okazja: duży rabat, ale cena nie jest niższa niż zwykle w promocjach'; }
+    if (!empty($it['check'])) {
+        $why[] = 'Sprawdź cenę: ' . $it['check'];
+        $unsure = true;
+        if (!empty($it['cap'])) { $v = min($v, 5); $turbo = false; }
+    }
     if ($turbo) $why[] = 'Turbo okazja: najlepsza cena w archiwum i co najmniej ' . ($isPct ? '10 pkt proc. lepsza' : '15% niższa') . ' od mediany';
 
     return ['v' => max(1, min(10, $v)), 'unsure' => $unsure, 'turbo' => $turbo, 'fake' => $fake,
@@ -487,6 +533,7 @@ function score_items(array $items): array {
     $db = groups_db();
     $index = group_index($db);
     foreach ($items as $k => $it) {
+        $items[$k] = $it = item_sane($it);
         $f = item_features($it);
         $place = group_place($db, $index, $it);
         if ($place) {

@@ -30,7 +30,7 @@ function v3_str(mixed $v, int $max, bool $multiline = false): ?string {
         ? (string)preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v)
         : (string)preg_replace('/[\s\x00-\x1F\x7F]+/u', ' ', $v);
     $v = trim(mb_substr(trim($v), 0, $max));
-    return $v === '' ? null : $v;
+    return $v === '' || preg_match('/^(null|undefined|none|n\/a)$/i', $v) ? null : $v;
 }
 
 function v3_bool(mixed $v, bool $default): bool {
@@ -791,10 +791,19 @@ function prune_extras(): array {
 
 function v3_current(?string $validTo, string $today): bool { return $validTo === null || $validTo >= $today; }
 
+/** Promocja bez daty końcowej trwa 7 dni od początku (albo od dnia, w którym ją zapisano). */
+function v3_ends(?string $validTo, ?string $validFrom, ?string $seen = null): ?string {
+    if ($validTo !== null && $validTo !== '') return $validTo;
+    $start = substr((string)($validFrom ?: $seen ?: ''), 0, 10);
+    $t = $start === '' ? false : strtotime($start . ' +6 days');
+    return $t === false ? null : date('Y-m-d', $t);
+}
+
 /** Aktualne trafienia (valid_to >= dziś albo brak valid_to), najbliższe valid_from najpierw. */
 function current_hits(?array $hits = null): array {
     $today = date('Y-m-d');
-    $rows = array_values(array_filter($hits ?? hits_db()['hits'], fn($h) => v3_current($h['valid_to'] ?? null, $today)));
+    $rows = array_values(array_filter($hits ?? hits_db()['hits'],
+        fn($h) => v3_current(v3_ends($h['valid_to'] ?? null, $h['valid_from'] ?? null, $h['found'] ?? null), $today)));
     usort($rows, fn($a, $b) => strcmp((string)($a['valid_from'] ?? '9999'), (string)($b['valid_from'] ?? '9999')));
     return $rows;
 }
@@ -833,7 +842,7 @@ function products_view(): array {
         }
         $p['offers'] = array_slice($offers, 0, 12);
         $p['best'] = $best;
-        $p['hits'] = array_map(fn($h) => $h + ['discount' => deal_score($h['deal'] ?? null, $h['price'] ?? null, $h['old_price'] ?? null),
+        $p['hits'] = array_map(fn($h) => item_sane($h) + ['discount' => deal_score($h['deal'] ?? null, item_sane($h)['price'] ?? null, item_sane($h)['old_price'] ?? null),
             'score' => $scores[(string)$h['id']] ?? null], $hP[$id] ?? []);
         $p['offers_count'] = count($offers);
         $rows[] = $p;
@@ -854,7 +863,7 @@ function leaflet_card(array $l, string $today, array $hitCounts): array {
     unset($l['items']);
     $l['items_count'] = count($items);
     $l['hits_count'] = $hitCounts[(string)$l['id']] ?? 0;
-    $l['current'] = v3_current($l['valid_to'] ?? null, $today);
+    $l['current'] = v3_current(v3_ends($l['valid_to'] ?? null, $l['valid_from'] ?? null, $l['first_seen'] ?? null), $today);
     return $l;
 }
 
@@ -884,13 +893,14 @@ function leaflet_view(string $id): ?array {
     foreach (hits_db()['hits'] as $h) {
         if (($h['leaflet_id'] ?? null) !== $id) continue;
         $h['product_name'] = $names[(string)($h['product_id'] ?? '')] ?? null;
+        $h = item_sane($h);
         $h['discount'] = deal_score($h['deal'] ?? null, $h['price'] ?? null, $h['old_price'] ?? null);
         $hits[] = $h;
     }
     usort($hits, fn($a, $b) => strcmp((string)($a['valid_from'] ?? '9999'), (string)($b['valid_from'] ?? '9999')));
     $items = array_values($l['items'] ?? []);
     $from = $l['valid_from'] ?? substr((string)($l['first_seen'] ?? ''), 0, 10);
-    foreach (score_items(array_map(fn($it) => ['valid_from' => $it['valid_from'] ?? $from] + $it, $items)) as $i => $s) { $items[$i]['score'] = $s; }
+    foreach (score_items(array_map(fn($it) => ['valid_from' => $it['valid_from'] ?? $from] + $it, $items)) as $i => $s) { $items[$i] = ['score' => $s] + item_sane($items[$i]); }
     $l['items'] = $items;
     return ['leaflet' => $l, 'hits' => $hits];
 }
@@ -902,11 +912,11 @@ function leaflet_search(string $q, int $limit = 100): array {
     $today = date('Y-m-d');
     $out = [];
     foreach (leaflets_db()['leaflets'] as $l) {
-        if (!v3_current($l['valid_to'] ?? null, $today)) continue;
         foreach ($l['items'] ?? [] as $it) {
+            if (!v3_current(v3_ends($it['valid_to'] ?? ($l['valid_to'] ?? null), $it['valid_from'] ?? ($l['valid_from'] ?? null), $l['first_seen'] ?? null), $today)) continue;
             if (!str_contains(slug((string)($it['name'] ?? '') . ' ' . (string)($it['applies_to'] ?? '')), $needle)) continue;
             $out[] = ['leaflet_id' => (string)$l['id'], 'shop' => $l['shop'] ?? null, 'title' => $l['title'] ?? null,
-                      'valid_from' => $l['valid_from'] ?? null, 'valid_to' => $l['valid_to'] ?? null, 'item' => $it];
+                      'valid_from' => $l['valid_from'] ?? null, 'valid_to' => $l['valid_to'] ?? null, 'item' => item_sane($it)];
             if (count($out) >= $limit) return $out;
         }
     }
@@ -1195,10 +1205,11 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
     $gdb = groups_db();
     $gindex = group_index($gdb);
     foreach (leaflets_db()['leaflets'] as $l) {
-        if (!v3_current($l['valid_to'] ?? null, $today)) continue;
         foreach ($l['items'] ?? [] as $it) {
             $name = (string)($it['name'] ?? '');
-            if ($name === '' || !v3_current($it['valid_to'] ?? ($l['valid_to'] ?? null), $today) || count($out) >= $limit) continue;
+            $ends = v3_ends($it['valid_to'] ?? ($l['valid_to'] ?? null), $it['valid_from'] ?? ($l['valid_from'] ?? null), $l['first_seen'] ?? null);
+            if ($name === '' || !v3_current($ends, $today) || count($out) >= $limit) continue;
+            $sane = item_sane($it);
             $k = norm_url((string)($l['url'] ?? '')) . '|' . slug($name);
             $from = $it['valid_from'] ?? ($l['valid_from'] ?? null);
             $raw[] = ['valid_from' => $from ?? substr((string)($l['first_seen'] ?? $today), 0, 10)] + $it;
@@ -1217,9 +1228,11 @@ function leaflet_promos(int $limit = LEAFLET_PROMOS_MAX): array {
                 'group' => $gid === null ? null : ['id' => $gid, 'name' => $gdb['groups'][$gid]['name'], 'method' => $gdb['groups'][$gid]['members'][$gkey]['method'] ?? 'manual'],
                 'leaflet_id' => (string)$l['id'], 'shop' => $l['shop'] ?? null, 'title' => $l['title'] ?? null, 'url' => $l['url'] ?? null,
                 'name' => $name, 'brand' => $it['brand'] ?? null, 'scope' => $it['scope'] ?? 'item', 'applies_to' => $it['applies_to'] ?? null, 'deal' => $it['deal'] ?? null,
-                'price' => $it['price'] ?? null, 'old_price' => $it['old_price'] ?? null, 'notes' => $it['notes'] ?? null,
+                'price' => $sane['price'] ?? null, 'old_price' => $sane['old_price'] ?? null, 'notes' => $it['notes'] ?? null,
+                'check' => $sane['check'] ?? null,
                 'valid_from' => $from, 'valid_to' => $it['valid_to'] ?? ($l['valid_to'] ?? null),
-                'discount' => deal_score($it['deal'] ?? null, $it['price'] ?? null, $it['old_price'] ?? null),
+                'ends' => $ends, 'ends_guess' => ($it['valid_to'] ?? ($l['valid_to'] ?? null)) === null,
+                'discount' => deal_score($sane['deal'] ?? null, $sane['price'] ?? null, $sane['old_price'] ?? null),
                 'mine' => $my[$k] ?? [],
                 'skip' => isset($skipped[skip_key($name)]),
             ];

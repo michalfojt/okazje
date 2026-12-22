@@ -27,7 +27,15 @@ function jread(string $name, mixed $default): mixed {
     $raw = @file_get_contents($f);
     if ($raw === false || $raw === '') return $default;
     $j = json_decode($raw, true);
-    return $j === null ? $default : $j;
+    if ($j === null) return $default;
+    // model potrafi zapisać "null" jako tekst; takie wartości to brak danych
+    if (str_contains($raw, '"null"') || str_contains($raw, '"undefined"')) $j = drop_null_text($j);
+    return $j;
+}
+
+function drop_null_text(mixed $v): mixed {
+    if (is_array($v)) return array_map('drop_null_text', $v);
+    return $v === 'null' || $v === 'undefined' ? null : $v;
 }
 
 function jwrite(string $name, mixed $data): void {
@@ -562,27 +570,27 @@ function default_categories(): array {
             'key' => 'komputery', 'name' => 'Komputery i gadżety', 'custom' => false,
             'aliases' => ['komputer i gadżety', 'komputery i gadżety', 'komputery'],
             'what' => 'Sprzęt komputerowy i drobiazgi do niego. Nacisk na NAS (QNAP, Synology, Ugreen, dyski i akcesoria), mini PC (ThinkCentre Tiny, NUC, Beelink, Minisforum), retro komputery oraz Lenovo ThinkPad z akcesoriami: zasilacze, stacje dokujące, dyski M.2, pamięci.',
-            'how' => 'Wyszukiwanie trzy razy dziennie (6:00, 14:00, 20:00) w Pepper, x-kom, Morele, Komputronik i serwisach technicznych. Osobno szukany jest poleasingowy ThinkPad X1 Carbon z 32 GB RAM: przy ofercie podawana jest generacja, procesor, dysk, stan i gwarancja, a gdy RAM nie jest potwierdzony w ofercie, jest o tym uwaga. Oferty używane i poleasingowe są oznaczane. Kategoria działa do 31.12.2026.',
+            'how' => 'Wyszukiwanie trzy razy dziennie (6:00, 14:00, 20:00) w Pepper, x-kom, Morele, Komputronik i serwisach technicznych. Osobno szukany jest poleasingowy ThinkPad X1 Carbon z 32 GB RAM: przy ofercie podawana jest generacja, procesor, dysk, stan i gwarancja, a gdy RAM nie jest potwierdzony w ofercie, jest o tym uwaga. Oferty używane i poleasingowe są oznaczane.',
         ],
         [
             'key' => 'apple', 'name' => 'Apple', 'custom' => false, 'aliases' => ['apple'],
             'what' => 'Mac mini, Mac Studio, MacBooki, iPhone, iPody, AirPods, Apple Watch, Apple TV oraz drobne akcesoria do MacBooka i Maca mini: huby i stacje USB-C/Thunderbolt, kable, ładowarki, etui, dyski zewnętrzne. Bez iPadów i akcesoriów do nich.',
-            'how' => 'Źródła: iSpot, iMad, Jabłka Adama, Apple Refurbished, x-kom, Media Expert i ThinkApple. Sprzęt odnowiony jest uwzględniany i oznaczany. Kategoria działa do 31.12.2026.',
+            'how' => 'Źródła: iSpot, iMad, Jabłka Adama, Apple Refurbished, x-kom, Media Expert i ThinkApple. Sprzęt odnowiony jest uwzględniany i oznaczany.',
         ],
         [
             'key' => 'smarthome', 'name' => 'Smart home', 'custom' => false, 'aliases' => ['smart home', 'smarthome'],
             'what' => 'Smart home bez Zigbee: żarówki, gniazdka, czujniki, kamery, urządzenia z Matterem i przyjazne Home Assistant.',
-            'how' => 'Wyszukiwanie w Pepper, Amazon, Allegro, Media Expert i serwisach o smart home. Produkty Zigbee trafiają do osobnej kategorii. Kategoria działa do 31.12.2026.',
+            'how' => 'Wyszukiwanie w Pepper, Amazon, Allegro, Media Expert i serwisach o smart home. Produkty Zigbee trafiają do osobnej kategorii.',
         ],
         [
             'key' => 'dzialka', 'name' => 'Działka i narzędzia', 'custom' => false, 'aliases' => ['działka i narzędzia', 'dzialka'],
             'what' => 'Drobne narzędzia na działkę: akumulatorowe wkrętarki i wiertarki, mierniki, zestawy bitów, latarki.',
-            'how' => 'Źródła: Castorama, Leroy Merlin, Pepper, Allegro. Liczy się realnie niska cena, nie sam rabat od ceny wyjściowej. Kategoria działa do 31.12.2026.',
+            'how' => 'Źródła: Castorama, Leroy Merlin, Pepper, Allegro. Liczy się realnie niska cena, nie sam rabat od ceny wyjściowej.',
         ],
         [
             'key' => 'foto', 'name' => 'Foto i video', 'custom' => false, 'aliases' => ['foto i video', 'foto'],
             'what' => 'Statywy, karty pamięci, filtry, oświetlenie, mikrofony, torby i akcesoria do kamer sportowych.',
-            'how' => 'Źródła: Fotojoker, Cyfrowe.pl, Pepper, Fotopolis, Fotoblogia. Kategoria działa do 31.12.2026.',
+            'how' => 'Źródła: Fotojoker, Cyfrowe.pl, Pepper, Fotopolis, Fotoblogia.',
         ],
         [
             'key' => 'zigbee', 'name' => 'Zigbee', 'custom' => false, 'aliases' => ['zigbee'],
@@ -598,6 +606,13 @@ function categories(): array {
         $c = default_categories();
         locked(function () use ($c) { if (jread('categories', null) === null) jwrite('categories', $c); });
     }
+    // zapisane wcześniej opisy miały datę końcową, która już nie obowiązuje
+    foreach ($c as &$cc) {
+        if (str_contains((string)($cc['how'] ?? ''), '31.12.2026')) {
+            $cc['how'] = trim((string)preg_replace('/\s*Kategoria działa do 31\.12\.2026\.?/u', '', (string)$cc['how']));
+        }
+    }
+    unset($cc);
     // „notatki iPhone” istnieje zawsze, także przy zapisanej wcześniej liście kategorii
     require_once __DIR__ . '/lib7.php';
     if (!in_array(NOTES_CAT, array_column($c, 'key'), true)) $c[] = notes_category();
@@ -621,8 +636,9 @@ function norm_offer(array $o, array $cats): ?array {
     $title = trim((string)($o['title'] ?? ''));
     if ($title === '' || !is_http_url($url)) return null;
     $str = function (string $k, int $max) use ($o): ?string {
-        if (!isset($o[$k]) || $o[$k] === '' || !is_scalar($o[$k])) return null;
-        return mb_substr(trim((string)$o[$k]), 0, $max);
+        if (!isset($o[$k]) || !is_scalar($o[$k])) return null;
+        $v = mb_substr(trim((string)$o[$k]), 0, $max);
+        return $v === '' || preg_match('/^(null|undefined|none|n\/a)$/i', $v) ? null : $v;
     };
     $price = fx_price($str('price', 80));
     $orig = fx_price($str('original_price', 80));
