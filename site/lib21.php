@@ -14,7 +14,7 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // data/arch_quality.json: wynik kontroli dla oceny 1-10 (id => cena po poprawce albo null = pomijać).
 
 const AR_FAR = 2.5;          // tyle razy cena może odbiegać od innych zapisów tego samego produktu
-const AR_FAR_KIND = 4.0;     // i od podobnych produktów
+const AR_FAR_KIND = 5.0;     // i od podobnych produktów (tylko ceny z niepewnego odczytu, patrz ar_check)
 const AR_NEAR = 1.7;         // poprawka jest przyjmowana, gdy trafia tak blisko ceny odniesienia
 const AR_KIND_MIN = 6;       // tyle różnych produktów potrzeba do ceny odniesienia rodzaju
 const AR_FIX_MAX = 3000;
@@ -162,7 +162,7 @@ function ar_kinds(array $obs): array {
     foreach ($fam as $key => $list) {
         [$u, $tk] = explode('|', $key, 2);
         $v = log(median(array_column($list, 0))); $s = median(array_column($list, 1));
-        foreach (explode(' ', $tk) as $t) if (strlen($t) >= 3 && !preg_match('/\d/', $t)) $by["$u|$t"][] = [$v, $s];
+        foreach (explode(' ', $tk) as $t) if (strlen($t) >= 4 && $t !== 'smaku' && !preg_match('/\d/', $t)) $by["$u|$t"][] = [$v, $s];
     }
     $out = [];
     foreach ($by as $key => $list) {
@@ -217,31 +217,42 @@ function ar_check(array $obs): array {
         }
         $kind = ar_kind_of($o, $kinds);
         $size = ar_piece($o);
-        $ref = null; $limit = 0.0; $slack = 1.0; $src = '';
+        $ref = null; $fits = false; $limit = 0.0; $slack = 1.0; $src = '';
         if (count($same) >= 2 && ($ref = ar_center(array_values($same))) !== null) { $limit = AR_FAR; $src = 'inne promocje tego produktu'; }
         elseif (count($any) >= 2 && ($ref = ar_center(array_values($any))) !== null) {
             $slack = ar_slack($size, $sizes ? median(array_values($sizes)) : null);
             $limit = AR_FAR * $slack; $src = 'inne promocje tego produktu';
-        } elseif ($kind) { $ref = $kind['val']; $slack = ar_slack($size, $kind['size']); $limit = ($o['bare'] ? 3.0 : AR_FAR_KIND) * $slack; $src = 'podobne produkty'; }
+        } elseif ($kind) {
+            // Podobne produkty to słabe odniesienie (cukier obok słodyczy, śmietanka obok mleka): samo nie podważa ceny z „zł”.
+            // Odrzuca tylko odczyt bez „zł” albo poniżej złotówki, a przy wielopaku i zgubionym przecinku pomaga wybrać odczytanie.
+            $ref = $kind['val']; $slack = ar_slack($size, $kind['size']); $src = 'podobne produkty';
+            $limit = $o['bare'] || $o['eff'] < 1 ? AR_FAR_KIND * $slack : INF;
+        }
         $unit = in_array($o['u'], ['kg', 'l', 'szt'], true) ? '/' . $o['u'] : '';
         if ($ref !== null) {
             $x = $o['val'] / $ref;
             // wielopak z ceną ponad dwa razy za niską: wystarczy, że cena jednej sztuki razy ich liczba trafia w cenę odniesienia
             $multi = $o['n'] > 1 && $x < 0.5 && max($x * $o['n'], 1 / ($x * $o['n'])) <= 1.35;
-            if ($x <= $limit && $x >= 1 / $limit && !$multi) continue;
+            $pak = $o['n'] === 1 && $o['pak'] > 1 && $x > 2 && max($x / $o['pak'], $o['pak'] / $x) <= 1.35;
+            $absurd = $o['int'] && $o['val'] > 300 && in_array($o['u'], ['kg', 'l'], true);
+            $fits = $x <= $limit && $x >= 1 / $limit && !$multi && !$pak && !$absurd;
+            if ($fits && $src !== 'podobne produkty') continue;
+        }
+        if ($ref !== null && !$fits) {
             $pick = null;
             foreach (ar_readings($o) as [$pack, $why]) {
                 $y = $o['val'] * $pack / $o['eff'] / $ref;
                 $d = abs(log($y));
-                if ($d <= log(AR_NEAR * $slack) && ($pick === null || $d < $pick[2])) $pick = [$pack, $why, $d];
+                $near = $src === 'podobne produkty' && $o['int'] ? 3.0 : AR_NEAR; // przecinek: odniesienie ma tylko potwierdzić rząd wielkości
+                if ($d <= log($near * $slack) && ($pick === null || $d < $pick[2])) $pick = [$pack, $why, $d];
             }
             $head = $o['u'] === 'item' ? ar_money($o['val']) : ar_money($o['val']) . $unit;
             $base = "$head przy ok. " . ar_money($ref) . "$unit ($src)";
             if ($pick) $flag[$i] = ['est', "$base: {$pick[1]}. Liczę " . ar_money($pick[0]) . '.', $pick[0]];
-            else $flag[$i] = ['bad', "$base.", null];
+            else $flag[$i] = ['bad', "$base.", $o['int'] ? $o['eff'] / 100 : null];
             continue;
         }
-        if ($o['int']) {
+        if ($ref === null && $o['int']) {
             // „799” bez przecinka i bez odniesienia: pewne tylko wtedy, gdy cena za kg lub litr byłaby absurdalna
             $sure = in_array($o['u'], ['kg', 'l'], true) && $o['val'] > 300 && $o['val'] < 30000;
             $flag[$i] = $sure ? ['est', 'Zgubiony przecinek: ' . $o['txt'] . '. Liczę ' . ar_money($o['eff'] / 100) . '.', $o['eff'] / 100]
@@ -252,7 +263,13 @@ function ar_check(array $obs): array {
         if (count($any) === 1) {
             $y = $o['val'] / reset($any);
             $lim = AR_FAR * ar_slack($size, $sizes ? reset($sizes) : null);
-            if ($y > $lim || $y < 1 / $lim) $flag[$i] = ['bad', 'Dwa zapisy tego produktu różnią się ' . number_format(max($y, 1 / $y), 1, ',', '') . ' raza i nie wiadomo, który jest dobry.', null];
+            if ($y <= $lim && $y >= 1 / $lim) continue;
+            // cena z „zł” jest pewniejsza niż goła liczba; w drugiej kolejności rozstrzyga cena podobnych produktów
+            $other = null;
+            foreach ($fam[$o['fam']] as $j) if ($j !== $i && abs($obs[$j]['val'] - reset($any)) < 0.01) { $other = $obs[$j]; break; }
+            if ($other && !$o['bare'] && $other['bare']) continue;
+            if ($other && $o['bare'] === $other['bare'] && $kind && abs(log($o['val'] / $kind['val'])) + log(2) < abs(log($other['val'] / $kind['val']))) continue;
+            $flag[$i] = ['bad', 'Dwa zapisy tego produktu różnią się ' . number_format(max($y, 1 / $y), 1, ',', '') . ' raza i nie wiadomo, który jest dobry.', null];
         }
     }
     foreach ($flag as $i => [$st, $why, $pack]) {

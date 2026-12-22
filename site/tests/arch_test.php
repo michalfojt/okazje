@@ -29,6 +29,12 @@ $put('Biedronka', 2, -3, [['Kawa ziarnista różne rodzaje 1 kg', '1', '-40% z k
     ['Garnki ze stali nierdzewnej', '299', '-40% przy zakupie 2'], ['Pilos Ricotta 250 g', '250 g'], ['Woda Polaris 1,5 l', '5,99', 'Przy zakupie 12 każda 1,99']]);
 $put('Lidl', 2, -1, [['Coca-Cola 4x 1 l', '4,99 zł', 'z zakupem 2,00 zł Plus nie obejmuje wartości kaucji opakowania'], ['Coca-Cola 4x 2 l', '2,00 zł', 'Kaucja 2,00 zł']]);
 
+// słowo „słodki” łączy produkty o cenie ok. 40 zł/kg; cukier za 1,19 zł to mimo to dobra cena, a odczyt bez „zł” już nie
+$put('Netto', 40, 35, array_map(fn($i) => ["Słodki batonik nr{$i}abc 100 g", (3 + $i / 10) . '0 zł'], range(1, 8)));
+$put('Lidl', 40, 35, [['Słodki cukier biały 1 kg', '1,19 zł'], ['Słodki krem luksusowy 100 g', '0,20']]);
+$put('Netto', 30, 28, [['Winogrona różowe 500 g', '6,99 zł']]);
+$put('Lidl', 20, 18, [['Winogrona różowe 500 g', '69,90']]);
+
 $items = archive_leaflets();
 $find = function (string $re, ?string $pack = null) use (&$items) { foreach ($items as $i) if (preg_match($re, $i['name']) && ($pack === null || $i['pack'] === $pack)) return $i; return null; };
 $pt = function (array $i, string $txt) { foreach ($i['pts'] as $p) if (str_starts_with($p[5], $txt)) return $p; return null; };
@@ -49,6 +55,8 @@ ok($nb && $nb['min'] === 5.0 && $nb['n'] === 2, 'czekolada za 1 gr z kuponem pom
 ok($nb['terms'][0]['cond'] === ['przy 2 szt.'], 'warunek 1+1 widoczny');
 $b = $find('/banany/i');
 ok($b && $b['unit'] === 'zł/kg' && $b['max'] === 3.49 && $b['bad'] === 1, 'banany po 29,99 pominięte');
+ok($find('/cukier/i')['cur'] === 1.19 && $find('/luksusowy/i')['cur'] === null, 'podobne produkty podważają tylko niepewny odczyt');
+ok($find('/winogrona/i')['cur'] === 6.99 && $find('/winogrona/i')['bad'] === 1, 'z dwóch sprzecznych cen zostaje ta z „zł”');
 $ki = $find('/kiełbasa/iu');
 ok($ki['cur'] === 7.99 && $ki['pts'][0][7] === 'est', '799 za 100 g kiełbasy to 7,99 zł');
 $g = $find('/garnki/i');

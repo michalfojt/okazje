@@ -63,7 +63,7 @@ Pełny opis pól i reguły importu są w `docs/v3-spec.md`. Przykład z danymi z
 ## Archiwum: wiarygodność cen i statystyki (lib21.php, assets/arch.js)
 
 - Surowe `arch-*.json` nie jest zmieniane. Przy odczycie każdy zapis dostaje stan: `ok`, `est` (cena poprawiona automatycznie) albo `bad` (pominięta), z powodem.
-- Kontrola (`ar_observe()`, `ar_check()`): cena groszowa z kuponu, kwota kaucji, gramatura w polu ceny, zgubiony przecinek („799”), cena jednej sztuki przy wielopaku, cena ponad 2,5 raza inna niż w innych promocjach tego produktu (`AR_FAR`) albo ponad 4 razy inna niż u podobnych produktów (`AR_FAR_KIND`, dla cen bez „zł” 3 razy). Poprawka jest przyjmowana tylko wtedy, gdy trafia w cenę odniesienia.
+- Kontrola (`ar_observe()`, `ar_check()`): cena groszowa z kuponu, kwota kaucji, gramatura w polu ceny, zgubiony przecinek („799”), cena jednej sztuki przy wielopaku, cena ponad 2,5 raza inna niż w innych promocjach tego produktu (`AR_FAR`) albo ponad 5 razy inna niż u podobnych produktów (`AR_FAR_KIND`, tylko odczyty bez „zł” lub poniżej 1 zł). Poprawka jest przyjmowana tylko wtedy, gdy trafia w cenę odniesienia.
 - Produkt to te same słowa i to samo opakowanie: 4×1 l i 2×2 l są osobno, a łączy je `fam` (porównanie za kg, l, szt.).
 - Statystyki liczone są z promocji (`ar_terms()`): ta sama cena w tym samym sklepie w stykających się terminach to jedna promocja. „Zwykle” to mediana pozostałych promocji, bez bieżącej (`ar_stats()`).
 - Promocje na marki i kategorie (rabat w %) mają osobny widok (`archive&src=brands`).
