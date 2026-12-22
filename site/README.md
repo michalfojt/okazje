@@ -162,3 +162,13 @@ Zakładka Gazetki, przycisk „Wgraj PDF” (tylko właściciel). Przeglądarka 
 Sklepy bywają zablokowane dla serwera hostingu, więc braki uzupełnia przeglądarka użytkownika.
 `ext.php` (POST, token jak dla iPhone'a) oddaje pozycje bez zdjęcia lub ceny i przyjmuje wynik; stan prób w `data/ext.json`.
 Instalacja rozszerzenia: `extension/README.md`. Test: `node extension/test/run.mjs`.
+
+## Todoist (lista zakupów)
+
+Więcej, „Integracje” (właściciel i konta dodatkowe, każde osobno). Użytkownik wkleja osobisty token API i wybiera projekt albo sekcję.
+
+- Token, wybrana lista i kolejka usunięć: `data/todoist.json` (prawa 0600). Token nie wraca do przeglądarki.
+- Synchronizacja w obie strony (`td_sync()` w `lib20.php`): po zmianie na liście, po jej otwarciu i z crona co 15 min. API Todoist v1: odczyt `/tasks`, zapis poleceniami `/sync`.
+- Pozycja usunięta na stronie: zadanie utworzone przez stronę jest kasowane, zadanie wpisane w Todoist odhaczane.
+- Błąd API, brak listy albo niepełna odpowiedź nie usuwają pozycji ze strony.
+- Test: `tests/todoist_test.php` z atrapą `todoist_mock.php`.

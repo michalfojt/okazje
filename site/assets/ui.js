@@ -4,7 +4,7 @@
 
 const O = window.OKZ;
 if (!O) return;
-const { el, icon, toast, api, S, safeHref, plural, view, ICON, LIMITED, GUEST, listAdd, loadState, fmtShort, trackTabs } = O;
+const { el, icon, toast, api, S, safeHref, plural, view, ICON, LIMITED, GUEST, listAdd, listSync, loadState, fmtShort, trackTabs } = O;
 const OWNER = !LIMITED && !GUEST;
 const here = () => (location.hash.replace(/^#\/?/, '') || (OWNER ? 'oferty' : '')).split('?')[0];
 
@@ -13,6 +13,7 @@ const MONTH = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'li
 const dm = d => d.slice(8, 10) + '.' + d.slice(5, 7);
 const num = s => { const m = /(\d[\d \u00a0]*(?:[.,]\d{1,2})?)\s*zł/i.exec(s || ''); return m ? parseFloat(m[1].replace(/[ \u00a0]/g, '').replace(',', '.')) : null; };
 const money = v => v.toFixed(2).replace('.', ',') + ' zł';
+const clock = iso => { const d = new Date(iso), t = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? 'o ' + t : fmtShort(iso) + ' ' + t; };
 const has = (text, q) => String(text || '').toLowerCase().includes(q);
 
 const box = (...rows) => el('div', { class: 'ui-box' }, ...rows.filter(Boolean));
@@ -109,14 +110,40 @@ async function viewToday() {
 /* ---------- Lista zakupów ---------- */
 async function viewList() {
   view.replaceChildren(el('div', { class: 'skel' }));
-  let { items } = await api('list_get');
+  let { items, todoist } = await api('list_get');
   if (here() !== 'lista') return;
   const holder = el('div', { class: 'ui-col' });
 
   const change = async (a, body) => {
-    try { items = (await api(a, { method: 'POST', body })).items; draw(); }
-    catch (e) { toast(e.message, true); draw(); }
+    try {
+      const r = await api(a, { method: 'POST', body });
+      items = r.items; draw();
+      if (r.sync) { syncText('zapisuję w Todoist…'); listSync(); }
+    } catch (e) { toast(e.message, true); draw(); }
   };
+
+  /* stan połączenia z Todoist nad listą */
+  const syncInfo = el('small', {});
+  const syncText = text => { syncInfo.className = ''; syncInfo.textContent = text; };
+  const syncBar = el('div', { class: 'ui-box ui-sync' });
+  const syncDraw = () => {
+    syncBar.hidden = !todoist.on;
+    if (!todoist.on) return;
+    syncInfo.className = todoist.msg ? 'ui-warn' : '';
+    syncInfo.textContent = todoist.msg || (todoist.last ? 'zsynchronizowano ' + clock(todoist.last) : 'jeszcze nie zsynchronizowano');
+    syncBar.replaceChildren(el('div', { class: 'ui-main' }, el('b', { text: 'Todoist: ' + todoist.label }), syncInfo),
+      todoist.msg ? el('a', { class: 'btn sm ghost', href: '#/integracje', text: 'Integracje' }) : '',
+      el('button', { class: 'btn sm ghost', type: 'button', text: 'Synchronizuj', onclick: () => { syncText('synchronizuję…'); listSync(0); } }));
+  };
+  const alive = () => here() === 'lista' && holder.isConnected;
+  const onSync = e => {
+    if (!alive()) { stop(); return; }
+    if (e.detail.error) { syncInfo.className = 'ui-warn'; syncInfo.textContent = e.detail.error; return; }
+    items = e.detail.items; todoist = e.detail.todoist;
+    syncDraw(); draw();
+  };
+  const onShow = () => { if (!alive()) stop(); else if (!document.hidden && todoist.on) listSync(0); };
+  const stop = () => { window.removeEventListener('okz-list', onSync); document.removeEventListener('visibilitychange', onShow); };
   const row = x => {
     const cb = el('input', { type: 'checkbox', 'aria-label': 'Kupione: ' + x.name });
     cb.checked = !!x.done;
@@ -137,7 +164,10 @@ async function viewList() {
       else { await navigator.clipboard.writeText(text); toast('Skopiowano listę'); }
     } catch (e) { if (e.name !== 'AbortError') toast('Nie udało się udostępnić', true); }
   };
+  /* pole „Dodaj” jest stałe: odświeżenie po synchronizacji nie kasuje wpisywanej nazwy */
+  const adder = addForm(async () => { items = (await api('list_get')).items; draw(); });
   function draw() {
+    const typing = adder.contains(document.activeElement) ? document.activeElement : null;
     const shops = [...new Set(items.map(x => x.shop || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, 'pl'));
     let now = 0, before = 0;
     items.forEach(x => { const p = num(x.price); if (p == null) return; const o = num(x.old_price); now += p; before += o && o > p ? o : p; });
@@ -145,16 +175,117 @@ async function viewList() {
     holder.replaceChildren(...[
       ...shops.map(s => section(s || 'Bez sklepu', null, box(...items.filter(x => (x.shop || '') === s).map(row)))),
       items.length ? null : box(none('Lista jest pusta. Dodaj pozycje z gazetek albo wpisz nazwę poniżej.')),
-      addForm(async () => { items = (await api('list_get')).items; draw(); }),
+      adder,
       now ? el('div', { class: 'ui-box ui-sum' }, el('div', {}, el('span', { text: 'Razem, po 1 szt.' }), el('b', { text: money(now) })),
         before > now ? el('small', { text: 'Bez promocji ' + money(before) + ', oszczędzasz ' + money(before - now) }) : null) : null,
       done ? el('button', { class: 'btn ghost', type: 'button', text: 'Usuń kupione (' + done + ')', onclick: () => change('list_clear', {}) }) : null,
     ].filter(Boolean));
+    if (typing) typing.focus();
   }
-  draw();
+  draw(); syncDraw();
   view.replaceChildren(el('div', { class: 'ui-narrow' },
     head('Lista zakupów', null, el('a', { class: 'btn ghost', href: '#/gazetki', text: 'Gazetki' }), el('button', { class: 'btn', type: 'button', text: 'Udostępnij', onclick: share })),
-    holder));
+    syncBar, holder));
+  if (todoist.on) {
+    window.addEventListener('okz-list', onSync);
+    document.addEventListener('visibilitychange', onShow);
+    syncText('synchronizuję…'); listSync(0);
+  }
+}
+
+/* ---------- Integracje ---------- */
+async function viewIntegrations() {
+  view.replaceChildren(el('div', { class: 'skel' }));
+  let st = await api('td_state');
+  if (here() !== 'integracje') return;
+  let lists = null, listErr = '', edit = false;
+  const card = el('div', { class: 'ui-box ui-int' });
+  const post = (a, body = {}) => api(a, { method: 'POST', body });
+  const run = async (btn, busy, fn) => {
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = busy;
+    try { await fn(); } catch (e) { toast(e.message, true); }
+    if (btn.isConnected) { btn.disabled = false; btn.textContent = old; }
+  };
+  const loadLists = async () => {
+    try { lists = (await api('td_lists')).lists; listErr = ''; } catch (e) { listErr = e.message; }
+    if (card.isConnected) draw();
+  };
+
+  const tokenForm = () => {
+    const input = el('input', { type: 'password', maxlength: '300', autocomplete: 'off', spellcheck: 'false', placeholder: 'Wklej token API', id: 'tdToken' });
+    const btn = el('button', { class: 'btn primary', type: 'submit', text: 'Sprawdź i zapisz' });
+    const form = el('form', { class: 'ui-add', novalidate: true }, input, btn, st.has_token ? el('button', { class: 'btn ghost', type: 'button', text: 'Anuluj', onclick: () => { edit = false; draw(); } }) : '');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const token = input.value.trim();
+      if (!token) { input.focus(); return; }
+      run(btn, 'Sprawdzam…', async () => {
+        const r = await post('td_token', { token });
+        lists = r.lists; listErr = ''; st = r.todoist; edit = false;
+        toast('Token działa i jest zapisany'); draw();
+      });
+    });
+    return el('div', { class: 'ui-int-part' }, el('label', { for: 'tdToken', text: 'Token API' }), form,
+      el('small', {}, 'Skopiujesz go w Todoist: Ustawienia, Integracje, zakładka „Dla deweloperów” (Developer). ',
+        el('a', { href: 'https://app.todoist.com/app/settings/integrations/developer', target: '_blank', rel: 'noopener noreferrer', text: 'Otwórz tę stronę' }),
+        '. Token zostaje na serwerze i nie jest później pokazywany.'));
+  };
+
+  const listForm = () => {
+    if (listErr) return el('div', { class: 'ui-int-part' }, el('small', { class: 'ui-warn', text: listErr }), el('button', { class: 'btn sm', type: 'button', text: 'Spróbuj ponownie', onclick: loadLists }));
+    if (!lists) return el('div', { class: 'ui-int-part' }, el('small', { text: 'Pobieram listy z Todoist…' }));
+    const guess = lists.find(l => /zakup|shopping|grocer/i.test(l.name));
+    const select = el('select', { id: 'tdList' }, el('option', { value: '', text: 'Wybierz listę' }), ...lists.map(l => el('option', { value: l.id, text: l.name })));
+    const start = lists.some(l => l.id === st.list) ? st.list : !st.on && guess ? guess.id : '';
+    select.value = start;
+    const info = el('small', { role: 'status' });
+    const btn = el('button', { class: 'btn primary', type: 'button', text: st.on ? 'Zmień listę' : 'Połącz' });
+    let no = 0;
+    const check = async () => {
+      const list = select.value, my = ++no;
+      btn.disabled = true; info.textContent = '';
+      if (!list || (st.on && list === st.list)) return;
+      info.textContent = 'Sprawdzam…';
+      try {
+        const p = await post('td_preview', { list });
+        if (my !== no) return;
+        info.textContent = 'Po połączeniu: z Todoist przyjdzie ' + p.in + ', do Todoist trafi ' + p.out + (p.same ? ', wspólnych już jest ' + p.same : '') + '.'
+          + (st.on ? ' Zadania z obecnej listy zostaną w Todoist, a tutaj znikną te, które tam wpisano.' : '');
+        btn.disabled = false;
+      } catch (e) { if (my === no) info.textContent = e.message; }
+    };
+    select.addEventListener('change', check);
+    btn.addEventListener('click', () => run(btn, 'Łączę…', async () => {
+      st = (await post('td_select', { list: select.value })).todoist;
+      if (st.msg) toast(st.msg, true); else toast('Połączono z listą: ' + st.label);
+      draw();
+    }));
+    check();
+    return el('div', { class: 'ui-int-part' }, el('label', { for: 'tdList', text: 'Lista zakupów w Todoist' }), el('div', { class: 'ui-add' }, select, btn), info);
+  };
+
+  function draw() {
+    const status = !st.has_token ? 'niepołączone' : !st.on ? 'token zapisany, wybierz listę' : 'połączone z listą: ' + st.label;
+    const off = el('button', { class: 'btn sm ghost', type: 'button', text: 'Rozłącz' });
+    off.addEventListener('click', () => {
+      if (!off.classList.contains('danger-confirm')) { off.classList.add('danger-confirm'); off.textContent = 'Na pewno rozłączyć?'; return; }
+      run(off, 'Rozłączam…', async () => { st = (await post('td_off')).todoist; lists = null; edit = false; toast('Rozłączono. Zadania w Todoist zostały bez zmian.'); draw(); });
+    });
+    card.replaceChildren(...[
+      el('div', { class: 'ui-int-part' }, el('b', { text: 'Todoist' }), el('small', { class: st.on && !st.msg ? 'ui-good' : '', text: status }),
+        st.msg ? el('small', { class: 'ui-warn', text: st.msg }) : null, st.on && st.last ? el('small', { text: 'ostatnia synchronizacja: ' + clock(st.last) }) : null),
+      !st.has_token || edit ? tokenForm() : null,
+      st.has_token && !edit ? listForm() : null,
+      st.has_token && !edit ? el('div', { class: 'ui-int-part ui-int-row' },
+        st.url ? el('a', { class: 'btn sm', href: st.url, target: '_blank', rel: 'noopener noreferrer', text: 'Otwórz w Todoist' }) : null,
+        el('button', { class: 'btn sm ghost', type: 'button', text: 'Zmień token', onclick: () => { edit = true; draw(); } }), off) : null,
+    ].filter(Boolean));
+  }
+  draw();
+  view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Integracje', 'Połączenia z innymi usługami. Każde konto ma własne.'), card,
+    el('p', { class: 'sub ui-int-note', text: 'Dodanie, odhaczenie i usunięcie działa w obie strony. Zmiany ze strony trafiają do Todoist od razu, zmiany z Todoist widać po otwarciu listy zakupów, a w tle co 15 minut. Sklep, cena i data końca promocji są w opisie zadania. Zadanie wpisane w Todoist, a usunięte tutaj, zostaje tam odhaczone, więc można je przywrócić.' })));
+  if (st.has_token) loadLists();
 }
 
 /* ---------- Więcej ---------- */
@@ -171,6 +302,7 @@ async function viewMore() {
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
   if (LIMITED) rows.push(link('#/kategorie', 'Kategorie'));
+  if (!GUEST) rows.push(link('#/integracje', 'Integracje', 'Todoist: token i lista zakupów'));
   rows.push(
     act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
     act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
@@ -277,7 +409,7 @@ Object.assign(ICON, {
 
 /* ---------- trasy ---------- */
 O.routes.wiecej = viewMore;
-if (!GUEST) { O.routes.lista = viewList; O.routes.szukaj = viewSearch; }
+if (!GUEST) { O.routes.lista = viewList; O.routes.integracje = viewIntegrations; O.routes.szukaj = viewSearch; }
 if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; }
 
 const top = document.getElementById('topSearch');
@@ -288,5 +420,5 @@ if (top) top.addEventListener('submit', e => {
   if (here() === 'szukaj') O.route(); else location.hash = '#/szukaj';
 });
 
-if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki'].includes(here())) O.route();
+if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje'].includes(here())) O.route();
 })();

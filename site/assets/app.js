@@ -94,6 +94,21 @@ const trackTabs = on => segLinks([['produkty', 'Moje produkty', '#/produkty'], [
 async function listAdd(item) {
   const r = await api('list_add', { method: 'POST', body: item });
   toast(r.existed ? 'Już jest na liście: ' + item.name : 'Dodano do listy: ' + item.name);
+  if (r.sync) listSync();
+}
+/* wysłanie zmian do Todoist chwilę po ostatniej z nich; wynik odbiera ekran listy (zdarzenie okz-list) */
+let syncTimer = 0, syncing = false, syncAgain = false;
+function listSync(wait = 700) {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    if (syncing) { syncAgain = true; return; }
+    syncing = true;
+    let detail;
+    try { detail = await api('td_sync', { method: 'POST', body: {} }); } catch (e) { detail = { error: e.message }; }
+    syncing = false;
+    if (syncAgain) { syncAgain = false; listSync(0); return; }
+    window.dispatchEvent(new CustomEvent('okz-list', { detail }));
+  }, wait);
 }
 
 /* ---------- daty ---------- */
@@ -982,7 +997,7 @@ function viewDeals() {
 }
 function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
 /* pozycja menu, pod którą leży dana trasa */
-const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', szukaj: 'dzis' };
+const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
 const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {
@@ -1015,7 +1030,7 @@ function setTheme(t) {
 $('#theme').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
-window.OKZ = { listAdd, trackTabs, LIMITED, GUEST, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
+window.OKZ = { listAdd, listSync, trackTabs, LIMITED, GUEST, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
 window.addEventListener('hashchange', route);
 route();
 })();

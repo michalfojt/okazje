@@ -26,9 +26,13 @@ function list_items(string $user): array {
 function list_change(string $user, callable $fn): array {
     return locked(function () use ($user, $fn) {
         $d = jread('shoplist', []);
-        $items = array_values($fn(is_array($d[$user] ?? null) ? array_values($d[$user]) : []));
+        $was = is_array($d[$user] ?? null) ? array_values($d[$user]) : [];
+        $items = array_values($fn($was));
         $d[$user] = array_slice($items, -LIST_MAX);
         jwrite('shoplist', $d);
+        // zadania w Todoist połączone z usuniętymi pozycjami (lib20.php)
+        $gone = array_filter($was, fn($x) => isset($x['td']) && !in_array($x['id'], array_column($items, 'id'), true));
+        if ($gone) { require_once __DIR__ . '/lib20.php'; td_removed($user, $gone); }
         return $d[$user];
     });
 }
@@ -52,7 +56,9 @@ function list_add(string $user, array $in): array {
         foreach ($items as $i => $x) {
             if (empty($x['done']) && slug((string)$x['name']) === slug($row['name']) && slug((string)($x['shop'] ?? '')) === slug((string)$row['shop'])) {
                 $existed = true;
-                $items[$i] = ['id' => $x['id'], 'added' => $x['added']] + $row;
+                if (!empty($x['td']['src'])) return $items; // wpis z Todoist zostaje bez zmian
+                $items[$i] = ['id' => $x['id'], 'added' => $x['added']] + $row + array_intersect_key($x, ['td_n' => 1]);
+                if (isset($x['td'])) $items[$i]['td'] = ['dirty' => true] + $x['td'];
                 return $items;
             }
         }

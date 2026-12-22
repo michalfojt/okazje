@@ -1,0 +1,422 @@
+<?php
+declare(strict_types=1);
+if (!defined('OKZ')) { http_response_code(403); exit; }
+
+// Lista zakupów <-> Todoist (ekran Więcej, „Integracje”). Każde konto ma własny token i własną listę.
+//
+// data/todoist.json: {konto: {token, project, section, label, last, msg, del: [{id, op, at}]}}
+//   del: pozycje usunięte z listy na stronie; op: delete | close | none, at: kiedy wysłano (0 = jeszcze nie)
+// Pozycja listy (data/shoplist.json) połączona z zadaniem ma pole td:
+//   id, name (treść zadania widziana ostatnio), done (stan znany Todoist), src (true = zadanie powstało w Todoist),
+//   at (kiedy coś ostatnio wysłano), dirty (opis do ponownego wysłania)
+//
+// Zapytania sieciowe idą poza locked(), bo ta blokada wstrzymuje całą stronę.
+
+require_once __DIR__ . '/lib18.php';
+
+const TD_GRACE = 60;        // tyle sekund po wysłaniu zmiany odczyt z Todoist może być jeszcze nieaktualny
+const TD_MAX_PAGES = 10;    // 10 x 200 zadań
+const TD_BATCH = 100;       // limit poleceń w jednym zapytaniu /sync
+
+class TdError extends RuntimeException {}
+
+function td_all(): array { $d = jread('todoist', []); return is_array($d) ? $d : []; }
+
+function td_settings(string $user): array {
+    $s = td_all()[$user] ?? [];
+    return (is_array($s) ? $s : []) + ['token' => '', 'project' => '', 'section' => '', 'label' => '', 'last' => null, 'msg' => null, 'del' => []];
+}
+
+/** Zapis ustawień konta. Wołać wewnątrz locked(). */
+function td_put(string $user, ?array $s): void {
+    $d = td_all();
+    if ($s === null) unset($d[$user]); else $d[$user] = $s;
+    jwrite('todoist', $d);
+    @chmod(data_dir() . '/todoist.json', 0600);
+}
+
+function td_on(string $user): bool { $s = td_settings($user); return $s['token'] !== '' && $s['project'] !== ''; }
+
+/** To, co wolno pokazać w przeglądarce (bez tokenu). */
+function td_status(string $user): array {
+    $s = td_settings($user);
+    return [
+        'has_token' => $s['token'] !== '', 'on' => td_on($user), 'label' => $s['label'], 'last' => $s['last'], 'msg' => $s['msg'],
+        'list' => $s['project'] . ($s['section'] !== '' ? ':' . $s['section'] : ''),
+        'url' => $s['project'] === '' ? null : 'https://app.todoist.com/app/' . ($s['section'] !== '' ? 'section/' . $s['section'] : 'project/' . $s['project']),
+    ];
+}
+
+/** @return array odpowiedź JSON; błąd = TdError z komunikatem dla użytkownika */
+function td_http(string $token, string $path, array $query = [], ?array $form = null): array {
+    $url = rtrim((string)cfg('todoist_base', 'https://api.todoist.com/api/v1'), '/') . $path . ($query ? '?' . http_build_query($query) : '');
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $token],
+    ]);
+    if ($form !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($form));
+    $raw = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    $j = is_string($raw) ? json_decode($raw, true) : null;
+    if ($code === 200 && is_array($j)) return $j;
+    throw new TdError(match (true) {
+        $code === 0 => 'Brak połączenia z Todoist.',
+        $code === 401 || $code === 403 => 'Todoist odrzucił token. Wklej aktualny token w Więcej, „Integracje”.',
+        $code === 404 => 'Nie ma już tej listy w Todoist. Wybierz inną w Więcej, „Integracje”.',
+        $code === 429 => 'Todoist chwilowo ogranicza liczbę zapytań. Kolejna próba nastąpi automatycznie.',
+        default => 'Todoist odpowiedział błędem ' . $code . '.',
+    }, $code);
+}
+
+/** Wszystkie strony wyniku. $complete = false, gdy zadań jest więcej niż limit stron. */
+function td_pages(string $token, string $path, array $query, bool &$complete = true): array {
+    $out = []; $cursor = null; $complete = true;
+    for ($i = 0; $i < TD_MAX_PAGES; $i++) {
+        $j = td_http($token, $path, $query + ['limit' => 200] + ($cursor ? ['cursor' => $cursor] : []));
+        $rows = $j['results'] ?? $j['items'] ?? null;
+        if (!is_array($rows)) throw new TdError('Todoist zwrócił nieznaną odpowiedź.');
+        array_push($out, ...array_values(array_filter($rows, 'is_array')));
+        $cursor = $j['next_cursor'] ?? null;
+        if (!$cursor) return $out;
+    }
+    $complete = false;
+    return $out;
+}
+
+/** Listy (projekty) i ich sekcje do wyboru. @return list<array{id:string,name:string}> */
+function td_lists(string $token): array {
+    $sections = [];
+    foreach (td_pages($token, '/sections', []) as $x) {
+        if (empty($x['is_deleted']) && empty($x['is_archived'])) $sections[(string)($x['project_id'] ?? '')][] = $x;
+    }
+    $out = [];
+    foreach (td_pages($token, '/projects', []) as $p) {
+        if (!empty($p['is_deleted']) || !empty($p['is_archived'])) continue;
+        $id = (string)($p['id'] ?? '');
+        $name = !empty($p['inbox_project']) ? 'Skrzynka spraw (Inbox)' : mb_substr((string)($p['name'] ?? ''), 0, 120);
+        $out[] = ['id' => $id, 'name' => $name];
+        foreach ($sections[$id] ?? [] as $x) $out[] = ['id' => $id . ':' . $x['id'], 'name' => $name . ' / ' . mb_substr((string)($x['name'] ?? ''), 0, 120)];
+    }
+    return $out;
+}
+
+/** Sprawdza token zapytaniem o listy i dopiero wtedy go zapisuje. @return array{lists:list<array>} */
+function td_save_token(string $user, string $token): array {
+    if (!preg_match('/^[A-Za-z0-9_-]{20,200}$/D', $token)) throw new TdError('To nie wygląda na token API Todoist (ciąg liter i cyfr bez spacji).');
+    try { $lists = td_lists($token); }
+    catch (TdError $e) { throw in_array($e->getCode(), [401, 403], true) ? new TdError('Todoist nie przyjął tego tokenu. Skopiuj go jeszcze raz.') : $e; }
+    locked(function () use ($user, $token, $lists) {
+        $s = td_settings($user);
+        $cur = $s['project'] . ($s['section'] !== '' ? ':' . $s['section'] : '');
+        // token innego konta: poprzednio wybranej listy tam nie ma
+        if ($s['project'] !== '' && !in_array($cur, array_column($lists, 'id'), true)) {
+            td_unlink_items($user);
+            $s = ['project' => '', 'section' => '', 'label' => '', 'last' => null, 'del' => []] + $s;
+        }
+        td_put($user, ['token' => $token, 'msg' => null] + $s);
+    });
+    return ['lists' => $lists];
+}
+
+/** Zrywa powiązania: zadania utworzone w Todoist znikają ze strony (zostają w Todoist). Wewnątrz locked(). */
+function td_unlink_items(string $user): void {
+    $d = jread('shoplist', []);
+    $rows = [];
+    foreach (is_array($d[$user] ?? null) ? $d[$user] : [] as $x) {
+        if (!empty($x['td']['src'])) continue;
+        unset($x['td']);
+        $rows[] = $x;
+    }
+    $d[$user] = $rows;
+    jwrite('shoplist', $d);
+}
+
+function td_split(string $list): ?array {
+    return preg_match('/^([A-Za-z0-9_-]{1,64})(?::([A-Za-z0-9_-]{1,64}))?$/D', $list, $m) ? [$m[1], $m[2] ?? ''] : null;
+}
+
+function td_select(string $user, string $list): void {
+    $s = td_settings($user);
+    if ($s['token'] === '') throw new TdError('Najpierw zapisz token.');
+    $row = null;
+    foreach (td_lists($s['token']) as $x) if ($x['id'] === $list) $row = $x;
+    if (!$row) throw new TdError('Nie ma takiej listy w Todoist.');
+    [$project, $section] = td_split($list) ?? throw new TdError('Nieprawidłowa lista.');
+    locked(function () use ($user, $project, $section, $row) {
+        $s = td_settings($user);
+        if ([$s['project'], $s['section']] !== [$project, $section]) { td_unlink_items($user); $s['del'] = []; $s['last'] = null; }
+        td_put($user, ['project' => $project, 'section' => $section, 'label' => $row['name'], 'msg' => null] + $s);
+    });
+}
+
+function td_off(string $user): void {
+    locked(function () use ($user) { td_unlink_items($user); td_put($user, null); });
+}
+
+/** Otwarte zadania wybranej listy. @return array<string,array> id => zadanie */
+function td_active(string $token, string $project, string $section, bool &$complete = true): array {
+    $q = $section !== '' ? ['section_id' => $section] : ['project_id' => $project];
+    $out = [];
+    foreach (td_pages($token, '/tasks', $q, $complete) as $t) {
+        if (empty($t['id']) || !empty($t['checked']) || !empty($t['is_deleted'])) continue;
+        $out[(string)$t['id']] = $t;
+    }
+    return $out;
+}
+
+/** Treść zadania bez znaczników Markdown. */
+function td_name(string $content): string {
+    $t = preg_replace('/\[([^\]]+)\]\([^)\s]*\)/u', '$1', $content) ?? $content;
+    return mb_substr(trim(str_replace(['**', '__', '`'], '', $t)), 0, 200);
+}
+
+/** Opis zadania: sklep, cena, warunek i koniec promocji. */
+function td_desc(array $x): string {
+    $price = $x['price'] ?? null;
+    if ($price && !empty($x['old_price'])) $price .= ' (zamiast ' . $x['old_price'] . ')';
+    $ends = !empty($x['ends']) ? 'do ' . substr($x['ends'], 8, 2) . '.' . substr($x['ends'], 5, 2) : null;
+    return implode(', ', array_filter([$x['shop'] ?? null, $price, $x['note'] ?? null, $ends]));
+}
+
+/** Stały identyfikator polecenia: powtórzone po zerwanym połączeniu nie doda zadania drugi raz. */
+function td_uuid(string ...$parts): string {
+    $h = sha1(implode('|', $parts));
+    return substr($h, 0, 8) . '-' . substr($h, 8, 4) . '-5' . substr($h, 13, 3) . '-a' . substr($h, 17, 3) . '-' . substr($h, 20, 12);
+}
+
+/** Pozycja znika z listy na stronie: co zrobić z zadaniem. Wołane z list_change(), wewnątrz locked(). */
+function td_removed(string $user, array $rows): void {
+    $s = td_settings($user);
+    if ($s['project'] === '') return;
+    foreach ($rows as $x) {
+        $td = $x['td'] ?? null;
+        if (!$td) continue;
+        // zadanie wpisane w Todoist jest odhaczane, nie kasowane: da się je tam przywrócić
+        $op = !empty($td['done']) ? 'none' : (!empty($x['done']) || !empty($td['src']) ? 'close' : 'delete');
+        $s['del'][] = ['id' => $td['id'], 'op' => $op, 'at' => $op === 'none' ? time() : 0];
+    }
+    td_put($user, $s);
+}
+
+/** Ile pozycji doszłoby po każdej stronie przy wyborze tej listy. */
+function td_preview(string $user, string $list): array {
+    [$project, $section] = td_split($list) ?? throw new TdError('Nieprawidłowa lista.');
+    $remote = td_active(td_settings($user)['token'], $project, $section);
+    $names = array_map(fn($t) => slug(td_name((string)$t['content'])), $remote);
+    $out = $same = 0;
+    foreach (list_items($user) as $x) {
+        if (!empty($x['done']) || !empty($x['td']['src'])) continue;
+        $k = array_search(slug((string)$x['name']), $names, true);
+        if ($k === false) $out++; else { $same++; unset($names[$k]); }
+    }
+    return ['in' => count($names), 'out' => $out, 'same' => $same];
+}
+
+/** Synchronizacja jednego konta w obie strony. @return array status jak td_status() */
+function td_sync(string $user): array {
+    if (!td_on($user)) return td_status($user);
+    $lk = fopen(data_dir() . '/.todoist-' . substr(sha1($user), 0, 12) . '.lock', 'c');
+    for ($i = 0; !flock($lk, LOCK_EX | LOCK_NB); $i++) {
+        if ($i >= 40) return td_status($user); // inna synchronizacja trwa, ta zmiana pójdzie w następnej
+        usleep(200000);
+    }
+    $s = td_settings($user);
+    $msg = null; $ok = false;
+    try { $msg = td_sync_run($user, $s); $ok = true; }
+    catch (TdError $e) { $msg = $e->getMessage(); }
+    finally { flock($lk, LOCK_UN); fclose($lk); }
+    locked(function () use ($user, $s, $msg, $ok) {
+        $now = td_settings($user);
+        if ($now['token'] !== $s['token'] || $now['project'] !== $s['project']) return;
+        $now['msg'] = $msg;
+        if ($ok) $now['last'] = date('c');
+        td_put($user, $now);
+    });
+    return td_status($user);
+}
+
+/** @return ?string ostrzeżenie do pokazania (nie wszystko się udało) */
+function td_sync_run(string $user, array $s): ?string {
+    [$token, $project, $section] = [$s['token'], $s['project'], $s['section']];
+    $items = list_items($user); // migawka; wynik nakładany jest na aktualny stan pod blokadą
+    $start = time();
+    $complete = true;
+    $remote = td_active($token, $project, $section, $complete);
+    $warn = $complete ? null : 'Lista w Todoist jest za długa, pobrano tylko część zadań.';
+
+    // zadania, których nie ma wśród otwartych: kupione czy usunięte
+    $fresh = fn(array $td) => $start - (int)($td['at'] ?? 0) < TD_GRACE;
+    $gone = array_filter($items, fn($x) => isset($x['td']) && empty($x['done']) && empty($x['td']['done']) && !isset($remote[$x['td']['id']]) && !$fresh($x['td']));
+    $bought = [];
+    if (!$complete) $gone = [];
+    if ($gone) {
+        // pusta odpowiedź po skasowaniu lub zarchiwizowaniu listy nie może wyczyścić listy na stronie
+        foreach (array_filter(['/projects/' . $project, $section !== '' ? '/sections/' . $section : null]) as $path) {
+            $c = td_http($token, $path);
+            if (!empty($c['is_archived']) || !empty($c['is_deleted'])) throw new TdError('Nie ma już tej listy w Todoist. Wybierz inną w Więcej, „Integracje”.', 404);
+        }
+        $since = max($start - 85 * 86400, $s['last'] ? strtotime($s['last']) - 86400 : 0);
+        $full = true;
+        foreach (td_pages($token, '/tasks/completed/by_completion_date', ['since' => gmdate('Y-m-d\TH:i:s\Z', $since), 'until' => gmdate('Y-m-d\TH:i:s\Z', $start + 86400), 'project_id' => $project], $full) as $t) {
+            $bought[(string)($t['id'] ?? '')] = true;
+        }
+        if (!$full) $gone = array_filter($gone, fn($x) => isset($bought[$x['td']['id']]));
+    }
+
+    $patch = []; $drop = []; $cmd = []; $on = [];
+    $add = function (string $type, array $args, callable $done, ?string $uuid = null, ?string $temp = null) use (&$cmd, &$on): void {
+        $uuid ??= td_uuid($type, json_encode($args), bin2hex(random_bytes(8)));
+        $cmd[] = ['type' => $type, 'uuid' => $uuid, 'args' => $args] + ($temp ? ['temp_id' => $temp] : []);
+        $on[$uuid] = $done;
+    };
+    $linked = array_flip(array_filter(array_map(fn($x) => $x['td']['id'] ?? null, $items)));
+    $blocked = array_flip(array_column($s['del'], 'id'));
+    $free = array_diff_key($remote, $linked, $blocked);
+    $freeNames = array_filter(array_map(fn($t) => slug(td_name((string)$t['content'])), $free));
+
+    foreach ($items as $ix => $x) {
+        $id = $x['id']; $done = !empty($x['done']);
+        if (!isset($x['td'])) {
+            if ($done) continue;
+            $k = array_search(slug((string)$x['name']), $freeNames, true);
+            if ($k !== false) {
+                $patch[$id]['td'] = ['id' => (string)$k, 'name' => (string)$free[$k]['content'], 'done' => false, 'src' => false, 'at' => 0];
+                unset($free[$k], $freeNames[$k]);
+                continue;
+            }
+            $try = (int)($x['td_n'] ?? 0);
+            $uuid = td_uuid('add', $user, $id, $project, $section, (string)$try);
+            $temp = td_uuid('temp', $uuid);
+            $args = ['content' => $x['name'], 'description' => td_desc($x), 'project_id' => $project] + ($section !== '' ? ['section_id' => $section] : []);
+            $add('item_add', $args, function (bool $ok, array $map) use (&$patch, $id, $temp, $x, $try, $start) {
+                if (isset($map[$temp])) $patch[$id]['td'] = ['id' => (string)$map[$temp], 'name' => $x['name'], 'done' => false, 'src' => false, 'at' => $start];
+                // polecenie wykonane już wcześniej: następna synchronizacja połączy po nazwie albo doda od nowa
+                elseif ($ok) $patch[$id]['td_n'] = $try + 1;
+            }, $uuid, $temp);
+            continue;
+        }
+        $td = $x['td']; $tid = (string)$td['id']; $was = !empty($td['done']); $r = $remote[$tid] ?? null;
+        if ($done !== $was) {
+            // zmiana na stronie, o której Todoist jeszcze nie wie
+            if (($done && $r) || (!$done && !$r) || $fresh($td)) {
+                $add($done ? 'item_close' : 'item_uncomplete', ['id' => $tid], function (bool $ok) use (&$patch, $id, $td, $done, $x, $start) {
+                    if ($ok) $patch[$id]['td'] = ['done' => $done, 'at' => $start] + $td;
+                    // zadania nie da się przywrócić (skasowane w Todoist): powstanie nowe
+                    elseif (!$done) { $patch[$id]['td'] = null; $patch[$id]['td_n'] = (int)($x['td_n'] ?? 0) + 1; return true; }
+                    return false;
+                });
+            } else $patch[$id]['td'] = ['done' => $done] + $td;
+            continue;
+        }
+        if ($fresh($td) && empty($td['dirty'])) continue;
+        if (!$r) {
+            if (!$done && isset($gone[$ix])) {
+                if (isset($bought[$tid])) { $patch[$id]['done'] = true; $patch[$id]['td'] = ['done' => true] + $td; }
+                else $drop[$id] = true;
+            }
+            continue;
+        }
+        if ($done) { $patch[$id]['done'] = false; $patch[$id]['td'] = ['done' => false] + $td; continue; } // przywrócone w Todoist
+        $content = (string)$r['content'];
+        if ($content !== (string)$td['name'] && td_name($content) !== '') {
+            $patch[$id]['name'] = td_name($content);
+            $patch[$id]['td'] = $td = ['name' => $content] + $td;
+        }
+        if (!empty($td['src'])) {
+            $note = v3_str($r['description'] ?? null, 200);
+            if ($note !== ($x['note'] ?? null)) $patch[$id]['note'] = $note;
+        } elseif (!empty($td['dirty'])) {
+            $add('item_update', ['id' => $tid, 'description' => td_desc($x)], function (bool $ok) use (&$patch, $id, $td, $start) {
+                $patch[$id]['td'] = ['dirty' => false, 'at' => $start] + $td;
+            });
+        }
+    }
+
+    // usunięte na stronie
+    $sent = [];
+    foreach ($s['del'] as $d) {
+        if ($d['at']) continue;
+        $add($d['op'] === 'delete' ? 'item_delete' : 'item_close', ['id' => (string)$d['id']], function () use (&$sent, $d, $remote) {
+            $sent[$d['id']] = true;
+            return !isset($remote[$d['id']]); // zadania i tak już nie ma: to nie błąd
+        });
+    }
+
+    $err = td_commands($token, $cmd, $on);
+
+    // nowe zadania z Todoist
+    $import = [];
+    foreach ($free as $tid => $t) {
+        $name = td_name((string)($t['content'] ?? ''));
+        if ($name === '') continue;
+        $import[] = ['id' => bin2hex(random_bytes(4)), 'name' => $name, 'shop' => null, 'price' => null, 'old_price' => null, 'note' => v3_str($t['description'] ?? null, 200),
+            'ends' => null, 'done' => false, 'added' => date('c'), 'td' => ['id' => (string)$tid, 'name' => (string)$t['content'], 'done' => false, 'src' => true, 'at' => 0]];
+    }
+
+    $skipped = locked(function () use ($user, $s, $items, $patch, $drop, $import, $sent, $start) {
+        $now = td_settings($user);
+        if ([$now['token'], $now['project'], $now['section']] !== [$s['token'], $s['project'], $s['section']]) return 0; // w trakcie zmieniono listę
+        $snap = array_column($items, null, 'id');
+        $db = jread('shoplist', []);
+        $rows = []; $seen = [];
+        foreach (is_array($db[$user] ?? null) ? $db[$user] : [] as $x) {
+            $id = $x['id']; $old = $snap[$id] ?? null; $seen[$id] = true;
+            $same = $old !== null && !empty($old['done']) === !empty($x['done']);
+            if (isset($drop[$id]) && $same) continue;
+            $p = $patch[$id] ?? [];
+            if (!$same) unset($p['done']); // odhaczone w międzyczasie: wygrywa nowszy stan ze strony
+            if (array_key_exists('td', $p) && $p['td'] === null) { unset($x['td'], $p['td']); }
+            elseif (isset($p['td']) && $old !== null && td_desc($old) !== td_desc($x)) $p['td']['dirty'] = true;
+            $rows[] = $p + $x;
+        }
+        // pozycja usunięta, zanim Todoist zdążył potwierdzić jej dodanie
+        foreach ($patch as $id => $p) {
+            if (!isset($seen[$id]) && isset($p['td']) && !isset($snap[$id]['td'])) $now['del'][] = ['id' => $p['td']['id'], 'op' => 'delete', 'at' => 0];
+        }
+        $room = max(0, LIST_MAX - count($rows));
+        $db[$user] = array_merge($rows, array_slice($import, 0, $room));
+        jwrite('shoplist', $db);
+        $del = [];
+        foreach ($now['del'] as $d) {
+            if (!$d['at'] && isset($sent[$d['id']])) $d['at'] = $start;
+            if (!$d['at'] || time() - $d['at'] < 2 * TD_GRACE) $del[] = $d;
+        }
+        $now['del'] = $del;
+        td_put($user, $now);
+        return max(0, count($import) - $room);
+    });
+    if ($skipped) $warn = 'Lista na stronie mieści ' . LIST_MAX . ' pozycji. Pominięte zadania z Todoist: ' . $skipped . '.';
+    return $err ?? $warn;
+}
+
+/** Wysyła polecenia paczkami; wynik każdego trafia do jego funkcji z $on. @return ?string komunikat o odrzuconych */
+function td_commands(string $token, array $cmd, array $on): ?string {
+    $bad = 0; $why = '';
+    foreach (array_chunk($cmd, TD_BATCH) as $i => $part) {
+        try { $j = td_http($token, '/sync', [], ['commands' => json_encode($part, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE)]); }
+        catch (TdError $e) {
+            if ($i === 0) throw $e;
+            return $e->getMessage(); // wyniki wcześniejszych paczek trzeba zapisać
+        }
+        $map = is_array($j['temp_id_mapping'] ?? null) ? $j['temp_id_mapping'] : [];
+        foreach ($part as $c) {
+            $st = $j['sync_status'][$c['uuid']] ?? null;
+            if ($st === null) continue;
+            $handled = ($on[$c['uuid']])($st === 'ok', $map); // true: odmowa jest już obsłużona
+            if ($st !== 'ok' && $handled !== true) { $bad++; $why = mb_substr((string)($st['error'] ?? ''), 0, 120); }
+        }
+    }
+    return $bad ? 'Todoist nie przyjął części zmian (' . $bad . ')' . ($why !== '' ? ': ' . $why : '') . '.' : null;
+}
+
+/** Z crona: wszystkie konta z wybraną listą. */
+function td_sync_all(callable $log): void {
+    foreach (array_keys(td_all()) as $user) {
+        $user = (string)$user;
+        if (!td_on($user)) continue;
+        $r = td_sync($user);
+        if ($r['msg']) $log("Todoist ($user): " . $r['msg']);
+    }
+}

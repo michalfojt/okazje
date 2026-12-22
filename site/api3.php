@@ -293,7 +293,29 @@ function api3(string $a, string $method, array $body): void {
 
         case 'list_get': {
             require_once __DIR__ . '/lib18.php';
-            out(['items' => list_items((string)auth_user())]);
+            require_once __DIR__ . '/lib20.php';
+            out(['items' => list_items((string)auth_user()), 'todoist' => td_status((string)auth_user())]);
+        }
+
+        // Todoist: token i lista osobne dla każdego konta (gość tu nie dociera, bo guest.php ma zamkniętą listę akcji)
+        case 'td_state': case 'td_lists': case 'td_token': case 'td_preview': case 'td_select': case 'td_off': case 'td_sync': {
+            require_once __DIR__ . '/lib20.php';
+            $u = (string)auth_user();
+            if ($a !== 'td_state' && $a !== 'td_lists') $post();
+            session_write_close(); // zapytania do Todoist nie mogą blokować reszty strony
+            @set_time_limit(120);
+            $list = text($body['list'] ?? '', 130);
+            try {
+                if ($a === 'td_state') out(td_status($u));
+                if ($a === 'td_token') $r = td_save_token($u, text($body['token'] ?? '', 300));
+                elseif ($a === 'td_off') { td_off($u); $r = []; }
+                elseif (td_settings($u)['token'] === '') fail('Najpierw zapisz token Todoist.');
+                elseif ($a === 'td_lists') $r = ['lists' => td_lists(td_settings($u)['token'])];
+                elseif ($a === 'td_preview') out(td_preview($u, $list));
+                elseif ($a === 'td_select') { td_select($u, $list); td_sync($u); $r = []; }
+                else { td_sync($u); $r = ['items' => list_items($u)]; }
+            } catch (TdError $e) { fail($e->getMessage()); }
+            out(['ok' => true, 'todoist' => td_status($u)] + $r);
         }
 
         case 'list_add': {
@@ -301,7 +323,8 @@ function api3(string $a, string $method, array $body): void {
             require_once __DIR__ . '/lib18.php';
             $r = list_add((string)auth_user(), $body);
             if (isset($r['err'])) fail($r['err']);
-            out(['ok' => true] + $r);
+            require_once __DIR__ . '/lib20.php';
+            out(['ok' => true, 'sync' => td_on((string)auth_user())] + $r);
         }
 
         case 'list_done': case 'list_remove': case 'list_clear': {
@@ -314,7 +337,8 @@ function api3(string $a, string $method, array $body): void {
                 if ($a === 'list_remove') return array_filter($items, fn($x) => ($x['id'] ?? '') !== $id);
                 return array_map(fn($x) => ($x['id'] ?? '') === $id ? ['done' => $done] + $x : $x, $items);
             });
-            out(['ok' => true, 'items' => $items]);
+            require_once __DIR__ . '/lib20.php';
+            out(['ok' => true, 'items' => $items, 'sync' => td_on((string)auth_user())]);
         }
 
         case 'promos': {

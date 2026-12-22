@@ -145,6 +145,8 @@ function user_delete(string $name): void {
         $all = extra_users();
         unset($all[$name]);
         jwrite('users', $all);
+        $td = jread('todoist', []); // token Todoist tego konta
+        if (isset($td[$name])) { unset($td[$name]); jwrite('todoist', $td); @chmod(data_dir() . '/todoist.json', 0600); }
     });
 }
 

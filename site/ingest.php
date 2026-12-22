@@ -35,6 +35,14 @@ $logExtras = function (string $prefix, array $x, array $r) use ($log): void {
 };
 if (($n = purge_search_images()) > 0) $log("usunięto zdjęcia z wyszukiwarki: $n");
 
+// lista zakupów <-> Todoist: na początku, bo dalsze kroki potrafią trwać kilka minut
+if (!$pruneOnly && !$imagesOnly && !$localOnly) {
+    try {
+        require_once __DIR__ . '/lib20.php';
+        td_sync_all($log);
+    } catch (Throwable $ex) { $log('Todoist: ' . $ex->getMessage()); }
+}
+
 if (!$pruneOnly && !$imagesOnly) {
     // 1. pliki lokalne
     $files = glob(__DIR__ . '/inbox/*.json') ?: [];
