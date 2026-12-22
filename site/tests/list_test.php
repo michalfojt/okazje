@@ -25,7 +25,7 @@ $today = date('Y-m-d');
 jwrite('leaflets', ['leaflets' => ['aaaaaaaaaaaa' => ['id' => 'aaaaaaaaaaaa', 'shop' => 'Lidl', 'url' => 'https://x.pl/g', 'valid_from' => $today, 'valid_to' => $today, 'first_seen' => date('c'),
     'items' => [['name' => 'Jabłka', 'price' => '4,99 zł'], ['name' => 'Bez ceny', 'deal' => '2+1']]]], 'files' => []]);
 $t = today_view(false);
-eqv(['Jabłka'], array_column($t['ending'], 'name'), 'kończące się dziś z ceną');
+eqv(['Jabłka'], array_column(array_merge(...array_column($t['ending'], 'rows')), 'name'), 'kończące się dziś z ceną');
 eqv(false, isset($t['drops']), 'konto bez Ofert nie dostaje spadków cen');
 $t = today_view(true);
 eqv([], $t['drops'], 'bez historii nie ma spadków');

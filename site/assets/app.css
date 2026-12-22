@@ -345,3 +345,15 @@ html[data-theme="light"] .flag.warn { color: #fff; }
 .trash-mini { width: 28px; height: 28px; padding: 0; opacity: .7; }
 .trash-mini .i { width: 15px; height: 15px; }
 .trash-mini.armed { width: auto; padding: 0 10px; font-size: 12.5px; color: #fff; background: var(--warn, #c0392b); opacity: 1; }
+
+/* propozycje nazw: było / będzie */
+.fix { padding: 12px 18px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.note-name .fix { flex-basis: 100%; padding: 8px 0 0; }
+.fix-meta { color: var(--mut); font-size: 12px; margin-bottom: 4px; }
+.fix-line { display: flex; gap: 10px; align-items: baseline; margin: 3px 0; }
+.fix-lab { flex: 0 0 52px; color: var(--mut); font-size: 12px; text-transform: uppercase; }
+.fix-val { flex: 1; min-width: 0; font-size: 15px; }
+.fix del { text-decoration: line-through; color: #c2392b; background: rgba(194,57,43,.12); border-radius: 3px; padding: 0 2px; }
+.fix ins { text-decoration: none; font-weight: 700; color: var(--ok); background: rgba(46,160,90,.14); border-radius: 3px; padding: 0 2px; }
+.fix-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.fix-edit textarea { width: 100%; font: inherit; color: inherit; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 10px; }

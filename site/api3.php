@@ -104,7 +104,7 @@ function api3(string $a, string $method, array $body): void {
 
         case 'lf_names_decide': {
             $post();
-            if (!lfn_decide(text($body['key'] ?? '', 300), (bool)($body['accept'] ?? false))) fail('Nie można zmienić tej nazwy (kolizja z inną pozycją albo pozycji już nie ma).');
+            if (!lfn_decide(text($body['key'] ?? '', 300), (bool)($body['accept'] ?? false), text($body['name'] ?? '', 200))) fail('Nie można zmienić tej nazwy (kolizja z inną pozycją albo pozycji już nie ma).');
             out(['ok' => true]);
         }
 

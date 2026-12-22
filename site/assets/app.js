@@ -638,6 +638,39 @@ async function viewNotesAdmin() {
     catch (ex) { toast(ex.message, true); reload(); }
   } }, ...[...S.cats.filter(c => !c.virtual && c.key !== 'notatki-iphone' && c.key !== 'inne'), { key: 'inne', name: 'Inne' }]
     .map(c => el('option', { value: c.key, text: c.name, selected: x.cat === c.key })));
+  /* karta „było / będzie”: zmienione słowa wyróżnione, propozycję można poprawić przed zapisem */
+  const diffParts = (a, b) => {
+    const x = a.split(/\s+/).filter(Boolean), y = b.split(/\s+/).filter(Boolean);
+    const t = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+    for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    const keepX = new Set(), keepY = new Set();
+    for (let i = 0, j = 0; i < x.length && j < y.length;) {
+      if (x[i] === y[j]) { keepX.add(i++); keepY.add(j++); } else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++;
+    }
+    const paint = (words, keep, tag) => words.flatMap((w, i) => [i ? ' ' : '', keep.has(i) ? w : el(tag, { text: w })]);
+    return [paint(x, keepX, 'del'), paint(y, keepY, 'ins')];
+  };
+  const fixCard = ({ meta, old, suggest, reason, save, keep }) => {
+    const card = el('div', { class: 'fix' });
+    const line = (label, ...nodes) => el('div', { class: 'fix-line' }, el('span', { class: 'fix-lab', text: label }), el('div', { class: 'fix-val' }, ...nodes));
+    const show = () => {
+      const [was, will] = diffParts(old, suggest || old);
+      card.replaceChildren(el('div', { class: 'fix-meta', text: meta }), line('Było', ...was),
+        line('Będzie', ...(suggest ? will : [el('span', { class: 'note', text: 'brak propozycji' })])),
+        reason ? el('div', { class: 'note', text: reason }) : '',
+        el('div', { class: 'fix-act' }, suggest ? btn('Przyjmij', () => save(suggest, card), 'primary') : '', btn('Popraw ręcznie', edit), btn('Zostaw jak było', () => keep(card))));
+    };
+    const edit = () => {
+      const field = el('textarea', { rows: '2', maxlength: '200', 'aria-label': 'Nowa nazwa' });
+      field.value = suggest || old;
+      const f = el('form', { class: 'fix-edit' }, field, el('div', { class: 'fix-act' }, el('button', { class: 'btn sm primary', type: 'submit', text: 'Zapisz' }), btn('Anuluj', show)));
+      f.addEventListener('submit', e => { e.preventDefault(); if (field.value.trim()) save(field.value.trim(), card); });
+      card.replaceChildren(el('div', { class: 'fix-meta', text: meta }), line('Było', old), f);
+      field.focus();
+    };
+    show();
+    return card;
+  };
   const rename = async (x, name) => {
     try { await api('note_rename', { method: 'POST', body: { id: x.id, name } }); toast('Zapisano nazwę'); reload(); }
     catch (ex) { toast(ex.message, true); }
@@ -654,12 +687,8 @@ async function viewNotesAdmin() {
   const nameBox = x => {
     const box = el('div', { class: 'note-name' });
     const m = x.nm || {};
-    if (m.st === 'review') box.append(
-      el('div', { class: 'note-suggest' }, el('b', { text: 'Do sprawdzenia' + (m.score != null ? ' (' + m.score + '%)' : '') + ': ' }),
-        m.suggest || 'brak propozycji', m.reason ? el('span', { class: 'note', text: ' ' + m.reason }) : null),
-      ...(m.suggest ? [btn('Przyjmij', () => rename(x, m.suggest), 'primary')] : []),
-      btn('Popraw', () => editName(box, x, m.suggest || x.title)),
-      btn('Zostaw obecną', () => rename(x, x.title)));
+    if (m.st === 'review') box.append(fixCard({ meta: 'Do sprawdzenia' + (m.score != null ? ' · pewność ' + m.score + '%' : ''), old: x.title,
+      suggest: m.suggest && m.suggest !== x.title ? m.suggest : '', reason: m.reason, save: name => rename(x, name), keep: () => rename(x, x.title) }));
     else box.append(btn('Zmień nazwę', () => editName(box, x, x.title)),
       el('span', { class: 'note', text: x.title_src && x.title_src !== x.title ? 'było: ' + x.title_src : '' }));
     return box;
@@ -775,13 +804,17 @@ async function viewNotesAdmin() {
     } catch (ex) { toast(ex.message, true); }
     reload();
   });
-  const lfDecide = async (key, accept) => {
-    try { await api('lf_names_decide', { method: 'POST', body: { key, accept } }); reload(); } catch (ex) { toast(ex.message, true); }
+  /* po decyzji znika sama karta, bez przeładowania i przewijania na górę */
+  let left = lf.review_rows.length;
+  const lfDecide = async (key, accept, name, card) => {
+    try {
+      await api('lf_names_decide', { method: 'POST', body: { key, accept, name } });
+      card.remove();
+      if (--left === 0) reload(); else toast(accept ? 'Zapisano nazwę' : 'Zostaje bez zmian');
+    } catch (ex) { toast(ex.message, true); }
   };
-  const lfRows = lf.review_rows.map(r => el('div', { class: 'note-row' },
-    el('div', { class: 'note' }, (r.shop ? r.shop + ': ' : '') + r.name + '  →  ' + (r.suggest || 'brak propozycji') + (r.score != null ? '  (' + r.score + '%' + (r.reason ? ', ' + r.reason : '') + ')' : (r.reason ? '  (' + r.reason + ')' : ''))),
-    r.suggest ? el('button', { class: 'btn sm primary', type: 'button', text: 'Przyjmij', onclick: () => lfDecide(r.key, true) }) : null,
-    el('button', { class: 'btn sm', type: 'button', text: 'Zostaw', onclick: () => lfDecide(r.key, false) })));
+  const lfRows = lf.review_rows.map(r => fixCard({ meta: [r.shop, r.score != null ? 'pewność ' + r.score + '%' : ''].filter(Boolean).join(' · '), old: r.name,
+    suggest: r.suggest, reason: r.reason, save: (name, card) => lfDecide(r.key, true, name, card), keep: card => lfDecide(r.key, false, '', card) }));
   const brands = el('textarea', { rows: '6', maxlength: '20000', 'aria-label': 'Własne marki', placeholder: 'Marka | Sklep | wariant, wariant (po jednej w wierszu)' });
   brands.value = lf.brands;
   const brandsSave = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz słownik marek' });
@@ -797,7 +830,7 @@ async function viewNotesAdmin() {
     el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Własne marki sklepów (dopisują się do wbudowanych: SilverCrest, Parkside, Livarno, Pilos, K-Classic, Carrefour Bio i inne). Warianty zapisu z odstępem i łącznikiem są rozpoznawane same.' })),
     brands, el('div', { class: 'note-row' }, brandsSave));
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, lfNames, dups, mergeBar, list);
+  view.replaceChildren(head, catTabs(true), hint, lfNames, names, dups, addPanel, connect, mergeBar, list);
 }
 
 /* ---------- Kategorie ---------- */

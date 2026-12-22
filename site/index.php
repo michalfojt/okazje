@@ -80,10 +80,11 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
   <nav class="tabs" aria-label="Menu">
 <?php
 $menu = [];
-if ($owner) $menu[] = ['dzis', 'Dziś', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'];
 if ($owner || $guest) $menu[] = ['oferty', 'Okazje', '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>'];
 if (!$guest) $menu[] = ['produkty', 'Śledzone', '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'];
+if ($owner) $menu[] = ['dzis', 'Dziś', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'];
 $menu[] = ['gazetki', 'Gazetki', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'];
+if ($owner) $menu[] = ['archiwum', 'Archiwum', '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>'];
 $menu[] = ['wiecej', 'Więcej', '<path d="M4 6h16M4 12h16M4 18h16"/>'];
 foreach ($menu as [$key, $label, $path]): ?>
     <a href="#/<?= $key ?>" data-tab="<?= $key ?>"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><?= $path ?></svg><?= $label ?></a>

@@ -87,10 +87,15 @@ function today_view(bool $owner): array {
         ?: (int)$a['score']['unsure'] <=> (int)$b['score']['unsure']
         ?: $b['score']['v'] <=> $a['score']['v']);
 
+    // po sklepach: najpierw sklepy z największą liczbą Twoich produktów; kolejność w sklepie jak wyżej
+    $by = [];
+    foreach ($ending as $r) $by[(string)($r['shop'] ?: 'Inny sklep')][] = $r;
+    uasort($by, fn($a, $b) => count(array_filter($b, fn($r) => !empty($r['mine']))) <=> count(array_filter($a, fn($r) => !empty($r['mine']))) ?: count($b) <=> count($a));
+    $row = fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
+            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']];
     $out = [
         'today' => $today,
-        'ending' => array_map(fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
-            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']], array_slice($ending, 0, TODAY_ROWS)),
+        'ending' => array_map(fn($shop, $rows) => ['shop' => (string)$shop, 'total' => count($rows), 'rows' => array_map($row, array_slice($rows, 0, 40))], array_keys($by), array_values($by)),
         'ending_total' => count($ending),
         'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
     ];

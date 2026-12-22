@@ -104,6 +104,12 @@ $ok(lfn_decide($key, true) && $find('Niepewny')['name'] === 'Niepewny Serek Wani
 $key = array_values(array_filter(lfn_status()['review_rows'], fn($x) => str_contains($x['name'], 'Czekolada')))[0]['key'];
 $ok(lfn_decide($key, false) && $find('Czekolada')['name'] === 'Czekolada 100 g' && $find('Czekolada')['nm']['st'] === 'manual', 'zostawienie obecnej nazwy');
 $ok(!lfn_decide('brak|klucza|', true), 'nieistniejąca pozycja');
+$ok(lfn_rules('Filet dorsu atlantyckiego Marino') === 'Filet dorsza atlantyckiego Marino', 'wymyślone słowo z odczytu');
+$fish = ['name' => 'Filet dorsza atlantyckiego Marino', 'brand' => 'Mąka', 'size' => '100 g'];
+$ok(lfn_added($fish, 'Filet dorsza atlantyckiego Marino Mąka 100 g') === ['Mąka'], 'marka-zwykłe słowo nie może być dopisana');
+$ok(lfn_added(['name' => 'Kawa Jakobs 500 g'], 'Kawa Jacobs 500 g') === [], 'poprawka literówki to nie nowe słowo');
+$ok(isset(lfn_odd('Filet dorzsa', ['dorsza' => 10, 'filet' => 10])['dorzsa']) || isset(lfn_odd('Filet dorszą', ['dorsza' => 10, 'filet' => 10])['dorszą']), 'rzadkie słowo obok częstego jest podejrzane');
+$ok(lfn_waiting(['name' => 'X', 'nm' => ['st' => 'review', 'redo' => true]]), 'ponowne sprawdzenie po zmianie reguł');
 
 // przegląd reguł na pozycjach zapisanych wcześniej (bez name_raw)
 $ld = leaflets_db();

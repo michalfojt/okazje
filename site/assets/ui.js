@@ -43,8 +43,8 @@ function addForm(done) {
 }
 
 /* ---------- Dziś ---------- */
-const promoLine = (r, today) => {
-  const shop = [r.shop || 'gazetka', r.notes, r.deal, r.ends === today ? 'tylko dziś' : null].filter(Boolean).join(', ');
+const promoLine = (r, today, grouped) => {
+  const shop = [grouped ? null : r.shop || 'gazetka', r.notes, r.deal, r.ends === today ? 'tylko dziś' : null].filter(Boolean).join(', ');
   const add = el('button', { class: 'ui-add-btn', type: 'button', 'aria-label': 'Dodaj do listy zakupów: ' + r.name, title: 'Dodaj do listy zakupów' }, icon('plus'));
   add.addEventListener('click', async () => {
     add.disabled = true;
@@ -73,8 +73,17 @@ async function viewToday() {
   const sub = [when, run ? 'ceny z ' + (run.day === d.today ? '' : dm(run.day) + ' ') + run.time : null,
     'następne sprawdzenie o ' + (next ?? 6) + ':00'].filter(Boolean).join(', ');
 
+  /* jeden sklep: nagłówek, 5 pozycji, reszta po kliknięciu */
+  const shopGroup = g => {
+    const lines = g.rows.map(r => promoLine(r, d.today, true));
+    lines.slice(5).forEach(x => { x.hidden = true; });
+    const list = box(...lines);
+    const more = lines.length > 5 ? el('button', { class: 'ui-more', type: 'button', text: 'Pokaż wszystkie z: ' + g.shop + ' (' + g.total + ')' }) : null;
+    if (more) more.addEventListener('click', () => { lines.forEach(x => { x.hidden = false; }); more.remove(); });
+    return el('div', { class: 'ui-shop' }, el('h3', {}, g.shop, el('span', { text: String(g.total) })), list, more);
+  };
   const ending = section('W gazetkach tylko do jutra', moreLink('#/lista', 'Lista (' + d.list_open + ')'),
-    d.ending.length ? box(...d.ending.map(r => promoLine(r, d.today))) : box(none('Dziś i jutro nie kończy się żadna promocja z ceną.')));
+    d.ending.length ? el('div', { class: 'ui-shops' }, ...d.ending.map(shopGroup)) : box(none('Dziś i jutro nie kończy się żadna promocja z ceną.')));
   if (d.ending_total > d.ending.length) ending.append(moreLink('#/gazetki', 'Wszystkie promocje w gazetkach'));
 
   const drops = section('Staniało od ostatniego razu', d.drops_total > d.drops.length ? moreLink('#/oferty', 'Wszystkie (' + d.drops_total + ')') : null,

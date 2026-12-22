@@ -94,3 +94,23 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
   .grid.compact .foot { justify-content: flex-end; padding-top: 0; }
   .grid.compact .open-link { min-height: 32px; }
 }
+
+.ui-shop { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.ui-shop h3 { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 0; font-size: 15px; }
+.ui-shop h3 span { color: var(--mut); font-weight: 500; font-size: 13px; }
+.ui-row[hidden] { display: none; }
+.ui-more { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: var(--ac); cursor: pointer; font: inherit; font-size: 14px; }
+
+/* sześć zakładek: na węższym komputerze i tablecie ciaśniejszy pasek, wyszukiwanie pod lupą na „Dziś” */
+@media (min-width: 721px) and (max-width: 1240px) {
+  .top .top-search { display: none; }
+  .top .who { display: none; }
+  .ui-mob { display: inline-grid; width: 44px; height: 44px; }
+}
+@media (min-width: 861px) and (max-width: 1060px) {
+  .top { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .tabs { gap: 0; }
+  .tabs a { padding-left: 8px; padding-right: 8px; }
+  .top .tools { gap: 4px; }
+  .top .tools a[href="users.php"] { display: none; }
+}

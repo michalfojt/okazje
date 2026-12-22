@@ -282,7 +282,8 @@ Zwróć WYŁĄCZNIE obiekt JSON, bez komentarza i bez znaczników kodu:
 Zasady:
 - Każda promocja na stronie to osobna pozycja. Nie pomijaj małych kafelków.
 - Przepisuj tylko to, co widać. Czego nie widać lub jest nieczytelne, daj null. Nigdy nie zgaduj cen.
-- name: pełna nazwa produktu z marką i wariantem. brand: sama marka.
+- name: pełna nazwa produktu z marką i wariantem. brand: sama marka (nie rodzaj produktu).
+- name i brand muszą być spójne i po polsku. Nie twórz nieistniejących słów: gdy litery są niewyraźne, wybierz istniejące słowo pasujące do produktu (np. „dorsza”, nie „dorsu”).
 - price: cena za sztukę (lub kg) PO spełnieniu warunku, np. "3,99 zł". old_price: cena regularna.
 - deal: warunek lub mechanika, np. "drugi za 1 zł", "-40% przy zakupie 2", "z aplikacją".
 - size: gramatura lub pojemność, np. "500 g". unit_price: np. "7,98 zł/kg".
