@@ -6,7 +6,7 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // Lista zakupów: data/shoplist.json, osobna dla każdego konta.
 
 require_once __DIR__ . '/lib3.php';
-require_once __DIR__ . '/lib21.php';
+require_once __DIR__ . '/lib22.php';
 
 const LIST_MAX = 300;
 const TODAY_ROWS = 8;
