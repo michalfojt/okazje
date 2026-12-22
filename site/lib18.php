@@ -95,12 +95,37 @@ function today_view(bool $owner): array {
     $today = date('Y-m-d');
     $tomorrow = date('Y-m-d', strtotime($today . ' +1 day'));
 
-    $ending = array_values(array_filter(leaflet_promos(), fn($r) => !$r['skip'] && $r['ends'] !== null && $r['ends'] <= $tomorrow
+    $all = leaflet_promos();
+    $ending = array_values(array_filter($all, fn($r) => !$r['skip'] && $r['ends'] !== null && $r['ends'] <= $tomorrow
         && ($r['valid_from'] ?? $today) <= $today && $r['price'] !== null));
     // najpierw Twoje produkty, potem pewne oceny od najwyższej
     usort($ending, fn($a, $b) => (int)!empty($b['mine']) <=> (int)!empty($a['mine'])
         ?: (int)$a['score']['unsure'] <=> (int)$b['score']['unsure']
         ?: $b['score']['v'] <=> $a['score']['v']);
+
+    // właściciel: w każdym sklepie najpierw to, co kupuje najczęściej, potem pasujące do profilu
+    $mineRank = []; $profile = null;
+    if ($owner) {
+        require_once __DIR__ . '/lib24.php';
+        $products = products();
+        $listed = list_items((string)auth_user());
+        $prof = prof_build($products, $listed);
+        $cache = class_cache();
+        $byId = array_column($products, null, 'id');
+        foreach ($ending as $i => $r) $mineRank[$i] = prof_mine($r, $byId)['rank'] ?? (empty($r['mine']) && ($m = prof_match($r, $prof, $cache)) ? $m['score'] / 1000 : 0);
+        $order = array_keys($ending);
+        usort($order, fn($a, $b) => $mineRank[$b] <=> $mineRank[$a] ?: $a <=> $b);
+        $ending = array_map(fn($i) => $ending[$i], $order);
+
+        $on = array_values(array_filter($all, fn($r) => !$r['skip'] && ($r['valid_from'] ?? $today) <= $today && $r['price'] !== null));
+        $have = [];
+        foreach ($listed as $x) if (empty($x['done'])) $have[slug((string)($x['shop'] ?? '')) . '|' . slug((string)$x['name'])] = true;
+        $pick = fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
+            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'why' => $r['why'], 'check' => $r['check'],
+            'listed' => isset($have[slug((string)$r['shop']) . '|' . slug((string)$r['name'])])];
+        $profile = ['worth' => array_map(fn($g) => ['shop' => $g['shop'], 'mine' => array_map($pick, $g['mine']), 'suggest' => array_map($pick, $g['suggest'])],
+            prof_pick($on, $products, $prof)), 'profile' => prof_view($prof)];
+    }
 
     // po sklepach: najpierw sklepy z największą liczbą Twoich produktów; kolejność w sklepie jak wyżej
     $by = [];
@@ -115,6 +140,7 @@ function today_view(bool $owner): array {
         'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
     ];
     if (!$owner) return $out;
+    $out += $profile;
 
     require_once __DIR__ . '/lib8.php';
     $v = offers_view('all');

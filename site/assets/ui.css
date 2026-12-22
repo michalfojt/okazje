@@ -157,3 +157,9 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 .ui-group:first-child { border-top: 0; }
 .ui-group + .ui-row { border-top: 0; }
 .ui-main small.ui-also { color: var(--tx); }
+
+.ui-subhead { padding: 8px 14px 4px; border-top: 1px solid var(--line); background: var(--s2); color: var(--mut); font-size: 13px; font-weight: 600; }
+.ui-skip { display: block; margin-top: 2px; padding: 2px 0; border: 0; background: none; color: var(--mut); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.ui-profile { font-size: 14px; color: var(--mut); }
+.ui-profile summary { cursor: pointer; color: var(--ac); }
+.ui-profile p { margin: 6px 0 0; }

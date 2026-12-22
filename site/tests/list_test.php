@@ -35,5 +35,23 @@ eqv('2,49 zł', price_show('2,49'), 'sama liczba to złote');
 eqv('3,90 zł', price_show('3.9'), 'kropka dziesiętna');
 eqv(null, item_sane(['price' => '19,90', 'old_price' => '3,49'])['old_price'], 'stara cena niższa od nowej znika');
 
+// profil zakupowy: częściej kupowane wyżej, podpowiedzi z profilu
+require_once $site . '/lib24.php';
+$prod = fn($id, $name, $kw, $brand, $n) => ['id' => $id, 'name' => $name, 'keywords' => $kw, 'brand' => $brand, 'receipt' => ['bought' => array_map(fn($k) => "$id$k", range(1, $n))]];
+$products = [$prod('p1', 'Banan', 'banany', '', 6), $prod('p2', 'Jogurt pitny Skyr', 'jogurt pitny', 'Piątnica', 2)];
+$prof = prof_build($products, []);
+eqv(8, $prof['receipts'], 'liczba paragonów');
+$row = fn($name, $mine = [], $brand = null) => ['name' => $name, 'shop' => 'Lidl', 'brand' => $brand, 'mine' => $mine, 'score' => ['v' => 6]];
+$pick = prof_pick([$row('Skyr pitny', [['product_id' => 'p2', 'match' => 'item']]), $row('Banany luzem', [['product_id' => 'p1', 'match' => 'item']]),
+    $row('Jogurt naturalny 400 g'), $row('Wiertarka udarowa'), $row('Czekolada z bananem')], $products, $prof);
+eqv(['Banany luzem', 'Skyr pitny'], array_column($pick[0]['mine'], 'name'), 'częściej kupowane wyżej');
+eqv('Kupione 6 razy: Banan', $pick[0]['mine'][0]['why'], 'uzasadnienie');
+eqv(['Jogurt naturalny 400 g'], array_column($pick[0]['suggest'], 'name'), 'podpowiedź tylko pasująca do profilu');
+eqv('Bo kupujesz: jogurt', $pick[0]['suggest'][0]['why'], 'skąd podpowiedź');
+eqv(prof_stem('banany'), prof_stem('banan'), 'odmiana słowa');
+$t = today_view(true);
+eqv([true, true], [isset($t['worth']), isset($t['profile'])], 'Dziś właściciela ma profil');
+eqv(false, isset(today_view(false)['worth']), 'inne konto bez profilu');
+
 if ($err) { echo "BŁĘDY:\n - ", implode("\n - ", $err), "\n"; exit(1); }
 echo "list_test: OK ($n sprawdzeń)\n";

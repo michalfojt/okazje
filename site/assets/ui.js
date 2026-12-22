@@ -44,8 +44,9 @@ function addForm(done) {
 }
 
 /* ---------- Dziś ---------- */
-const promoLine = (r, today, grouped) => {
-  const shop = [grouped ? null : r.shop || 'gazetka', r.notes, r.deal, r.ends === today ? 'tylko dziś' : null].filter(Boolean).join(', ');
+const promoLine = (r, today, grouped, skip) => {
+  const until = r.ends === today ? 'tylko dziś' : r.why && r.ends ? 'do ' + dm(r.ends) : null;
+  const shop = [grouped ? null : r.shop || 'gazetka', r.notes, r.deal, until].filter(Boolean).join(', ');
   const add = el('button', { class: 'ui-add-btn', type: 'button', 'aria-label': 'Dodaj do listy zakupów: ' + r.name, title: 'Dodaj do listy zakupów' }, icon('plus'));
   add.addEventListener('click', async () => {
     add.disabled = true;
@@ -54,11 +55,41 @@ const promoLine = (r, today, grouped) => {
       add.classList.add('done'); add.replaceChildren(icon('check'));
     } catch (e) { add.disabled = false; toast(e.message, true); }
   });
-  return el('div', { class: 'ui-row' },
+  if (r.listed) { add.disabled = true; add.classList.add('done'); add.replaceChildren(icon('check')); add.title = 'Już na liście'; }
+  const row = el('div', { class: 'ui-row' },
     el('div', { class: 'ui-main' }, el('b', { text: r.name }), el('small', { text: shop }),
+      r.why ? el('small', { class: 'ui-mine', text: r.why }) : null,
+      skip ? el('button', { class: 'ui-skip', type: 'button', text: 'Nie interesuje mnie', onclick: async () => {
+        try { await api('promo_skip', { names: [r.name], skip: true }); row.hidden = true; toast('Nie pokażę więcej: ' + r.name); } catch (e) { toast(e.message, true); }
+      } }) : null,
       r.mine ? el('small', { class: 'ui-mine', text: 'Twój produkt' }) : null, r.check ? el('small', { class: 'ui-warn', text: 'Sprawdź cenę: ' + r.check }) : null),
     el('div', { class: 'ui-price' }, el('b', { text: r.price }), r.old_price ? el('s', { text: r.old_price }) : null),
     add);
+  return row;
+};
+
+/* Warto dodać do listy: w sklepie najpierw Twoje (5), potem podpowiedzi z profilu (3) */
+const worthSection = (d) => {
+  if (!d.worth) return null;
+  const shop = g => {
+    const mine = g.mine.map(r => promoLine(r, d.today, true));
+    const sug = g.suggest.map(r => promoLine(r, d.today, true, true));
+    const rest = [...mine.slice(5), ...sug.slice(3)];
+    rest.forEach(x => { x.hidden = true; });
+    const rows = [...mine, sug.length ? el('div', { class: 'ui-subhead', text: 'Może Ci się spodobać' }) : null, ...sug].filter(Boolean);
+    const more = rest.length ? el('button', { class: 'ui-more', type: 'button', text: 'Pokaż więcej: ' + g.shop + ' (' + rest.length + ')' }) : null;
+    if (more) more.addEventListener('click', () => { rest.forEach(x => { x.hidden = false; }); more.remove(); });
+    return el('div', { class: 'ui-shop' }, el('h3', {}, g.shop), box(...rows), more);
+  };
+  const p = d.profile;
+  const line = (title, list) => list.length ? el('p', {}, el('b', { text: title + ': ' }), list.join(', ')) : null;
+  const about = el('details', { class: 'ui-profile' }, el('summary', { text: 'Twój profil zakupowy' }),
+    el('p', { text: 'Z paragonów: ' + p.receipts + ', produktów: ' + p.products + '. Im częściej coś kupujesz, tym wyżej. Profil uczy się z kolejnych paragonów, listy zakupów i przycisku „Nie interesuje mnie”.' }),
+    line('Najczęściej', p.top.map(x => x.name + ' (' + x.n + ')')), line('Rodzaje', p.types), line('Marki', p.brands), line('Grupy', p.cats));
+  const sec = section('Warto dodać do listy', null,
+    d.worth.length ? el('div', { class: 'ui-shops' }, ...d.worth.map(shop)) : box(none('Nic z Twoich produktów nie jest teraz w promocji.')));
+  sec.append(about);
+  return sec;
 };
 
 async function viewToday() {
@@ -103,7 +134,7 @@ async function viewToday() {
   view.replaceChildren(
     head('Dziś', sub, el('a', { class: 'icon-btn ui-mob', href: '#/szukaj', 'aria-label': 'Szukaj wszędzie' }, icon('search'))),
     el('div', { class: 'ui-cols' },
-      el('div', { class: 'ui-col' }, ending, drops),
+      el('div', { class: 'ui-col' }, worthSection(d), ending, drops),
       el('div', { class: 'ui-col ui-side' }, addForm(() => { if (here() === 'dzis') viewToday().catch(e => toast(e.message, true)); }), decide)));
 }
 
