@@ -30,7 +30,21 @@ try {
         require_once __DIR__ . '/lib25.php';
         set_time_limit(180);
         ignore_user_abort(true);
-        say(rc_add((string)cfg('user'), $text));
+        $sent = false;
+        $msg = rc_add((string)cfg('user'), $text, function (string $m) use (&$sent): void {
+            $sent = true;
+            header('Content-Length: ' . strlen($m));
+            header('Content-Encoding: identity');
+            header('Connection: close');
+            echo $m;
+            while (ob_get_level()) ob_end_flush();
+            flush();
+            // zamyka połączenie z telefonem; skrypt działa dalej
+            if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+            elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+        });
+        if (!$sent) say($msg);
+        exit;
     }
     $r = notes_add($text);
     if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści (odebrane znaki: ' . mb_strlen(trim($text)) . ').');

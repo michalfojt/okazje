@@ -41,6 +41,11 @@ $v = list_view(list_items('michal'));
 ok(isset($v[0]['rec']) && $v[3]['name'] === 'Kawa' && !isset($v[0]['rcat']), 'przepisy przed resztą');
 ok(rc_add('michal', 'http://127.0.0.1/x') !== '' && count(list_items('michal')) === 4, 'adres lokalny niczego nie dodaje');
 
+$told = [];
+rc_add('michal', "Owsianka\n100 g płatków owsianych\n200 ml mleka", function (string $m) use (&$told) { $told[] = [$m, count(list_items('michal'))]; });
+ok(count($told) === 1 && str_contains($told[0][0], 'Owsianka: odczytane linie składników: 2') && $told[0][1] === 4 && count(list_items('michal')) === 6, 'odpowiedź przed dopisaniem do listy');
+list_change('michal', fn($i) => array_filter($i, fn($x) => ($x['rec']['title'] ?? '') !== 'Owsianka'));
+
 // Todoist
 $st = function () use ($state) { return json_decode((string)file_get_contents($state), true); };
 file_put_contents($state, json_encode(['tasks' => [], 'projects' => [['id' => 'p2', 'name' => 'Zakupy']], 'sections' => []]));

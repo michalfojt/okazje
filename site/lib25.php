@@ -253,8 +253,11 @@ function rc_save(string $user, string $title, string $url, array $items): void {
     list_refresh($user);
 }
 
-/** Całość dla skrótu. Zwraca tekst do powiadomienia na telefonie. */
-function rc_add(string $user, string $text): string {
+/**
+ * Całość dla skrótu. Zwraca tekst do powiadomienia na telefonie.
+ * $early dostaje odpowiedź, zanim ruszy model (trwa to dłużej, niż telefon czeka); reszta dzieje się po niej.
+ */
+function rc_add(string $user, string $text, ?callable $early = null): string {
     $text = trim(mb_scrub($text));
     if ($text === '') return 'Nic nie przyszło. Udostępnij stronę z przepisem do skrótu.';
     $url = '';
@@ -266,8 +269,16 @@ function rc_add(string $user, string $text): string {
         if ($html === '') return "Strona nie wpuściła serwera. $fallback";
         if (!mb_check_encoding($html, 'UTF-8')) $html = (string)mb_convert_encoding($html, 'UTF-8', 'ISO-8859-2');
         ['title' => $title, 'lines' => $lines] = rc_from_html($html);
-        if (!$lines) $lines = rc_lines_ai($html);
-        if (!$lines) return "Nie znalazłem listy składników na tej stronie. $fallback";
+        $told = false;
+        if (!$lines) {
+            if ($early) { $early('Strona pobrana, szukam składników. Lista zakupów uzupełni się za około 2 minuty.'); $told = true; }
+            $lines = rc_lines_ai($html);
+        }
+        if (!$lines) {
+            // telefon dostał już odpowiedź: ślad o niepowodzeniu zostaje na liście
+            if ($told) list_add($user, ['name' => 'Nie odczytano przepisu, zaznacz składniki i wyślij ponownie', 'note' => $url]);
+            return "Nie znalazłem listy składników na tej stronie. $fallback";
+        }
     } else {
         $lines = array_values(array_filter(array_map('rc_text', preg_split('/\R/u', $text) ?: []), fn($x) => $x !== ''));
         $title = '';
@@ -278,6 +289,7 @@ function rc_add(string $user, string $text): string {
     }
     $title = trim((string)preg_replace('/\s*(\||–|—| - ).*$/u', '', $title));
     if (mb_strlen($title) < 3 || preg_match('/^składniki$/iu', $title)) $title = 'Przepis ' . date('d.m H:i');
+    if ($early && empty($told)) $early("$title: odczytane linie składników: " . count($lines) . '. Lista zakupów uzupełni się za około minutę.');
     [$parts, $plain] = rc_parts($lines);
     $items = rc_sum($parts);
     if (!$items) return 'W tej treści nie ma produktów do kupienia.';
