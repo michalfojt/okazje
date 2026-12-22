@@ -380,6 +380,10 @@ function lfn_rename_in(array &$ld, string $lid, int $idx, string $new): bool {
                 if (($rec['lid'] ?? '') === $lid && slug((string)($rec['name'] ?? '')) === slug($old)) { unset($cur[$id]); $drop = true; }
             }
             if ($drop) jwrite("arch-$month", $cur);
+            // decyzja o cenie zostaje przy zapisie
+            $fix = jread('arch_fix', []);
+            $from = arch_record_id($lid, $old);
+            if (isset($fix[$from])) { $fix[arch_record_id($lid, $new)] = $fix[$from]; unset($fix[$from]); jwrite('arch_fix', $fix); }
         }
     }
     return true;

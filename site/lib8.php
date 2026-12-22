@@ -15,10 +15,10 @@ const HIST_EPISODE_GAP = 3;   // przerwa do 3 dni to wciąż to samo wystąpieni
 const HIST_TOLERANCE = 0.02;  // różnica do 2% to ta sama cena
 const HIST_LIST_MAX = 6;
 
-/** Cena w złotych do historii; "od ..." i waluty obce pomijamy. */
+/** Cena w złotych do historii; "od ...", "do ..." i waluty obce pomijamy. */
 function hist_price(array $o): ?float {
     $text = (string)($o['price'] ?? '');
-    if (preg_match('/^\s*od\b|€|\$|£|\b(eur|usd|gbp)\b/iu', $text)) return null;
+    if (preg_match('/^\s*(?:od|do)\b|€|\$|£|\b(eur|usd|gbp)\b/iu', $text)) return null;
     $p = $o['price_num'] ?? null;
     return is_numeric($p) && $p > 0 ? (float)$p : null;
 }
@@ -48,6 +48,13 @@ function hist_tokens(string $title): array {
     // warianty modelu muszą się zgadzać: "Pro" to nie "Pro Max", "TKL" to nie pełna klawiatura
     $var = array_values(array_intersect(['air', 'fe', 'lite', 'max', 'mini', 'plus', 'pro', 'se', 'tkl', 'ultra', 'xl'], $all));
     return $memo[$title] = ['all' => $all, 'sig' => implode(' ', $num) . '|' . implode(' ', $var), 'used' => $used];
+}
+
+/** Pod tym samym adresem bywa kilka wariantów (256 i 512 GB, Ultra 3 i 4): liczby jednej nazwy muszą się mieścić w drugiej. */
+function hist_same_page(array $a, array $b): bool {
+    if (hist_similarity($a, $b) < 0.3) return false;
+    $x = array_filter(explode(' ', strtok($a['sig'], '|') ?: '')); $y = array_filter(explode(' ', strtok($b['sig'], '|') ?: ''));
+    return !array_diff($x, $y) || !array_diff($y, $x);
 }
 
 function hist_similarity(array $a, array $b): float {
@@ -135,7 +142,7 @@ function hist_annotate(array $offers, array $hide = []): array {
         }
 
         $cands = [];
-        foreach ($byId[$id] ?? [] as $r) if (hist_similarity($tok, $r['tok']) >= 0.3) $cands[] = [$r, true];
+        foreach ($byId[$id] ?? [] as $r) if (hist_same_page($tok, $r['tok'])) $cands[] = [$r, true];
         foreach ($bySig[$tok['sig']] ?? [] as $r) {
             if ($r['id'] === $id || $r['tok']['used'] !== $tok['used']) continue;
             if (count(array_intersect($tok['all'], $r['tok']['all'])) < 2 || hist_similarity($tok, $r['tok']) < 0.6) continue;
@@ -211,27 +218,7 @@ function hist_backfill(?callable $log = null): void {
 
 /* ---------- podstrona Archiwum ---------- */
 
-/** Ostatnia cena, skrajne i poprzednia z punktów [dzień, wartość|null, ...] posortowanych rosnąco po dniu. */
-function arch_item(array $head, array $pts, bool $higherIsBetter = false): array {
-    usort($pts, fn($a, $b) => strcmp($a[0], $b[0]));
-    $byDay = [];
-    foreach ($pts as $p) {
-        if ($p[1] === null) continue;
-        $d = $p[0];
-        if (!isset($byDay[$d])) $byDay[$d] = $p[1];
-        else $byDay[$d] = $higherIsBetter ? max($byDay[$d], $p[1]) : min($byDay[$d], $p[1]);
-    }
-    $vals = array_values($byDay);
-    $n = count($vals);
-    return $head + [
-        'days' => count(array_unique(array_column($pts, 0))),
-        'first' => $pts[0][0], 'last' => $pts[count($pts) - 1][0],
-        'cur' => $n ? $vals[$n - 1] : null, 'prev' => $n > 1 ? $vals[$n - 2] : null,
-        'min' => $n ? min($vals) : null, 'max' => $n ? max($vals) : null,
-        'series' => array_map(null, array_keys($byDay), $vals),
-        'pts' => $pts,
-    ];
-}
+require_once __DIR__ . '/lib3.php';
 
 /** Produkty z historii ofert: te same zasady łączenia co przy oznaczaniu powrotów, porównanie z pierwszym w grupie. */
 function archive_offers(): array {
@@ -241,7 +228,7 @@ function archive_offers(): array {
     foreach ($recs as $r) {
         $tok = hist_tokens((string)($r['title'] ?? ''));
         $g = null;
-        foreach ($byId[$r['id']] ?? [] as $i) if (hist_similarity($tok, $groups[$i]['tok']) >= 0.3) { $g = $i; break; }
+        foreach ($byId[$r['id']] ?? [] as $i) if (hist_same_page($tok, $groups[$i]['tok'])) { $g = $i; break; }
         if ($g === null) foreach ($bySig[$tok['sig']] ?? [] as $i) {
             $t = $groups[$i]['tok'];
             if ($t['used'] !== $tok['used'] || count(array_intersect($tok['all'], $t['all'])) < 2 || hist_similarity($tok, $t) < 0.6) continue;
@@ -252,67 +239,32 @@ function archive_offers(): array {
         $groups[$g]['recs'][] = $r;
     }
     $out = [];
-    foreach ($groups as $g) {
-        $pts = []; $shops = []; $latest = null;
+    $today = date('Y-m-d');
+    foreach ($groups as $gi => $g) {
+        $rows = []; $pts = []; $shops = []; $latest = null; $bad = 0;
         foreach ($g['recs'] as $r) {
             $low = ($r['confidence'] ?? '') === 'low';
             if (!empty($r['shop'])) $shops[(string)$r['shop']] = true;
             foreach ($r['days'] as $d) {
-                // niepewne ceny są widoczne na liście wpisów, ale nie liczą się do minimum i wykresu
-                $pts[] = [$d, $low ? null : (float)$r['p'], $r['shop'] ?? null, ($r['price'] ?? '') . ($low ? ' (niepewna)' : ''), $r['url'] ?? '', $r['title'] ?? ''];
+                // niepewne ceny są widoczne na liście wpisów, ale nie liczą się do statystyk
+                if (!$low) $rows[] = ['from' => $d, 'to' => $d, 'shop' => $r['shop'] ?? null, 'v' => (float)$r['p']]; else $bad++;
+                $pts[] = [$r['id'], $d, $d, $r['shop'] ?? null, (float)$r['p'], (string)($r['price'] ?? ''), (string)($r['title'] ?? ''), $low ? 'bad' : 'ok', $low ? 'Cena oznaczona przy wyszukiwaniu jako niepewna.' : '', null, null, [], (string)($r['url'] ?? '')];
             }
             if ($latest === null || end($r['days']) >= end($latest['days'])) $latest = $r;
         }
-        $out[] = arch_item(['name' => $latest['title'] ?? '', 'group' => $latest['category'] ?? 'inne', 'shops' => array_keys($shops), 'unit' => 'zł'], $pts);
-    }
-    return $out;
-}
-
-/** Produkty z archiwum gazetek: ta sama nazwa i gramatura. Dzień = początek promocji. */
-function archive_leaflets(): array {
-    require_once __DIR__ . '/lib3.php';
-    $groups = [];
-    $merged = groups_db();
-    $index = group_index($merged);
-    $variants = [];
-    foreach (arch_months() as $month) {
-        foreach (jread("arch-$month", []) as $r) {
-            $f = item_features($r);
-            $pct = $f['u'] === 'pct';
-            $place = group_place($merged, $index, $r);
-            if ($place && $place['warn']) continue; // podejrzana ilość nie wchodzi do historii
-            $gid = $place['gid'] ?? null;
-            $var = '';
-            if ($place) {
-                $f = group_value($r, $place);
-                // jeden szereg na wariant; różnice do 2% to ten sam wariant
-                $var = $place['per'] ? '*' : $place['var'];
-                foreach ($variants[$gid] ?? [] as $known) if (qty_same($known, $var)) { $var = $known; break; }
-                $variants[$gid][$var] = $var;
-            }
-            // w grupie porównujemy ceny za jednostkę, bo gramatury się różnią
-            $val = $pct || $gid !== null ? $f['val'] : effective_price($r);
-            $key = $gid !== null ? 'g|' . $gid . '|' . $var . '|' . $f['u']
-                : $f['u'] . '|' . ($f['tk'] !== '' ? $f['tk'] : slug((string)($r['name'] ?? ''))) . '|' . ($f['q'] === null ? '' : round($f['q'], 3));
-            $groups[$key]['pct'] = $pct;
-            $groups[$key]['name'] = $gid !== null ? $merged['groups'][$gid]['name'] . ($var === '*' ? '' : ' · ' . qty_label((string)$var)) . ' (połączony, zł/' . $f['u'] . ')' : ($r['name'] ?? '');
-            if (!empty($r['shop'])) $groups[$key]['shops'][(string)$r['shop']] = true;
-            $text = trim(implode(' · ', array_filter([(string)($r['price'] ?? ''), (string)($r['deal'] ?? '')], fn($s) => $s !== '')));
-            $unit = (!$pct && $gid === null && $f['q'] !== null && $f['val'] !== null) ? fmt_val((float)$f['val'], $f['u']) : '';
-            $groups[$key]['pts'][] = [(string)$r['from'], $val === null ? null : round((float)$val, 2), $r['shop'] ?? null, $text, '',
-                ($r['name'] ?? '') . ($unit !== '' ? " ($unit)" : ''), (string)($r['to'] ?? '')];
-        }
-    }
-    $out = [];
-    foreach ($groups as $g) {
-        $shops = array_keys($g['shops'] ?? []);
-        $out[] = arch_item(['name' => $g['name'], 'group' => $shops[0] ?? 'sklep', 'shops' => $shops, 'unit' => $g['pct'] ? '%' : 'zł'], $g['pts'], $g['pct']);
+        usort($pts, fn($a, $b) => strcmp($a[1], $b[1]));
+        // ta sama cena w tym samym sklepie z przerwą do 3 dni to jedna oferta
+        $terms = ar_terms($rows, false, HIST_EPISODE_GAP);
+        $out[] = ['key' => 'o' . $gi, 'fam' => '', 'name' => $latest['title'] ?? '', 'pack' => '', 'merged' => false, 'group' => $latest['category'] ?? 'inne', 'shops' => array_keys($shops),
+            'unit' => 'zł', 'pu' => null, 'reg' => null, 'fixed' => 0, 'bad' => $bad, 'terms' => $terms, 'pts' => $pts] + ar_stats($terms, $today, false, HIST_EPISODE_GAP)
+            + ['first' => $pts[0][1], 'last' => $pts[count($pts) - 1][1]];
     }
     return $out;
 }
 
 function archive_view(string $src): array {
-    if ($src === 'leaflets') return ['src' => 'leaflets', 'items' => archive_leaflets(), 'groups' => new stdClass()];
+    if ($src === 'leaflets') return ['src' => $src, 'items' => archive_leaflets(), 'groups' => new stdClass()];
+    if ($src === 'brands') return ['src' => $src, 'items' => archive_brands(), 'groups' => new stdClass()];
     $names = [];
     foreach (categories() as $c) $names[$c['key']] = $c['name'];
     $names['inne'] ??= 'Inne';

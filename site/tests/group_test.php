@@ -47,7 +47,7 @@ ok(promo('Awokado')['group']['id'] === $gid && promo('Brokuł 500 g')['group'] =
 ok(promo('Awokado Hass')['score']['n'] === 2 && promo('Awokado')['score']['n'] === 2, 'wspólna historia obu nazw');
 arch_sync();
 $a = archive_view('leaflets')['items'];
-$merged = array_values(array_filter($a, fn($x) => str_contains($x['name'], 'połączony')));
+$merged = array_values(array_filter($a, fn($x) => $x['merged']));
 ok(count($merged) === 1 && count($merged[0]['pts']) >= 4, 'Archiwum: jeden produkt z całą historią');
 
 // kolejna gazetka z tą samą nazwą trafia do grupy sama
@@ -160,8 +160,8 @@ ok(group_item_action($gid, $of['Borówka']['key'], 'out'), 'wypięcie wariantu')
 ok(array_values(array_filter(leaflet_promos(), fn($p) => $p['name'] === 'Borówka'))[0]['group'] === null, 'wypięta pozycja poza rodziną');
 ok(group_item_action($gid, $of['Borówka']['key'], 'reset'), 'przywrócenie');
 arch_sync();
-$names = array_column(archive_view('leaflets')['items'], 'name');
-ok(count(preg_grep('/^Borówki · 400 g \(połączony/u', $names)) === 1 && count(preg_grep('/^Borówki · 250 g \(połączony/u', $names)) === 1, 'Archiwum: szereg na wariant: ' . implode('; ', $names));
+$names = array_map(fn($x) => $x['name'] . ' · ' . $x['pack'], array_filter(archive_view('leaflets')['items'], fn($x) => $x['merged']));
+ok(count(preg_grep('/^Borówki · 400 g$/u', $names)) === 1 && count(preg_grep('/^Borówki · 250 g$/u', $names)) === 1, 'Archiwum: szereg na wariant: ' . implode('; ', $names));
 jwrite('groups', ['groups' => ['gold' => ['name' => 'Borówki amerykańskie (400 g)', 'auto' => true, 'members' => []]], 'log' => []]);
 ok(groups_db()['groups']['gold']['name'] === 'Borówki amerykańskie', 'migracja nazwy');
 

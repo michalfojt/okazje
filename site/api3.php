@@ -359,6 +359,14 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true]);
         }
 
+        // decyzja o cenie w archiwum: ok, set (właściwa cena opakowania), drop, reset
+        case 'arch_fix': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            if (!ar_fix_set(text($body['id'] ?? '', 20), text($body['action'] ?? '', 10), $body['price'] ?? null)) fail('Podaj prawidłową cenę.');
+            out(['ok' => true]);
+        }
+
         case 'groups': case 'group_merge': case 'group_update': case 'group_member': case 'group_delete': case 'group_item': case 'group_run': case 'group_status': case 'group_proposal': case 'group_suggest': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             if ($a === 'groups') out(groups_report());

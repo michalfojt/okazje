@@ -132,6 +132,13 @@ if (!$pruneOnly && !$imagesOnly) {
 if (!$pruneOnly && !$imagesOnly && ($nh = rematch_hits()) > 0) $log("nowe trafienia w gazetkach (dopasowanie po marce i słowach): $nh");
 
 if (!$pruneOnly && ($na = arch_sync()) > 0) $log("archiwum gazetek: nowych pozycji $na");
+if (!$pruneOnly && !$imagesOnly) {
+    try {
+        ar_quality_save();
+    } catch (Throwable $ex) {
+        $log('kontrola cen w archiwum: ' . $ex->getMessage());
+    }
+}
 
 // łączenie produktów: model dopasowuje nowe pozycje (tylko grupy z włączonym automatem)
 if (!$localOnly && !$pruneOnly && !$imagesOnly) {

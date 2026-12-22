@@ -19,6 +19,7 @@ require_once __DIR__ . '/lib5.php';
 require_once __DIR__ . '/lib6.php';
 require_once __DIR__ . '/lib10.php';
 require_once __DIR__ . '/lib17.php';
+require_once __DIR__ . '/lib21.php';
 
 /* ---------- pomocnicze ---------- */
 

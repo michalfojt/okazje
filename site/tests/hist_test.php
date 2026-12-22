@@ -29,11 +29,13 @@ $h = $view($offer('Apple AirPods Pro 2 USB-C', 999, 'https://a.pl/air'));
 ok($h !== null && $h['state'] === 'worse' && $h['min'] === 900.0, 'drożej niż było');
 ok($view($offer('Lampka biurkowa LED', 50, 'https://a.pl/lamp')) === null, 'trwająca oferta nie jest powrotem');
 ok((hist_annotate([['id' => 'x', 'title' => 'Dysk Samsung T7 1TB USB-C', 'url' => 'https://d.pl/x', 'price' => '300 zł', 'price_num' => 300.0]], ['apple'])[0]['hist'] ?? null) === null, 'ukryta kategoria nie przecieka do gościa');
-ok(hist_price(['price' => 'od 10 zł', 'price_num' => 10.0]) === null && hist_price(['price' => '10 €', 'price_num' => 10.0]) === null, 'ceny "od" i obce waluty pomijane');
+ok(hist_price(['price' => 'do 10 zł', 'price_num' => 10.0]) === null && hist_price(['price' => 'od 10 zł', 'price_num' => 10.0]) === null && hist_price(['price' => '10 €', 'price_num' => 10.0]) === null, 'ceny "od" i obce waluty pomijane');
 ok(hist_put([$offer('Lampka biurkowa LED', 50, 'https://a.pl/lamp')], $day(1)) === 0, 'powtórzony dzień nie dubluje wpisu');
 
 hist_put([$offer('iPhone 18 Pro 256 GB', 6139, 'https://a.pl/ip')], $day(10));
 ok($view($offer('iPhone 18 Pro Max 256 GB', 6595, 'https://b.pl/ip')) === null, 'Pro Max to nie Pro');
+hist_put([$offer('Zegarek Ultra 3', 2599, 'https://a.pl/ultra')], $day(9));
+ok($view($offer('Zegarek Ultra 4', 3299, 'https://a.pl/ultra')) === null, 'inny model pod tym samym adresem to inny produkt');
 hist_put([$offer('Czujnik Sonoff SNZB-02D', 63.15, 'https://a.pl/sn')], $day(1));
 ok($view($offer('Czujnik Sonoff SNZB-02D', 63.20, 'https://a.pl/sn')) === null, 'groszowa zmiana to nie powrót');
 
@@ -41,7 +43,7 @@ require_once $argv[1] . '/lib3.php';
 $v = archive_view('offers');
 $by = []; foreach ($v['items'] as $it) $by[$it['name']] = $it;
 $t7 = $by['Dysk Samsung T7 1TB USB-C za 349 zł'] ?? null;
-ok($t7 !== null && $t7['min'] === 349.0 && $t7['max'] === 400.0 && $t7['cur'] === 349.0 && $t7['days'] === 2, 'archiwum: dwa zapisy jednego dysku w jednej pozycji');
+ok($t7 !== null && $t7['min'] === 349.0 && $t7['max'] === 400.0 && $t7['cur'] === 349.0 && $t7['n'] === 2, 'archiwum: dwa zapisy jednego dysku w jednej pozycji');
 ok(isset($by['Dysk Samsung T7 2TB USB-C']), 'archiwum: inna pojemność osobno');
 arch_put([['id' => 'l1', 'shop' => 'Lidl', 'valid_from' => $day(14), 'items' => [['name' => 'Masło 200 g', 'price' => '6,99 zł']]]]);
 arch_put([['id' => 'l2', 'shop' => 'Biedronka', 'valid_from' => $day(3), 'items' => [['name' => 'Masło 200 g', 'price' => '4,99 zł']]]]);

@@ -10,6 +10,7 @@ Kod w tym katalogu:
 
 - `lib.php` - wspólne funkcje: odczyt i zapis JSON (`jread()`, `jwrite()`), blokada zapisu (`locked()`), normalizacja adresów, import partii v2, konfiguracja (`cfg()`).
 - `lib5.php` - archiwum pozycji gazetek i ocena atrakcyjności.
+- `lib21.php` - archiwum: kontrola cen, statystyki, decyzje właściciela.
 - `lib6.php` - import cyfrowych paragonów do Moich produktów.
 - `lib3.php` - funkcje v3: produkty, sklepy z gazetkami, gazetki, oferty produktów, trafienia, import dodatkowych pól partii. Plik w trakcie wdrażania, jeszcze go nie ma w repo.
 - `api.php` - API dla zakładek (`api.php?a=...`). Akcje v3 są w `api3.php`, dołączanym z gałęzi `default:`.
@@ -58,6 +59,17 @@ Pełny opis pól i reguły importu są w `docs/v3-spec.md`. Przykład z danymi z
 - Brak rabatu i historii: 3 z oznaczeniem niepewności.
 - „To inny produkt” zapisuje rozłączoną parę w `data/arch_split.json` (API `hist_split`).
 - Pozycje gazetek w partii mogą mieć opcjonalne pola `brand`, `size`, `unit_price`.
+
+## Archiwum: wiarygodność cen i statystyki (lib21.php, assets/arch.js)
+
+- Surowe `arch-*.json` nie jest zmieniane. Przy odczycie każdy zapis dostaje stan: `ok`, `est` (cena poprawiona automatycznie) albo `bad` (pominięta), z powodem.
+- Kontrola (`ar_observe()`, `ar_check()`): cena groszowa z kuponu, kwota kaucji, gramatura w polu ceny, zgubiony przecinek („799”), cena jednej sztuki przy wielopaku, cena ponad 2,5 raza inna niż w innych promocjach tego produktu (`AR_FAR`) albo ponad 4 razy inna niż u podobnych produktów (`AR_FAR_KIND`, dla cen bez „zł” 3 razy). Poprawka jest przyjmowana tylko wtedy, gdy trafia w cenę odniesienia.
+- Produkt to te same słowa i to samo opakowanie: 4×1 l i 2×2 l są osobno, a łączy je `fam` (porównanie za kg, l, szt.).
+- Statystyki liczone są z promocji (`ar_terms()`): ta sama cena w tym samym sklepie w stykających się terminach to jedna promocja. „Zwykle” to mediana pozostałych promocji, bez bieżącej (`ar_stats()`).
+- Promocje na marki i kategorie (rabat w %) mają osobny widok (`archive&src=brands`).
+- Decyzje właściciela: API `arch_fix` (ok, set, drop, reset), `data/arch_fix.json`. Zostają przy zapisie po zmianie nazwy pozycji.
+- `data/arch_quality.json` (cron i każda decyzja): ocena 1-10 pomija błędne zapisy i bierze ceny po poprawce.
+- Test: `tests/arch_test.php`.
 
 ## Import paragonów (lib6.php, ocr.php)
 

@@ -391,6 +391,7 @@ function arch_history(array $cur): array {
     }
     $floor = date('Y-m-d', strtotime($minFrom . ' -' . ARCH_LOOKBACK_DAYS . ' days'));
     $memo = [];
+    $quality = jread('arch_quality', []); // zapisy z błędną ceną nie psują porównań (lib21.php)
     $db = groups_db();
     $index = group_index($db);
     $find = function (array $f) use (&$memo, $byToken): array {
@@ -406,6 +407,7 @@ function arch_history(array $cur): array {
         if ($month < substr($floor, 0, 7) || $month > substr($maxFrom, 0, 7)) continue;
         foreach (jread("arch-$month", []) as $id => $r) {
             if (($r['to'] ?? '') >= $maxFrom || ($r['from'] ?? '') < $floor) continue;
+            if ($quality && ($r = ar_quality_apply($r, (string)$id, $quality)) === null) continue;
             $r = item_sane($r);
             $plain = item_features($r);
             if ($plain['tk'] === '') continue;
@@ -507,6 +509,10 @@ function score_one(array $it, array $f, array $history, array $splits): array {
             $turbo = $isPct ? ($val >= $best && $val >= $med + 10) : ($val <= $best * 1.0001 && $val <= $med * 0.85);
         }
         $fake = !$isPct && $exact && $n >= 2 && $d !== null && $d['pct'] >= 25 && $val >= $med * 0.9999;
+        if (!$isPct && $exact && $n >= 2 && $val < 0.35 * $med && empty($it['check'])) {
+            $it['check'] = 'Cena jest ponad 2,8 raza niższa niż w poprzednich promocjach, to raczej błąd odczytu.';
+            $it['cap'] = true;
+        }
         $why[] = ($isPct ? 'Teraz ' : 'Cena ') . fmt_val($val, $f['u']) . ', mediana z ' . $n . ' wcześniejszych: ' . fmt_val($med, $f['u'])
             . ', ' . ($isPct ? 'najwyżej ' : 'najniżej ') . fmt_val($best, $f['u']) . ($exact ? '' : ' (inna gramatura)') . ': ' . $hist . ' pkt, waga ' . (int)round($w * 100) . '%';
     }
