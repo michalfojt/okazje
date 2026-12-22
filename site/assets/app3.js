@@ -8,6 +8,7 @@ const view = O.view;
 
 /* ---------- ikony (statyczne ścieżki, lucide) ---------- */
 Object.assign(O.ICON, {
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   package: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
   newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
@@ -499,7 +500,7 @@ async function viewProducts() {
       productForm(null, async () => { toast('Dodano produkt'); closeAdd(); await reload(); }, closeAdd)));
   });
   const importBox = el('div', { class: 'pr-addwrap' });
-  const head = el('div', { class: 'page-head' }, el('div', { class: 'pr-title' }, el('h1', { text: 'Moje produkty' }), sub),
+  const head = el('div', { class: 'page-head' }, el('div', { class: 'pr-title' }, el('h1', { text: O.LIMITED ? 'Moje produkty' : 'Śledzone' }), sub),
     el('div', { class: 'pr-tools' }, ...receiptImport(importBox, () => reload()), addBtn));
 
   const bar = el('div');
@@ -560,7 +561,7 @@ async function viewProducts() {
     paint();
   }
 
-  view.replaceChildren(head, importBox, addWrap, bar, holder);
+  view.replaceChildren(head, ...(O.LIMITED ? [] : [el('div', { class: 'ui-tabs' }, O.trackTabs('produkty'))]), importBox, addWrap, bar, holder);
   paint();
 }
 
@@ -829,8 +830,19 @@ async function viewLeaflets() {
     });
     return b;
   };
+  const listBtn = r => {
+    if (O.GUEST) return null;
+    const b = el('button', { class: 'icon-btn pl-add', type: 'button', title: 'Dodaj do listy zakupów', 'aria-label': 'Dodaj do listy zakupów: ' + r.name }, icon('cart'));
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { await O.listAdd({ name: r.name, shop: r.shop, price: r.price, old_price: r.old_price, note: [r.deal, r.notes].filter(Boolean).join(', '), ends: r.ends }); }
+      catch (e) { toast(e.message, true); }
+      b.disabled = false;
+    });
+    return b;
+  };
   const rowActs = (r, skip) => {
-    const a = [addBtn(r), skip].filter(Boolean);
+    const a = [listBtn(r), addBtn(r), skip].filter(Boolean);
     return a.length ? el('div', { class: 'pl-acts' }, ...a) : null;
   };
   const restoreBtn = r => {
@@ -853,6 +865,7 @@ async function viewLeaflets() {
     (r.mine || []).forEach(m => main.append(el('span', { class: 'lf-hit-tag', text: 'Twój produkt: ' + (m.name || '') })));
     const per = period(r.valid_from, r.valid_to);
     main.append(el('small', { text: (r.shop || 'sklep') + (per ? ' · ' + per : '') + (r.notes ? ' · ' + r.notes : '') }));
+    if (r.check) main.append(el('small', { class: 'gr-warn-tag', text: 'Sprawdź cenę: ' + r.check }));
     const price = el('div', { class: 'pl-price' });
     if (r.deal) price.append(el('b', { text: r.deal }));
     if (r.price) price.append(el('span', { text: r.price }));
@@ -967,7 +980,7 @@ async function viewLeaflets() {
   }
 
   const pdf = O.pdfUpload ? O.pdfUpload(reload) : null; // tylko właściciel (gaz.js)
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), pdf && pdf.btn);
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), O.GUEST ? null : el('a', { class: 'ui-link ui-list-link', href: '#/lista', text: 'Lista zakupów' }), pdf && pdf.btn);
   gui = O.groupsUI ? O.groupsUI({ refresh: refreshPromos, onSelect: drawPromos, main: promoMain }) : null; // tylko właściciel (groups.js)
   promoMain.replaceChildren(
     el('div', { class: 'section-title' }, el('h2', { text: 'Promocje w gazetkach' }), promoSub),

@@ -260,6 +260,37 @@ function api3(string $a, string $method, array $body): void {
             out($v);
         }
 
+        case 'today': {
+            require_once __DIR__ . '/lib18.php';
+            out(today_view(is_owner()));
+        }
+
+        case 'list_get': {
+            require_once __DIR__ . '/lib18.php';
+            out(['items' => list_items((string)auth_user())]);
+        }
+
+        case 'list_add': {
+            $post();
+            require_once __DIR__ . '/lib18.php';
+            $r = list_add((string)auth_user(), $body);
+            if (isset($r['err'])) fail($r['err']);
+            out(['ok' => true] + $r);
+        }
+
+        case 'list_done': case 'list_remove': case 'list_clear': {
+            $post();
+            require_once __DIR__ . '/lib18.php';
+            $id = text($body['id'] ?? '', 20);
+            $done = (bool)($body['done'] ?? false);
+            $items = list_change((string)auth_user(), function (array $items) use ($a, $id, $done) {
+                if ($a === 'list_clear') return array_filter($items, fn($x) => empty($x['done']));
+                if ($a === 'list_remove') return array_filter($items, fn($x) => ($x['id'] ?? '') !== $id);
+                return array_map(fn($x) => ($x['id'] ?? '') === $id ? ['done' => $done] + $x : $x, $items);
+            });
+            out(['ok' => true, 'items' => $items]);
+        }
+
         case 'promos': {
             out(['promos' => leaflet_promos()]);
         }

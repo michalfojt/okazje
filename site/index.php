@@ -55,6 +55,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <link rel="stylesheet" href="assets/gaz.css?v=<?= $v('gaz.css') ?>">
 <link rel="stylesheet" href="assets/arch.css?v=<?= $v('arch.css') ?>">
 <link rel="stylesheet" href="assets/groups.css?v=<?= $v('groups.css') ?>">
+<link rel="stylesheet" href="assets/ui.css?v=<?= $v('ui.css') ?>">
 </head>
 <?php if (!$user): ?>
 <body class="login-page">
@@ -75,25 +76,20 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <?php else: ?>
 <body<?= $owner ? '' : ($guest ? ' data-guest' : ' data-limited') ?>>
 <header class="top">
-  <a class="brand" href="<?= $owner || $guest ? '#/oferty' : '#/produkty' ?>"><?= $tag ?><span>okazje</span></a>
-  <nav class="tabs" aria-label="Sekcje">
-    <?php if ($owner || $guest): ?>
-    <a href="#/oferty" data-tab="oferty">Oferty</a>
-    <?php endif; ?>
-    <?php if ($owner): ?>
-    <a href="#/wybrane" data-tab="wybrane">Wybrane<span class="count" id="nFav" hidden></span></a>
-    <?php endif; ?>
-    <?php if (!$guest): ?>
-    <a href="#/produkty" data-tab="produkty">Moje produkty</a>
-    <?php endif; ?>
-    <a href="#/gazetki" data-tab="gazetki">Gazetki</a>
-    <?php if ($owner): ?>
-    <a href="#/archiwum" data-tab="archiwum">Archiwum</a>
-    <?php endif; ?>
-    <?php if (!$guest): ?>
-    <a href="#/kategorie" data-tab="kategorie">Kategorie</a>
-    <?php endif; ?>
+  <a class="brand" href="<?= $owner ? '#/dzis' : ($guest ? '#/oferty' : '#/produkty') ?>"><?= $tag ?><span>okazje</span></a>
+  <nav class="tabs" aria-label="Menu">
+<?php
+$menu = [];
+if ($owner) $menu[] = ['dzis', 'Dziś', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'];
+if ($owner || $guest) $menu[] = ['oferty', 'Okazje', '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>'];
+if (!$guest) $menu[] = ['produkty', 'Śledzone', '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'];
+$menu[] = ['gazetki', 'Gazetki', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'];
+$menu[] = ['wiecej', 'Więcej', '<path d="M4 6h16M4 12h16M4 18h16"/>'];
+foreach ($menu as [$key, $label, $path]): ?>
+    <a href="#/<?= $key ?>" data-tab="<?= $key ?>"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><?= $path ?></svg><?= $label ?></a>
+<?php endforeach; ?>
   </nav>
+  <?php if ($owner): ?><form class="top-search" id="topSearch" role="search"><input type="search" name="q" maxlength="80" placeholder="Szukaj w okazjach, śledzonych i gazetkach" aria-label="Szukaj wszędzie"></form><?php endif; ?>
   <div class="tools">
     <?php if ($owner): ?><button class="btn ghost ai-mode" id="aiMode" type="button" aria-haspopup="dialog">AI</button><?php endif; ?>
     <button class="icon-btn" id="theme" type="button" aria-label="Przełącz motyw"></button>
@@ -109,6 +105,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <main id="view" aria-live="polite"></main>
 <div id="toasts" role="status"></div>
 <script src="assets/app.js?v=<?= $v('app.js') ?>"></script>
+<script src="assets/ui.js?v=<?= $v('ui.js') ?>"></script>
 <?php if ($owner): ?><script src="assets/gaz.js?v=<?= $v('gaz.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/paid.js?v=<?= $v('paid.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/groups.js?v=<?= $v('groups.js') ?>"></script><?php endif; ?>

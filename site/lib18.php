@@ -1,0 +1,102 @@
+<?php
+declare(strict_types=1);
+if (!defined('OKZ')) { http_response_code(403); exit; }
+
+// Ekran „Dziś” i lista zakupów. Dołączany z api3.php.
+// Lista zakupów: data/shoplist.json, osobna dla każdego konta.
+
+require_once __DIR__ . '/lib3.php';
+
+const LIST_MAX = 300;
+const TODAY_ROWS = 8;
+
+function list_items(string $user): array {
+    $d = jread('shoplist', []);
+    return is_array($d[$user] ?? null) ? array_values($d[$user]) : [];
+}
+
+/** Zmiana listy jednego konta pod blokadą; $fn dostaje pozycje i zwraca nowe. */
+function list_change(string $user, callable $fn): array {
+    return locked(function () use ($user, $fn) {
+        $d = jread('shoplist', []);
+        $items = array_values($fn(is_array($d[$user] ?? null) ? array_values($d[$user]) : []));
+        $d[$user] = array_slice($items, -LIST_MAX);
+        jwrite('shoplist', $d);
+        return $d[$user];
+    });
+}
+
+function list_add(string $user, array $in): array {
+    $name = v3_str($in['name'] ?? null, 200);
+    if ($name === null) return ['err' => 'Wpisz nazwę.'];
+    $row = [
+        'id'        => bin2hex(random_bytes(4)),
+        'name'      => $name,
+        'shop'      => v3_str($in['shop'] ?? null, 80),
+        'price'     => price_clean(v3_str($in['price'] ?? null, 40)),
+        'old_price' => price_clean(v3_str($in['old_price'] ?? null, 40)),
+        'note'      => v3_str($in['note'] ?? null, 200),
+        'ends'      => norm_date($in['ends'] ?? null),
+        'done'      => false,
+        'added'     => date('c'),
+    ];
+    $existed = false;
+    $items = list_change($user, function (array $items) use ($row, &$existed) {
+        foreach ($items as $i => $x) {
+            if (empty($x['done']) && slug((string)$x['name']) === slug($row['name']) && slug((string)($x['shop'] ?? '')) === slug((string)$row['shop'])) {
+                $existed = true;
+                $items[$i] = ['id' => $x['id'], 'added' => $x['added']] + $row;
+                return $items;
+            }
+        }
+        $items[] = $row;
+        return $items;
+    });
+    return ['items' => $items, 'existed' => $existed];
+}
+
+/** Dane ekranu „Dziś”. Konto bez Ofert dostaje tylko gazetki. */
+function today_view(bool $owner): array {
+    $today = date('Y-m-d');
+    $tomorrow = date('Y-m-d', strtotime($today . ' +1 day'));
+
+    $ending = array_values(array_filter(leaflet_promos(), fn($r) => !$r['skip'] && $r['ends'] !== null && $r['ends'] <= $tomorrow
+        && ($r['valid_from'] ?? $today) <= $today && $r['price'] !== null));
+    // najpierw Twoje produkty, potem pewne oceny od najwyższej
+    usort($ending, fn($a, $b) => (int)!empty($b['mine']) <=> (int)!empty($a['mine'])
+        ?: (int)$a['score']['unsure'] <=> (int)$b['score']['unsure']
+        ?: $b['score']['v'] <=> $a['score']['v']);
+
+    $out = [
+        'today' => $today,
+        'ending' => array_map(fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => $r['price'], 'old_price' => $r['old_price'],
+            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']], array_slice($ending, 0, TODAY_ROWS)),
+        'ending_total' => count($ending),
+        'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
+    ];
+    if (!$owner) return $out;
+
+    require_once __DIR__ . '/lib8.php';
+    $v = offers_view('all');
+    $offers = hist_annotate($v['offers']);
+    $last = '';
+    foreach ($offers as $o) $last = max($last, substr((string)($o['last_seen'] ?? ''), 0, 10));
+    $drops = [];
+    foreach ($offers as $o) {
+        $h = $o['hist'] ?? null;
+        if (!$h || $h['state'] !== 'best' || substr((string)($o['last_seen'] ?? ''), 0, 10) !== $last) continue;
+        $before = (float)$h['min'];
+        if ($before <= 0 || -$h['diff'] <= 0) continue;
+        $drops[] = ['title' => $o['title'], 'url' => $o['url'], 'shop' => $o['shop'] ?? null, 'price' => $o['price'] ?? null,
+            'pct' => round(-100 * (float)$h['diff'] / $before, 1)];
+    }
+    usort($drops, fn($a, $b) => $b['pct'] <=> $a['pct']);
+    $out['drops'] = array_slice($drops, 0, TODAY_ROWS);
+    $out['drops_total'] = count($drops);
+    $out['offers_day'] = $last;
+
+    require_once __DIR__ . '/lib13.php';
+    require_once __DIR__ . '/lib16.php';
+    $out['decide'] = ['leaflet_names' => (int)lfn_status()['review'], 'note_names' => (int)name_status()['review'], 'merges' => count(merge_status()['proposals'])];
+    return $out;
+}

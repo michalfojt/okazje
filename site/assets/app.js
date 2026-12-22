@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
 const LIMITED = document.body.hasAttribute('data-limited');
 const GUEST = document.body.hasAttribute('data-guest'); // tylko odczyt: Oferty i Gazetki
-const HOME = LIMITED ? 'produkty' : 'oferty';
+const HOME = LIMITED ? 'produkty' : GUEST ? 'oferty' : 'dzis';
 
 /* ---------- ikony (statyczne ścieżki, lucide) ---------- */
 const ICON = {
@@ -82,6 +82,18 @@ function updateFavCount() {
   if (!n) return;
   n.textContent = S.fav.size;
   n.hidden = S.fav.size === 0;
+}
+
+/* ---------- zakładki ekranu i lista zakupów ---------- */
+function segLinks(items, on) {
+  return el('div', { class: 'seg', role: 'group', 'aria-label': 'Widok' },
+    ...items.map(([key, text, hash]) => el('a', { href: hash, class: key === on ? 'on' : '', text })));
+}
+const dealTabs = on => segLinks([['latest', 'Nowe', '#/oferty'], ['all', S.retention + ' dni', '#/oferty?dni'], ['wybrane', 'Wybrane', '#/wybrane']], on);
+const trackTabs = on => segLinks([['produkty', 'Moje produkty', '#/produkty'], ['notatki', 'Z iPhone’a', '#/notatki']], on);
+async function listAdd(item) {
+  const r = await api('list_add', { method: 'POST', body: item });
+  toast(r.existed ? 'Już jest na liście: ' + item.name : 'Dodano do listy: ' + item.name);
 }
 
 /* ---------- daty ---------- */
@@ -201,7 +213,7 @@ function card(o, onUnfav) {
     el('div', { class: 'body' },
       el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer', text: o.title })),
-      priceRow, h ? historyBox(h) : null, notes, more,
+      priceRow, h ? historyBox(h) : o.first ? el('span', { class: 'first-seen', text: 'Pierwszy zapis, brak historii' }) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
         el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))),
     ),
@@ -283,9 +295,9 @@ function filterBar(f, list, repaint, sortOpts, withMax) {
   return el('div', { class: 'filters' }, search, ...(withMax ? [maxInput(f, repaint)] : []), catRow, ...(back ? [back] : []), sort);
 }
 
-function grid(list, emptyMsg, onUnfav) {
+function grid(list, emptyMsg, onUnfav, cls = '') {
   if (!list.length) return el('div', { class: 'empty' }, el('h2', { text: emptyMsg[0] }), el('p', { text: emptyMsg[1] }));
-  return el('div', { class: 'grid' }, ...list.map(o => card(o, onUnfav)));
+  return el('div', { class: 'grid compact' + cls }, ...list.map(o => card(o, onUnfav)));
 }
 
 /* ---------- Oferty ---------- */
@@ -303,6 +315,7 @@ async function viewOffers() {
   const data = await api('offers', { params: { run: notesOnly ? 'all' : asked } });
   if (o.run !== asked) return;
   o.list = notesOnly ? data.offers.filter(isNote) : data.offers; o.meta = data.meta;
+  if (!GUEST) o.list = o.list.map(x => (!x.hist && x.price_num > 0 && !/^\s*od\b|€|\$|£/i.test(x.price || '') ? { ...x, first: true } : x));
   const mine = notesOnly ? (await api('notes')).notes : [];
   if (o.run !== asked) return;
   if (notesOnly) o.list = o.list.map(f => {
@@ -314,10 +327,9 @@ async function viewOffers() {
   const curDay = o.run.startsWith('day:') ? o.run.slice(4) : runDay(o.run);
 
   const go = run => { o.run = run; o.cat = ''; viewOffers(); };
-  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
-    el('button', { type: 'button', class: o.run === 'latest' ? 'on' : '', text: 'Najnowsze', onclick: () => go('latest') }),
-    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') }),
-    GUEST ? null : el('button', { type: 'button', class: notesOnly ? 'on' : '', text: 'notatki iPhone', onclick: () => go('notes') }));
+  const seg = GUEST ? el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
+    el('button', { type: 'button', class: o.run === 'latest' ? 'on' : '', text: 'Nowe', onclick: () => go('latest') }),
+    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') })) : dealTabs(o.run);
 
   const dayEls = [];
   const win = [];
@@ -337,7 +349,7 @@ async function viewOffers() {
     dayEls.push(b);
   }
 
-  const bar = el('div', { class: 'timeline' }, seg, el('div', { class: 'days' }, ...dayEls));
+  const bar = el('div', { class: 'timeline' }, el('div', { class: 'days' }, ...dayEls));
 
   let runRow = null;
   if (curDay) {
@@ -347,21 +359,30 @@ async function viewOffers() {
       ...runs.map(r => el('button', { type: 'button', class: 'chip' + (o.run === r.id ? ' on' : ''), onclick: () => go(r.id) }, r.time, el('small', { text: r.count + ' ofert' }))));
   }
 
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Oferty' }), el('span', { class: 'sub', id: 'sub' }));
+  const head = el('div', { class: 'page-head' }, el('h1', { text: notesOnly ? 'Śledzone' : 'Okazje' }), el('span', { class: 'sub', id: 'sub' }));
   const holder = el('div');
+  let shown = 60;
   const paint = () => {
     const found = applyFilters(o.list, o);
     const rows = [...found.filter(isNote), ...found.filter(x => !isNote(x))]; // „notatki iPhone” zawsze na górze
     $('#sub').textContent = rows.length + (rows.length === o.list.length ? '' : ' z ' + o.list.length) + ' ofert' + subRange(o.meta);
-    holder.replaceChildren(grid(rows, o.list.length
+    const rest = rows.length - shown;
+    holder.replaceChildren(grid(rows.slice(0, shown), o.list.length
       ? ['Nic nie pasuje do filtrów', 'Zmień kategorię albo wyczyść wyszukiwanie.']
       : notesOnly ? ['Jeszcze brak ofert', 'Pojawią się po najbliższym wyszukiwaniu (6:00, 14:00, 20:00). Listę produktów edytujesz w Kategoriach, zakładka „notatki iPhone”.']
       : S.runs.length ? ['Brak ofert w tym zakresie', 'Wybierz inny dzień albo wyszukiwanie.']
         : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
+    if (rest > 0) holder.append(el('div', { class: 'ui-more' }, el('button', { class: 'btn', type: 'button', text: 'Pokaż więcej (' + rest + ')', onclick: () => { shown += 60; paint(); } })));
   };
   const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']], true) : null;
   if (!notesOnly) {
-    view.replaceChildren(...[head, bar, runRow, filters, holder].filter(Boolean));
+    const panel = el('div', { class: 'ui-filters' + (o.open ? ' open' : '') }, ...[bar, runRow, filters].filter(Boolean));
+    const active = !!(o.cat || o.q || o.max || o.back || o.run.startsWith('day:') || (curDay && o.run !== 'latest' && o.run !== 'all'));
+    if (active) { o.open = true; panel.classList.add('open'); }
+    const toggle = el('button', { class: 'chip' + (o.open ? ' on' : ''), type: 'button', 'aria-expanded': String(!!o.open), text: 'Filtry', onclick: () => {
+      o.open = panel.classList.toggle('open'); toggle.classList.toggle('on', o.open); toggle.setAttribute('aria-expanded', String(o.open));
+    } });
+    view.replaceChildren(head, el('div', { class: 'ui-tabs' }, seg, toggle), panel, holder);
     paint();
     return;
   }
@@ -370,13 +391,13 @@ async function viewOffers() {
   const chip = (key, name, n) => el('button', { type: 'button', class: 'chip' + ((o.noteTab || 'mine') === key ? ' on' : ''), onclick: () => { o.noteTab = key; show(); } }, name, el('small', { text: String(n) }));
   const tabs = el('div', { class: 'cats note-tabs' });
   const show = () => {
-    tabs.replaceChildren(chip('mine', 'Moje produkty', mine.length), chip('found', 'Znalezione okazje', o.list.length));
+    tabs.replaceChildren(chip('mine', 'Z notatek', mine.length), chip('found', 'Znalezione okazje', o.list.length));
     if (o.noteTab === 'found') { body.replaceChildren(...[filters, holder].filter(Boolean)); paint(); return; }
     body.replaceChildren(noteBoard(mine, o.list, o, n => {
       $('#sub').textContent = n + (n === mine.length ? '' : ' z ' + mine.length) + ' ' + plural(mine.length, 'produkt', 'produkty', 'produktów') + ' z notatek';
     }));
   };
-  view.replaceChildren(head, bar, tabs, body);
+  view.replaceChildren(head, el('div', { class: 'ui-tabs' }, trackTabs('notatki')), tabs, body);
   show();
 }
 function subRange(m) {
@@ -506,7 +527,7 @@ async function viewFav() {
   view.replaceChildren(el('div', { class: 'grid' }, ...Array.from({ length: 3 }, () => el('div', { class: 'skel' }))));
   const f = S.fv;
   f.list = (await api('favorites')).offers;
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Wybrane' }), el('span', { class: 'sub', id: 'sub' }));
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Okazje' }), el('span', { class: 'sub', id: 'sub' }));
   const holder = el('div');
   const paint = () => {
     const rows = applyFilters(f.list, f);
@@ -521,7 +542,7 @@ async function viewFav() {
       }));
   };
   const filters = f.list.length ? filterBar(f, f.list, paint, [['added', 'Ostatnio dodane'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
-  view.replaceChildren(...[head, filters, holder].filter(Boolean));
+  view.replaceChildren(...[head, el('div', { class: 'ui-tabs' }, dealTabs('wybrane')), filters, holder].filter(Boolean));
   paint();
 }
 
@@ -927,16 +948,26 @@ async function viewCats() {
 }
 
 /* ---------- router i start ---------- */
-const routes = GUEST ? { oferty: viewOffers } : LIMITED ? { kategorie: viewCats } : { oferty: viewOffers, wybrane: viewFav, kategorie: viewCats };
+/* „Okazje”: zakres z adresu; „notatki” to druga zakładka „Śledzonych” */
+function viewDeals() {
+  if (location.hash.includes('?dni')) S.off.run = 'all';
+  else if (S.off.run === 'all' || S.off.run === 'notes') S.off.run = 'latest';
+  return viewOffers();
+}
+function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
+/* pozycja menu, pod którą leży dana trasa */
+const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', szukaj: 'dzis' };
+const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {
   const asked = (location.hash.replace(/^#\/?/, '') || HOME).split('?')[0];
   const name = routes[asked] ? asked : HOME;
   // widoki z app3.js sprawdzają adres, więc dla konta ograniczonego musi on wskazywać otwartą zakładkę
-  if (LIMITED && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
+  if (LIMITED && routes[name] && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
   const fn = routes[name];
   if (!fn) return; // trasa z app3.js jeszcze niezarejestrowana
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === name));
+  const tab = document.querySelector('.tabs a[data-tab=' + name + ']') ? name : TAB[name] || name;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   const my = ++navId;
   try {
     if (name !== 'kategorie') await loadState();
@@ -958,7 +989,7 @@ function setTheme(t) {
 $('#theme').addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
-window.OKZ = { LIMITED, GUEST, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
+window.OKZ = { listAdd, trackTabs, LIMITED, GUEST, api, el, icon, ICON, toast, S, loadState, catName, card, fmtIso, fmtShort, safeHref, plural, discount, routes, route, view };
 window.addEventListener('hashchange', route);
 route();
 })();

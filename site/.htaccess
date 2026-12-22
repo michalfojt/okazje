@@ -4,7 +4,7 @@ DirectoryIndex index.php
   Header always set X-Robots-Tag "noindex, nofollow"
   Header always set X-Content-Type-Options "nosniff"
 </IfModule>
-<FilesMatch "^(config|lib|lib3|lib4|lib5|lib6|lib7|lib8|lib9|lib10|lib11|lib12|lib13|lib14|lib15|fx|api3|guest|ingest|passwd|deploy_lib)\.php$">
+<FilesMatch "^(config|lib|lib3|lib4|lib5|lib6|lib7|lib8|lib9|lib10|lib11|lib12|lib13|lib14|lib15|lib16|lib17|lib18|fx|api3|guest|ingest|passwd|deploy_lib)\.php$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(json|md|sh|log|tmp)$">

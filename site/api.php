@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
