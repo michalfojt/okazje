@@ -150,6 +150,16 @@ $ld['leaflets'][$lid]['items'][] = $ez + ['nm' => ['v' => LFN_VER, 'st' => 'revi
 jwrite('leaflets', $ld);
 $ok(lfn_sweep() === 1 && $find('13-elementowy')['nm']['st'] === 'applied', 'wcześniej odrzucona propozycja przyjęta bez modelu');
 
+// warunki promocji: reguły i model
+$ok(ltx_fix('60% TANIEL przy zakupie 2 szt.') === '60% TANIEJ przy zakupie 2 szt.', 'TANIEL to TANIEJ');
+$ok(ltx_guard('2+1 gratis', '3+1 gratis') !== null && ltx_guard('Rabat z kuponen', 'Rabat z kuponem') === null, 'liczby zostają, literówka przechodzi');
+$ok(ltx_guard('drugi produkt tańszy', 'drugi produkt droższy') !== null, 'inne słowo odrzucone');
+$ld = leaflets_db(); $lid = array_key_first($ld['leaflets']);
+$ld['leaflets'][$lid]['items'][] = ['name' => 'Ser testowy', 'deal' => '50% TANIEL przy zakupie 2 szt.', 'notes' => 'Tylko z kartom klubową'];
+jwrite('leaflets', $ld);
+$rr = lfn_run(20); $x = $find('Ser testowy');
+$ok($x['deal'] === '50% TANIEJ przy zakupie 2 szt.' && $x['notes'] === 'Tylko z kartą klubową', 'opisy poprawione w gazetce');
+
 proc_terminate($srv);
 unlink("$site/lfn_mock.php");
 echo $fail ? "lfn_test: $fail błędów\n" : "lfn_test: OK ($n sprawdzeń)\n";

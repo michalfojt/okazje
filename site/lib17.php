@@ -21,10 +21,12 @@ const LFN_NAME_MAX = 200;
 /** Wersja reguł sprawdzania: po jej podniesieniu propozycje w kolejce i podejrzane nazwy są sprawdzane od nowa. */
 const LFN_VER = 4;
 require_once __DIR__ . '/lib19.php';
+require_once __DIR__ . '/lib23.php';
 
 /** Słowa, których w polskim nie ma, a odczyt gazetek je wymyśla. Tylko pewne przypadki: zamiana idzie bez pytania. */
 const LFN_OCR = ['dorsu' => 'dorsza', 'dorsa' => 'dorsza', 'łososa' => 'łososia', 'lososa' => 'łososia', 'kurczka' => 'kurczaka',
-    'wieprzwy' => 'wieprzowy', 'wieprzwa' => 'wieprzowa', 'czekoladwa' => 'czekoladowa', 'czekoladwy' => 'czekoladowy', 'jogrt' => 'jogurt'];
+    'wieprzwy' => 'wieprzowy', 'wieprzwa' => 'wieprzowa', 'czekoladwa' => 'czekoladowa', 'czekoladwy' => 'czekoladowy', 'jogrt' => 'jogurt',
+    'taniel' => 'taniej', 'tanlej' => 'taniej', 'gratls' => 'gratis'];
 
 /** Zwykłe słowa, które odczyt czasem wpisuje w pole marki (np. marka „Mąka” przy filecie z dorsza). */
 const LFN_NOT_BRAND = ['maka', 'maslo', 'mleko', 'ser', 'filet', 'mieso', 'ryba', 'chleb', 'woda', 'sok', 'napoj', 'owoce', 'warzywa', 'cukier', 'olej', 'jogurt', 'szynka', 'kawa', 'herbata'];
@@ -391,6 +393,7 @@ function lfn_rename_in(array &$ld, string $lid, int $idx, string $new): bool {
 
 /** Reguły na pozycjach już zapisanych. Pozycje poprawione ręcznie zostają. @return int liczba zmienionych nazw */
 function lfn_sweep(int $limit = 600): int {
+    ltx_apply();
     return (int)locked(function () use ($limit) {
         $ld = leaflets_db();
         $n = 0;
@@ -659,6 +662,9 @@ function lfn_run(int $seconds = 100): array {
             $c = lfn_store($asked, $results);
             $out['applied'] += $c['applied']; $out['review'] += $c['review'];
         }
+        // po nazwach: warunki promocji i uwagi
+        $tx = ltx_run($key, $deadline);
+        if ($out['error'] === '') $out['error'] = $tx['error'];
         lfn_settings_set(['error' => $out['error']]);
     } finally {
         flock($lock, LOCK_UN);

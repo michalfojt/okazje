@@ -833,7 +833,7 @@ async function viewNotesAdmin() {
   const lfInfo = [lf.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).', lf.error].filter(Boolean).join(' ');
   const lfNames = el('details', { class: 'panel note-connect', open: lf.review > 0 },
     el('summary', { text: 'Nazwy z gazetek: czeka ' + lf.waiting + ', poprawione ' + lf.applied + ', do sprawdzenia ' + lf.review }),
-    el('div', { class: 'note-row' }, el('label', { class: 'note' }, lfOn, ' Poprawiaj nazwy pozycji gazetek w tle. Reguły i słownik marek działają przy każdym imporcie, model zmienia nazwę sam tylko przy ocenie powyżej ' + lf.threshold + '%.'), lfRun),
+    el('div', { class: 'note-row' }, el('label', { class: 'note' }, lfOn, ' Poprawiaj w tle nazwy pozycji gazetek i opisy promocji. Reguły i słownik marek działają przy każdym imporcie, model zmienia nazwę sam tylko przy ocenie powyżej ' + lf.threshold + '%.'), lfRun),
     lfInfo ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: lfInfo })) : null,
     ...lfRows,
     el('div', { class: 'note-row' }, el('a', { class: 'ui-link', href: '#/marki', text: 'Marki własne marketów' })));
