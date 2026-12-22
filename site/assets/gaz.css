@@ -5,7 +5,6 @@
 .gz label { display: grid; gap: 4px; font-size: 13px; color: var(--mut); }
 .gz input:not([type="checkbox"]), .gz select { height: 34px; padding: 0 10px; background: var(--bg); color: var(--tx); border: 1px solid var(--line2); border-radius: 8px; font: inherit; max-width: 100%; }
 .gz-model { max-width: 420px; }
-.gz-paid { display: grid; gap: 8px; }
 .gz .gz-chk { display: flex; flex-direction: row; align-items: center; gap: 8px; color: var(--tx); cursor: pointer; }
 .gz-opts { display: grid; gap: 6px; max-width: 640px; }
 .gz .gz-opt { display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--tx); cursor: pointer; }
@@ -14,8 +13,6 @@
 .gz-opt-name { flex: 1; }
 .gz-opt-cost { text-align: right; }
 .gz-opt small { color: var(--mut); font-size: 12px; overflow-wrap: anywhere; }
-.gz-paid .hint { margin: 0; max-width: 640px; }
-.gz-paid > .btn { justify-self: start; }
 .gz-job { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
 .gz-job > .btn { justify-self: start; }
 .gz-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
@@ -57,3 +54,14 @@
 .gz-paidpanel .gz-opt { display: flex; flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--tx); cursor: pointer; }
 .gz-paidpanel .gz-opt.sel { border-color: var(--ac); background: var(--s2); }
 .gz-paidpanel .gz-chk { display: flex; flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
+
+/* tryb AI: przycisk w nagłówku i okno */
+.ai-mode.on { border-color: var(--ac); background: var(--ac-bg); }
+.ai-dlg { width: min(640px, calc(100vw - 24px)); max-height: 88vh; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--s1, var(--bg)); color: var(--tx); }
+.ai-dlg::backdrop { background: rgba(0, 0, 0, .55); }
+.ai-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-head h2 { margin: 0; font-size: 17px; }
+.ai-limit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ai-limit input { width: 90px; }
+.ai-mode { white-space: nowrap; }
+@media (max-width: 640px) { .ai-long { display: none; } .ai-mode { padding-left: 8px; padding-right: 8px; } }

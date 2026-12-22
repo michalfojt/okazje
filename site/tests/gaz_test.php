@@ -38,7 +38,7 @@ ok(array_column(gaz_paid_models(), 'id') === $ids, 'płatne: lista z pamięci');
 $r = gaz_page('data:image/jpeg;base64,AAAA', 1, 'drogi/model');
 ok($r['status'] === 'stop' && str_contains($r['error'], 'nie ma na liście'), 'płatny model spoza listy');
 $r = gaz_page('data:image/jpeg;base64,AAAA', 1, 'google/gemini-x-flash-lite');
-ok(!str_contains((string)($r['error'] ?? ''), 'nie ma na liście'), 'płatny model z listy jest dozwolony');
+ok($r['status'] === 'stop', 'płatny model bez włączonego trybu płatnego odrzucony');
 ok(gaz_page('data:image/jpeg;base64,AAAA', 1, 'auto')['status'] !== 'ok', 'auto nie używa płatnych');
 
 $u = gaz_unique_names([['name' => 'Sok', 'price' => '3 zł', 'size' => '1 l'], ['name' => 'Sok', 'price' => '2 zł', 'size' => '0,5 l'], ['name' => 'Sok', 'price' => '3 zł', 'size' => '1 l']]);
@@ -54,24 +54,31 @@ ok(count($l) === 1 && str_starts_with($l[0]['url'], 'https://iulotka.pl/') && $l
 gaz_import($in);
 ok(count(leaflets_db()['leaflets']) === 1, 'ten sam plik drugi raz');
 
-// zgoda na płatny model (1/2/6 h)
-ok(paid_consent() === null, 'zgoda: domyślnie brak');
-ok(paid_consent_set('google/gemini-x-flash-lite', 3) !== null, 'zgoda: tylko 1, 2 albo 6 h');
-ok(paid_consent_set('drogi/model', 1) !== null, 'zgoda: model spoza listy płatnych');
-ok(paid_consent_set('google/gemini-x-flash-lite', 2) === null, 'zgoda: zapis');
+// tryb płatny: na czas albo do kwoty
+const M = 'google/gemini-x-flash-lite';
+ok(paid_consent() === null, 'tryb: domyślnie darmowe');
+ok(paid_consent_set(M, 0, 0) !== null && paid_consent_set(M, 1, 1) !== null, 'tryb: czas albo budżet, nie oba');
+ok(paid_consent_set(M, 500) !== null && paid_consent_set(M, 0, 100) !== null, 'tryb: granice');
+ok(paid_consent_set('drogi/model', 1) !== null, 'tryb: model spoza listy płatnych');
+ok(gaz_post('/chat/completions', 'x', ['model' => M], 1) === [0, null], 'bramka: bez trybu płatne zapytanie nie wychodzi');
+ok(paid_consent_set(M, 2.5) === null, 'tryb: ręczna liczba godzin');
 $c = paid_consent();
-ok($c !== null && $c['model'] === 'google/gemini-x-flash-lite' && $c['until'] - $c['from'] === 7200, 'zgoda: model i czas');
+ok($c !== null && $c['model'] === M && $c['until'] - $c['from'] === 9000, 'tryb: model i czas');
 $plan = or_plan([['meta/muse-ember-1.1:free', 'low']]);
-ok($plan[0][0] === 'google/gemini-x-flash-lite' && $plan[1][0] === 'meta/muse-ember-1.1:free', 'zgoda: płatny model pierwszy, darmowe zapasem');
-paid_log_cost('google/gemini-x-flash-lite', 0.0125);
-paid_log_cost('meta/muse-ember-1.1:free', 0.5);
-paid_log_cost('google/gemini-x-flash-lite', 0.0075);
-ok(abs(paid_spent($c['from']) - 0.02) < 1e-9, 'zgoda: suma kosztów liczy tylko płatne');
-jwrite('paid_consent', ['model' => 'google/gemini-x-flash-lite', 'from' => time() - 8000, 'until' => time() - 800, 'hours' => 2]);
-ok(paid_consent() === null && or_plan([['meta/muse-ember-1.1:free', 'low']])[0][0] === 'meta/muse-ember-1.1:free', 'zgoda: po czasie wraca do darmowych');
-paid_consent_set('google/gemini-x-flash-lite', 1);
+ok($plan[0][0] === M && $plan[1][0] === 'meta/muse-ember-1.1:free', 'tryb: płatny model pierwszy, darmowe zapasem');
+jwrite('paid_consent', ['model' => M, 'from' => time() - 8000, 'until' => time() - 800, 'hours' => 2]);
+ok(paid_consent() === null && or_plan([['meta/muse-ember-1.1:free', 'low']])[0][0] === 'meta/muse-ember-1.1:free', 'tryb: po czasie wraca do darmowych');
+@unlink(data_dir() . '/or_spend.log');
+ok(paid_consent_set(M, 0, 1) === null && paid_consent()['budget'] === 1.0, 'budżet: włączony');
+paid_log_cost(M, 0.6);
+paid_log_cost('meta/muse-ember-1.1:free', 5);
+ok(abs(paid_consent()['spent'] - 0.6) < 1e-9, 'budżet: liczone tylko płatne');
+paid_log_cost(M, 0.4);
+ok(paid_consent() === null && paid_last()['active'] === false, 'budżet: wyczerpany, wracają darmowe');
+ok(gaz_post('/chat/completions', 'x', ['model' => M], 1) === [0, null], 'budżet: bramka blokuje');
 paid_consent_off();
-ok(paid_consent() === null, 'zgoda: cofnięcie');
+ok(paid_consent() === null && paid_last() === null, 'tryb: wyłączenie');
+@unlink(data_dir() . '/or_spend.log');
 
 // „nie interesuje mnie”
 ok(skip_key('Masło Łaciate (wariant 2)') === skip_key('masło łaciate'), 'klucz bez sufiksu wariantu');

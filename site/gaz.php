@@ -36,12 +36,6 @@ try {
             'shops' => array_values(array_map(fn($x) => (string)$x['name'], shops())),
         ]);
     }
-    if ($a === 'paid' && !$post) {
-        // lista płatnych modeli i saldo: tylko na wyraźne życzenie (zaznaczenie pola w oknie)
-        $s = gaz_settings();
-        gaz_out(['models' => gaz_paid_models(), 'balance' => $s['key'] !== '' ? gaz_balance($s['key']) : null,
-            'usd_pln' => fx_rates()['USD'] ?? null, 'est_in' => GAZ_EST_IN, 'est_out' => GAZ_EST_OUT]);
-    }
     if (!$post) gaz_out(['error' => 'Metoda niedozwolona.'], 405);
     if ($a === 'save') {
         $err = gaz_save(trim((string)($body['key'] ?? '')), trim((string)($body['paid_model'] ?? '')));

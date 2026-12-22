@@ -139,13 +139,13 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'token' => notes_token(true)]);
         }
 
-        // zgoda na płatny model dla funkcji AI w tle (tylko właściciel); lista modeli dopiero na życzenie
+        // tryb płatny dla wszystkich funkcji AI (tylko właściciel); lista modeli dopiero na życzenie
         case 'paid_state': case 'paid_models': case 'paid_set': case 'paid_off': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             require_once __DIR__ . '/lib9.php';
             if ($a === 'paid_set') {
                 $post();
-                $err = paid_consent_set(text($body['model'] ?? '', 100), (int)($body['hours'] ?? 0));
+                $err = paid_consent_set(text($body['model'] ?? '', 100), (float)($body['hours'] ?? 0), (float)($body['budget'] ?? 0));
                 if ($err !== null) fail($err);
             } elseif ($a === 'paid_off') {
                 $post();
@@ -153,10 +153,10 @@ function api3(string $a, string $method, array $body): void {
             }
             $c = paid_consent();
             $s = gaz_settings();
-            $o = ['consent' => $c ? $c + ['spent' => paid_spent($c['from'])] : null, 'has_key' => $s['key'] !== '', 'now' => time(), 'hours' => PAID_HOURS];
+            $o = ['consent' => $c, 'ended' => $c ? null : paid_last(), 'has_key' => $s['key'] !== '', 'now' => time()];
             if ($a === 'paid_models') {
                 @set_time_limit(60);
-                $o += ['models' => gaz_paid_models(), 'balance' => $s['key'] !== '' ? gaz_balance($s['key']) : null, 'usd_pln' => fx_rates()['USD'] ?? null];
+                $o += ['models' => gaz_paid_models(), 'balance' => $s['key'] !== '' ? gaz_balance($s['key']) : null, 'usd_pln' => fx_rates()['USD'] ?? null, 'est_in' => GAZ_EST_IN, 'est_out' => GAZ_EST_OUT];
             }
             out($o);
         }

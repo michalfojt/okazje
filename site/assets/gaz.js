@@ -10,7 +10,7 @@ const jobs = [];
 const autoSkip = new WeakSet(); // pozycje oznaczone na stronie jako „nie interesuje mnie” (odznaczone przy imporcie)
 const skipChecked = new WeakSet();
 let cfg = null, running = false, prefer = '', model = 'auto', onDone = null, root = null, lastCall = 0;
-let paidOn = false, paidInfo = null, paidErr = '', paidLoading = false, paidPick = ''; // płatne modele: tylko na wyraźne życzenie
+let lastPaid = false; // poprzednią stronę czytał płatny model: bez przerwy między zapytaniami
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function call(a, body) {
@@ -143,9 +143,9 @@ async function readJob(job) {
       job.now = { page: n, since: Date.now() };
       draw();
       for (let attempt = 0; attempt < 3; attempt++) {
-        await sleep(Math.max(0, lastCall + (job.paid ? 0 : GAP) - Date.now()));
+        await sleep(Math.max(0, lastCall + (lastPaid ? 0 : GAP) - Date.now()));
         lastCall = Date.now();
-        try { res = await call('page', { image, page: n, model: job.paid || model, prefer: job.paid ? '' : prefer }); }
+        try { res = await call('page', { image, page: n, model, prefer }); }
         catch (e) { res = { status: 'retry', wait: 10, error: e.message }; }
         if (res.status !== 'retry') break;
         job.error = res.error;
@@ -155,7 +155,8 @@ async function readJob(job) {
       }
       if (res.status === 'stop') { job.error = res.error; return false; }
       if (res.status === 'ok') {
-        if (!job.paid) prefer = res.model;
+        lastPaid = !res.model.endsWith(':free');
+        if (!lastPaid) prefer = res.model;
         if (typeof res.cost === 'number') job.cost = (job.cost || 0) + res.cost;
         job.log[n] = { model: res.model, secs: Math.round((Date.now() - job.now.since) / 1000) };
         job.pages[n] = res;
@@ -202,11 +203,9 @@ async function run() {
       job.removed = new Set(after.map((it, i) => (off.includes(it) ? i : -1)).filter(i => i >= 0));
       await markSkipped(job);
       const missing = job.total - Object.keys(job.pages).length;
-      job.paid = '';
       job.status = missing ? 'nieodczytane strony: ' + missing : 'gotowe do sprawdzenia';
       if (!ok) { jobs.filter(j => j.status === 'w kolejce').forEach(j => { j.status = 'wstrzymane'; }); }
     } catch (e) {
-      job.paid = '';
       job.status = 'błąd';
       job.error = e.message || String(e);
     }
@@ -221,7 +220,7 @@ function card(job) {
   const busy = job.status === 'w kolejce' || job.status.startsWith('strona');
   const done = Object.keys(job.pages).length;
   const subText = () => job.status + (job.total ? ' · odczytane ' + done + '/' + job.total : '') + ' · pozycji ' + (items.length - job.removed.size)
-    + (job.paid ? ' · płatny model: ' + short(job.paid) : '') + (job.cost ? ' · koszt ok. ' + usd(job.cost) : '');
+    + (job.cost ? ' · koszt ok. ' + usd(job.cost) : '');
   const sub = el('span', { class: 'sub', text: subText() });
   const box = el('div', { class: 'gz-job' }, el('div', { class: 'gz-head' }, el('b', { text: job.file.name }), sub));
   if (job.total) box.append(el('progress', { max: job.total, value: done }));
@@ -294,7 +293,7 @@ function card(job) {
 
 function settings() {
   const key = el('input', { type: 'password', autocomplete: 'off', placeholder: cfg.has_key ? 'zapisany (wpisz, aby zmienić)' : 'sk-or-...' });
-  const paid = el('input', { type: 'text', value: cfg.paid_model, placeholder: 'puste = tylko darmowe', spellcheck: 'false' });
+  const paid = el('input', { type: 'text', value: cfg.paid_model, placeholder: 'np. google/gemini-3.8-flash', spellcheck: 'false' });
   const btn = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz' });
   btn.addEventListener('click', async () => {
     try {
@@ -303,69 +302,21 @@ function settings() {
     } catch (e) { toast(e.message, true); }
   });
   const d = el('details', {}, el('summary', { text: 'Ustawienia OpenRouter' }),
-    el('div', { class: 'gz-form' }, el('label', {}, el('span', { text: 'Klucz API' }), key), el('label', {}, el('span', { text: 'Płatny model (opcjonalnie)' }), paid), btn));
+    el('div', { class: 'gz-form' }, el('label', {}, el('span', { text: 'Klucz API' }), key), el('label', {}, el('span', { text: 'Dodatkowy model na liście płatnych (opcjonalnie)' }), paid), btn));
   d.open = !cfg.has_key;
   return d;
 }
 
 const money = (usdVal, rate) => usd(usdVal) + (rate ? ' (ok. ' + (usdVal * rate).toFixed(2).replace('.', ',') + ' zł)' : '');
 
-async function loadPaid() {
-  paidLoading = true; paidErr = ''; draw();
-  try { paidInfo = await call('paid'); if (!paidPick || !paidInfo.models.some(m => m.id === paidPick)) paidPick = ''; }
-  catch (e) { paidErr = e.message; }
-  paidLoading = false; draw();
-}
-
-/* Płatne modele: lista pojawia się po zaznaczeniu pola, a płatny odczyt zaczyna się dopiero po kliknięciu przycisku. */
-function paidBox() {
-  const chk = el('input', { type: 'checkbox' });
-  chk.checked = paidOn;
-  chk.addEventListener('change', () => { paidOn = chk.checked; if (paidOn && !paidInfo) loadPaid(); else draw(); });
-  const box = el('div', { class: 'gz-paid' },
-    el('label', { class: 'gz-chk' }, chk, el('span', { text: 'Włącz płatne modele (koszt z salda OpenRouter)' })));
-  if (!paidOn) return box;
-  if (paidLoading) return (box.append(el('p', { class: 'sub', text: 'Pobieram listę modeli i cennik z OpenRoutera…' })), box);
-  if (paidErr) return (box.append(el('p', { class: 'form-err', text: paidErr })), box);
-  if (!paidInfo || !paidInfo.models.length) return (box.append(el('p', { class: 'sub', text: 'OpenRouter nie podał teraz cennika modeli z obsługą obrazów. Spróbuj za chwilę.' })), box);
-  const rate = paidInfo.usd_pln;
-  const rows = paidInfo.models.map(m => {
-    const r = el('input', { type: 'radio', name: 'gz-paid', value: m.id });
-    r.checked = paidPick === m.id;
-    r.addEventListener('change', () => { paidPick = m.id; draw(); });
-    return el('label', { class: 'gz-opt' + (paidPick === m.id ? ' sel' : '') }, r,
-      el('span', { class: 'gz-opt-name' }, el('b', { text: m.name }), el('small', { text: m.id })),
-      el('span', { class: 'gz-opt-cost' }, el('b', { text: m.est100 ? 'ok. ' + money(m.est100, rate) : 'brak ceny' }), el('small', { text: 'za gazetkę 100 stron' })));
-  });
-  const jobsToRead = jobs.filter(j => !j.imported && (!j.total || Object.keys(j.pages).length < j.total));
-  const go = el('button', { class: 'btn primary', type: 'button', text: 'Rozpoznaj gazetkę płatnym modelem' });
-  go.disabled = !paidPick || !jobsToRead.length;
-  go.title = !jobsToRead.length ? 'Najpierw wybierz plik PDF' : !paidPick ? 'Wybierz model z listy' : '';
-  go.addEventListener('click', () => {
-    const m = paidInfo.models.find(x => x.id === paidPick);
-    if (!m) return;
-    jobsToRead.forEach(j => {
-      j.paid = m.id; j.error = '';
-      if (!(j.status === 'w kolejce' || j.status.startsWith('strona'))) j.status = 'w kolejce'; // trwający odczyt przejdzie na płatny model przy następnej próbie
-    });
-    toast('Płatny odczyt: ' + m.name);
-    draw(); run();
-  });
-  box.append(el('div', { class: 'gz-opts' }, ...rows),
-    el('p', { class: 'hint', text: (paidInfo.balance != null ? 'Saldo OpenRouter: ' + money(paidInfo.balance, rate) + '. ' : '')
-      + 'Koszt jest szacunkiem (ok. ' + paidInfo.est_in + ' tokenów wejścia i ' + paidInfo.est_out + ' wyjścia na stronę). Rzeczywisty bywa niższy lub wyższy, bo obrazy liczą się u modeli różnie. Po odczycie przy gazetce pokaże się faktyczny koszt.' }),
-    go);
-  return box;
-}
 
 function draw() {
   const job = jobs.find(j => j.now);
   document.title = job ? '(' + Object.keys(job.pages).length + '/' + job.total + ') okazje' : 'okazje';
   if (!root || !cfg) return;
   const scroll = [...root.querySelectorAll('.gz-found')].map(x => x.scrollTop);
-  const sel = el('select', { 'aria-label': 'Model' }, el('option', { value: 'auto', text: 'Darmowe (automatycznie)' }),
-    ...cfg.free.map(m => el('option', { value: m, text: m })),
-    cfg.paid_model ? el('option', { value: cfg.paid_model, text: cfg.paid_model + ' (płatny)' }) : null);
+  const sel = el('select', { 'aria-label': 'Model' }, el('option', { value: 'auto', text: 'Automatycznie (wg trybu AI w nagłówku)' }),
+    ...cfg.free.map(m => el('option', { value: m, text: m })));
   sel.value = model;
   sel.addEventListener('change', () => { model = sel.value; });
   const input = el('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: true, hidden: true });
@@ -376,7 +327,7 @@ function draw() {
   const drop = el('div', { class: 'gz-drop' }, pick, input, el('span', { class: 'sub', text: 'albo przeciągnij je tutaj. Nie zamykaj karty podczas odczytu.' }));
   drop.addEventListener('dragover', e => e.preventDefault());
   drop.addEventListener('drop', e => { e.preventDefault(); if (cfg.has_key) addFiles([...e.dataTransfer.files]); });
-  root.replaceChildren(drop, el('label', { class: 'gz-model' }, el('span', { text: 'Model' }), sel), paidBox(), ...jobs.map(card), settings());
+  root.replaceChildren(drop, el('label', { class: 'gz-model' }, el('span', { text: 'Model' }), sel), ...jobs.map(card), settings());
   root.querySelectorAll('.gz-found').forEach((x, i) => { x.scrollTop = scroll[i] || 0; });
 }
 

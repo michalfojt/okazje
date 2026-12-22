@@ -170,27 +170,43 @@ function or_text_models(): array {
     return $list;
 }
 
-/* ---------- zgoda na płatny model (czasowa, wspólna dla funkcji AI w tle) ---------- */
+/* ---------- tryb płatny (na czas albo do kwoty, wspólny dla wszystkich funkcji AI) ---------- */
 
-const PAID_HOURS = [1, 2, 6];
+const PAID_MIN_HOURS = 0.25;
+const PAID_MAX_HOURS = 168;
+const PAID_MIN_BUDGET = 0.05;
+const PAID_MAX_BUDGET = 50.0;
 
-/** Aktywna zgoda: ['model','from','until','hours'] albo null. Bez klucza OpenRouter zgoda nie działa. */
-function paid_consent(): ?array {
+/** Ostatnio włączony tryb płatny, także już zakończony (wtedy active=false), albo null. */
+function paid_last(): ?array {
     $c = jread('paid_consent', []);
-    if (!is_array($c) || !is_string($c['model'] ?? null) || (int)($c['until'] ?? 0) <= time() || !gaz_valid_model($c['model'])) return null;
-    if (str_ends_with($c['model'], ':free') || gaz_settings()['key'] === '') return null;
-    return ['model' => $c['model'], 'from' => (int)($c['from'] ?? 0), 'until' => (int)$c['until'], 'hours' => (int)($c['hours'] ?? 0)];
+    if (!is_array($c) || !is_string($c['model'] ?? null) || !gaz_valid_model($c['model']) || str_ends_with($c['model'], ':free')) return null;
+    $from = (int)($c['from'] ?? 0); $until = (int)($c['until'] ?? 0); $budget = (float)($c['budget'] ?? 0);
+    $spent = paid_spent($from);
+    $active = $budget > 0 ? $spent < $budget : $until > time();
+    return ['model' => $c['model'], 'from' => $from, 'until' => $until, 'hours' => (float)($c['hours'] ?? 0),
+        'budget' => $budget, 'spent' => $spent, 'active' => $active];
 }
 
-/** @return ?string błąd */
-function paid_consent_set(string $model, int $hours): ?string {
-    if (!in_array($hours, PAID_HOURS, true)) return 'Zgoda może trwać 1, 2 albo 6 godzin.';
+/** Aktywny tryb płatny albo null (= darmowe modele). Bez klucza OpenRouter tryb płatny nie działa. */
+function paid_consent(): ?array {
+    $c = paid_last();
+    return ($c && $c['active'] && gaz_settings()['key'] !== '') ? $c : null;
+}
+
+/** Włącza tryb płatny na $hours godzin albo do wydania $budget USD (dokładnie jedno z dwóch większe od zera). @return ?string błąd */
+function paid_consent_set(string $model, float $hours, float $budget = 0.0): ?string {
+    if (($hours > 0) === ($budget > 0)) return 'Podaj liczbę godzin albo budżet w USD.';
+    if ($budget > 0 && ($budget < PAID_MIN_BUDGET || $budget > PAID_MAX_BUDGET)) return 'Budżet: od 0,05 do 50 USD.';
+    if ($budget <= 0 && ($hours < PAID_MIN_HOURS || $hours > PAID_MAX_HOURS)) return 'Czas: od 0,25 do 168 godzin.';
     if (gaz_settings()['key'] === '') return 'Najpierw zapisz klucz OpenRouter (Gazetki, „Ustawienia OpenRouter”).';
     if (!in_array($model, array_column(gaz_paid_models(), 'id'), true)) return 'Tego modelu nie ma na liście płatnych.';
     $now = time();
-    locked(fn() => jwrite('paid_consent', ['model' => $model, 'from' => $now, 'until' => $now + $hours * 3600, 'hours' => $hours]));
+    $c = ['model' => $model, 'from' => $now, 'until' => $budget > 0 ? 0 : $now + (int)round($hours * 3600),
+        'hours' => $budget > 0 ? 0 : $hours, 'budget' => max(0.0, $budget)];
+    locked(fn() => jwrite('paid_consent', $c));
     @chmod(data_dir() . '/paid_consent.json', 0600);
-    ev_log('paid', ['on' => true, 'model' => $model, 'hours' => $hours]);
+    ev_log('paid', ['on' => true, 'model' => $model, 'hours' => $c['hours'], 'budget' => $c['budget']]);
     return null;
 }
 
@@ -215,7 +231,9 @@ function paid_spent(int $from): float {
 function paid_log_cost(string $model, mixed $cost): void {
     if (!is_numeric($cost) || (float)$cost <= 0 || str_ends_with($model, ':free')) return;
     $f = data_dir() . '/or_spend.log';
-    if (is_file($f) && filemtime($f) < time() - 40 * 86400) @unlink($f);
+    // stary dziennik kasujemy tylko, gdy nie ma w nim kosztów liczonych do bieżącego budżetu
+    $since = (int)(jread('paid_consent', [])['from'] ?? PHP_INT_MAX);
+    if (is_file($f) && filemtime($f) < min($since, time() - 40 * 86400)) @unlink($f);
     @file_put_contents($f, json_encode(['t' => time(), 'model' => $model, 'cost' => (float)$cost]) . "\n", FILE_APPEND | LOCK_EX);
 }
 
@@ -297,6 +315,9 @@ function gaz_parse(string $text): ?array {
 
 /** @return array{0:int,1:?array} kod HTTP (0 = brak połączenia) i odpowiedź */
 function gaz_post(string $path, string $key, ?array $body, int $timeout): array {
+    // jedyna bramka wydatków: płatny model tylko w aktywnym trybie płatnym (czas i budżet sprawdzane przed każdym zapytaniem)
+    $want = is_array($body) ? (string)($body['model'] ?? '') : '';
+    if ($want !== '' && !str_ends_with($want, ':free') && (paid_consent()['model'] ?? null) !== $want) return [0, null];
     $ch = curl_init(gaz_base() . $path);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout, CURLOPT_CONNECTTIMEOUT => 8,
@@ -320,11 +341,14 @@ function gaz_page(string $dataUrl, int $page, string $model, string $prefer = ''
     $s = gaz_settings();
     if ($s['key'] === '') return ['status' => 'stop', 'error' => 'Najpierw zapisz klucz OpenRouter.'];
     $free = gaz_free_models();
+    $paid = paid_consent();
+    if ($paid && $model === $paid['model']) $model = 'auto';
     if ($model === 'auto') {
         // zaczynamy od modelu, który odczytał poprzednią stronę: nieudane próby też liczą się do limitu
         if (in_array($prefer, $free, true)) $free = array_values(array_unique(array_merge([$prefer], $free)));
         $chain = array_slice($free, 0, GAZ_ATTEMPTS);
-    } elseif (in_array($model, $free, true) || ($model !== '' && ($model === $s['paid_model'] || in_array($model, array_column(gaz_paid_models(), 'id'), true)))) {
+        if ($paid) array_unshift($chain, $paid['model']); // tryb płatny: najpierw on, darmowe zapasem
+    } elseif (in_array($model, $free, true)) {
         $chain = [$model];
     } else {
         return ['status' => 'stop', 'error' => 'Tego modelu nie ma na liście.'];
@@ -348,6 +372,7 @@ function gaz_page(string $dataUrl, int $page, string $model, string $prefer = ''
         // błąd dostawcy bywa zwracany z kodem 200
         if ($code === 200 && isset($j['error']['code'])) $code = (int)$j['error']['code'];
         if ($code === 401) return ['status' => 'stop', 'error' => 'OpenRouter odrzucił klucz (401). Zapisz poprawny klucz.'];
+        if ($code === 402 && !str_ends_with($m, ':free')) { $errors[] = "$m: brak środków (402)"; continue; }
         if ($code === 402) return ['status' => 'stop', 'error' => 'Brak środków albo wyczerpany limit klucza (402).'];
         if ($code === 429 && str_contains($msg . $raw, 'per-day')) return ['status' => 'stop', 'error' => 'Wyczerpany dzienny limit darmowych modeli. Dokończ po północy UTC.'];
         if ($code !== 200) {

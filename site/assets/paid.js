@@ -1,116 +1,131 @@
-/* Zgoda na płatny model OpenRouter (1, 2 albo 6 godzin) dla funkcji AI działających w tle.
-   Jedna zgoda dla całej strony; panel można wstawić w kilku miejscach (O.paidPanel()), wszystkie pokazują ten sam stan. */
+/* Tryb AI dla całej strony: darmowe modele (domyślnie) albo płatny model na wpisany czas lub do wpisanej kwoty.
+   Jedno miejsce: przycisk w nagłówku. Limitu pilnuje serwer przed każdym płatnym zapytaniem. */
 (function () {
 'use strict';
 const O = window.OKZ;
 if (!O || O.LIMITED || O.GUEST) return;
 const { el, api, toast } = O;
+const btn = document.getElementById('aiMode');
+if (!btn) return;
 
-const views = new Set();
-let st = null, fetched = 0, info = null, loading = false, want = false, pick = '', hours = 1, busy = false, timer = null;
+let st = null, fetched = 0, info = null, loading = false, want = false, pick = '', kind = 'budget', hours = '2', budget = '1', busy = false;
 
-const usd = v => (v < 0.0001 ? '<0,0001' : v < 1 ? v.toFixed(4).replace('.', ',') : v.toFixed(2).replace('.', ',')) + ' USD';
-const money = (v, rate) => usd(v) + (rate ? ' (ok. ' + (v * rate).toFixed(2).replace('.', ',') + ' zł)' : '');
-const hhmm = t => new Date(t * 1000).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-const left = () => (st && st.consent ? Math.max(0, st.consent.until - st.now - Math.round((Date.now() - fetched) / 1000)) : 0);
+const num = v => Number(String(v).trim().replace(',', '.')) || 0;
+const pl = (v, d) => v.toFixed(d).replace('.', ',');
+const usd = v => (v > 0 && v < 0.0001 ? '<0,0001' : pl(v, v < 1 ? 4 : 2)) + ' USD';
+const money = (v, rate) => usd(v) + (rate ? ' (ok. ' + pl(v * rate, 2) + ' zł)' : '');
+const when = t => new Date(t * 1000).toLocaleString('pl-PL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+const left = () => Math.max(0, st.consent.until - st.now - Math.round((Date.now() - fetched) / 1000));
 const leftText = s => (s >= 3600 ? Math.floor(s / 3600) + ' h ' + Math.floor((s % 3600) / 60) + ' min' : Math.max(1, Math.ceil(s / 60)) + ' min');
 const short = m => String(m || '').replace(/^.*\//, '');
 
-function redraw() { views.forEach(v => v()); }
+const body = el('div', { class: 'gz-paidpanel' });
+const close = el('button', { class: 'btn ghost', type: 'button', text: 'Zamknij' });
+const dlg = el('dialog', { class: 'ai-dlg', 'aria-label': 'Tryb AI' }, el('div', { class: 'ai-head' }, el('h2', { text: 'Modele AI' }), close), body);
+document.body.append(dlg);
+close.addEventListener('click', () => dlg.close());
+
+function label() {
+  const c = st && st.consent;
+  btn.classList.toggle('on', !!c);
+  const long = text => el('span', { class: 'ai-long', text });
+  btn.replaceChildren(...(!c ? ['AI', long(': darmowe')]
+    : ['AI', long(': płatne ·'), ' ', long(c.budget ? 'zostało ' : 'jeszcze '), c.budget ? pl(Math.max(0, c.budget - c.spent), 2) + ' USD' : leftText(left())]));
+}
 
 async function refresh() {
-  try { st = await api('paid_state'); fetched = Date.now(); } catch (e) { /* panel zostaje, jak był */ }
-  redraw();
+  try { st = await api('paid_state'); fetched = Date.now(); } catch (e) { /* zostaje ostatni stan */ }
+  label();
+  if (dlg.open) draw();
 }
 
 async function loadModels() {
-  loading = true; redraw();
-  try { info = await api('paid_models'); st = info; fetched = Date.now(); if (!pick || !info.models.some(m => m.id === pick)) pick = ''; }
+  loading = true; draw();
+  try { info = await api('paid_models'); st = info; fetched = Date.now(); if (!info.models.some(m => m.id === pick)) pick = ''; }
   catch (e) { toast(e.message, true); want = false; }
-  loading = false; redraw();
+  loading = false; label(); draw();
 }
 
-async function call(a, body) {
-  busy = true; redraw();
-  try { st = await api(a, { method: 'POST', body }); fetched = Date.now(); return true; }
+async function call(a, data) {
+  busy = true; draw();
+  try { st = await api(a, { method: 'POST', body: data }); fetched = Date.now(); return true; }
   catch (e) { toast(e.message, true); return false; }
-  finally { busy = false; redraw(); }
+  finally { busy = false; label(); draw(); }
 }
 
-function tick() {
-  if (!st || !st.consent) { clearInterval(timer); timer = null; return; }
-  if (left() <= 0) { clearInterval(timer); timer = null; refresh(); return; }
-  redraw();
+function radio(name, value, checked, onPick) {
+  const r = el('input', { type: 'radio', name, value });
+  r.checked = checked;
+  r.addEventListener('change', onPick);
+  return r;
+}
+const chip = (name, value, checked, text, onPick) => el('label', { class: 'gz-hour' + (checked ? ' sel' : '') }, radio(name, value, checked, onPick), el('span', { text }));
+
+function form() {
+  const rate = info.usd_pln;
+  const models = info.models.map(m => el('label', { class: 'gz-opt' + (pick === m.id ? ' sel' : '') },
+    radio('ai-model', m.id, pick === m.id, () => { pick = m.id; draw(); }),
+    el('span', { class: 'gz-opt-name' }, el('b', { text: m.name }), el('small', { text: m.id })),
+    el('span', { class: 'gz-opt-cost' }, el('b', { text: m.est100 ? 'ok. ' + money(m.est100, rate) : 'brak ceny' }),
+      el('small', { text: 'gazetka 100 stron · ' + usd(m.in_m) + ' / ' + usd(m.out_m) + ' za 1 mln tok.' }))));
+  const isBudget = kind === 'budget';
+  const input = el('input', { type: 'text', inputmode: 'decimal', value: isBudget ? budget : hours, 'aria-label': isBudget ? 'Budżet w USD' : 'Liczba godzin' });
+  const ok = el('button', { class: 'btn primary', type: 'button', text: 'Włącz płatny model' });
+  const check = () => { ok.disabled = busy || !pick || num(input.value) <= 0; ok.title = pick ? '' : 'Wybierz model z listy'; };
+  input.addEventListener('input', () => { if (isBudget) budget = input.value; else hours = input.value; check(); });
+  ok.addEventListener('click', async () => {
+    const v = num(input.value);
+    if (await call('paid_set', isBudget ? { model: pick, budget: v } : { model: pick, hours: v })) { want = false; toast('Płatny model włączony'); draw(); }
+  });
+  check();
+  const quick = isBudget ? ['1', '2'].map(v => {
+    const b = el('button', { class: 'btn sm', type: 'button', text: v + ' USD' });
+    b.addEventListener('click', () => { budget = v; input.value = v; check(); });
+    return b;
+  }) : [];
+  return [
+    el('div', { class: 'gz-opts' }, ...models),
+    el('div', { class: 'gz-hours', role: 'radiogroup', 'aria-label': 'Rodzaj limitu' },
+      chip('ai-kind', 'budget', isBudget, 'Do kwoty', () => { kind = 'budget'; draw(); }),
+      chip('ai-kind', 'hours', !isBudget, 'Na czas', () => { kind = 'hours'; draw(); })),
+    el('div', { class: 'ai-limit' }, input, el('span', { text: isBudget ? 'USD' : 'godz.' }), ...quick),
+    el('p', { class: 'hint', text: (info.balance != null ? 'Saldo OpenRouter: ' + money(info.balance, rate) + '. ' : '')
+      + 'Koszt gazetki to szacunek (' + info.est_in + ' tokenów wejścia i ' + info.est_out + ' wyjścia na stronę). '
+      + (isBudget ? 'Budżet może być przekroczony o koszt zapytań, które już trwają.' : 'Przy limicie czasu kwota nie jest ograniczona (poza saldem i limitem klucza).') }),
+    ok,
+  ];
 }
 
-O.paidPanel = function () {
-  const box = el('details', { class: 'panel note-connect gz-paidpanel' });
-  let opened = false;
-  box.addEventListener('toggle', () => { opened = box.open; });
+function draw() {
+  if (!st) { body.replaceChildren(el('p', { class: 'sub', text: 'Sprawdzam…' })); return; }
+  const c = st.consent, e = st.ended;
+  const rows = [el('div', { class: 'gz-hours', role: 'radiogroup', 'aria-label': 'Tryb AI' },
+    chip('ai-mode', 'free', !c && !want, 'Darmowe (domyślnie)', async () => { want = false; if (c) await call('paid_off', {}); draw(); }),
+    chip('ai-mode', 'paid', !!c || want, 'Płatny model', () => { want = true; if (!info) loadModels(); else draw(); }))];
+  if (c) {
+    rows.push(el('p', { text: 'Działa: ' + c.model + (c.budget
+      ? '. Wydano ' + usd(c.spent) + ' z ' + usd(c.budget) + '.'
+      : '. Do ' + when(c.until) + ' (jeszcze ' + leftText(left()) + '). Wydano ' + usd(c.spent) + '.') }));
+    const off = el('button', { class: 'btn sm', type: 'button', text: 'Wróć do darmowych' });
+    off.disabled = busy;
+    off.addEventListener('click', () => call('paid_off', {}));
+    rows.push(off);
+  } else if (want) {
+    if (loading) rows.push(el('p', { class: 'sub', text: 'Pobieram listę modeli i cennik z OpenRoutera…' }));
+    else if (!st.has_key) rows.push(el('p', { class: 'form-err', text: 'Najpierw zapisz klucz OpenRouter (Gazetki, „Ustawienia OpenRouter”).' }));
+    else if (!info || !info.models || !info.models.length) rows.push(el('p', { class: 'sub', text: 'OpenRouter nie podał teraz cennika modeli. Spróbuj za chwilę.' }));
+    else rows.push(...form());
+  } else if (e) {
+    rows.push(el('p', { class: 'sub', text: (e.budget ? 'Budżet ' + usd(e.budget) + ' wyczerpany (wydano ' + usd(e.spent) + ')' : 'Czas minął ' + when(e.until) + ' (wydano ' + usd(e.spent) + ')') + '. Działają darmowe modele.' }));
+  }
+  rows.push(el('p', { class: 'hint', text: 'Tryb obejmuje całą stronę: wgrywanie PDF, łączenie produktów, nazwy i duplikaty, zdjęcia AI i raporty. Płatny model jest pytany pierwszy, darmowe zostają zapasem.' }));
+  body.replaceChildren(...rows);
+}
 
-  const draw = () => {
-    if (!box.isConnected && views.has(draw) && box._seen) { views.delete(draw); return; }
-    if (box.isConnected) box._seen = true;
-    const c = st && st.consent;
-    if (c && !timer) timer = setInterval(tick, 30000);
-    const chk = el('input', { type: 'checkbox', 'aria-label': 'Włącz płatny model' });
-    chk.checked = !!c || want;
-    chk.disabled = busy || !st;
-    chk.addEventListener('change', async () => {
-      if (c && !chk.checked) { await call('paid_off', {}); want = false; return; }
-      want = chk.checked;
-      if (want && !info) loadModels(); else redraw();
-    });
-    const rows = [
-      el('summary', { text: 'Płatny model AI: ' + (c ? 'aktywny do ' + hhmm(c.until) + ' (' + short(c.model) + ')' : 'wyłączony') }),
-      el('div', { class: 'note-row' }, el('label', { class: 'note gz-chk' }, chk, el('span', { text: ' Włącz płatny model (koszt z salda OpenRouter)' }))),
-    ];
-    if (c) {
-      rows.push(el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Model: ' + c.model + '. Zgoda do ' + hhmm(c.until) + ' (zostało ' + leftText(left()) + '). Wydano od początku zgody: ' + usd(c.spent || 0)
-        + '. OpenRouter podaje koszt po każdym zapytaniu, więc suma jest dokładna, ale nie obejmuje zapytań w trakcie.' })));
-      const off = el('button', { class: 'btn sm', type: 'button', text: 'Cofnij zgodę teraz' });
-      off.disabled = busy;
-      off.addEventListener('click', async () => { await call('paid_off', {}); want = false; });
-      rows.push(el('div', { class: 'note-row' }, off));
-    } else if (want) {
-      if (loading) rows.push(el('p', { class: 'sub', text: 'Pobieram listę modeli i cennik z OpenRoutera…' }));
-      else if (!st || !st.has_key) rows.push(el('p', { class: 'form-err', text: 'Najpierw zapisz klucz OpenRouter (Gazetki, „Ustawienia OpenRouter”).' }));
-      else if (!info || !info.models || !info.models.length) rows.push(el('p', { class: 'sub', text: 'OpenRouter nie podał teraz cennika modeli. Spróbuj za chwilę.' }));
-      else {
-        const rate = info.usd_pln;
-        const opts = info.models.map(m => {
-          const r = el('input', { type: 'radio', name: 'gz-paid-pick', value: m.id });
-          r.checked = pick === m.id;
-          r.addEventListener('change', () => { pick = m.id; redraw(); });
-          return el('label', { class: 'gz-opt' + (pick === m.id ? ' sel' : '') }, r,
-            el('span', { class: 'gz-opt-name' }, el('b', { text: m.name }), el('small', { text: m.id })),
-            el('span', { class: 'gz-opt-cost' }, el('b', { text: usd(m.in_m) + ' / ' + usd(m.out_m) }), el('small', { text: 'wejście / wyjście za 1 mln tokenów' })));
-        });
-        const dur = el('div', { class: 'gz-hours', role: 'radiogroup', 'aria-label': 'Czas zgody' }, ...info.hours.map(h => {
-          const r = el('input', { type: 'radio', name: 'gz-paid-hours', value: String(h) });
-          r.checked = hours === h;
-          r.addEventListener('change', () => { hours = h; redraw(); });
-          return el('label', { class: 'gz-hour' + (hours === h ? ' sel' : '') }, r, el('span', { text: 'Zgoda na ' + h + ' h' }));
-        }));
-        const ok = el('button', { class: 'btn primary', type: 'button', text: 'Zatwierdź' });
-        ok.disabled = busy || !pick;
-        ok.title = pick ? '' : 'Wybierz model z listy';
-        ok.addEventListener('click', async () => {
-          if (await call('paid_set', { model: pick, hours })) { want = false; toast('Płatny model włączony na ' + hours + ' h'); }
-        });
-        rows.push(el('div', { class: 'gz-opts' }, ...opts), dur,
-          el('p', { class: 'hint', text: (info.balance != null ? 'Saldo OpenRouter: ' + money(info.balance, rate) + '. ' : '')
-            + 'Ceny z cennika OpenRouter. Zdjęcia AI i raporty kosztują zwykle ułamki centa za zapytanie; łączenie produktów i nazwy zależą od liczby pozycji.' }), ok);
-      }
-    }
-    rows.push(el('p', { class: 'hint', text: 'Zgoda obejmuje funkcje AI w tle: łączenie produktów w Gazetkach, czytelne nazwy i duplikaty notatek, zdjęcia AI oraz raporty. Wybrany model jest pytany jako pierwszy, darmowe zostają zapasem. Po upływie czasu wszystko wraca do darmowych modeli. Wgrywanie PDF ma osobny przycisk płatnego modelu.' }));
-    box.replaceChildren(...rows);
-    box.open = opened || !!want;
-  };
-  views.add(draw);
-  draw();
-  if (!st) refresh();
-  return box;
-};
-if (/^#\/?kategorie/.test(location.hash)) O.route();
+btn.addEventListener('click', () => { draw(); dlg.showModal(); refresh(); });
+// w trybie płatnym licznik w nagłówku odświeża się sam (koszt rośnie też od zadań w tle)
+setInterval(() => {
+  if (st && st.consent && document.activeElement?.closest('.ai-limit') == null) refresh();
+}, 30000);
+refresh();
 })();

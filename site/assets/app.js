@@ -776,7 +776,7 @@ async function viewNotesAdmin() {
     el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Własne marki sklepów (dopisują się do wbudowanych: SilverCrest, Parkside, Livarno, Pilos, K-Classic, Carrefour Bio i inne). Warianty zapisu z odstępem i łącznikiem są rozpoznawane same.' })),
     brands, el('div', { class: 'note-row' }, brandsSave));
 
-  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), names, lfNames, dups, mergeBar, list);
+  view.replaceChildren(head, catTabs(true), hint, addPanel, connect, names, lfNames, dups, mergeBar, list);
 }
 
 /* ---------- Kategorie ---------- */
@@ -920,7 +920,7 @@ async function viewCats() {
   drawSources();
 
   if (location.hash === NOTES_HASH) return;
-  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), ...(window.OKZ.paidPanel ? [window.OKZ.paidPanel()] : []), imgaiPanel(), reportsPanel()]), list,
+  view.replaceChildren(...(LIMITED ? [head] : [head, catTabs(false), imgaiPanel(), reportsPanel()]), list,
     el('div', { class: 'section-title' }, el('h2', { text: 'Strony do przeszukiwania' }), sub),
     el('p', { class: 'hint', text: 'Adresy z tej listy trafiają do zadania wyszukującego jako dodatkowe źródła obok standardowych sklepów i serwisów. Wyłączona strona zostaje na liście, ale nie jest przeszukiwana.' }),
     srcPanel);

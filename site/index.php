@@ -95,6 +95,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
     <?php endif; ?>
   </nav>
   <div class="tools">
+    <?php if ($owner): ?><button class="btn ghost ai-mode" id="aiMode" type="button" aria-haspopup="dialog">AI</button><?php endif; ?>
     <button class="icon-btn" id="theme" type="button" aria-label="Przełącz motyw"></button>
     <form method="post" class="logout">
       <input type="hidden" name="act" value="logout">
