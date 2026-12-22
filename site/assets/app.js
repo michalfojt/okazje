@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
 const LIMITED = document.body.hasAttribute('data-limited');
 const GUEST = document.body.hasAttribute('data-guest'); // tylko odczyt: Oferty i Gazetki
-const HOME = LIMITED ? 'produkty' : GUEST ? 'oferty' : 'dzis';
+const HOME = LIMITED ? 'produkty' : 'oferty';
 
 /* ---------- ikony (statyczne ścieżki, lucide) ---------- */
 const ICON = {
@@ -815,20 +815,13 @@ async function viewNotesAdmin() {
   };
   const lfRows = lf.review_rows.map(r => fixCard({ meta: [r.shop, r.score != null ? 'pewność ' + r.score + '%' : ''].filter(Boolean).join(' · '), old: r.name,
     suggest: r.suggest, reason: r.reason, save: (name, card) => lfDecide(r.key, true, name, card), keep: card => lfDecide(r.key, false, '', card) }));
-  const brands = el('textarea', { rows: '6', maxlength: '20000', 'aria-label': 'Własne marki', placeholder: 'Marka | Sklep | wariant, wariant (po jednej w wierszu)' });
-  brands.value = lf.brands;
-  const brandsSave = el('button', { class: 'btn sm', type: 'button', text: 'Zapisz słownik marek' });
-  brandsSave.addEventListener('click', async () => {
-    try { const r = await api('lf_brands_save', { method: 'POST', body: { text: brands.value } }); toast('Zapisano wpisów: ' + r.count); } catch (ex) { toast(ex.message, true); }
-  });
   const lfInfo = [lf.key ? '' : 'Brak klucza OpenRouter (Gazetki, „Ustawienia OpenRouter”).', lf.error].filter(Boolean).join(' ');
   const lfNames = el('details', { class: 'panel note-connect', open: lf.review > 0 },
     el('summary', { text: 'Nazwy z gazetek: czeka ' + lf.waiting + ', poprawione ' + lf.applied + ', do sprawdzenia ' + lf.review }),
     el('div', { class: 'note-row' }, el('label', { class: 'note' }, lfOn, ' Poprawiaj nazwy pozycji gazetek w tle. Reguły i słownik marek działają przy każdym imporcie, model zmienia nazwę sam tylko przy ocenie powyżej ' + lf.threshold + '%.'), lfRun),
     lfInfo ? el('div', { class: 'note-row' }, el('div', { class: 'note', text: lfInfo })) : null,
     ...lfRows,
-    el('div', { class: 'note-row' }, el('div', { class: 'note', text: 'Własne marki sklepów (dopisują się do wbudowanych: SilverCrest, Parkside, Livarno, Pilos, K-Classic, Carrefour Bio i inne). Warianty zapisu z odstępem i łącznikiem są rozpoznawane same.' })),
-    brands, el('div', { class: 'note-row' }, brandsSave));
+    el('div', { class: 'note-row' }, el('a', { class: 'ui-link', href: '#/marki', text: 'Marki własne marketów' })));
 
   view.replaceChildren(head, catTabs(true), hint, lfNames, names, dups, addPanel, connect, mergeBar, list);
 }
@@ -989,7 +982,7 @@ function viewDeals() {
 }
 function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
 /* pozycja menu, pod którą leży dana trasa */
-const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', szukaj: 'dzis' };
+const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', szukaj: 'dzis' };
 const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {

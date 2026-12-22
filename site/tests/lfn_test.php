@@ -119,6 +119,19 @@ $ok(lfn_sweep() === 1 && $find('Płyn')['name'] === 'Płyn do naczyń 500 ml' &&
 $ok(lfn_sweep() === 0, 'przegląd jest idempotentny');
 $ok(lfn_settings()['on'] === true, 'domyślnie włączone');
 
+// baza marek własnych marketów
+$ok(lfn_brand_db()['Mleczna Dolina']['shop'] === 'Biedronka', 'marka wbudowana z marketem');
+$ok(lfn_brand_add('Mleczna Kraina', 'Biedronka', 'ml. kraina') === null && lfn_brand_db()['Mleczna Kraina']['custom'], 'dodanie marki');
+$ok(lfn_brand_add('x', '', '') !== null, 'za krótka nazwa marki');
+$ok(in_array('Mleczna Kraina', lfn_brands_in('Masło MLECZNA KRAINA 200 g'), true), 'marka rozpoznana w nazwie');
+$ok(lfn_brand_lost('Ser Mleczna Kraina', 'Ser mleczny') === 'Mleczna Kraina', 'zgubiona marka');
+$ok(in_array('Mleczna Kraina', lfn_brands_for(['Biedronka'])['Biedronka'], true) && !isset(lfn_brands_for(['Biedronka'])['Lidl']), 'marki tylko sklepów z paczki');
+$ok(str_contains(lfn_prompt_write([], lfn_brands_for(['Biedronka'])), 'Mleczna Kraina'), 'marki w podpowiedzi dla modelu');
+$ok(isset(lfn_vocab([])['kraina']), 'słowa z marek są znane');
+$ok(lfn_brand_remove('Marinero') && !isset(lfn_brand_db()['Marinero']) && in_array('Marinero', lfn_brand_list()['hidden'], true), 'usunięcie wbudowanej');
+$ok(lfn_brand_restore('Marinero') && isset(lfn_brand_db()['Marinero']), 'przywrócenie');
+$ok(lfn_brand_remove('Mleczna Kraina') && !isset(lfn_brand_db()['Mleczna Kraina']) && !lfn_brand_remove('Nie ma takiej'), 'usunięcie własnej');
+
 proc_terminate($srv);
 unlink("$site/lfn_mock.php");
 echo $fail ? "lfn_test: $fail błędów\n" : "lfn_test: OK ($n sprawdzeń)\n";

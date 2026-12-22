@@ -1,5 +1,6 @@
 /* Menu, ekrany „Dziś”, „Lista zakupów”, „Więcej”, „Szukaj” i zwarte karty okazji. Zmienne z app.css. */
 .tabs a .i { display: none; }
+.tabs .l-short { display: none; }
 .ui-mob { display: none; }
 .top-search { flex: 1 1 220px; max-width: 420px; margin: 0; }
 .top-search input { width: 100%; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; height: 36px; padding: 0 12px; }
@@ -69,6 +70,8 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
   }
   .tabs a { flex-direction: column; justify-content: center; gap: 2px; min-height: 50px; height: auto; padding: 0 2px; font-size: 12px; white-space: nowrap; }
   .tabs a .i { display: block; width: 22px; height: 22px; }
+  .tabs .l-long { display: none; }
+  .tabs .l-short { display: inline; }
   .tabs a.on { color: var(--ac); font-weight: 600; }
   .tabs a.on::after { display: none; }
   main { padding: 14px 14px 96px; }
@@ -114,3 +117,16 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
   .top .tools { gap: 4px; }
   .top .tools a[href="users.php"] { display: none; }
 }
+
+/* siedem zakładek na wąskim telefonie */
+@media (max-width: 420px) {
+  .tabs a { font-size: 10.5px; letter-spacing: -.01em; padding: 0; }
+  .tabs { padding-left: 2px; padding-right: 2px; }
+}
+
+/* marki własne */
+.ui-brand-add { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.ui-brand-add input, .ui-brand-add select { flex: 1 1 200px; min-width: 0; height: 40px; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; padding: 0 12px; color: var(--tx); font: inherit; }
+.ui-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.ui-chips button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--mut); cursor: pointer; font: inherit; font-size: 14px; }
+.ui-chips button.on { background: var(--s2); color: var(--tx); }

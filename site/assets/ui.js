@@ -6,7 +6,7 @@ const O = window.OKZ;
 if (!O) return;
 const { el, icon, toast, api, S, safeHref, plural, view, ICON, LIMITED, GUEST, listAdd, loadState, fmtShort, trackTabs } = O;
 const OWNER = !LIMITED && !GUEST;
-const here = () => (location.hash.replace(/^#\/?/, '') || (OWNER ? 'dzis' : '')).split('?')[0];
+const here = () => (location.hash.replace(/^#\/?/, '') || (OWNER ? 'oferty' : '')).split('?')[0];
 
 const WEEKDAY = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
 const MONTH = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -167,14 +167,65 @@ async function viewMore() {
     link('#/archiwum', 'Archiwum cen', 'Historia cen z ofert i gazetek'),
     link('#/kategorie?notatki', 'Do decyzji', 'Nazwy, duplikaty i połączenie z iPhonem'),
     link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
-    link('#/lista', 'Lista zakupów'),
+    link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
-  if (LIMITED) rows.push(link('#/lista', 'Lista zakupów'), link('#/kategorie', 'Kategorie'));
+  if (LIMITED) rows.push(link('#/kategorie', 'Kategorie'));
   rows.push(
     act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
     act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
   view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Więcej'), box(...rows.filter(Boolean))));
+}
+
+/* ---------- Marki własne marketów ---------- */
+async function viewBrands() {
+  view.replaceChildren(el('div', { class: 'skel' }));
+  let data = await api('brands');
+  if (here() !== 'marki') return;
+  let shop = '*';
+  const holder = el('div', { class: 'ui-col' });
+  const change = async (a, body, done) => {
+    try { data = await api(a, { method: 'POST', body }); if (done) done(); draw(); }
+    catch (e) { toast(e.message, true); }
+  };
+  const name = el('input', { type: 'text', maxlength: '60', placeholder: 'np. Mleczna Dolina', 'aria-label': 'Nazwa marki' });
+  const market = el('select', { 'aria-label': 'Market' }, el('option', { value: '', text: 'Bez marketu' }), ...data.shops.map(s => el('option', { value: s, text: s })));
+  const alias = el('input', { type: 'text', maxlength: '300', placeholder: 'Inne zapisy, po przecinku (opcjonalnie)', 'aria-label': 'Inne zapisy marki' });
+  const form = el('form', { class: 'ui-brand-add', novalidate: true }, name, market, alias, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj markę'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = name.value.trim();
+    if (!n) { name.focus(); return; }
+    change('brand_add', { name: n, shop: market.value, alias: alias.value }, () => { toast('Zapisano markę: ' + n); name.value = ''; alias.value = ''; });
+  });
+  const find = el('input', { type: 'search', maxlength: '60', placeholder: 'Szukaj marki', 'aria-label': 'Szukaj marki' });
+  find.addEventListener('input', () => draw());
+  const chips = el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Market' });
+
+  const row = b => el('div', { class: 'ui-row' },
+    el('div', { class: 'ui-main' }, el('b', { text: b.name }), b.alias.length ? el('small', { text: 'także: ' + b.alias.join(', ') }) : null,
+      b.custom ? el('small', { class: 'ui-mine', text: 'dodana przez Ciebie' }) : null),
+    el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń markę: ' + b.name, title: 'Usuń', onclick: () => change('brand_remove', { name: b.name }, () => toast('Usunięto: ' + b.name)) }, icon('trash')));
+  function draw() {
+    const names = [...new Set(data.brands.map(b => b.shop))].sort((a, b) => {
+      const i = s => s === '' ? 99 : data.shops.includes(s) ? data.shops.indexOf(s) : 50;
+      return i(a) - i(b) || a.localeCompare(b, 'pl');
+    });
+    if (shop !== '*' && !names.includes(shop)) shop = '*';
+    chips.replaceChildren(...['*', ...names].map(s => el('button', { type: 'button', class: s === shop ? 'on' : '', 'aria-pressed': String(s === shop),
+      text: s === '*' ? 'Wszystkie (' + data.brands.length + ')' : (s || 'Bez marketu'), onclick: () => { shop = s; draw(); } })));
+    const q = find.value.trim().toLowerCase();
+    const groups = names.filter(s => shop === '*' || s === shop).map(s => [s, data.brands.filter(b => b.shop === s && (!q || has([b.name, ...b.alias].join(' '), q)))
+      .sort((a, b) => b.custom - a.custom || a.name.localeCompare(b.name, 'pl'))]).filter(g => g[1].length);
+    holder.replaceChildren(...groups.map(([s, rows]) => section((s || 'Bez marketu') + ' (' + rows.length + ')', null, box(...rows.map(row)))),
+      ...(groups.length ? [] : [box(none('Nie ma takiej marki. Możesz ją dodać powyżej.'))]),
+      ...(data.hidden.length ? [section('Usunięte z listy (' + data.hidden.length + ')', null, box(...data.hidden.map(h => el('div', { class: 'ui-row' },
+        el('div', { class: 'ui-main' }, el('b', { text: h })), el('button', { class: 'btn sm ghost', type: 'button', text: 'Przywróć', onclick: () => change('brand_restore', { name: h }) })))))] : []));
+  }
+  draw();
+  view.replaceChildren(el('div', { class: 'ui-narrow' },
+    head('Marki własne marketów', 'Program traktuje te nazwy jako marki: nie zmienia ich przy poprawianiu nazw z gazetek.'),
+    form, find, chips, holder));
 }
 
 /* ---------- Szukaj ---------- */
@@ -220,7 +271,7 @@ Object.assign(ICON, {
 /* ---------- trasy ---------- */
 O.routes.wiecej = viewMore;
 if (!GUEST) { O.routes.lista = viewList; O.routes.szukaj = viewSearch; }
-if (OWNER) O.routes.dzis = viewToday;
+if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; }
 
 const top = document.getElementById('topSearch');
 if (top) top.addEventListener('submit', e => {
@@ -230,5 +281,5 @@ if (top) top.addEventListener('submit', e => {
   if (here() === 'szukaj') O.route(); else location.hash = '#/szukaj';
 });
 
-if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj'].includes(here())) O.route();
+if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki'].includes(here())) O.route();
 })();

@@ -22,7 +22,7 @@ function api3(string $a, string $method, array $body): void {
         case 'notes': {
             require_once __DIR__ . '/lib13.php';
             require_once __DIR__ . '/lib16.php';
-            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status(), 'lfnames' => lfn_status() + ['brands' => lfn_brands_text()], 'dups' => merge_status()]);
+            out(['notes' => notes_list(), 'token' => notes_token(), 'names' => name_status(), 'lfnames' => lfn_status(), 'dups' => merge_status()]);
         }
 
         // łączenie duplikatów
@@ -90,12 +90,14 @@ function api3(string $a, string $method, array $body): void {
         // nazwy pozycji gazetek (reguły, słownik marek, model)
         case 'lf_names_save': {
             $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
             lfn_settings_set(['on' => (bool)($body['on'] ?? true)]);
             out(['ok' => true]);
         }
 
         case 'lf_names_run': {
             $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
             require_once __DIR__ . '/lib13.php';
             session_write_close();
             set_time_limit(200);
@@ -104,15 +106,39 @@ function api3(string $a, string $method, array $body): void {
 
         case 'lf_names_decide': {
             $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
             if (!lfn_decide(text($body['key'] ?? '', 300), (bool)($body['accept'] ?? false), text($body['name'] ?? '', 200))) fail('Nie można zmienić tej nazwy (kolizja z inną pozycją albo pozycji już nie ma).');
             out(['ok' => true]);
         }
 
         case 'lf_brands_save': {
             $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
             [$n, $err] = lfn_brands_save(text($body['text'] ?? '', 20000));
             if ($err !== null) fail($err);
             out(['ok' => true, 'count' => $n]);
+        }
+
+        case 'brands': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            out(lfn_brand_list());
+        }
+
+        case 'brand_add': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            $err = lfn_brand_add(text($body['name'] ?? '', 80), text($body['shop'] ?? '', 60), text($body['alias'] ?? '', 800));
+            if ($err !== null) fail($err);
+            out(['ok' => true] + lfn_brand_list());
+        }
+
+        case 'brand_remove':
+        case 'brand_restore': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            $name = text($body['name'] ?? '', 80);
+            if (!($a === 'brand_remove' ? lfn_brand_remove($name) : lfn_brand_restore($name))) fail('Nie ma takiej marki.', 404);
+            out(['ok' => true] + lfn_brand_list());
         }
 
         case 'note_add': {
