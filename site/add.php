@@ -25,6 +25,13 @@ if ($saved === '' || !hash_equals($saved, $given)) { usleep(400000); say('Zły t
 try {
     $text = $in['text'] ?? '';
     $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
+    // skrót „Przepis do zakupów”: ten sam adres i token, grupa na liście zakupów właściciela
+    if (($in['mode'] ?? '') === 'recipe') {
+        require_once __DIR__ . '/lib25.php';
+        set_time_limit(180);
+        ignore_user_abort(true);
+        say(rc_add((string)cfg('user'), $text));
+    }
     $r = notes_add($text);
     if ($r['found'] === 0) say('Nie znalazłem żadnego linku w przesłanej treści (odebrane znaki: ' . mb_strlen(trim($text)) . ').');
     $msg = $r['added'] ? "Dodano: {$r['added']}." : ($r['updated'] ? 'Bez nowych.' : 'Nic nowego.');

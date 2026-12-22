@@ -338,7 +338,9 @@ function api3(string $a, string $method, array $body): void {
             require_once __DIR__ . '/lib18.php';
             $id = text($body['id'] ?? '', 20);
             $done = (bool)($body['done'] ?? false);
-            $items = list_change((string)auth_user(), function (array $items) use ($a, $id, $done) {
+            $rec = text($body['rec'] ?? '', 20);
+            $items = list_change((string)auth_user(), function (array $items) use ($a, $id, $done, $rec) {
+                if ($a === 'list_remove' && $rec !== '') return array_filter($items, fn($x) => ($x['rec']['id'] ?? '') !== $rec);
                 if ($a === 'list_clear') return array_filter($items, fn($x) => empty($x['done']));
                 if ($a === 'list_remove') return array_filter($items, fn($x) => ($x['id'] ?? '') !== $id);
                 return array_map(fn($x) => ($x['id'] ?? '') === $id ? ['done' => $done] + $x : $x, $items);

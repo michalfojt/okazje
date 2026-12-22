@@ -189,7 +189,9 @@ async function viewList() {
       el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń z listy: ' + x.name, title: 'Usuń', onclick: () => change('list_remove', { id: x.id }) }, icon('trash')));
   };
   const share = async () => {
-    const text = items.filter(x => !x.done).map(x => '- ' + [x.name, x.shop, x.price].filter(Boolean).join(', ')).join('\n');
+    const open = items.filter(x => !x.done);
+    const text = open.map((x, i) => (x.rec && (!i || open[i - 1].rec?.id !== x.rec.id) ? x.rec.title + ':\n' : (!x.rec && i && open[i - 1].rec ? '\nPozostałe:\n' : ''))
+      + '- ' + [x.name, x.shop, x.price].filter(Boolean).join(', ')).join('\n');
     if (!text) { toast('Lista jest pusta'); return; }
     try {
       if (navigator.share) await navigator.share({ title: 'Lista zakupów', text });
@@ -205,12 +207,19 @@ async function viewList() {
   const adder = addForm(async () => { items = (await api('list_get')).items; draw(); });
   function draw() {
     const typing = adder.contains(document.activeElement) ? document.activeElement : null;
-    const shops = [...new Set(items.map(x => x.shop || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, 'pl'));
+    const plain = items.filter(x => !x.rec);
+    const recipes = [...new Map(items.filter(x => x.rec).map(x => [x.rec.id, x.rec])).values()];
+    const recipe = r => section(r.title, el('span', { class: 'ui-rec-act' },
+      r.url ? el('a', { class: 'ui-list-link', href: safeHref(r.url), target: '_blank', rel: 'noopener noreferrer', text: 'przepis' }) : '',
+      el('button', { class: 'btn sm ghost', type: 'button', text: 'Usuń przepis', onclick: () => change('list_remove', { rec: r.id }) })),
+      box(...byGroup(items.filter(x => x.rec && x.rec.id === r.id))));
+    const shops = [...new Set(plain.map(x => x.shop || ''))].sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, 'pl'));
     let now = 0, before = 0;
     items.forEach(x => { const p = num(x.price); if (p == null) return; const o = num(x.old_price); now += p; before += o && o > p ? o : p; });
     const done = items.filter(x => x.done).length;
     holder.replaceChildren(...[
-      ...shops.map(s => section(s || 'Bez sklepu', null, box(...byGroup(items.filter(x => (x.shop || '') === s))))),
+      ...recipes.map(recipe),
+      ...shops.map(s => section(s || 'Bez sklepu', null, box(...byGroup(plain.filter(x => (x.shop || '') === s))))),
       items.length ? null : box(none('Lista jest pusta. Dodaj pozycje z gazetek albo wpisz nazwę poniżej.')),
       adder,
       now ? el('div', { class: 'ui-box ui-sum' }, el('div', {}, el('span', { text: 'Razem, po 1 szt.' }), el('b', { text: money(now) })),

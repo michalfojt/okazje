@@ -51,6 +51,7 @@ const LIST_CAT_RULES = [
 
 /** @param array<string,array> $cache opisy modelu (class_cache) */
 function list_cat(array $x, array $cache): string {
+    if (isset(LIST_CATS[$x['rcat'] ?? ''])) return $x['rcat']; // grupa z przepisu (lib25)
     $it = $x['it'] ?? ['name' => (string)$x['name']];
     $cat = $cache[group_key($it)]['r']['kategoria'] ?? null;
     if (is_string($cat) && $cat !== 'inne' && isset(LIST_CATS[$cat])) return $cat;
@@ -62,7 +63,8 @@ function list_cat(array $x, array $cache): string {
 /** Kolejność: sklep (bez sklepu na końcu), grupa towarowa, nazwa. */
 function list_sort(array $items): array {
     $rank = array_flip(array_keys(LIST_CATS));
-    $key = fn(array $x) => [empty($x['shop']) ? 1 : 0, slug((string)($x['shop'] ?? '')), $rank[$x['cat'] ?? 'inne'] ?? 99, slug((string)$x['name']), (string)$x['id']];
+    // przepisy na początku, każdy w swoim bloku
+    $key = fn(array $x) => [isset($x['rec']) ? 0 : 1, (string)($x['rec']['title'] ?? ''), (string)($x['rec']['id'] ?? ''), empty($x['shop']) ? 1 : 0, slug((string)($x['shop'] ?? '')), $rank[$x['cat'] ?? 'inne'] ?? 99, slug((string)$x['name']), (string)$x['id']];
     usort($items, fn($a, $b) => $key($a) <=> $key($b));
     return $items;
 }
@@ -71,7 +73,7 @@ function list_sort(array $items): array {
 function list_view(array $items): array {
     return array_map(function (array $x) {
         $x['group'] = LIST_CATS[$x['cat'] ?? 'inne'] ?? LIST_CATS['inne'];
-        unset($x['own'], $x['it'], $x['chk'], $x['td_n']);
+        unset($x['own'], $x['it'], $x['chk'], $x['td_n'], $x['rcat']);
         return $x;
     }, list_sort($items));
 }

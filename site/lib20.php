@@ -27,7 +27,7 @@ function td_all(): array { $d = jread('todoist', []); return is_array($d) ? $d :
 
 function td_settings(string $user): array {
     $s = td_all()[$user] ?? [];
-    return (is_array($s) ? $s : []) + ['token' => '', 'project' => '', 'section' => '', 'label' => '', 'last' => null, 'msg' => null, 'del' => [], 'ord' => ''];
+    return (is_array($s) ? $s : []) + ['token' => '', 'project' => '', 'section' => '', 'label' => '', 'last' => null, 'msg' => null, 'del' => [], 'ord' => '', 'rec' => []];
 }
 
 /** Zapis ustawień konta. Wołać wewnątrz locked(). */
@@ -116,7 +116,7 @@ function td_save_token(string $user, string $token): array {
         // token innego konta: poprzednio wybranej listy tam nie ma
         if ($s['project'] !== '' && !in_array($cur, array_column($lists, 'id'), true)) {
             td_unlink_items($user);
-            $s = ['project' => '', 'section' => '', 'label' => '', 'last' => null, 'del' => [], 'ord' => ''] + $s;
+            $s = ['project' => '', 'section' => '', 'label' => '', 'last' => null, 'del' => [], 'ord' => '', 'rec' => []] + $s;
         }
         td_put($user, ['token' => $token, 'msg' => null] + $s);
     });
@@ -149,7 +149,7 @@ function td_select(string $user, string $list): void {
     [$project, $section] = td_split($list) ?? throw new TdError('Nieprawidłowa lista.');
     locked(function () use ($user, $project, $section, $row) {
         $s = td_settings($user);
-        if ([$s['project'], $s['section']] !== [$project, $section]) { td_unlink_items($user); $s['del'] = []; $s['last'] = null; $s['ord'] = ''; }
+        if ([$s['project'], $s['section']] !== [$project, $section]) { td_unlink_items($user); $s['del'] = []; $s['last'] = null; $s['ord'] = ''; $s['rec'] = []; }
         td_put($user, ['project' => $project, 'section' => $section, 'label' => $row['name'], 'msg' => null] + $s);
     });
 }
@@ -318,14 +318,17 @@ function td_sync_run(string $user, array $s): ?string {
     };
     $linked = array_flip(array_filter(array_map(fn($x) => $x['td']['id'] ?? null, $items)));
     $blocked = array_flip(array_column($s['del'], 'id'));
-    $free = array_diff_key($remote, $linked, $blocked);
+    $parents = td_recipes($user, $s, $items, $remote, $complete);
+    $free = array_diff_key($remote, $linked, $blocked, array_flip($parents));
     $freeNames = array_filter(array_map(fn($t) => slug(td_name((string)$t['content'])), $free));
 
     foreach ($items as $ix => $x) {
         $id = $x['id']; $done = !empty($x['done']);
         if (!isset($x['td'])) {
             if ($done) continue;
-            $k = array_search(slug((string)$x['name']), $freeNames, true);
+            $rec = $x['rec']['id'] ?? null;
+            if ($rec !== null && !isset($parents[$rec])) continue; // zadanie przepisu nie powstało, następnym razem
+            $k = $rec !== null ? false : array_search(slug((string)$x['name']), $freeNames, true);
             if ($k !== false) {
                 $patch[$id]['td'] = ['id' => (string)$k, 'name' => (string)$free[$k]['content'], 'done' => false, 'src' => false, 'at' => 0,
                     'desc' => $flat($free[$k]['description'] ?? '') === '' ? '' : null];
@@ -336,7 +339,8 @@ function td_sync_run(string $user, array $s): ?string {
             $try = (int)($x['td_n'] ?? 0);
             $uuid = td_uuid('add', $user, $id, $project, $section, (string)$try);
             $temp = td_uuid('temp', $uuid);
-            $args = ['content' => $x['name'], 'description' => list_desc($x), 'project_id' => $project] + ($section !== '' ? ['section_id' => $section] : []);
+            $args = ['content' => $x['name'], 'description' => list_desc($x), 'project_id' => $project] + ($section !== '' ? ['section_id' => $section] : [])
+                + ($rec !== null ? ['parent_id' => $parents[$rec]] : []);
             $add('item_add', $args, function (bool $ok, array $map) use (&$patch, $id, $temp, $x, $try, $start) {
                 if (isset($map[$temp])) $patch[$id]['td'] = ['id' => (string)$map[$temp], 'name' => $x['name'], 'done' => false, 'src' => false, 'at' => $start, 'desc' => list_desc($x)];
                 // polecenie wykonane już wcześniej: następna synchronizacja połączy po nazwie albo doda od nowa
@@ -402,7 +406,7 @@ function td_sync_run(string $user, array $s): ?string {
     }
 
     // kolejność: tylko gdy zmienił się skład listy, sklepy albo grupy
-    $rows = list_sort($rows);
+    $rows = list_sort(array_filter($rows, fn($x) => !isset($x['rec']))); // podzadania przepisu trzymają własną kolejność
     $ord = sha1(implode(',', array_column($rows, 'id')));
     if ($rows && $ord !== $s['ord']) {
         // zadania właśnie zamykane lub kasowane nie liczą się jako sąsiedzi
@@ -433,11 +437,16 @@ function td_sync_run(string $user, array $s): ?string {
 
     // nowe zadania z Todoist
     $import = [];
+    $titles = [];
+    foreach ($items as $x) if (isset($x['rec'])) $titles[$x['rec']['id']] = $x['rec'];
     foreach ($free as $tid => $t) {
+        // dopisane w Todoist pod przepisem trafia do tej samej grupy na stronie
+        $rec = array_search((string)($t['parent_id'] ?? ''), $parents, true);
         $name = td_name((string)($t['content'] ?? ''));
         if ($name === '') continue;
         $import[] = ['id' => bin2hex(random_bytes(4)), 'name' => $name, 'shop' => null, 'price' => null, 'old_price' => null, 'note' => v3_str($t['description'] ?? null, 200),
-            'ends' => null, 'done' => false, 'added' => date('c'), 'td' => ['id' => (string)$tid, 'name' => (string)$t['content'], 'done' => false, 'src' => true, 'at' => 0]];
+            'ends' => null, 'done' => false, 'added' => date('c'), 'td' => ['id' => (string)$tid, 'name' => (string)$t['content'], 'done' => false, 'src' => true, 'at' => 0]]
+            + ($rec !== false && isset($titles[$rec]) ? ['rec' => $titles[$rec]] : []);
     }
 
     $skipped = locked(function () use ($user, $s, $items, $patch, $drop, $import, $sent, $start, $ord) {
@@ -475,6 +484,52 @@ function td_sync_run(string $user, array $s): ?string {
     });
     if ($skipped) $warn = 'Lista na stronie mieści ' . LIST_MAX . ' pozycji. Pominięte zadania z Todoist: ' . $skipped . '.';
     return $err ?? $warn;
+}
+
+/**
+ * Przepis na liście to w Todoist zadanie z podzadaniami. Zakłada brakujące zadania nadrzędne, zamyka te,
+ * pod którymi nie ma już nic do kupienia. Mapa przepis => zadanie zostaje w ustawieniach ('rec').
+ * @return array<string,string> id przepisu => id zadania
+ */
+function td_recipes(string $user, array $s, array $items, array $remote, bool $complete): array {
+    $map = is_array($s['rec'] ?? null) ? array_map('strval', $s['rec']) : [];
+    $open = []; $new = []; $known = [];
+    foreach ($items as $x) {
+        if (!isset($x['rec'])) continue;
+        $known[$x['rec']['id']] = true;
+        if (!empty($x['done'])) continue;
+        $open[$x['rec']['id']] = true;
+        if (!isset($x['td'])) $new[$x['rec']['id']] = $x['rec'];
+    }
+    $cmd = []; $on = [];
+    foreach ($new as $id => $rec) {
+        if (isset($map[$id]) && (isset($remote[$map[$id]]) || !$complete)) continue;
+        unset($map[$id]);
+        $uuid = td_uuid('rec', $user, (string)$id, $s['project'], $s['section'], bin2hex(random_bytes(8)));
+        $temp = td_uuid('temp', $uuid);
+        $args = ['content' => $rec['title'], 'description' => (string)$rec['url'], 'project_id' => $s['project']] + ($s['section'] !== '' ? ['section_id' => $s['section']] : []);
+        $cmd[] = ['type' => 'item_add', 'uuid' => $uuid, 'temp_id' => $temp, 'args' => $args];
+        $on[$uuid] = function (bool $ok, array $ids) use (&$map, $id, $temp) { if (isset($ids[$temp])) $map[$id] = (string)$ids[$temp]; };
+    }
+    foreach ($map as $id => $tid) {
+        if (isset($open[$id])) continue;
+        if (!isset($remote[$tid])) { if (!isset($known[$id])) unset($map[$id]); continue; }
+        // coś dopisanego w Todoist pod przepisem, czego strona jeszcze nie zna: zadania nie zamykamy
+        $ours = array_column($s['del'], 'id');
+        foreach ($items as $x) if (isset($x['td'])) $ours[] = $x['td']['id'];
+        if (array_filter($remote, fn($t) => (string)($t['parent_id'] ?? '') === $tid && !in_array((string)$t['id'], $ours, true))) continue;
+        $uuid = td_uuid('recclose', $tid, bin2hex(random_bytes(8)));
+        $cmd[] = ['type' => 'item_close', 'uuid' => $uuid, 'args' => ['id' => $tid]];
+        $on[$uuid] = function () { return true; };
+    }
+    if ($cmd) td_commands($s['token'], $cmd, $on);
+    if ($map !== ($s['rec'] ?? [])) locked(function () use ($user, $s, $map) {
+        $now = td_settings($user);
+        if ($now['token'] !== $s['token'] || $now['project'] !== $s['project']) return;
+        $now['rec'] = $map;
+        td_put($user, $now);
+    });
+    return $map;
 }
 
 /** Wysyła polecenia paczkami; wynik każdego trafia do jego funkcji z $on. @return ?string komunikat o odrzuconych */

@@ -36,11 +36,11 @@ if ($path === '/sync') {
         if ($c['type'] === 'item_reorder') { foreach ($a['items'] as $o) $s['tasks'][$o['id']]['child_order'] = $o['child_order']; }
         elseif ($c['type'] === 'item_add') {
             $id = 't' . $s['next']++;
-            $s['tasks'][$id] = ['id' => $id, 'content' => $a['content'], 'description' => $a['description'] ?? '', 'project_id' => $a['project_id'], 'section_id' => $a['section_id'] ?? null, 'checked' => false, 'parent_id' => null,
+            $s['tasks'][$id] = ['id' => $id, 'content' => $a['content'], 'description' => $a['description'] ?? '', 'project_id' => $a['project_id'], 'section_id' => $a['section_id'] ?? null, 'checked' => false, 'parent_id' => isset($a['parent_id']) ? ($map[$a['parent_id']] ?? $a['parent_id']) : null,
                 'order_key' => !empty($s['nokeys']) ? null : ($a['order_key'] ?? 'b' . sprintf('%02d', $s['next'])), 'child_order' => 1000 + $s['next']];
             $map[$c['temp_id']] = $id;
         } elseif (!isset($s['tasks'][$id])) { $st[$u] = ['error' => 'Item not found', 'error_code' => 22, 'http_code' => 404]; continue; }
-        elseif ($c['type'] === 'item_close') $s['tasks'][$id]['checked'] = true;
+        elseif ($c['type'] === 'item_close') { $s['tasks'][$id]['checked'] = true; foreach ($s['tasks'] as &$t) if (($t['parent_id'] ?? null) === $id) $t['checked'] = true; unset($t); }
         elseif ($c['type'] === 'item_uncomplete') $s['tasks'][$id]['checked'] = false;
         elseif ($c['type'] === 'item_delete') unset($s['tasks'][$id]);
         elseif ($c['type'] === 'item_update') $s['tasks'][$id] = array_diff_key($a, ['id' => 1]) + $s['tasks'][$id];

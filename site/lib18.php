@@ -56,7 +56,7 @@ function list_add(string $user, array $in): array {
     $existed = false;
     $items = list_change($user, function (array $items) use ($row, $offer, &$existed) {
         foreach ($items as $i => $x) {
-            if (!empty($x['done']) || slug((string)$x['name']) !== slug($row['name'])) continue;
+            if (!empty($x['done']) || isset($x['rec']) || slug((string)$x['name']) !== slug($row['name'])) continue;
             // wpis z Todoist zostaje bez zmian; ten sam produkt z gazetki dostaje własną pozycję
             if (!empty($x['td']['src'])) { if ($row['shop'] !== null) continue; $existed = true; return $items; }
             $existed = true;

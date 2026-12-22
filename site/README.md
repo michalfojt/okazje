@@ -191,3 +191,12 @@ Więcej, „Integracje” (właściciel i konta dodatkowe, każde osobno). Użyt
 
 `list_refresh()` (cron, otwarcie listy, synchronizacja) wylicza dla pozycji dodanych z gazetek trwające promocje w sklepie dodania i w innych. Ten sam produkt to „połączony produkt” z Gazetek albo ta sama nazwa i gramatura. Po końcu promocji zostaje nazwa sklepu.
 Grupa towarowa: `kategoria` z opisu modelu (`data/groups-class.json`), a gdy jej nie ma, reguły `LIST_CAT_RULES`. Test: `tests/listpromo_test.php`.
+
+## Przepisy na liście zakupów (lib25.php)
+
+- Skrót „Przepis do zakupów” wysyła POST na `add.php` (`token` jak w „Do okazji”, `mode=recipe`, `text`: link albo zaznaczona lista składników). Grupa trafia na listę właściciela.
+- Składniki: JSON-LD `Recipe`, potem mikrodane, na końcu model wskazuje linie w tekście strony (przyjmowane tylko dosłowne).
+- Model (OpenRouter, te same ustawienia co przy nazwach) porządkuje nazwy i ilości; liczba spoza linii przepisu jest zastępowana odczytem z reguł. Bez klucza działają same reguły. Sumowanie w kodzie, różne jednostki zostają osobno („250 g + 2 łyżki”).
+- Ponowne wysłanie tego samego adresu zastępuje grupę.
+- Todoist: zadanie z nazwą przepisu i podzadania; puste zadanie przepisu jest zamykane.
+- Test: `tests/recipe_test.php`.
