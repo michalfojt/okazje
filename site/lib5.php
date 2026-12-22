@@ -139,6 +139,11 @@ function item_sane(array $it): array {
     }
     $it['check'] = null;
     $p = money_num($it['price'] ?? null); $o = money_num($it['old_price'] ?? null);
+    // „stara” cena niższa od nowej to błąd odczytu, nie przekreślamy jej
+    if ($p !== null && $o !== null && $o < $p && price_suffix($it['price']) === price_suffix($it['old_price'])) {
+        $it['old_price'] = null;
+        return $it;
+    }
     if ($p === null || $o === null || $p <= 0 || $o <= $p || price_suffix($it['price']) !== price_suffix($it['old_price'])) return $it;
     $calc = 100 * ($o - $p) / $o;
     $d = deal_parse($it['deal'] ?? null);

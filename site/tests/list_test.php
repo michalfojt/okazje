@@ -31,5 +31,9 @@ $t = today_view(true);
 eqv([], $t['drops'], 'bez historii nie ma spadków');
 eqv(0, array_sum($t['decide']), 'nic do decyzji');
 
+eqv('2,49 zł', price_show('2,49'), 'sama liczba to złote');
+eqv('3,90 zł', price_show('3.9'), 'kropka dziesiętna');
+eqv(null, item_sane(['price' => '19,90', 'old_price' => '3,49'])['old_price'], 'stara cena niższa od nowej znika');
+
 if ($err) { echo "BŁĘDY:\n - ", implode("\n - ", $err), "\n"; exit(1); }
 echo "list_test: OK ($n sprawdzeń)\n";

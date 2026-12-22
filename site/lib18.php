@@ -10,6 +10,13 @@ require_once __DIR__ . '/lib3.php';
 const LIST_MAX = 300;
 const TODAY_ROWS = 8;
 
+/** Cena do pokazania: sama liczba z gazetki („2,49”, „3.99”) to złote. */
+function price_show(mixed $v): ?string {
+    $t = price_clean($v);
+    if ($t !== null && preg_match('/^(\d{1,6})(?:[.,](\d{1,2}))?$/', trim($t), $m)) return $m[1] . (isset($m[2]) ? ',' . str_pad($m[2], 2, '0') : '') . ' zł';
+    return $t;
+}
+
 function list_items(string $user): array {
     $d = jread('shoplist', []);
     return is_array($d[$user] ?? null) ? array_values($d[$user]) : [];
@@ -33,8 +40,8 @@ function list_add(string $user, array $in): array {
         'id'        => bin2hex(random_bytes(4)),
         'name'      => $name,
         'shop'      => v3_str($in['shop'] ?? null, 80),
-        'price'     => price_clean(v3_str($in['price'] ?? null, 40)),
-        'old_price' => price_clean(v3_str($in['old_price'] ?? null, 40)),
+        'price'     => price_show(v3_str($in['price'] ?? null, 40)),
+        'old_price' => price_show(v3_str($in['old_price'] ?? null, 40)),
         'note'      => v3_str($in['note'] ?? null, 200),
         'ends'      => norm_date($in['ends'] ?? null),
         'done'      => false,
@@ -69,7 +76,7 @@ function today_view(bool $owner): array {
 
     $out = [
         'today' => $today,
-        'ending' => array_map(fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => $r['price'], 'old_price' => $r['old_price'],
+        'ending' => array_map(fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
             'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']], array_slice($ending, 0, TODAY_ROWS)),
         'ending_total' => count($ending),
         'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
