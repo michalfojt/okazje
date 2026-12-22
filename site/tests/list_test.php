@@ -54,6 +54,7 @@ eqv([true, true], [isset($t['worth']), isset($t['profile'])], 'Dziś właścicie
 eqv(false, isset(today_view(false)['worth']), 'inne konto bez profilu');
 $of = fn($name) => daycat_of(['name' => $name], daycat_list(), []);
 eqv(['owoce', 'warzywa', 'warzywa', 'nabial'], array_map($of, ['Banany luzem', 'Pomidory malinowe', 'Ogórki', 'Jogurt naturalny']), 'grupa pozycji, warzywa i owoce osobno');
+eqv('mieso_ryby', $of('Paluszki z fileta z dorsza'), 'paluszki rybne to nie słodycze');
 $ids = array_column(daycat_list(), 'id');
 daycat_order(array_merge(['slodycze_przekaski'], $ids), ['chemia']);
 eqv('slodycze_przekaski', daycat_list()[0]['id'], 'własna kolejność');

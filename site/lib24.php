@@ -52,7 +52,12 @@ function prof_build(array $products, array $listed): array {
             $words = prof_words($phrase, $brand);
             if ($words) { $s = array_key_first($words); $heads[$s] ??= $words[$s]; }
         }
-        foreach ($heads as $s => $word) { $types[$s] ??= ['w' => 0, 'label' => $word]; $types[$s]['w'] += $w; }
+        foreach ($heads as $s => $word) {
+            $types[$s] ??= ['w' => 0, 'label' => $word];
+            $types[$s]['w'] += $w;
+            // paragony skracają słowa („pomarań”), więc do opisu bierzemy najdłuższy zapis
+            if (mb_strlen($word) > mb_strlen($types[$s]['label'])) $types[$s]['label'] = $word;
+        }
         if ($brand !== '') { $b = slug($brand); $brands[$b] ??= ['w' => 0, 'label' => $brand]; $brands[$b]['w'] += $w; }
         $cat = list_cat(['name' => $name, 'it' => ['name' => $name, 'brand' => $brand]], $cache);
         if ($cat !== 'inne') $cats[$cat] = ($cats[$cat] ?? 0) + $w;
@@ -246,6 +251,7 @@ function daycat_of(array $r, array $cats, array $cache): string {
     }
     $id = list_cat(['name' => (string)$r['name'], 'it' => $r], $cache);
     if ($id === 'warzywa_owoce') $id = !preg_match('/' . DAYCAT_VEG . '/', $text) && preg_match('/' . DAYCAT_FRUIT . '/', $text) ? 'owoce' : 'warzywa';
+    if ($id === 'slodycze_przekaski' && preg_match('/ filet| dorsz| ryb| losos| mintaj/', $text)) $id = 'mieso_ryby'; // paluszki rybne
     foreach ($cats as $c) if ($c['id'] === $id) return $c['on'] ? $id : DAYCAT_OTHER;
     return DAYCAT_OTHER;
 }
