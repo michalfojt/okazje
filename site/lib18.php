@@ -116,15 +116,16 @@ function today_view(bool $owner): array {
         $order = array_keys($ending);
         usort($order, fn($a, $b) => $mineRank[$b] <=> $mineRank[$a] ?: $a <=> $b);
         $ending = array_map(fn($i) => $ending[$i], $order);
+        $cats = daycat_list();
 
         $on = array_values(array_filter($all, fn($r) => !$r['skip'] && ($r['valid_from'] ?? $today) <= $today && $r['price'] !== null));
         $have = [];
         foreach ($listed as $x) if (empty($x['done'])) $have[slug((string)($x['shop'] ?? '')) . '|' . slug((string)$x['name'])] = true;
         $pick = fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
-            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'why' => $r['why'], 'check' => $r['check'],
+            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'why' => $r['why'], 'check' => $r['check'], 'cat' => daycat_of($r, $cats, $cache),
             'listed' => isset($have[slug((string)$r['shop']) . '|' . slug((string)$r['name'])])];
         $profile = ['worth' => array_map(fn($g) => ['shop' => $g['shop'], 'mine' => array_map($pick, $g['mine']), 'suggest' => array_map($pick, $g['suggest'])],
-            prof_pick($on, $products, $prof)), 'profile' => prof_view($prof)];
+            prof_pick($on, $products, $prof)), 'profile' => prof_view($prof), 'cats' => daycat_shown($cats)];
     }
 
     // po sklepach: najpierw sklepy z największą liczbą Twoich produktów; kolejność w sklepie jak wyżej
@@ -132,7 +133,8 @@ function today_view(bool $owner): array {
     foreach ($ending as $r) $by[(string)($r['shop'] ?: 'Inny sklep')][] = $r;
     uasort($by, fn($a, $b) => count(array_filter($b, fn($r) => !empty($r['mine']))) <=> count(array_filter($a, fn($r) => !empty($r['mine']))) ?: count($b) <=> count($a));
     $row = fn($r) => ['name' => $r['name'], 'shop' => $r['shop'], 'price' => price_show($r['price']), 'old_price' => price_show($r['old_price']),
-            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']];
+            'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']]
+        + ($owner ? ['cat' => daycat_of($r, $cats, $cache)] : []);
     $out = [
         'today' => $today,
         'ending' => array_map(fn($shop, $rows) => ['shop' => (string)$shop, 'total' => count($rows), 'rows' => array_map($row, $rows)], array_keys($by), array_values($by)),

@@ -68,25 +68,34 @@ const promoLine = (r, today, grouped, skip) => {
   return row;
 };
 
-/* Warto dodać do listy: w sklepie najpierw Twoje (5), potem podpowiedzi z profilu (3) */
+/* Grupy tematyczne w kolejności z „Więcej”. W grupie pierwsze są wiersze z początku listy, reszta pod przyciskiem. */
+const byCat = (cats, items, limit) => cats.flatMap(c => {
+  const own = items.filter(x => x.cat === c.id);
+  if (!own.length) return [];
+  const rest = limit(own);
+  rest.forEach(x => { x.line.hidden = true; });
+  const more = rest.length ? el('button', { class: 'ui-more ui-catmore', type: 'button', text: 'Pokaż więcej: ' + c.name + ' (' + rest.length + ')' }) : null;
+  if (more) more.addEventListener('click', () => { rest.forEach(x => { x.line.hidden = false; }); more.remove(); });
+  return [el('div', { class: 'ui-subhead', text: c.name }), ...own.map(x => x.line), more].filter(Boolean);
+});
+
+/* Warto dodać do listy: sklep, w nim grupy tematyczne; w grupie najpierw Twoje (3), potem podpowiedzi (2) */
 const worthSection = (d) => {
   if (!d.worth) return null;
   const shop = g => {
-    const mine = g.mine.map(r => promoLine(r, d.today, true));
-    const sug = g.suggest.map(r => promoLine(r, d.today, true, true));
-    const rest = [...mine.slice(5), ...sug.slice(3)];
-    rest.forEach(x => { x.hidden = true; });
-    const rows = [...mine, sug.length ? el('div', { class: 'ui-subhead', text: 'Może Ci się spodobać' }) : null, ...sug].filter(Boolean);
-    const more = rest.length ? el('button', { class: 'ui-more', type: 'button', text: 'Pokaż więcej: ' + g.shop + ' (' + rest.length + ')' }) : null;
-    if (more) more.addEventListener('click', () => { rest.forEach(x => { x.hidden = false; }); more.remove(); });
-    return el('div', { class: 'ui-shop' }, el('h3', {}, g.shop), box(...rows), more);
+    const items = [
+      ...g.mine.map(r => ({ cat: r.cat, mine: true, line: promoLine(r, d.today, true) })),
+      ...g.suggest.map(r => ({ cat: r.cat, line: promoLine({ ...r, why: 'Może Ci się spodobać. ' + r.why }, d.today, true, true) })),
+    ];
+    const rows = byCat(d.cats, items, own => [...own.filter(x => x.mine).slice(3), ...own.filter(x => !x.mine).slice(2)]);
+    return el('div', { class: 'ui-shop' }, el('h3', {}, g.shop), box(...rows));
   };
   const p = d.profile;
   const line = (title, list) => list.length ? el('p', {}, el('b', { text: title + ': ' }), list.join(', ')) : null;
   const about = el('details', { class: 'ui-profile' }, el('summary', { text: 'Twój profil zakupowy' }),
     el('p', { text: 'Z paragonów: ' + p.receipts + ', produktów: ' + p.products + '. Im częściej coś kupujesz, tym wyżej. Profil uczy się z kolejnych paragonów, listy zakupów i przycisku „Nie interesuje mnie”.' }),
     line('Najczęściej', p.top.map(x => x.name + ' (' + x.n + ')')), line('Rodzaje', p.types), line('Marki', p.brands), line('Grupy', p.cats));
-  const sec = section('Warto dodać do listy', null,
+  const sec = section('Warto dodać do listy', moreLink('#/dziskat', 'Kategorie'),
     d.worth.length ? el('div', { class: 'ui-shops' }, ...d.worth.map(shop)) : box(none('Nic z Twoich produktów nie jest teraz w promocji.')));
   sec.append(about);
   return sec;
@@ -107,6 +116,8 @@ async function viewToday() {
 
   /* jeden sklep: nagłówek, 5 pozycji, reszta po kliknięciu */
   const shopGroup = g => {
+    if (d.cats) return el('div', { class: 'ui-shop' }, el('h3', {}, g.shop, el('span', { text: String(g.total) })),
+      box(...byCat(d.cats, g.rows.map(r => ({ cat: r.cat, line: promoLine(r, d.today, true) })), own => own.slice(3))));
     const lines = g.rows.map(r => promoLine(r, d.today, true));
     lines.slice(5).forEach(x => { x.hidden = true; });
     const list = box(...lines);
@@ -345,6 +356,7 @@ async function viewMore() {
     link('#/kategorie?notatki', 'Do decyzji', 'Nazwy, duplikaty i połączenie z iPhonem'),
     link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
     link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
+    link('#/dziskat', 'Kategorie na „Dziś”', 'Grupy produktów na ekranie „Dziś” i ich kolejność'),
     link('#/pomijane', 'Pomijane kategorie', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
@@ -354,6 +366,51 @@ async function viewMore() {
     act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
     act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
   view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Więcej'), box(...rows.filter(Boolean))));
+}
+
+/* ---------- Kategorie na „Dziś” ---------- */
+async function viewDayCats() {
+  if (here() !== 'dziskat') return;
+  let data;
+  try { data = await api('daycats'); } catch (e) { view.replaceChildren(el('div', { class: 'ui-narrow' }, none(e.message))); return; }
+  const holder = el('div', { class: 'ui-col' });
+  let busy = false;
+  const change = async (a, body, done) => {
+    if (busy) return;
+    busy = true;
+    try { data = await api(a, { method: 'POST', body }); if (done) done(); }
+    catch (e) { toast(e.message, true); }
+    busy = false;
+    draw();
+  };
+  const save = list => change('daycat_order', { order: list.map(c => c.id), off: list.filter(c => !c.on).map(c => c.id) });
+  const move = (i, by) => { const list = data.cats.slice(); const [c] = list.splice(i, 1); list.splice(i + by, 0, c); save(list); };
+  const row = (c, i) => {
+    const on = el('input', { type: 'checkbox', 'aria-label': 'Pokazuj grupę: ' + c.name });
+    on.checked = c.on;
+    on.addEventListener('change', () => save(data.cats.map(x => x.id === c.id ? { ...x, on: on.checked } : x)));
+    const arrow = (by, sign, label) => el('button', { class: 'icon-btn', type: 'button', text: sign, 'aria-label': label + ': ' + c.name, title: label,
+      disabled: i + by < 0 || i + by >= data.cats.length, onclick: () => move(i, by) });
+    return el('div', { class: 'ui-row' }, on,
+      el('div', { class: 'ui-main' }, el('b', { text: (i + 1) + '. ' + c.name }), c.words ? el('small', { text: 'Własna: ' + c.words.join(', ') }) : (c.on ? null : el('small', { text: 'w „Pozostałych”' }))),
+      arrow(-1, '↑', 'Wyżej'), arrow(1, '↓', 'Niżej'),
+      c.words ? el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń kategorię: ' + c.name, title: 'Usuń', onclick: () => {
+        if (confirm('Usunąć kategorię „' + c.name + '”?')) change('daycat_remove', { id: c.id });
+      } }, icon('trash')) : null);
+  };
+  const name = el('input', { type: 'text', maxlength: '40', placeholder: 'Nazwa, np. Kawa', 'aria-label': 'Nazwa własnej kategorii' });
+  const words = el('textarea', { rows: '2', maxlength: '2000', placeholder: 'Słowa po przecinku, np. kawa, espresso', 'aria-label': 'Słowa, po których program rozpoznaje kategorię' });
+  const form = el('form', { class: 'ui-brand-add', novalidate: true }, name, words, el('div', { class: 'ui-tools' }, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj własną kategorię')));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!name.value.trim()) { name.focus(); return; }
+    change('daycat_add', { name: name.value.trim(), words: words.value }, () => { toast('Dodano: ' + name.value.trim()); name.value = ''; words.value = ''; });
+  });
+  function draw() { holder.replaceChildren(box(...data.cats.map(row))); }
+  draw();
+  view.replaceChildren(el('div', { class: 'ui-narrow' },
+    head('Kategorie na „Dziś”', 'Od góry najważniejsze. Odznaczone grupy trafiają do „Pozostałych” na końcu.'),
+    holder, form));
 }
 
 /* ---------- Pomijane kategorie ---------- */
@@ -504,7 +561,7 @@ Object.assign(ICON, {
 /* ---------- trasy ---------- */
 O.routes.wiecej = viewMore;
 if (!GUEST) { O.routes.lista = viewList; O.routes.integracje = viewIntegrations; O.routes.szukaj = viewSearch; }
-if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; O.routes.pomijane = viewSkipCats; }
+if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; O.routes.pomijane = viewSkipCats; O.routes.dziskat = viewDayCats; }
 
 const top = document.getElementById('topSearch');
 if (top) top.addEventListener('submit', e => {
@@ -514,5 +571,5 @@ if (top) top.addEventListener('submit', e => {
   if (here() === 'szukaj') O.route(); else location.hash = '#/szukaj';
 });
 
-if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje'].includes(here())) O.route();
+if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje', 'pomijane', 'dziskat'].includes(here())) O.route();
 })();

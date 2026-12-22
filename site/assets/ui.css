@@ -164,3 +164,4 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 .ui-profile summary { cursor: pointer; color: var(--ac); }
 .ui-profile p { margin: 6px 0 0; }
 .ui-rec-act { display: inline-flex; align-items: center; gap: 10px; }
+.ui-catmore { width: 100%; border-top: 1px solid var(--line); }

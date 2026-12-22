@@ -163,3 +163,97 @@ function prof_view(array $prof): array {
         'types' => $top($prof['types'], 10), 'brands' => $top($prof['brands'], 6),
         'cats' => array_map(fn($k) => LIST_CATS[$k], array_slice(array_keys($prof['cats']), 0, 4))];
 }
+
+/* ---------- kategorie na ekranie „Dziś” (data/daycats.json: order, off, custom) ---------- */
+
+const DAYCAT_OTHER = 'inne';
+const DAYCAT_CUSTOM_MAX = 20;
+const DAYCAT_VEG = ' pomidor| ogork| ogorek | papryk| ziemniak| marchew| cebul| salat| kapust| brokul| kalafior| pieczark| czosnek | por | seler| burak| cukini| dyni| rzodkiew| szpinak| rukol| batat| imbir | pietruszk| koperek | szczypior| bazyli| baklazan| warzyw';
+const DAYCAT_FRUIT = ' jablk| gruszk| banan| pomarancz| mandaryn| klementynk| cytryn| limonk| winogron| borowk| maliny | malina | truskawk| kiwi | mango | ananas | granat| sliwk| grejpfrut| awokado | arbuz| melon| nektaryn| brzoskwin| wisni| czeresn| jagod| zurawin| figi | owoc';
+
+/** Grupy do wyboru: jak na liście zakupów, z warzywami i owocami osobno; „Pozostałe” jest zawsze ostatnie. */
+function daycat_base(): array {
+    $b = ['warzywa' => 'Warzywa', 'owoce' => 'Owoce'] + LIST_CATS;
+    unset($b['warzywa_owoce'], $b[DAYCAT_OTHER]);
+    return $b;
+}
+
+/** @return list<array{id:string,name:string,on:bool,words:?list<string>}> w kolejności od najważniejszej */
+function daycat_list(): array {
+    $d = jread('daycats', null);
+    $d = is_array($d) ? $d : [];
+    $all = [];
+    foreach (daycat_base() as $id => $name) $all[$id] = ['id' => $id, 'name' => $name, 'words' => null];
+    foreach ($d['custom'] ?? [] as $c) $all[$c['id']] = ['id' => $c['id'], 'name' => $c['name'], 'words' => $c['words']];
+    $off = array_flip($d['off'] ?? []);
+    $out = [];
+    foreach (array_merge($d['order'] ?? [], array_keys($all)) as $id) {
+        if (!is_string($id) || !isset($all[$id]) || isset($out[$id])) continue;
+        $out[$id] = $all[$id] + ['on' => !isset($off[$id])];
+    }
+    return array_values($out);
+}
+
+/** Zapisuje kolejność i wyłączone grupy. */
+function daycat_order(array $order, array $off): array {
+    return locked(function () use ($order, $off) {
+        $d = jread('daycats', null);
+        $d = is_array($d) ? $d : [];
+        $known = array_column(daycat_list(), 'id');
+        $d['order'] = array_values(array_unique(array_intersect(array_filter($order, 'is_string'), $known)));
+        $d['off'] = array_values(array_unique(array_intersect(array_filter($off, 'is_string'), $known)));
+        jwrite('daycats', $d);
+        return daycat_list();
+    });
+}
+
+/** Własna grupa: nazwa i słowa, po których ją rozpoznać. Zwraca [lista, błąd]. */
+function daycat_add(string $name, string $words): array {
+    $name = mb_substr(trim((string)preg_replace('/\s+/u', ' ', $name)), 0, 40);
+    $w = skipcat_words($words);
+    if ($name === '') return [null, 'Wpisz nazwę kategorii.'];
+    if (!$w) return [null, 'Wpisz co najmniej jedno słowo (min. 3 litery), po przecinku.'];
+    return locked(function () use ($name, $w) {
+        $d = jread('daycats', null);
+        $d = is_array($d) ? $d : [];
+        if (count($d['custom'] ?? []) >= DAYCAT_CUSTOM_MAX) return [null, 'Za dużo własnych kategorii.'];
+        $id = 'c' . bin2hex(random_bytes(3));
+        $order = array_column(daycat_list(), 'id');
+        $d['custom'][] = ['id' => $id, 'name' => $name, 'words' => $w];
+        $d['order'] = array_merge([$id], $order); // nowa ląduje na górze
+        jwrite('daycats', $d);
+        return [daycat_list(), null];
+    });
+}
+
+function daycat_remove(string $id): ?array {
+    return locked(function () use ($id) {
+        $d = jread('daycats', null);
+        $new = array_values(array_filter($d['custom'] ?? [], fn($c) => $c['id'] !== $id));
+        if (count($new) === count($d['custom'] ?? [])) return null;
+        $d['custom'] = $new;
+        jwrite('daycats', $d);
+        return daycat_list();
+    });
+}
+
+/** Grupa pozycji: najpierw własne (po słowach), potem rozpoznana; wyłączona trafia do „Pozostałych”. */
+function daycat_of(array $r, array $cats, array $cache): string {
+    $text = fold_text((string)$r['name']);
+    foreach ($cats as $c) {
+        if (!$c['on'] || $c['words'] === null) continue;
+        foreach ($c['words'] as $w) if (str_contains($text, ' ' . trim(fold_text($w)))) return $c['id'];
+    }
+    $id = list_cat(['name' => (string)$r['name'], 'it' => $r], $cache);
+    if ($id === 'warzywa_owoce') $id = !preg_match('/' . DAYCAT_VEG . '/', $text) && preg_match('/' . DAYCAT_FRUIT . '/', $text) ? 'owoce' : 'warzywa';
+    foreach ($cats as $c) if ($c['id'] === $id) return $c['on'] ? $id : DAYCAT_OTHER;
+    return DAYCAT_OTHER;
+}
+
+/** Włączone grupy po kolei, na końcu „Pozostałe” — dla ekranu „Dziś”. */
+function daycat_shown(array $cats): array {
+    $out = [];
+    foreach ($cats as $c) if ($c['on']) $out[] = ['id' => $c['id'], 'name' => $c['name']];
+    $out[] = ['id' => DAYCAT_OTHER, 'name' => 'Pozostałe'];
+    return $out;
+}

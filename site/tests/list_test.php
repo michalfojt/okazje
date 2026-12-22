@@ -52,6 +52,16 @@ eqv(prof_stem('banany'), prof_stem('banan'), 'odmiana słowa');
 $t = today_view(true);
 eqv([true, true], [isset($t['worth']), isset($t['profile'])], 'Dziś właściciela ma profil');
 eqv(false, isset(today_view(false)['worth']), 'inne konto bez profilu');
+$of = fn($name) => daycat_of(['name' => $name], daycat_list(), []);
+eqv(['owoce', 'warzywa', 'warzywa', 'nabial'], array_map($of, ['Banany luzem', 'Pomidory malinowe', 'Ogórki', 'Jogurt naturalny']), 'grupa pozycji, warzywa i owoce osobno');
+$ids = array_column(daycat_list(), 'id');
+daycat_order(array_merge(['slodycze_przekaski'], $ids), ['chemia']);
+eqv('slodycze_przekaski', daycat_list()[0]['id'], 'własna kolejność');
+eqv('inne', $of('Płyn do prania'), 'wyłączona grupa trafia do Pozostałych');
+[$list] = daycat_add('Kawa', 'kawa, espresso');
+eqv([$list[0]['id'], 'Kawa'], [$of('Kawa mielona'), $list[0]['name']], 'własna grupa na górze i po słowach');
+eqv('inne', daycat_shown($list)[count(daycat_shown($list)) - 1]['id'], 'Pozostałe na końcu');
+eqv(true, daycat_remove($list[0]['id']) !== null, 'usunięcie własnej grupy');
 
 if ($err) { echo "BŁĘDY:\n - ", implode("\n - ", $err), "\n"; exit(1); }
 echo "list_test: OK ($n sprawdzeń)\n";

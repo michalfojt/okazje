@@ -152,6 +152,22 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'cats' => $list]);
         }
 
+        case 'daycats': case 'daycat_order': case 'daycat_add': case 'daycat_remove': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            require_once __DIR__ . '/lib24.php';
+            if ($a === 'daycats') out(['cats' => daycat_list()]);
+            $post();
+            if ($a === 'daycat_order') out(['ok' => true, 'cats' => daycat_order((array)($body['order'] ?? []), (array)($body['off'] ?? []))]);
+            if ($a === 'daycat_add') {
+                [$list, $err] = daycat_add(text($body['name'] ?? '', 40), text($body['words'] ?? '', 2000));
+                if ($list === null) fail($err ?? 'Nie udało się zapisać.');
+                out(['ok' => true, 'cats' => $list]);
+            }
+            $list = daycat_remove(text($body['id'] ?? '', 20));
+            if ($list === null) fail('Nie ma takiej kategorii.', 404);
+            out(['ok' => true, 'cats' => $list]);
+        }
+
         case 'brands': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             out(lfn_brand_list());
