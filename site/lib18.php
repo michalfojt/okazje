@@ -95,7 +95,7 @@ function today_view(bool $owner): array {
             'deal' => $r['deal'], 'notes' => $r['notes'], 'ends' => $r['ends'], 'mine' => !empty($r['mine']), 'check' => $r['check']];
     $out = [
         'today' => $today,
-        'ending' => array_map(fn($shop, $rows) => ['shop' => (string)$shop, 'total' => count($rows), 'rows' => array_map($row, array_slice($rows, 0, 40))], array_keys($by), array_values($by)),
+        'ending' => array_map(fn($shop, $rows) => ['shop' => (string)$shop, 'total' => count($rows), 'rows' => array_map($row, $rows)], array_keys($by), array_values($by)),
         'ending_total' => count($ending),
         'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
     ];

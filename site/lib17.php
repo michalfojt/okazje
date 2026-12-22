@@ -442,18 +442,20 @@ function lfn_status(): array {
             $st = $it['nm']['st'] ?? '';
             if ($st === 'review') {
                 $c['review']++;
-                if (count($rows) >= 60) continue;
                 $score = $it['nm']['score'] ?? null;
                 $sug = (string)($it['nm']['suggest'] ?? '');
                 // propozycji ocenionej poniżej 50% nie pokazujemy: to zwykle zmyślone słowa albo inny produkt
                 $weak = $score !== null && $score < 50;
                 $sug = $weak || $sug === '' ? lfn_rules((string)$it['name'], $it['brand'] ?? null) : lfn_rules($sug, $it['brand'] ?? null);
                 $rows[] = ['key' => lfn_key((string)$l['id'], $it), 'shop' => $l['shop'] ?? null, 'name' => $it['name'], 'suggest' => $sug === $it['name'] ? '' : $sug,
-                    'score' => $weak ? null : $score, 'reason' => $weak ? 'propozycja automatu odrzucona' : ($it['nm']['reason'] ?? '')];
+                    'score' => $weak ? null : $score, 'reason' => !$weak ? ($it['nm']['reason'] ?? '') : ($sug === $it['name'] ? 'automat nie ma wiarygodnej poprawki' : 'poprawka z reguł')];
             } elseif ($st === 'applied') $c['applied']++;
             elseif (lfn_waiting($it)) $c['waiting']++;
         }
     }
+    // najpierw karty z propozycją (można je przyjąć jednym kliknięciem), pokazujemy 60
+    usort($rows, fn($a, $b) => ($a['suggest'] === '') <=> ($b['suggest'] === ''));
+    $rows = array_slice($rows, 0, 60);
     return $c + lfn_settings() + ['key' => gaz_settings()['key'] !== '', 'threshold' => NAME_THRESHOLD, 'review_rows' => $rows];
 }
 
