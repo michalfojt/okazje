@@ -123,6 +123,35 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'count' => $n]);
         }
 
+        case 'skipcats': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            out(['cats' => skipcat_list()]);
+        }
+
+        case 'skipcat_save': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            [$list, $err] = skipcat_save(text($body['id'] ?? '', 20), text($body['name'] ?? '', 60), text($body['words'] ?? '', 3000), isset($body['on']) ? (bool)$body['on'] : null);
+            if ($err !== null || $list === null) fail($err ?? 'Nie udało się zapisać.');
+            out(['ok' => true, 'cats' => $list]);
+        }
+
+        case 'skipcat_toggle': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            $list = skipcat_toggle(text($body['id'] ?? '', 20), !empty($body['on']));
+            if ($list === null) fail('Nie ma takiej kategorii.', 404);
+            out(['ok' => true, 'cats' => $list]);
+        }
+
+        case 'skipcat_remove': {
+            $post();
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            $list = skipcat_remove(text($body['id'] ?? '', 20));
+            if ($list === null) fail('Nie ma takiej kategorii.', 404);
+            out(['ok' => true, 'cats' => $list]);
+        }
+
         case 'brands': {
             if (!is_owner()) fail('Brak dostępu.', 403);
             out(lfn_brand_list());

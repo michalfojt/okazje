@@ -7,6 +7,7 @@ const { el, icon, toast } = O;
 const CSRF = document.querySelector('meta[name="csrf"]').content;
 const GAP = 3500; // darmowe modele: 20 zapytań na minutę
 const jobs = [];
+const autoCat = new WeakMap(); // pozycja -> nazwa pomijanej kategorii (np. Karma dla zwierząt)
 const autoSkip = new WeakSet(); // pozycje oznaczone na stronie jako „nie interesuje mnie” (odznaczone przy imporcie)
 const skipChecked = new WeakSet();
 let cfg = null, running = false, prefer = '', model = 'auto', onDone = null, root = null, lastCall = 0;
@@ -173,7 +174,7 @@ async function readJob(job) {
 
 const itemsOf = job => Object.keys(job.pages).map(Number).sort((a, b) => a - b).flatMap(n => job.pages[n].items);
 
-/* Pozycje, które na liście Gazetek oznaczyłeś jako „nie interesuje mnie”, są na starcie odznaczone w tabeli importu. */
+/* Pozycje oznaczone jako „nie interesuje mnie” oraz z pomijanych kategorii (Więcej) są na starcie odznaczone w tabeli importu. */
 async function markSkipped(job) {
   const items = itemsOf(job);
   const fresh = items.filter(it => !skipChecked.has(it));
@@ -182,7 +183,9 @@ async function markSkipped(job) {
     const r = await call('skipmask', { names: fresh.map(it => it.name || '') });
     fresh.forEach((it, i) => {
       skipChecked.add(it);
-      if (!r.mask[i]) return;
+      const cat = (r.cats && r.cats[i]) || '';
+      if (!r.mask[i] && !cat) return;
+      if (!r.mask[i]) autoCat.set(it, cat);
       autoSkip.add(it);
       const idx = items.indexOf(it);
       if (idx >= 0) job.removed.add(idx);
@@ -262,7 +265,7 @@ function card(job) {
     // bez przerysowania panelu, żeby lista nie wracała na początek
     x.addEventListener('change', () => { x.checked ? job.removed.delete(i) : job.removed.add(i); sub.textContent = subText(); });
     return el('tr', { class: autoSkip.has(it) ? 'gz-skip' : '' }, el('td', {}, x), el('td', { text: String(it.page || '') }),
-      el('td', {}, it.name + (it.size ? ' · ' + it.size : ''), autoSkip.has(it) ? el('small', { class: 'gz-skiptag', text: ' nie interesuje mnie' }) : null),
+      el('td', {}, it.name + (it.size ? ' · ' + it.size : ''), autoSkip.has(it) ? el('small', { class: 'gz-skiptag', text: ' ' + (autoCat.get(it) ? 'pomijana kategoria: ' + autoCat.get(it) : 'nie interesuje mnie') }) : null),
       el('td', { text: it.price || '' }), el('td', { text: it.old_price || '' }), el('td', { text: it.deal || '' }));
   });
   const det = el('details', {}, el('summary', { text: 'Pozycje (odznacz błędne)' }),

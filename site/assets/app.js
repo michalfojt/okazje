@@ -997,7 +997,7 @@ function viewDeals() {
 }
 function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
 /* pozycja menu, pod którą leży dana trasa */
-const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
+const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', pomijane: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
 const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {

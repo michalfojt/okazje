@@ -345,6 +345,7 @@ async function viewMore() {
     link('#/kategorie?notatki', 'Do decyzji', 'Nazwy, duplikaty i połączenie z iPhonem'),
     link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
     link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
+    link('#/pomijane', 'Pomijane kategorie', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
   if (LIMITED) rows.push(link('#/kategorie', 'Kategorie'));
@@ -353,6 +354,53 @@ async function viewMore() {
     act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
     act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
   view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Więcej'), box(...rows.filter(Boolean))));
+}
+
+/* ---------- Pomijane kategorie ---------- */
+async function viewSkipCats() {
+  if (here() !== 'pomijane') return;
+  let data;
+  try { data = await api('skipcats'); } catch (e) { view.replaceChildren(el('div', { class: 'ui-narrow' }, none(e.message))); return; }
+  let editing = '';
+  const holder = el('div', { class: 'ui-col' });
+  const change = async (a, body, done) => {
+    try { data = await api(a, { method: 'POST', body }); if (done) done(); draw(); }
+    catch (e) { toast(e.message, true); }
+  };
+  const name = el('input', { type: 'text', maxlength: '60', placeholder: 'Nazwa, np. Karma dla zwierząt', 'aria-label': 'Nazwa kategorii' });
+  const words = el('textarea', { rows: '3', maxlength: '3000', placeholder: 'Słowa po przecinku, np. karma, dla kota, dla psa, whiskas', 'aria-label': 'Słowa, po których program rozpoznaje kategorię' });
+  const save = el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj kategorię');
+  const cancel = el('button', { class: 'btn ghost', type: 'button', text: 'Anuluj', hidden: true });
+  const reset = () => { editing = ''; name.value = ''; words.value = ''; save.replaceChildren(icon('plus'), 'Dodaj kategorię'); cancel.hidden = true; };
+  cancel.addEventListener('click', reset);
+  const form = el('form', { class: 'ui-brand-add', novalidate: true }, name, words, el('div', { class: 'ui-tools' }, save, cancel));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!name.value.trim()) { name.focus(); return; }
+    const n = name.value.trim();
+    change('skipcat_save', { id: editing, name: n, words: words.value }, () => { toast('Zapisano: ' + n); reset(); });
+  });
+  const row = c => {
+    const on = el('input', { type: 'checkbox', 'aria-label': 'Pomijaj: ' + c.name });
+    on.checked = c.on;
+    on.addEventListener('change', () => change('skipcat_toggle', { id: c.id, on: on.checked }));
+    return el('div', { class: 'ui-row' }, on,
+      el('div', { class: 'ui-main' }, el('b', { text: c.name }), el('small', { text: (c.on ? '' : 'wyłączona · ') + c.words.join(', ') })),
+      el('button', { class: 'btn sm ghost', type: 'button', text: 'Edytuj', onclick: () => {
+        editing = c.id; name.value = c.name; words.value = c.words.join(', ');
+        save.replaceChildren(icon('check'), 'Zapisz zmiany'); cancel.hidden = false; name.focus();
+      } }),
+      el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń kategorię: ' + c.name, title: 'Usuń', onclick: () => {
+        if (confirm('Usunąć kategorię „' + c.name + '”?')) change('skipcat_remove', { id: c.id }, () => { if (editing === c.id) reset(); toast('Usunięto: ' + c.name); });
+      } }, icon('trash')));
+  };
+  function draw() {
+    holder.replaceChildren(data.cats.length ? box(...data.cats.map(row)) : box(none('Brak kategorii. Dodaj pierwszą powyżej.')));
+  }
+  draw();
+  view.replaceChildren(el('div', { class: 'ui-narrow' },
+    head('Pomijane kategorie', 'Pozycje z tych kategorii są odznaczone na starcie w tabeli importu PDF. Słowo pasuje do początku słowa w nazwie, bez względu na ogonki.'),
+    form, holder));
 }
 
 /* ---------- Marki własne marketów ---------- */
@@ -456,7 +504,7 @@ Object.assign(ICON, {
 /* ---------- trasy ---------- */
 O.routes.wiecej = viewMore;
 if (!GUEST) { O.routes.lista = viewList; O.routes.integracje = viewIntegrations; O.routes.szukaj = viewSearch; }
-if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; }
+if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; O.routes.pomijane = viewSkipCats; }
 
 const top = document.getElementById('topSearch');
 if (top) top.addEventListener('submit', e => {

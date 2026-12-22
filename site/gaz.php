@@ -51,7 +51,7 @@ try {
     if ($a === 'skipmask') {
         // które pozycje z odczytanej gazetki są oznaczone jako „nie interesuje mnie”
         $names = is_array($body['names'] ?? null) ? $body['names'] : [];
-        gaz_out(['mask' => skip_mask($names)]);
+        gaz_out(['mask' => skip_mask($names), 'cats' => skipcat_mask($names)]);
     }
     if ($a === 'import') {
         @set_time_limit(120);

@@ -88,8 +88,12 @@ rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/todoist_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
 rm -f "$DATA"/*.json
+<<<<<<< HEAD
 php -d error_reporting=-1 "$HERE/recipe_test.php" "$SITE" "$DATA" || exit 1
 cp "$TMP/config.bak" "$SITE/config.php"
+=======
+php -d error_reporting=-1 "$HERE/skipcat_test.php" "$SITE" "$DATA" || exit 1
+>>>>>>> 9d4298b (Pomijane kategorie: karma dla zwierząt odznaczona przy imporcie PDF, zarządzanie w Więcej)
 rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/v3_test.php" "$SITE" "$DATA" "$TMP"
 exit $?
