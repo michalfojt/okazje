@@ -127,7 +127,7 @@ function api3(string $a, string $method, array $body): void {
         case 'brand_add': {
             $post();
             if (!is_owner()) fail('Brak dostępu.', 403);
-            $err = lfn_brand_add(text($body['name'] ?? '', 80), text($body['shop'] ?? '', 60), text($body['alias'] ?? '', 800));
+            $err = lfn_brand_add(text($body['name'] ?? '', 80), text($body['shop'] ?? '', 60), text($body['alias'] ?? '', 800), text($body['cat'] ?? '', 80));
             if ($err !== null) fail($err);
             out(['ok' => true] + lfn_brand_list());
         }

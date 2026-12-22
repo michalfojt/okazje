@@ -189,36 +189,43 @@ async function viewBrands() {
     catch (e) { toast(e.message, true); }
   };
   const name = el('input', { type: 'text', maxlength: '60', placeholder: 'np. Mleczna Dolina', 'aria-label': 'Nazwa marki' });
-  const market = el('select', { 'aria-label': 'Market' }, el('option', { value: '', text: 'Bez marketu' }), ...data.shops.map(s => el('option', { value: s, text: s })));
-  const alias = el('input', { type: 'text', maxlength: '300', placeholder: 'Inne zapisy, po przecinku (opcjonalnie)', 'aria-label': 'Inne zapisy marki' });
-  const form = el('form', { class: 'ui-brand-add', novalidate: true }, name, market, alias, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj markę'));
+  const market = el('select', { 'aria-label': 'Sieć' }, el('option', { value: '', text: 'Bez sieci' }), ...data.shops.map(s => el('option', { value: s, text: s })));
+  const cats = el('datalist', { id: 'brandCats' });
+  const cat = el('input', { type: 'text', maxlength: '60', list: 'brandCats', placeholder: 'Kategoria, np. Nabiał', 'aria-label': 'Kategoria' });
+  const alias = el('input', { type: 'text', maxlength: '300', placeholder: 'Inne zapisy (opcjonalnie)', 'aria-label': 'Inne zapisy marki, po przecinku' });
+  const form = el('form', { class: 'ui-brand-add', novalidate: true }, name, market, cat, cats, alias, el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj markę'));
   form.addEventListener('submit', e => {
     e.preventDefault();
     const n = name.value.trim();
     if (!n) { name.focus(); return; }
-    change('brand_add', { name: n, shop: market.value, alias: alias.value }, () => { toast('Zapisano markę: ' + n); name.value = ''; alias.value = ''; });
+    change('brand_add', { name: n, shop: market.value, cat: cat.value, alias: alias.value }, () => { toast('Zapisano markę: ' + n); name.value = ''; cat.value = ''; alias.value = ''; });
   });
-  const find = el('input', { type: 'search', maxlength: '60', placeholder: 'Szukaj marki', 'aria-label': 'Szukaj marki' });
+  const find = el('input', { type: 'search', maxlength: '60', placeholder: 'Szukaj marki lub kategorii', 'aria-label': 'Szukaj marki lub kategorii' });
   find.addEventListener('input', () => draw());
-  const chips = el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Market' });
+  const chips = el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Sieć' });
 
-  const row = b => el('div', { class: 'ui-row' },
-    el('div', { class: 'ui-main' }, el('b', { text: b.name }), b.alias.length ? el('small', { text: 'także: ' + b.alias.join(', ') }) : null,
-      b.custom ? el('small', { class: 'ui-mine', text: 'dodana przez Ciebie' }) : null),
-    el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń markę: ' + b.name, title: 'Usuń', onclick: () => change('brand_remove', { name: b.name }, () => toast('Usunięto: ' + b.name)) }, icon('trash')));
+  const row = b => el('tr', {},
+    el('td', { class: 'ui-net', text: b.shop || '-' }),
+    el('td', {}, el('b', { text: b.name }),
+      b.alias.length ? el('small', { text: 'także: ' + b.alias.join(', ') }) : null,
+      b.custom ? el('small', { text: 'dodana przez Ciebie' }) : null,
+      b.generic ? el('small', { text: 'zwykłe słowo: nie sprawdzane w nazwach' }) : null),
+    el('td', { text: b.cat || '-' }),
+    el('td', {}, el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Usuń markę: ' + b.name, title: 'Usuń', onclick: () => change('brand_remove', { name: b.name }, () => toast('Usunięto: ' + b.name)) }, icon('trash'))));
   function draw() {
-    const names = [...new Set(data.brands.map(b => b.shop))].sort((a, b) => {
-      const i = s => s === '' ? 99 : data.shops.includes(s) ? data.shops.indexOf(s) : 50;
-      return i(a) - i(b) || a.localeCompare(b, 'pl');
-    });
+    const rank = s => s === '' ? 99 : data.shops.includes(s) ? data.shops.indexOf(s) : 50;
+    const names = [...new Set(data.brands.map(b => b.shop))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'pl'));
     if (shop !== '*' && !names.includes(shop)) shop = '*';
     chips.replaceChildren(...['*', ...names].map(s => el('button', { type: 'button', class: s === shop ? 'on' : '', 'aria-pressed': String(s === shop),
-      text: s === '*' ? 'Wszystkie (' + data.brands.length + ')' : (s || 'Bez marketu'), onclick: () => { shop = s; draw(); } })));
+      text: (s === '*' ? 'Wszystkie' : (s || 'Bez sieci')) + ' (' + data.brands.filter(b => s === '*' || b.shop === s).length + ')', onclick: () => { shop = s; draw(); } })));
+    cats.replaceChildren(...[...new Set(data.brands.map(b => b.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pl')).map(c => el('option', { value: c })));
     const q = find.value.trim().toLowerCase();
-    const groups = names.filter(s => shop === '*' || s === shop).map(s => [s, data.brands.filter(b => b.shop === s && (!q || has([b.name, ...b.alias].join(' '), q)))
-      .sort((a, b) => b.custom - a.custom || a.name.localeCompare(b.name, 'pl'))]).filter(g => g[1].length);
-    holder.replaceChildren(...groups.map(([s, rows]) => section((s || 'Bez marketu') + ' (' + rows.length + ')', null, box(...rows.map(row)))),
-      ...(groups.length ? [] : [box(none('Nie ma takiej marki. Możesz ją dodać powyżej.'))]),
+    const rows = names.filter(s => shop === '*' || s === shop)
+      .flatMap(s => data.brands.filter(b => b.shop === s && (!q || has([b.name, b.cat, ...b.alias].join(' '), q))));
+    holder.replaceChildren(
+      rows.length ? box(el('table', { class: 'ui-brands' + (shop === '*' ? '' : ' one') },
+        el('thead', {}, el('tr', {}, el('th', { class: 'ui-net', text: 'Sieć' }), el('th', { text: 'Marka własna' }), el('th', { text: 'Kategoria' }), el('th', { 'aria-label': 'Usuń' }))),
+        el('tbody', {}, ...rows.map(row)))) : box(none('Nie ma takiej marki. Możesz ją dodać powyżej.')),
       ...(data.hidden.length ? [section('Usunięte z listy (' + data.hidden.length + ')', null, box(...data.hidden.map(h => el('div', { class: 'ui-row' },
         el('div', { class: 'ui-main' }, el('b', { text: h })), el('button', { class: 'btn sm ghost', type: 'button', text: 'Przywróć', onclick: () => change('brand_restore', { name: h }) })))))] : []));
   }

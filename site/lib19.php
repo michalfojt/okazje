@@ -9,7 +9,7 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // do podpowiedzi dla modelu i do sprawdzeń, reguły nie ruszają na ich podstawie nazw.
 // data/lfbrands.json: {brands: wpisy właściciela, hidden: marki z listy wbudowanej usunięte przez właściciela}.
 
-const LFN_SHOPS = ['Biedronka', 'Lidl', 'Kaufland', 'Netto', 'Dino', 'Aldi', 'Carrefour', 'Auchan'];
+const LFN_SHOPS = ['Biedronka', 'Lidl', 'Aldi', 'Kaufland', 'Netto', 'Dino', 'Carrefour', 'Auchan'];
 
 const LFN_BRANDS_MORE = [
     'Delikate' => ['Biedronka', []], 'Eden' => ['Biedronka', []], 'Elly' => ['Biedronka', []], 'Femina' => ['Biedronka', []], 'Kitty' => ['Biedronka', []],
@@ -21,6 +21,195 @@ const LFN_BRANDS_MORE = [
     'Cucina' => ['Aldi', []], 'River' => ['Aldi', []],
 ];
 
+// Lista marek własnych od właściciela (sieć => marka => kategoria), w jego kolejności.
+const LFN_BRAND_CATS = [
+    'Biedronka' => [
+        'Mleczna Dolina' => 'Nabiał',
+        'Tola' => 'Nabiał',
+        'Tolonis' => 'Nabiał',
+        'Musline' => 'Nabiał',
+        'Desella' => 'Desery',
+        'Bon Crème' => 'Nabiał',
+        'Delikate' => 'Sery/nabiał',
+        'Światowid' => 'Sery',
+        'Kraina Wędlin' => 'Wędliny',
+        'Kraina Mięs' => 'Mięso',
+        'Marinero' => 'Ryby',
+        'Kraina Mroźna' => 'Mrożonki',
+        'Fruvita' => 'Owoce, warzywa, soki',
+        'BakaD\'Or' => 'Bakalie',
+        'Magnetic' => 'Słodycze',
+        'Madero' => 'Sosy',
+        'Pieczywo' => 'Pieczywo',
+        'Donatello' => 'Pizza',
+        'Zupy z Naszej Kuchni' => 'Dania gotowe',
+        'Cafe d\'Or' => 'Kawa',
+        'Remsey' => 'Herbata',
+        'Green Hills' => 'Herbata',
+        'Polaris' => 'Woda',
+        'Be Power' => 'Energetyki',
+        'goBIO' => 'Bio',
+        'Go Active' => 'Proteinowe',
+        'Go Vege' => 'Wegańskie',
+        'Vital Fresh' => 'Zdrowa żywność',
+        'Ultra' => 'Inne',
+        'Maxi Natural' => 'Inne',
+        'Meltie' => 'Inne',
+        'Marletto' => 'Inne spożywcze',
+        'Kraft' => 'Inne spożywcze',
+        'Tom & Rose' => 'Inne spożywcze',
+        'Eden' => 'Inne spożywcze',
+        'Elly' => 'Inne spożywcze',
+        'Baitz' => 'Inne',
+        'Delta Q' => 'Inne',
+        'Linda' => 'Inne',
+        'BiedroNOWE' => 'Inne',
+        'tuBiedronka' => 'Inne',
+        'UltraVital' => 'Inne',
+        'Dada' => 'Dziecko',
+        'Queen' => 'Papier, higiena',
+        'Femina' => 'Higiena',
+        'Be Beauty Care' => 'Kosmetyki',
+        'Niuqi' => 'Włosy',
+        'Dla pupila' => 'Zwierzęta',
+        'Active Pet' => 'Zwierzęta',
+        'Kitty' => 'Zwierzęta',
+        'Hoffen' => 'Małe AGD',
+        'Niteo' => 'Narzędzia',
+        'Smukee' => 'Tekstylia',
+        'MG Home' => 'Garnki',
+    ],
+    'Lidl' => [
+        'Pilos' => 'Nabiał',
+        'Pilos Pure' => 'Nabiał',
+        'Pikok' => 'Wędliny',
+        'Ryneczek Lidla' => 'Owoce i warzywa',
+        'Piekarnia Lidla' => 'Pieczywo',
+        'Cukiernia Lidla' => 'Ciasta',
+        'Kuchnia Lidla' => 'Dania gotowe',
+        'Deska Serów Lidla' => 'Sery',
+        'Regionalne Szlaki' => 'Produkty regionalne',
+        'Alesto' => 'Bakalie',
+        'Crownfield' => 'Płatki',
+        'Freshona' => 'Mrożonki',
+        'Solevita' => 'Soki',
+        'Fin Carre' => 'Słodycze',
+        'J.D. Gross' => 'Słodycze',
+        'Bon Gelati' => 'Lody',
+        'Gelatelli' => 'Lody',
+        'Bellarom Barista' => 'Kawa',
+        'Lord Nelson' => 'Herbata',
+        'Argus' => 'Piwo',
+        'Perlenbacher' => 'Piwo',
+        'Vemondo' => 'Wegańskie',
+        'Piratki' => 'Dziecko spożywcze',
+        'Orlando Pure Taste' => 'Spożywcze',
+        'Saguaro' => 'Spożywcze',
+        'Cien' => 'Kosmetyki',
+        'W5' => 'Chemia',
+        'Formil' => 'Chemia',
+        'AquaPur' => 'Dom',
+        'Lupilu' => 'Dziecko',
+        'Pepperts' => 'Dziecko',
+        'Playtive' => 'Zabawki',
+        'Esmara' => 'Odzież damska',
+        'Livergy' => 'Odzież męska',
+        'Crivit' => 'Sport',
+        'Rocktrail' => 'Outdoor',
+        'Topmove' => 'Sport',
+        'Parkside' => 'Narzędzia',
+        'Ernesto' => 'Kuchnia',
+        'Grillmester' => 'Grill',
+        'Crelando' => 'Dom',
+        'Livarno Home' => 'Dom',
+        'Livarno Lux' => 'Oświetlenie',
+        'SilverCrest' => 'AGD',
+        'Monsieur Cuisine' => 'AGD',
+        'Tronic' => 'Elektronika',
+    ],
+    'Aldi' => [
+        'Milsani' => 'Nabiał',
+        'Lyttos' => 'Sery greckie',
+        'Wędliniarnia' => 'Wędliny',
+        'Mięsne Specjały' => 'Mięso',
+        'Hofburger' => 'Mięso',
+        'Wesoły Kurnik' => 'Jajka',
+        'Golden Seafood' => 'Ryby',
+        'All Seasons' => 'Owoce i warzywa',
+        'La Finesse' => 'Dania gotowe',
+        'Daylicious' => 'Sałatki',
+        'Back Family' => 'Pieczenie',
+        'Albona' => 'Pieczenie',
+        'Dobre Plony' => 'Mąki, kasze',
+        'Bellasan' => 'Oleje',
+        'Delikato' => 'Sosy',
+        'Le Gusto' => 'Przyprawy',
+        'Cucina' => 'Kuchnia włoska',
+        'Asia Green Garden' => 'Kuchnia azjatycka',
+        'Golden Bridge' => 'Śniadania',
+        'Grandessa' => 'Dżemy, miody',
+        'Choceur' => 'Czekolada',
+        'Moser Roth' => 'Czekolada',
+        'Biscotto' => 'Słodycze',
+        'Sweet Land' => 'Słodycze',
+        'Sun Snacks' => 'Przekąski',
+        'Trader Joe\'s' => 'Orzechy',
+        'Mucci' => 'Lody',
+        'Barissimo' => 'Kawa',
+        'Westminster' => 'Herbata',
+        'rio d\'oro' => 'Soki',
+        'River' => 'Napoje',
+        'Santa Marta' => 'Woda',
+        'My Vay' => 'Wegańskie',
+        'Bio' => 'Bio',
+        'Gourmet Finest Cuisine' => 'Delikatesy',
+        'BBQ' => 'Grill',
+        'Cachet' => 'Zwierzęta',
+        'Romeo' => 'Zwierzęta',
+        'Mamia' => 'Dziecko',
+        'Lacura' => 'Kosmetyki',
+        'Kokett' => 'Higiena',
+        'Satessa' => 'Higiena',
+        'Tandil' => 'Pranie',
+        'Putzmeister' => 'Sprzątanie',
+        'Clinair' => 'Sprzątanie',
+        'Mister Fresh' => 'Odświeżacze',
+        'Alio' => 'Zmywanie',
+        'Calix' => 'Znicze',
+        'Folia' => 'Dom',
+        'Ferrex' => 'Narzędzia',
+        'Toylino' => 'Zabawki',
+    ],
+    'Kaufland' => [
+        'K-Classic' => 'Główna marka (2000+ produktów)',
+        'K-Favourites' => 'Przyjemności',
+        'K-Gold Edition' => 'Premium',
+        'K-Bio Organic' => 'Bio',
+        'K-Plant Based' => 'Wegańskie',
+        'K-Free' => 'Bez glutenu i laktozy',
+        'K-Stąd Takie Dobre' => 'Polskie dania',
+        'K-Stoisko Mięsne' => 'Mięso',
+        'K-to go' => 'Dania na wynos',
+        'K-Blue Bay' => 'Ryby',
+        'Countryside' => 'Spożywcze',
+        'Crazy Wolf' => 'Energetyki',
+        'K-Carinura' => 'Zwierzęta',
+        'Bevola' => 'Kosmetyki',
+        'Kuniboo' => 'Odzież dziecięca',
+    ],
+    'Netto' => [
+        'Doceń polskie' => 'Linia polska',
+        'Rajski skład' => 'Spożywcze',
+        'Miletto' => 'Nabiał',
+        'Maduro' => 'Sery',
+        'Bergio' => 'Wędliny',
+        'Prosto z zagrody' => 'Spożywcze',
+    ],
+];
+
+// Pozycje z listy, które są zwykłymi słowami: widać je w tabeli, ale nie biorą udziału w sprawdzaniu nazw.
+const LFN_BRANDS_GENERIC = ['Pieczywo', 'Bio', 'BBQ', 'Folia'];
+
 /** @return array{brands:list<array{name:string,shop:string,alias:list<string>}>,hidden:list<string>} */
 function lfn_brand_store(): array {
     $d = jread('lfbrands', []);
@@ -31,41 +220,53 @@ function lfn_brand_store(): array {
 
 function lfn_brand_id(string $name): string { return trim(fold_text($name)); }
 
-/** Cała baza: wpisy właściciela nadpisują wbudowane. @return array<string,array{shop:string,alias:list<string>,custom:bool}> klucz: nazwa */
+/** Cała baza: lista z kategoriami, marki wbudowane i wpisy właściciela. Klucz: nazwa. @return array<string,array{shop:string,cat:string,alias:list<string>,custom:bool,generic:bool}> */
 function lfn_brand_db(): array {
     $s = lfn_brand_store();
     $hidden = array_fill_keys(array_map('lfn_brand_id', $s['hidden']), true);
+    $code = [];
+    foreach (LFN_BRANDS + LFN_BRANDS_MORE as $name => [$shop, $alias]) $code[lfn_brand_id((string)$name)] = [(string)$name, $shop, $alias];
+    // inne zapisy tej samej marki w kodzie i na liście
+    foreach (['be beauty care' => 'be beauty', 'active pet' => 'activpet'] as $listed => $known) {
+        if (isset($code[$known])) { $code[$listed] = [null, $code[$known][1], array_merge([$code[$known][0]], $code[$known][2])]; unset($code[$known]); }
+    }
     $out = [];
     $ids = [];
-    foreach (LFN_BRANDS + LFN_BRANDS_MORE as $name => [$shop, $alias]) {
+    $put = function (string $name, string $shop, string $cat, array $alias, bool $custom) use (&$out, &$ids) {
+        $id = lfn_brand_id($name);
+        if (isset($ids[$id])) { $cat = $cat !== '' ? $cat : $out[$ids[$id]]['cat']; unset($out[$ids[$id]]); }
+        $out[$name] = ['shop' => $shop, 'cat' => $cat, 'alias' => $alias, 'custom' => $custom,
+            'generic' => !$custom && in_array($name, LFN_BRANDS_GENERIC, true)];
+        $ids[$id] = $name;
+    };
+    foreach (LFN_BRAND_CATS as $shop => $list) foreach ($list as $name => $cat) {
         $id = lfn_brand_id((string)$name);
-        if (isset($hidden[$id])) continue;
-        $out[(string)$name] = ['shop' => $shop, 'alias' => $alias, 'custom' => false];
-        $ids[$id] = (string)$name;
+        [$canon, , $alias] = $code[$id] ?? [null, '', []];
+        unset($code[$id]);
+        if (!isset($hidden[$id])) $put($canon ?? (string)$name, $shop, $cat, $alias, false);
     }
-    foreach (lfn_brands_custom() as $name => [$shop, $alias]) {
-        $id = lfn_brand_id((string)$name);
-        if (isset($ids[$id])) unset($out[$ids[$id]]);
-        $out[(string)$name] = ['shop' => $shop, 'alias' => $alias, 'custom' => true];
-        $ids[$id] = (string)$name;
+    foreach ($code as $id => [$canon, $shop, $alias]) if ($canon !== null && !isset($hidden[$id])) $put($canon, $shop, '', $alias, false);
+    foreach (lfn_brand_store()['brands'] as $b) {
+        $put((string)$b['name'], (string)($b['shop'] ?? ''), (string)($b['cat'] ?? ''), array_values((array)($b['alias'] ?? [])), true);
     }
     return $out;
 }
 
 /** Dodaje markę albo zmienia istniejącą o tej nazwie. @return ?string błąd */
-function lfn_brand_add(string $name, string $shop, string $alias): ?string {
+function lfn_brand_add(string $name, string $shop, string $alias, string $cat = ''): ?string {
     $clean = fn(string $s) => trim((string)preg_replace('/[\s|]+/u', ' ', $s));
     $name = $clean($name);
     $shop = $clean($shop);
+    $cat = mb_substr($clean($cat), 0, 60);
     if (mb_strlen($name) < 2 || mb_strlen($name) > 60) return 'Nazwa marki: od 2 do 60 znaków.';
     if (mb_strlen($shop) > 40) return 'Nazwa marketu jest za długa.';
     $variants = array_slice(array_values(array_filter(array_map($clean, explode(',', $alias)), fn($x) => mb_strlen($x) >= 2 && mb_strlen($x) <= 60)), 0, 12);
-    $err = locked(function () use ($name, $shop, $variants): ?string {
+    $err = locked(function () use ($name, $shop, $variants, $cat): ?string {
         $s = lfn_brand_store();
         $id = lfn_brand_id($name);
         $s['brands'] = array_values(array_filter($s['brands'], fn($b) => lfn_brand_id((string)$b['name']) !== $id));
         if (count($s['brands']) >= 300) return 'Najwyżej 300 własnych wpisów.';
-        $s['brands'][] = ['name' => $name, 'shop' => $shop, 'alias' => $variants];
+        $s['brands'][] = ['name' => $name, 'shop' => $shop, 'cat' => $cat, 'alias' => $variants];
         $s['hidden'] = array_values(array_filter($s['hidden'], fn($h) => lfn_brand_id($h) !== $id));
         jwrite('lfbrands', $s);
         return null;
@@ -82,7 +283,9 @@ function lfn_brand_remove(string $name): bool {
         $n = count($s['brands']);
         $s['brands'] = array_values(array_filter($s['brands'], fn($b) => lfn_brand_id((string)$b['name']) !== $id));
         $found = count($s['brands']) !== $n;
-        foreach (array_keys(LFN_BRANDS + LFN_BRANDS_MORE) as $base) {
+        $base_names = array_keys(LFN_BRANDS + LFN_BRANDS_MORE);
+        foreach (LFN_BRAND_CATS as $list) $base_names = array_merge($base_names, array_keys($list));
+        foreach ($base_names as $base) {
             if (lfn_brand_id((string)$base) === $id && !in_array((string)$base, $s['hidden'], true)) { $s['hidden'][] = (string)$base; $found = true; }
         }
         if ($found) jwrite('lfbrands', $s);
@@ -120,6 +323,7 @@ function lfn_brands_in(string $text): array {
     $hay = ' ' . trim(fold_text($text)) . ' ';
     $out = [];
     foreach ($db as $name => $b) {
+        if ($b['generic']) continue;
         foreach (array_merge([(string)$name], $b['alias']) as $sp) {
             $needle = trim(fold_text((string)$sp));
             if ($needle !== '' && str_contains($hay, " $needle ")) { $out[] = (string)$name; break; }
@@ -141,6 +345,7 @@ function lfn_brands_for(array $shops): array {
     foreach ($shops as $s) $want[lfn_brand_id($s)] = $s;
     $out = [];
     foreach (lfn_brand_db() as $name => $b) {
+        if ($b['generic']) continue;
         if (isset($want[lfn_brand_id($b['shop'])])) $out[$b['shop']][] = (string)$name;
         elseif ($b['shop'] === '' && $b['custom']) $out['inne'][] = (string)$name;
     }

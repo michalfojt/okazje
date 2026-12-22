@@ -130,3 +130,11 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 .ui-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .ui-chips button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--mut); cursor: pointer; font: inherit; font-size: 14px; }
 .ui-chips button.on { background: var(--s2); color: var(--tx); }
+.ui-brands { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ui-brands th { text-align: left; font-size: 12px; font-weight: 600; color: var(--mut); padding: 10px 8px; }
+.ui-brands td { padding: 8px; border-top: 1px solid var(--line2); vertical-align: middle; overflow-wrap: anywhere; }
+.ui-brands small { display: block; color: var(--mut); font-size: 12px; }
+.ui-brands td:last-child { width: 40px; padding-left: 0; }
+.ui-brands.one .ui-net { display: none; }
+@media (max-width: 420px) { .ui-brands { font-size: 13px; } .ui-brands th, .ui-brands td { padding-left: 6px; padding-right: 4px; } }
+.ui-brands .ui-net { white-space: nowrap; overflow-wrap: normal; }

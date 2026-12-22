@@ -132,6 +132,12 @@ $ok(lfn_brand_remove('Marinero') && !isset(lfn_brand_db()['Marinero']) && in_arr
 $ok(lfn_brand_restore('Marinero') && isset(lfn_brand_db()['Marinero']), 'przywrócenie');
 $ok(lfn_brand_remove('Mleczna Kraina') && !isset(lfn_brand_db()['Mleczna Kraina']) && !lfn_brand_remove('Nie ma takiej'), 'usunięcie własnej');
 
+$ok(lfn_brand_db()['Tola']['cat'] === 'Nabiał' && lfn_brand_db()['Tola']['shop'] === 'Biedronka', 'lista z kategoriami');
+$ok(lfn_brand_db()['Fin Carré']['cat'] === 'Słodycze' && !isset(lfn_brand_db()['Fin Carre']), 'jeden wpis na markę');
+$ok(isset(lfn_brand_db()['Pieczywo']) && lfn_brands_in('Pieczywo pszenne BIO') === [], 'zwykłe słowa nie są sprawdzane');
+$ok(lfn_brand_add('Tola', 'Biedronka', '') === null && lfn_brand_db()['Tola']['cat'] === 'Nabiał', 'edycja bez kategorii zachowuje ją');
+$ok(lfn_brand_remove('Tola') && !isset(lfn_brand_db()['Tola']), 'usunięcie marki z listy');
+
 proc_terminate($srv);
 unlink("$site/lfn_mock.php");
 echo $fail ? "lfn_test: $fail błędów\n" : "lfn_test: OK ($n sprawdzeń)\n";
