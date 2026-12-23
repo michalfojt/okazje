@@ -105,7 +105,7 @@ ul.res li:last-child { border-bottom: 0; }
 <body>
 <main class="wrap">
   <h1>Użytkownicy</h1>
-  <p class="sub">Gość: tylko Oferty i Gazetki do odczytu, bez powiązań z Twoimi produktami. Konto domowe: Moje produkty, Gazetki i Kategorie z edycją.</p>
+  <p class="sub">Gość: tylko Oferty i Gazetki do odczytu, bez powiązań z Twoimi produktami. Konto domowe: Moje produkty, Gazetki i Kategorie z edycją, lista zakupów wspólna z właścicielem.</p>
 
 <?php if ($err): ?>
   <p class="form-err" role="alert"><?= $e($err) ?></p>

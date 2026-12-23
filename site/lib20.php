@@ -38,7 +38,7 @@ function td_put(string $user, ?array $s): void {
     @chmod(data_dir() . '/todoist.json', 0600);
 }
 
-function td_on(string $user): bool { $s = td_settings($user); return $s['token'] !== '' && $s['project'] !== ''; }
+function td_on(string $user): bool { if (list_user($user) !== $user) return false; $s = td_settings($user); return $s['token'] !== '' && $s['project'] !== ''; }
 
 /** To, co wolno pokazać w przeglądarce (bez tokenu). */
 function td_status(string $user): array {

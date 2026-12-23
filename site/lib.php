@@ -125,6 +125,12 @@ function is_guest(): bool {
     return $u !== null && $u !== (string)cfg('user') && (extra_users()[$u]['role'] ?? '') === 'guest';
 }
 
+/** Czyja lista zakupów: konta domowe mają wspólną z właścicielem (także jedno połączenie z Todoist). */
+function list_user(string $user): string {
+    $u = extra_users()[$user] ?? null;
+    return $u !== null && ($u['role'] ?? '') !== 'guest' ? (string)cfg('user') : $user;
+}
+
 /** @return ?string komunikat błędu */
 function user_save(string $name, string $pass, string $role = ''): ?string {
     if (!preg_match('/^[\p{L}][\p{L}0-9._-]{1,29}$/u', $name)) return 'Login: 2-30 znaków (litery, cyfry, kropka, myślnik), na początku litera.';

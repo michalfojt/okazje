@@ -343,15 +343,18 @@ function api3(string $a, string $method, array $body): void {
         case 'list_get': {
             require_once __DIR__ . '/lib18.php';
             require_once __DIR__ . '/lib20.php';
-            list_refresh((string)auth_user());
-            out(['items' => list_view(list_items((string)auth_user())), 'todoist' => td_status((string)auth_user())]);
+            $u = list_user((string)auth_user());
+            list_refresh($u);
+            out(['items' => list_view(list_items($u)), 'todoist' => td_status($u)]);
         }
 
-        // Todoist: token i lista osobne dla każdego konta (gość tu nie dociera, bo guest.php ma zamkniętą listę akcji)
+        // Todoist: token i lista należą do właściciela listy zakupów (gość tu nie dociera, bo guest.php ma zamkniętą listę akcji)
         case 'td_state': case 'td_lists': case 'td_token': case 'td_preview': case 'td_select': case 'td_off': case 'td_sync': {
             require_once __DIR__ . '/lib20.php';
-            $u = (string)auth_user();
+            $u = list_user((string)auth_user());
             if ($a !== 'td_state' && $a !== 'td_lists') $post();
+            // konto ze wspólną listą może ją synchronizować, ale nie zmienia cudzego tokenu ani listy
+            if ($u !== (string)auth_user() && $a !== 'td_state' && $a !== 'td_sync') fail('Lista jest wspólna. Todoist ustawia właściciel.');
             session_write_close(); // zapytania do Todoist nie mogą blokować reszty strony
             @set_time_limit(120);
             $list = text($body['list'] ?? '', 130);
@@ -371,11 +374,12 @@ function api3(string $a, string $method, array $body): void {
         case 'list_add': {
             $post();
             require_once __DIR__ . '/lib18.php';
-            $r = list_add((string)auth_user(), $body);
+            $u = list_user((string)auth_user());
+            $r = list_add($u, $body);
             if (isset($r['err'])) fail($r['err']);
             require_once __DIR__ . '/lib20.php';
             $r['items'] = list_view($r['items']);
-            out(['ok' => true, 'sync' => td_on((string)auth_user())] + $r);
+            out(['ok' => true, 'sync' => td_on($u)] + $r);
         }
 
         case 'list_done': case 'list_remove': case 'list_clear': {
@@ -384,14 +388,15 @@ function api3(string $a, string $method, array $body): void {
             $id = text($body['id'] ?? '', 20);
             $done = (bool)($body['done'] ?? false);
             $rec = text($body['rec'] ?? '', 20);
-            $items = list_change((string)auth_user(), function (array $items) use ($a, $id, $done, $rec) {
+            $u = list_user((string)auth_user());
+            $items = list_change($u, function (array $items) use ($a, $id, $done, $rec) {
                 if ($a === 'list_remove' && $rec !== '') return array_filter($items, fn($x) => ($x['rec']['id'] ?? '') !== $rec);
                 if ($a === 'list_clear') return array_filter($items, fn($x) => empty($x['done']));
                 if ($a === 'list_remove') return array_filter($items, fn($x) => ($x['id'] ?? '') !== $id);
                 return array_map(fn($x) => ($x['id'] ?? '') === $id ? ['done' => $done] + $x : $x, $items);
             });
             require_once __DIR__ . '/lib20.php';
-            out(['ok' => true, 'items' => list_view($items), 'sync' => td_on((string)auth_user())]);
+            out(['ok' => true, 'items' => list_view($items), 'sync' => td_on($u)]);
         }
 
         case 'promos': {

@@ -3,7 +3,7 @@ declare(strict_types=1);
 if (!defined('OKZ')) { http_response_code(403); exit; }
 
 // Ekran „Dziś” i lista zakupów. Dołączany z api3.php.
-// Lista zakupów: data/shoplist.json, osobna dla każdego konta.
+// Lista zakupów: data/shoplist.json. Konta domowe korzystają z listy właściciela (list_user w lib.php).
 
 require_once __DIR__ . '/lib3.php';
 require_once __DIR__ . '/lib22.php';
@@ -108,7 +108,7 @@ function today_view(bool $owner): array {
     if ($owner) {
         require_once __DIR__ . '/lib24.php';
         $products = products();
-        $listed = list_items((string)auth_user());
+        $listed = list_items(list_user((string)auth_user()));
         $prof = prof_build($products, $listed);
         $cache = class_cache();
         $byId = array_column($products, null, 'id');
@@ -139,7 +139,7 @@ function today_view(bool $owner): array {
         'today' => $today,
         'ending' => array_map(fn($shop, $rows) => ['shop' => (string)$shop, 'total' => count($rows), 'rows' => array_map($row, $rows)], array_keys($by), array_values($by)),
         'ending_total' => count($ending),
-        'list_open' => count(array_filter(list_items((string)auth_user()), fn($x) => empty($x['done']))),
+        'list_open' => count(array_filter(list_items(list_user((string)auth_user())), fn($x) => empty($x['done']))),
     ];
     if (!$owner) return $out;
     $out += $profile;

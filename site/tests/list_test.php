@@ -19,6 +19,9 @@ $b = list_add('michal', ['name' => 'masło', 'shop' => 'Lidl', 'price' => '3,99 
 eqv(true, $b['existed'], 'ta sama pozycja nie dubluje się');
 eqv('3,99 zł', $b['items'][0]['price'], 'cena zaktualizowana');
 eqv([], list_items('klaudia'), 'listy kont są osobne');
+jwrite('users', ['Klaudia' => ['hash' => 'x'], 'piotr' => ['hash' => 'x', 'role' => 'guest']]);
+eqv(['michal', 'piotr', 'michal', 'obcy'], array_map('list_user', ['Klaudia', 'piotr', 'michal', 'obcy']), 'konto domowe ma listę właściciela, gość i inni nie');
+jwrite('users', []);
 eqv('Wpisz nazwę.', list_add('michal', ['name' => ' '])['err'] ?? null, 'pusta nazwa');
 
 $today = date('Y-m-d');
