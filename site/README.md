@@ -200,4 +200,5 @@ Grupa towarowa: `kategoria` z opisu modelu (`data/groups-class.json`), a gdy jej
 - Ponowne wysłanie tego samego adresu zastępuje grupę.
 - Todoist: zadanie z nazwą przepisu i podzadania; puste zadanie przepisu jest zamykane.
 - Przeliczanie: skrót najpierw wysyła `mode=recipe_info` (pytanie z porcjami i blachą ze strony, bez modelu), potem `mode=recipe` z polem `scale` = `x|2|`, `porcje|chcę|oryginał` albo `blacha|chcę|oryginał` (0 = z przepisu). Blacha według powierzchni, sztuki w górę.
+- Miary kuchenne (szklanka 250 ml, łyżka, łyżeczka, szczypta, kostka) są zawsze przeliczane na g, płyny na ml: tabela `RC_WEIGHTS` w lib25.php.
 - Test: `tests/recipe_test.php`.

@@ -32,7 +32,7 @@ ok(rc_amount(2, 'łyżka') === '2 łyżki' && rc_amount(5, 'łyżka') === '5 ły
 // bez klucza OpenRouter: same reguły; zaznaczony tekst z nazwą w pierwszej linii
 $msg = rc_add('michal', "Sernik\n200 g cukru\n50 g cukru\n2 łyżki cukru\n5 jajek\nwoda");
 $rows = list_items('michal');
-ok(array_column($rows, 'name') === ['Cukru – 250 g + 2 łyżki', 'Jajek – 5 szt.'], 'suma w jednostkach');
+ok(array_column($rows, 'name') === ['Cukru – 280 g', 'Jajek – 5 szt.'], 'suma w jednostkach');
 ok($rows[0]['rec']['title'] === 'Sernik' && str_contains($msg, 'Sernik: 2 pozycje') && str_contains($msg, 'Bez modelu AI'), 'komunikat');
 rc_add('michal', "Sernik\n300 g cukru\n5 jajek\n1 cytryna");
 ok(count(list_items('michal')) === 3, 'ponowne wysłanie zastępuje grupę');
@@ -67,6 +67,12 @@ $got = array_map(function ($l) { $p = rc_line($l); return $p['qty'] . ' ' . $p['
 ok($got === ['500 g', '150 g', '150 g', '200 g', '150 g', '4 szt', '2 łyżeczka', '1 łyżeczka', '1 łyżka', '0.5 łyżeczka'], 'ilości z linii: ' . json_encode($got, JSON_UNESCAPED_UNICODE));
 ok(rc_line('śmietana kwaśna 18 % 150 g - około pół szklanki')['name'] === 'śmietana kwaśna 18 %', 'procent zostaje w nazwie');
 ok(rc_from_html('<li><b itemprop="ingredients">2 jajka</b></li>')['lines'] === ['2 jajka'], 'zwykłe mikrodane');
+
+$w = function (string $line) { $p = rc_weigh([rc_line($line)])[0]; return $p['qty'] . ' ' . $p['unit']; };
+foreach (['6 szklanek mąki pszennej' => '1020 g', 'szklanka cukru' => '220 g', 'pół szklanki cukru pudru' => '75 g', '1 szklanka mąki ziemniaczanej' => '200 g',
+    '1 szklanka mleka' => '250 ml', '3 łyżki oleju' => '45 ml', '4 łyżki kakao' => '32 g', '2 łyżeczki sody' => '10 g', '1 kostka masła' => '200 g',
+    '1 szklanka maślanki' => '250 ml', '2 łyżki masła' => '30 g', '1 łyżka miodu' => '25 g', '1 szklanka maku' => '150 g', 'szczypta soli' => '1 g',
+    '2 jajka' => '2 szt', '1 szklanka jagód' => '1 szklanka'] as $line => $want) ok($w($line) === $want, "$line: " . $w($line));
 
 // Todoist
 $st = function () use ($state) { return json_decode((string)file_get_contents($state), true); };
