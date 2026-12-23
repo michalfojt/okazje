@@ -46,6 +46,21 @@ rc_add('michal', "Owsianka\n100 g płatków owsianych\n200 ml mleka", function (
 ok(count($told) === 1 && str_contains($told[0][0], 'Owsianka: odczytane linie składników: 2') && $told[0][1] === 4 && count(list_items('michal')) === 6, 'odpowiedź przed dopisaniem do listy');
 list_change('michal', fn($i) => array_filter($i, fn($x) => ($x['rec']['title'] ?? '') !== 'Owsianka'));
 
+ok(rc_meta('<script type="application/ld+json">{"recipeYield":"12 porcji"}</script><p>Tortownica o średnicy 25 cm.</p>') === ['servings' => 12.0, 'pan' => '25'], 'porcje i blacha ze strony');
+ok(rc_meta('Forma 24 x 30 cm')['pan'] === '24x30', 'blacha prostokątna');
+ok(rc_factor('x|2|', [])[0] === 2.0 && rc_factor('', [])[0] === 1.0, 'mnożnik');
+ok(rc_factor('porcje|18|0', ['servings' => 12.0])[0] === 1.5 && rc_factor('porcje|8|', ['servings' => null])[2] !== null, 'porcje');
+ok(abs(rc_factor('blacha|20|0', ['pan' => '25'])[0] - 0.64) < 0.001 && rc_factor('blacha|abc|25', [])[2] !== null && rc_factor('x|500|', [])[2] !== null, 'blacha i zakres');
+$sc = array_column(rc_scale([['qty' => 1250.0, 'unit' => 'g'], ['qty' => 5.0, 'unit' => 'szt'], ['qty' => 3.0, 'unit' => 'łyżeczka'], ['qty' => null, 'unit' => '']], 0.64), 'qty');
+ok($sc === [800.0, 4.0, 2.0, null], 'zaokrąglenia: ' . json_encode($sc));
+rc_add('michal', "Babka\n200 g cukru\n3 jajka", null, 'x|2|');
+$b = array_values(array_filter(list_items('michal'), fn($x) => isset($x['rec']) && str_starts_with($x['rec']['title'], 'Babka')));
+ok($b[0]['rec']['title'] === 'Babka (×2)' && $b[0]['name'] === 'Cukru – 400 g' && $b[1]['name'] === 'Jajka – 6 szt.' && str_starts_with($b[0]['note'], 'oryginał (×2):'), 'przeliczony przepis');
+rc_add('michal', "Babka\n200 g cukru\n3 jajka");
+ok(count(array_filter(list_items('michal'), fn($x) => str_starts_with($x['rec']['title'] ?? '', 'Babka'))) === 2, 'inne przeliczenie zastępuje blok');
+list_change('michal', fn($i) => array_filter($i, fn($x) => !str_starts_with($x['rec']['title'] ?? '', 'Babka')));
+ok(str_contains(rc_info("Babka na 8 porcji\n200 g cukru"), 'porcje: 8'), 'pytanie nad menu');
+
 // Todoist
 $st = function () use ($state) { return json_decode((string)file_get_contents($state), true); };
 file_put_contents($state, json_encode(['tasks' => [], 'projects' => [['id' => 'p2', 'name' => 'Zakupy']], 'sections' => []]));

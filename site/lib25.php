@@ -244,8 +244,9 @@ function rc_sum(array $parts): array {
 }
 
 /** Zapisuje grupę; ponowne wysłanie tego samego przepisu ją zastępuje. */
-function rc_save(string $user, string $title, string $url, array $items): void {
-    $id = substr(sha1($url !== '' ? norm_url($url) : slug($title)), 0, 10);
+function rc_save(string $user, string $title, string $url, array $items, string $base = ''): void {
+    // bez linku przepis rozpoznajemy po nazwie sprzed dopisku o przeliczeniu
+    $id = substr(sha1($url !== '' ? norm_url($url) : slug($base !== '' ? $base : $title)), 0, 10);
     $rec = ['id' => $id, 'title' => mb_substr($title, 0, 100), 'url' => $url];
     $rows = array_map(fn($x) => ['id' => bin2hex(random_bytes(4)), 'name' => $x['name'], 'shop' => null, 'price' => null, 'old_price' => null,
         'note' => $x['note'], 'ends' => null, 'done' => false, 'added' => date('c'), 'rec' => $rec] + ($x['cat'] ? ['rcat' => $x['cat']] : []), $items);
@@ -253,21 +254,107 @@ function rc_save(string $user, string $title, string $url, array $items): void {
     list_refresh($user);
 }
 
+/* ---------- przeliczanie ilości ---------- */
+
+/** „25” = tortownica o średnicy 25 cm, „24x30” = prostokąt. Zwraca pole w cm2. */
+function rc_area(string $s): ?float {
+    if (!preg_match('/^\D*(\d{1,3}(?:[.,]\d)?)(?:\s*(?:cm)?\s*(?:x|×|\*|na)\s*(\d{1,3}(?:[.,]\d)?))?\s*(?:cm)?\s*$/iu', trim($s), $m)) return null;
+    $a = (float)str_replace(',', '.', $m[1]); $b = isset($m[2]) ? (float)str_replace(',', '.', $m[2]) : 0.0;
+    if ($a < 8 || $a > 100 || ($b && ($b < 8 || $b > 100))) return null;
+    return $b ? $a * $b : M_PI * $a * $a / 4;
+}
+
+/** Liczba porcji i rozmiar blachy, o ile przepis je podaje. @return array{servings:?float,pan:string} */
+function rc_meta(string $content): array {
+    $servings = null; $pan = '';
+    if (preg_match('/"recipeYield"\s*:\s*\[?\s*"?[^0-9"\]}]{0,20}(\d{1,3})/u', $content, $m)) $servings = (float)$m[1];
+    $text = rc_text((string)preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', ' ', $content));
+    if (!$servings && (preg_match('/(\d{1,3})\s*(?:-\s*\d+\s*)?porcj/iu', $text, $m) || preg_match('/(?:porcj[ei]|liczba porcji)\s*:\s*(\d{1,3})/iu', $text, $m))) $servings = (float)$m[1];
+    if (preg_match('/(?:tortownic|blach|blaszk|form)\w*[^.!?]{0,60}?(\d{2})(?:\s*(?:cm)?\s*[x×]\s*(\d{2}))?\s*cm/iu', $text, $m)) $pan = $m[1] . (!empty($m[2]) ? 'x' . $m[2] : '');
+    return ['servings' => $servings ?: null, 'pan' => $pan];
+}
+
+function rc_dec(float $v): string { return str_replace('.', ',', (string)round($v, 2)); }
+
+/**
+ * Wybór ze skrótu: „x|2|”, „porcje|12|8”, „blacha|20|25” (rodzaj|chcę|w przepisie; 0 lub puste = z przepisu).
+ * @return array{0:float,1:string,2:?string} mnożnik, dopisek do nazwy, błąd
+ */
+function rc_factor(string $spec, array $meta): array {
+    [$kind, $want, $have] = array_map('trim', explode('|', $spec . '||'));
+    $num = fn(string $s) => (float)str_replace(',', '.', (string)preg_replace('/[^\d.,]/', '', $s));
+    $f = 1.0; $label = '';
+    if ($kind === 'x') { $f = $num($want); $label = '×' . rc_dec($f); }
+    elseif ($kind === 'porcje') {
+        $to = $num($want); $from = $num($have) ?: (float)($meta['servings'] ?? 0);
+        if ($to <= 0) return [1, '', 'Nie rozumiem liczby porcji. Uruchom skrót jeszcze raz.'];
+        if ($from <= 0) return [1, '', 'Przepis nie podaje liczby porcji. Uruchom skrót jeszcze raz i wpisz, na ile jest oryginał.'];
+        $f = $to / $from; $label = rc_dec($to) . ' porcji';
+    } elseif ($kind === 'blacha') {
+        $to = rc_area($want);
+        $orig = $num($have) == 0.0 ? (string)($meta['pan'] ?? '') : $have;
+        if ($to === null) return [1, '', 'Nie rozumiem rozmiaru blachy. Wpisz np. 20 albo 24x30.'];
+        $from = rc_area($orig);
+        if ($from === null) return [1, '', 'Nie znam blachy z przepisu. Uruchom skrót jeszcze raz i ją wpisz.'];
+        $f = $to / $from; $label = 'blacha ' . rc_area_label($want) . ' zamiast ' . rc_area_label($orig);
+    }
+    if ($f < 0.1 || $f > 20) return [1, '', 'Mnożnik poza zakresem 0,1 do 20. Sprawdź liczby.'];
+    return abs($f - 1) < 0.005 ? [1.0, '', null] : [$f, $label, null];
+}
+
+function rc_area_label(string $s): string { return trim((string)preg_replace('/\s*cm\s*/iu', '', str_replace(['X', '*', '×'], 'x', $s))) . ' cm'; }
+
+/** Przeliczone ilości: sztuki i opakowania w górę (kupuje się całe), reszta w wygodnych krokach. */
+function rc_scale(array $parts, float $f): array {
+    if ($f == 1.0) return $parts;
+    foreach ($parts as &$p) {
+        if ($p['qty'] === null) continue;
+        $q = $p['qty'] * $f;
+        $p['qty'] = match (true) {
+            in_array($p['unit'], ['g', 'ml'], true) => $q >= 100 ? round($q / 5) * 5 : max(1, round($q)),
+            in_array($p['unit'], ['łyżka', 'łyżeczka', 'szklanka', 'szczypta', 'garść'], true) => max(0.25, round($q * 4) / 4),
+            default => ceil(round($q, 2)),
+        };
+    }
+    unset($p);
+    return $parts;
+}
+
+/** Treść przepisu z linku albo wklejona. */
+function rc_fetch(string $url): string {
+    $html = (string)http_get($url, 3000000, 10, ['User-Agent: ' . BROWSER_UA, 'Accept: text/html', 'Accept-Language: pl-PL,pl;q=0.9'], true);
+    return $html !== '' && !mb_check_encoding($html, 'UTF-8') ? (string)mb_convert_encoding($html, 'UTF-8', 'ISO-8859-2') : $html;
+}
+
+function rc_url(string $text): string {
+    return preg_match('#https?://[^\s<>"\']+#iu', $text, $m) && mb_strlen(trim(str_replace($m[0], '', $text))) < 200 ? rtrim($m[0], '.,;)') : '';
+}
+
+/** Pytanie, które skrót pokazuje nad menu przeliczania. */
+function rc_info(string $text): string {
+    $text = trim(mb_scrub($text));
+    $url = rc_url($text);
+    $content = $url === '' ? $text : (is_http_url($url) ? rc_fetch($url) : '');
+    $meta = rc_meta($content);
+    $title = $url !== '' && $content !== '' ? trim((string)preg_replace('/\s*(\||–|—| - ).*$/u', '', rc_from_html($content)['title'])) : '';
+    $has = array_filter([$meta['servings'] ? 'porcje: ' . rc_dec($meta['servings']) : null, $meta['pan'] !== '' ? 'blacha: ' . $meta['pan'] . ' cm' : null]);
+    return ($title !== '' ? "$title. " : '') . ($has ? 'W przepisie ' . implode(', ', $has) . '. ' : '') . 'Przeliczyć składniki?';
+}
+
 /**
  * Całość dla skrótu. Zwraca tekst do powiadomienia na telefonie.
  * $early dostaje odpowiedź, zanim ruszy model (trwa to dłużej, niż telefon czeka); reszta dzieje się po niej.
  */
-function rc_add(string $user, string $text, ?callable $early = null): string {
+function rc_add(string $user, string $text, ?callable $early = null, string $scale = ''): string {
     $text = trim(mb_scrub($text));
     if ($text === '') return 'Nic nie przyszło. Udostępnij stronę z przepisem do skrótu.';
-    $url = '';
-    if (preg_match('#https?://[^\s<>"\']+#iu', $text, $m) && mb_strlen(trim(str_replace($m[0], '', $text))) < 200) $url = rtrim($m[0], '.,;)');
+    $url = rc_url($text);
+    $content = $text;
     if ($url !== '') {
         if (!is_http_url($url)) return 'To nie jest poprawny adres strony.';
-        $html = (string)http_get($url, 3000000, 10, ['User-Agent: ' . BROWSER_UA, 'Accept: text/html', 'Accept-Language: pl-PL,pl;q=0.9'], true);
+        $content = $html = rc_fetch($url);
         $fallback = 'Zaznacz na stronie listę składników, wybierz „Udostępnij” i ten sam skrót.';
         if ($html === '') return "Strona nie wpuściła serwera. $fallback";
-        if (!mb_check_encoding($html, 'UTF-8')) $html = (string)mb_convert_encoding($html, 'UTF-8', 'ISO-8859-2');
         ['title' => $title, 'lines' => $lines] = rc_from_html($html);
         $told = false;
         if (!$lines) {
@@ -289,11 +376,20 @@ function rc_add(string $user, string $text, ?callable $early = null): string {
     }
     $title = trim((string)preg_replace('/\s*(\||–|—| - ).*$/u', '', $title));
     if (mb_strlen($title) < 3 || preg_match('/^składniki$/iu', $title)) $title = 'Przepis ' . date('d.m H:i');
+    [$factor, $label, $err] = rc_factor($scale, rc_meta($content));
+    if ($err !== null) {
+        if (!empty($told)) list_add($user, ['name' => 'Nie przeliczono przepisu, wyślij ponownie', 'note' => $err]);
+        return $err;
+    }
+    $base = $title;
+    if ($label !== '') $title .= " ($label)";
     if ($early && empty($told)) $early("$title: odczytane linie składników: " . count($lines) . '. Lista zakupów uzupełni się za około minutę.');
     [$parts, $plain] = rc_parts($lines);
-    $items = rc_sum($parts);
+    $items = rc_sum(rc_scale($parts, $factor));
+    if ($factor != 1.0) foreach ($items as &$it) $it['note'] = mb_substr(str_replace('z przepisu:', 'oryginał (×' . rc_dec($factor) . '):', $it['note']), 0, 200);
+    unset($it);
     if (!$items) return 'W tej treści nie ma produktów do kupienia.';
-    rc_save($user, $title, $url, $items);
+    rc_save($user, $title, $url, $items, $base);
     $msg = "$title: " . count($items) . ' ' . (count($items) === 1 ? 'pozycja' : (in_array(count($items) % 10, [2, 3, 4], true) && !in_array(count($items) % 100, [12, 13, 14], true) ? 'pozycje' : 'pozycji')) . ' na liście zakupów.';
     if ($plain) $msg .= " Bez modelu AI odczytane linie: $plain, sprawdź nazwy.";
     require_once __DIR__ . '/lib20.php';

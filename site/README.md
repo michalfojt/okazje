@@ -199,4 +199,5 @@ Grupa towarowa: `kategoria` z opisu modelu (`data/groups-class.json`), a gdy jej
 - Model (OpenRouter, te same ustawienia co przy nazwach) porządkuje nazwy i ilości; liczba spoza linii przepisu jest zastępowana odczytem z reguł. Bez klucza działają same reguły. Sumowanie w kodzie, różne jednostki zostają osobno („250 g + 2 łyżki”).
 - Ponowne wysłanie tego samego adresu zastępuje grupę.
 - Todoist: zadanie z nazwą przepisu i podzadania; puste zadanie przepisu jest zamykane.
+- Przeliczanie: skrót najpierw wysyła `mode=recipe_info` (pytanie z porcjami i blachą ze strony, bez modelu), potem `mode=recipe` z polem `scale` = `x|2|`, `porcje|chcę|oryginał` albo `blacha|chcę|oryginał` (0 = z przepisu). Blacha według powierzchni, sztuki w górę.
 - Test: `tests/recipe_test.php`.

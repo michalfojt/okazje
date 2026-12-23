@@ -503,7 +503,15 @@ function td_recipes(string $user, array $s, array $items, array $remote, bool $c
     }
     $cmd = []; $on = [];
     foreach ($new as $id => $rec) {
-        if (isset($map[$id]) && (isset($remote[$map[$id]]) || !$complete)) continue;
+        if (isset($map[$id]) && (isset($remote[$map[$id]]) || !$complete)) {
+            // ten sam przepis wysłany z innym przeliczeniem: zadanie dostaje nową nazwę
+            if (isset($remote[$map[$id]]) && (string)$remote[$map[$id]]['content'] !== $rec['title']) {
+                $uuid = td_uuid('recname', $map[$id], (string)$rec['title'], bin2hex(random_bytes(8)));
+                $cmd[] = ['type' => 'item_update', 'uuid' => $uuid, 'args' => ['id' => $map[$id], 'content' => $rec['title']]];
+                $on[$uuid] = function () { return true; };
+            }
+            continue;
+        }
         unset($map[$id]);
         $uuid = td_uuid('rec', $user, (string)$id, $s['project'], $s['section'], bin2hex(random_bytes(8)));
         $temp = td_uuid('temp', $uuid);

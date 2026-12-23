@@ -26,6 +26,10 @@ try {
     $text = $in['text'] ?? '';
     $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
     // skrót „Przepis do zakupów”: ten sam adres i token, grupa na liście zakupów właściciela
+    if (($in['mode'] ?? '') === 'recipe_info') {
+        require_once __DIR__ . '/lib25.php';
+        say(rc_info($text));
+    }
     if (($in['mode'] ?? '') === 'recipe') {
         require_once __DIR__ . '/lib25.php';
         set_time_limit(180);
@@ -42,7 +46,7 @@ try {
             // zamyka połączenie z telefonem; skrypt działa dalej
             if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
             elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
-        });
+        }, is_string($in['scale'] ?? null) ? mb_substr($in['scale'], 0, 60) : '');
         if (!$sent) say($msg);
         exit;
     }
