@@ -18,7 +18,7 @@ const RC_AI_SECONDS = 40; // skrót na telefonie nie może czekać dłużej
 const RC_UNITS = [
     'kg|kilogram\w*' => ['g', 1000], 'dag|dkg|dekagram\w*' => ['g', 10], 'g|gr|gram(?:y|ów)?' => ['g', 1],
     'ml|mililitr\w*' => ['ml', 1], 'l|litr(?:y|a|ów)?' => ['ml', 1000],
-    'łyżeczk\w*|łyżecz\.' => ['łyżeczka', 1], 'łyż(?:ka|ki|ek|kę)|łyż\.' => ['łyżka', 1], 'szklan\w*|szkl\.' => ['szklanka', 1],
+    'łyżecz(?:k|c)\w*|łyżecz\.' => ['łyżeczka', 1], 'łyż(?:ka|ki|ek|kę|ce)|łyż\.' => ['łyżka', 1], 'szklan\w*|szkl\.' => ['szklanka', 1],
     'szt\.?|sztuk\w*' => ['szt', 1], 'opakowa\w*|opak\.|op\.|paczk\w*' => ['opak.', 1], 'kost(?:ka|ki|ek|kę)' => ['kostka', 1],
     'pusz(?:ka|ki|ek|kę)' => ['puszka', 1], 'ząb(?:ek|ki|ków|ka)' => ['ząbek', 1], 'szczypt\w*' => ['szczypta', 1],
     'pęcz(?:ek|ki|ków|ka)' => ['pęczek', 1], 'plast(?:er|ry|rów|erek|erki)' => ['plaster', 1], 'garść|garści' => ['garść', 1],
@@ -60,8 +60,18 @@ function rc_from_html(string $html): array {
         }
     }
     if (!$lines) {
-        preg_match_all('#<(\w+)[^>]*\bitemprop\s*=\s*["\'](?:recipeIngredient|ingredients)["\'][^>]*>(.*?)</\1>#is', $html, $mm);
-        foreach ($mm[2] as $x) if (($t = rc_text($x)) !== '') $lines[] = $t;
+        $mark = '\bitemprop\s*=\s*["\'](?:recipeIngredient|ingredients)["\']';
+        // ilość bywa obok oznaczonej nazwy (aniagotuje.pl): wtedy linią jest cały punkt listy
+        preg_match_all('#<li\b[^>]*>((?:(?!<li\b|</li>).)*)</li>#is', $html, $li);
+        foreach ($li[0] as $x) {
+            if (preg_match_all('#' . $mark . '#i', $x) !== 1) continue;
+            if (($t = rc_text((string)preg_replace('/<[^>]+>/', ' $0 ', $x))) !== '') $lines[] = $t;
+        }
+        if (count($lines) < preg_match_all('#' . $mark . '#i', $html)) {
+            preg_match_all('#<(\w+)[^>]*' . $mark . '[^>]*>(.*?)</\1>#is', $html, $mm);
+            $names = array_values(array_filter(array_map('rc_text', $mm[2]), fn($t) => $t !== ''));
+            if (count($names) > count($lines)) $lines = $names; // inny układ strony
+        }
     }
     if ($title === '' && (preg_match('/<meta[^>]+property=["\']og:title["\'][^>]+content=(["\'])(.*?)\1/is', $html, $t)
         || preg_match('/<h1[^>]*>()(.*?)<\/h1>/is', $html, $t) || preg_match('/<title[^>]*>()(.*?)<\/title>/is', $html, $t))) $title = rc_text($t[2]);
@@ -99,9 +109,15 @@ function rc_line(string $line): array {
     $unit = ''; $u = rc_unit($rest);
     if ($u) { [$unit, $k, $rest] = $u; $qty = ($qty ?? 1) * $k; }
     elseif ($qty !== null) $unit = 'szt';
-    // „masło - 200 g”: ilość po nazwie
-    if ($qty === null && preg_match('/^(.*?)(?:\s*[-–:]\s*|\s+)(\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?)\s*([\p{L}.]+)$/u', $rest, $m) && ($u = rc_unit($m[3]))) {
-        $rest = $m[1]; $unit = $u[0]; $qty = rc_number($m[2])[0] * $u[1];
+    // „masło - 200 g”, „mąka do 500 g - 3 szklanki”: ilość po nazwie, liczy się pierwsza z jednostką
+    if ($qty === null && !$u) {
+        $num = '(?:\d+\s*(?:i\s+)?\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?|półtorej|półtora|pół|ćwierć)';
+        $re = '/^(.*?\p{L}.*?)(?:\s*[-–:,]\s*|\s+)(?:(?:do|około|ok\.|po|min\.)\s+)*(' . $num . ')\s*((?:' . implode('|', array_keys(RC_UNITS)) . ')(?![\p{L}]))/iu';
+        if (preg_match($re, $rest, $m) && ($u = rc_unit($m[3]))) {
+            $rest = $m[1]; $unit = $u[0]; $qty = rc_number($m[2])[0] * $u[1];
+        } elseif (preg_match('/^(.*\p{L}.*?)\s+(\d{1,2})\s+(?:[żz]ó[łl]tk\p{L}*|jaj\p{L}*|szt\.?)$/iu', $rest, $m)) {
+            $rest = $m[1]; $unit = 'szt'; $qty = (float)$m[2];
+        }
     }
     // „1 kostka (200 g) masła”: w sklepie liczy się gramatura
     if (in_array($unit, ['szt', 'kostka', 'opak.', 'puszka', 'słoik', 'tabliczka'], true) && $inside !== '') {

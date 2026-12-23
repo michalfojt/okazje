@@ -61,6 +61,13 @@ ok(count(array_filter(list_items('michal'), fn($x) => str_starts_with($x['rec'][
 list_change('michal', fn($i) => array_filter($i, fn($x) => !str_starts_with($x['rec']['title'] ?? '', 'Babka')));
 ok(str_contains(rc_info("Babka na 8 porcji\n200 g cukru"), 'porcje: 8'), 'pytanie nad menu');
 
+$pg = rc_from_html('<ul class="recipe-ing-list"><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">mąka pszenna np. tortowa lub uniwersalna</span><br>do 500 g - 3 szklanki</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">prawdziwe masło</span><br>150 g - 3/4 kostki</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">cukier drobny lub cukier puder</span><br>około 150 g</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">ulubiony miód płynny</span><br>200 g</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">śmietana kwaśna 18 %</span><br>150 g - około pół szklanki</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">żółtka jajek średniej wielkości jajek</span><br>4 zółtka</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">soda oczyszczona</span><br>2 łyżeczki</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">kakao i mielony imbir</span><br>po 1 łyżeczce</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">cynamon</span><br>1 łyżka</span></li><li><span></span><span><span class="ingredient-text" itemprop="recipeIngredient">mielone goździki, gałka muszkatołowa, czarny pieprz, kolendra</span><br>po pół łyżeczki</span></li></ul>')['lines'];
+ok(count($pg) === 10 && $pg[0] === 'mąka pszenna np. tortowa lub uniwersalna do 500 g - 3 szklanki', 'ilość obok nazwy: ' . ($pg[0] ?? ''));
+$got = array_map(function ($l) { $p = rc_line($l); return $p['qty'] . ' ' . $p['unit']; }, $pg);
+ok($got === ['500 g', '150 g', '150 g', '200 g', '150 g', '4 szt', '2 łyżeczka', '1 łyżeczka', '1 łyżka', '0.5 łyżeczka'], 'ilości z linii: ' . json_encode($got, JSON_UNESCAPED_UNICODE));
+ok(rc_line('śmietana kwaśna 18 % 150 g - około pół szklanki')['name'] === 'śmietana kwaśna 18 %', 'procent zostaje w nazwie');
+ok(rc_from_html('<li><b itemprop="ingredients">2 jajka</b></li>')['lines'] === ['2 jajka'], 'zwykłe mikrodane');
+
 // Todoist
 $st = function () use ($state) { return json_decode((string)file_get_contents($state), true); };
 file_put_contents($state, json_encode(['tasks' => [], 'projects' => [['id' => 'p2', 'name' => 'Zakupy']], 'sections' => []]));
