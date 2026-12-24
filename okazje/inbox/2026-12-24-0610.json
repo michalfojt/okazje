@@ -1,0 +1,113 @@
+{
+ "run": "2026-12-24T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB RAM, 256 GB SSD, 14\" WUXGA, klasa A- (poleasingowy)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-256-ssd-14-wuxga-w11pro-a-100643.html",
+   "price": "3799,00 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Używany, poleasingowy, klasa A-, gwarancja 12 mies., Windows 11 Pro. Najtańsza z trzech znalezionych sztuk Gen 10 z 32 GB. 32 GB RAM wynika z tytułu oferty na liście rnew.pl; strony produktu nie udało się dodatkowo zweryfikować, więc typ RAM (wlutowany) jest niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB RAM, 512 GB SSD, 14\" WUXGA dotyk, klasa B (poleasingowy)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-512-ssd-14-wuxga-dotyk-w11pro-b-101047.html?query_id=2",
+   "price": "4019,00 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Używany, poleasingowy, klasa B (dobry), gwarancja 12 mies., ekran dotykowy. 32 GB RAM z tytułu oferty; strony produktu nie udało się zweryfikować, typ RAM niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB RAM, 1 TB SSD, 14\" WUXGA, klasa A- (poleasingowy)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-1tb-ssd-14-wuxga-w11pro-a-100644.html",
+   "price": "4149,00 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Używany, poleasingowy, klasa A-, gwarancja 12 mies. Za 350 zł więcej niż wersja 256 GB dostajesz 1 TB. 32 GB RAM z tytułu oferty; strony produktu nie udało się zweryfikować, typ RAM niepotwierdzony.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Retro Games THE A1200 - reedycja komputera Amiga 1200",
+   "url": "https://www.pepper.pl/promocje/komputer-the-a1200-1419580",
+   "price": "799 zł",
+   "original_price": null,
+   "shop": "UNIBLO",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/HeV5u/1419580_1/re/768x768/qt/60/1419580_1.jpg",
+   "notes": "Nowa reedycja, nie oryginalny sprzęt z lat 90. Cena ze wpisu Pepper, bez daty końca i bez ceny wyjściowej, więc aktualność trzeba sprawdzić w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Neo 13\", A18 Pro, 8 GB / 256 GB, subtelny róż",
+   "url": "https://allegro.pl/oferta/apple-macbook-neo-a18-pro-13-8gb-256gb-mac-os-subtelny-roz-18441694508",
+   "price": "2765 zł",
+   "original_price": "2999 zł",
+   "shop": "Komputronik (Allegro)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z artykułu o promocji, w której podano 14 sztuk. Strony oferty nie udało się sprawdzić, więc dostępność i cena mogą się już różnić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "PARKSIDE PBSA 12 F5 - wiertarko-wkrętarka 12 V, 2 akumulatory 2 Ah, ładowarka, walizka i 70+ akcesoriów",
+   "url": "https://www.lidl.pl/p/parkside-akumulatorowa-wiertarko-wkretarka-12-v-pbsa-12-f5-z-akumulatorem-i-ladowarka/p100405597",
+   "price": "219,00 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": "2026-12-24",
+   "image_url": "https://www.lidl.pl/assets/gcp16b886e2eccf447b9467029e5d1c05af.jpg",
+   "notes": "Zestaw z dwoma akumulatorami, ładowarką 2,4 A, walizką, wiertłami, bitami i miarką. Strona podaje datę 24.12.2026, możliwe że to koniec oferty. Brak ceny przed promocją, stanu magazynowego nie widać, dostawa płatna poniżej 199 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "reTerminal E1004 - 13,3\" Full-Color E-Ink (Seeed Studio)",
+   "url": "https://botland.com.pl/wyswietlacze-e-paper/28943-reterminal-e1004-kolorowy-wyswietlacz-e-paper-e-ink-spectra-6-133-1200x1600px-esp32-s3-seeedstudio-100064156.html",
+   "price": "1299,00 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Color E Ink Frame. Dopasowanie do E1004 to wniosek z wyników wyszukiwania, bo link z notatki był ucięty. Botland: dostępny, darmowa dostawa od 500 zł. Kamami ma 1410,17 zł, ale z czasem dostawy 4 tygodnie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Samsung Odyssey OLED G6 27\" (LS27DG602SUXEN)",
+   "url": "https://www.morele.net/monitor-samsung-odyssey-g6-oled-ls27dg602suxen-13266324/",
+   "price": "1999,00 zł",
+   "original_price": "2198,99 zł",
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Samsung Odyssey OLED G6 - monitor 27\" OLED. Cena 1999 zł po wpisaniu kodu SALE, bez kodu 2198,99 zł. Data końca kodu nieznana.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p8f54cb88",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21",
+  "p1d42cfbf",
+  "p7dac764b",
+  "pe874b293",
+  "pef9fd830",
+  "p9ade931a",
+  "p24549d68"
+ ]
+}
