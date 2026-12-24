@@ -1,0 +1,137 @@
+{
+ "run": "2026-12-24T20:10:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Neo z czipem Apple A18 Pro, srebrny (Apple Certified Refurbished)",
+   "url": "https://www.apple.com/pl/shop/product/fhfa4ze/a/odnowiony-macbook-neo-czip-apple-a18-pro-srebrny",
+   "price": "3 199,00 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony z oficjalnego sklepu Apple, z gwarancją Apple. Na liście ofert nie widać RAM-u ani pojemności dysku, więc przed zakupem sprawdź konfigurację. Ceny sprzed obniżki brak, to cena sklepowa odnowionego egzemplarza. Mac Studio M1/M2 Max lub Ultra z 64 GB RAM: dziś brak dostępnej oferty.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Meross MS605MAT-EU - czujnik obecności Matter Thread mmWave PIR IP67",
+   "url": "https://www.mediaexpert.pl/dom/inteligentny-dom/detektory/czujnik-obecnosci-meross-ms605mat-eu",
+   "price": "139,00 zł",
+   "original_price": "189,00 zł",
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/11/11127607/1-Smart-czujnik-Meross-1.jpg",
+   "notes": "Czujnik obecności z radarem mmWave i PIR, Matter przez Thread, obudowa IP67, więc nadaje się też na zewnątrz. Obniżka o 50 zł według strony sklepu, daty końca nie podano. Wymaga border routera Thread w sieci domowej.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Yato miernik cyfrowy Smart LCD 4000 YT-730822",
+   "url": "https://www.pepper.pl/promocje/yato-miernik-cyfrowy-smart-lcd-4000-yt-730822-at-apka-erli-1414334",
+   "price": "25,93 zł",
+   "original_price": null,
+   "shop": "Erli",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/xgL5B/1414334_1/re/768x768/qt/60/1414334_1.jpg",
+   "notes": "Prosty multimetr cyfrowy do podstawowych pomiarów napięcia i ciągłości. Cena obowiązuje w aplikacji Erli i pochodzi z tytułu wpisu na Pepper, nie została sprawdzona w sklepie. Brak ceny wyjściowej i daty końca.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Latarka czołowa VARTA Outdoor Sports Ultralight H30R 300 lm",
+   "url": "https://www.pepper.pl/promocje/latarka-czolowa-varta-outdoor-sports-ultralight-h30r-wybrane-sklepy-1409172",
+   "price": "18,99 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/YxBrA/1409172_1/re/768x768/qt/60/1409172_1.jpg",
+   "notes": "Akumulatorowa latarka czołowa 300 lm, przydatna przy pracach na działce po zmroku. Wpis na Pepper mówi o wybranych sklepach, więc dostępność trzeba sprawdzić. Cena z tytułu wpisu, bez potwierdzenia w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-03P - czujnik ruchu Zigbee z baterią",
+   "url": "https://www.morele.net/sonoff-czujnik-ruchu-zigbee-snzb-03p-bateria-14138532/",
+   "price": "48,48 zł",
+   "original_price": "52,90 zł",
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14138532_0_i1064.jpg",
+   "notes": "48,48 zł obowiązuje przy zakupie z Morele MAX, bez członkostwa 52,90 zł. Zigbee 3.0, dostępny (ostatnie sztuki, dostawa ok. 5 dni). Zgodność z ZHA / Zigbee2MQTT nie jest podana na stronie sklepu; ten czujnik jest powszechnie używany z obydwoma, ale to wiedza spoza oferty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-04P - czujnik otwarcia drzwi i okien Zigbee z baterią",
+   "url": "https://www.morele.net/sonoff-czujnik-otwarcia-drzwi-i-okien-zigbee-snzb-04p-bateria-14394941/",
+   "price": "49,90 zł",
+   "original_price": null,
+   "shop": "Morele.net",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14394941_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Zigbee 3.0, dostępny od ręki. Strona nie wspomina o ZHA ani Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Gra planszowa Pingwiny Trefl 02827",
+   "url": "https://www.pepper.pl/promocje/gra-pingwiny-trefl-02827-1417659",
+   "price": "24,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/WUSx7/1417659_1/re/768x768/qt/60/1417659_1.jpg",
+   "notes": "Rodzinna gra Trefl. Cena ze strony Pepper, bez ceny wyjściowej i daty końca; czy oferta nadal trwa, nie zostało potwierdzone.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "MacBook Neo 13 (A18 Pro, 8 GB / 256 GB, żółty, układ US)",
+   "url": "https://www.neonet.pl/p/1507106.html",
+   "price": "3 333,00 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: MacBook Neo 13\" - laptop. Nowy, dostępny, darmowa dostawa. To wariant 8 GB / 256 GB w kolorze żółtym z klawiaturą US, więc sprawdź, czy odpowiada temu z notatki. Oferta x-kom (3 339 zł) jest wycofana. Odnowiony MacBook Neo u Apple: 3 199 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "UGREEN MagFlow PB773 - powerbank magnetyczny 10000 mAh Qi2 25W, szary",
+   "url": "https://mediamarkt.pl/pl/product/_powerbank-magnetyczny-ugreen-magflow-pb773-10000mah-qi2-25w-szary-165274815.html",
+   "price": "230,27 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: UGREEN MagFlow PB773 - powerbank magnetyczny 10000 mAh Qi2 25W szary. Ten sam model i kolor, ale o ok. 9 zł drożej niż cena w notatce (220,85 zł). Tańszej szarej sztuki nie znaleziono.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Anker MagGo 2 Pro - magnetyczny powerbank Qi2.2 25W 10000 mAh (A110R)",
+   "url": "https://www.anker.com/eu-pl/products/a110r-qi2-maggo-2-pro-magnetic-power-bank",
+   "price": "499,00 zł",
+   "original_price": null,
+   "shop": "Anker (sklep oficjalny)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Anker MagGo 2 Pro - magnetyczny powerbank Qi2.2 25W 10000 mAh. O ok. 74 zł taniej niż cena w notatce (573,04 zł). W magazynie, wysyłka w 1-2 dni robocze; strona wspomina o wyprzedaży świątecznej bez terminu. Nie potwierdzono, czy cena jest brutto.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p3d13b79d",
+  "p460c27bd",
+  "p73ba6507",
+  "p96373fae",
+  "p058fba18",
+  "p7d506b0a",
+  "p77e53273",
+  "pea360b49",
+  "pce24fa6f",
+  "p85fcd809"
+ ]
+}
