@@ -1,0 +1,137 @@
+{
+ "run": "2026-12-24T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB RAM, 512 GB SSD, W11 Pro (poleasing, A-)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-512-ssd-14-wuxga-w11pro-a-100642.html",
+   "price": "3 919,00 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": "https://rnew.pl/hpeciai/23a68e68f01e6cac40cd288279031915/pol_il_Laptop-Lenovo-ThinkPad-X1-Carbon-Gen-10-i7-1260P-32-GB-512-SSD-14-WUXGA-W11Pro-A-100642.webp",
+   "notes": "Używany poleasing: Gen 10, i7-1260P, 14 cali WUXGA, 512 GB SSD, stan wizualny bardzo dobry, 12 mies. gwarancji. Oferta podaje 32 GB RAM, ale strony nie udało się potwierdzić drugi raz, więc dane pochodzą z odczytu wyszukiwarki. Cena regularna nieznana.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Dell OptiPlex 3090 Micro, i5-10500T, 16 GB RAM, 256 GB SSD, W11 Pro (poleasing)",
+   "url": "https://rnew.pl/pl/products/komputer-dell-optiplex-3090-micro-i5-10500t-16-gb-256-ssd-w11pro-a-56077.html",
+   "price": "1 559,00 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": "https://rnew.pl/hpeciai/d3991c167aab3d0b39e317119f9d7f53/pol_il_Komputer-Dell-Optiplex-3090-Micro-i5-10500T-16-GB-256-SSD-W11Pro-A-56077.jpg",
+   "notes": "Używany mini PC po leasingu, stan techniczny działa jak nowy, wizualny bardzo dobry. Dobra baza pod Home Assistant albo mały serwer domowy. Cena z listy kategorii, bez informacji o promocji.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Synology DS225+ - serwer NAS 2-zatokowy",
+   "url": "https://www.komputronik.pl/product/976695/serwer-nas-synology-ds225-.html",
+   "price": "1 699,00 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/NETSYNDS225P-1.jpg",
+   "notes": "Nowy NAS, dostępny w magazynie. To cena sklepowa, nie potwierdzona promocja; wcześniejsza oferta Pepper z Allegro (1389 zł) już wygasła. Bez dysków.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Stacja dokująca Lenovo ThinkPad USB-C DK1633 (40A9) + zasilacz 90 W",
+   "url": "https://allegro.pl/oferta/stacja-dokujaca-lenovo-thinkpad-usb-c-40a9-zasilacz-lenovo-90w-17807582923",
+   "price": "99,00 zł",
+   "original_price": null,
+   "shop": "Allegro (dol_outlet)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zestaw używany: stacja i zasilacz 90 W. Brak informacji o gwarancji, stan do sprawdzenia przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Kompaktowa wkrętarka akumulatorowa LED 3,5 Nm, 1,3 Ah, 3,6 V (Jula)",
+   "url": "https://www.pepper.pl/promocje/kompaktowa-wkretarka-led-akumulatorowa-35-nm-13-ah-36-v-z-odchylana-raczka-1420174",
+   "price": "39,99 zł",
+   "original_price": null,
+   "shop": "Jula",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/yRPvn/1420174_1/re/768x768/qt/60/1420174_1.jpg",
+   "notes": "Mała wkrętarka z odchylaną rączką do lekkich prac. Cena z tytułu wpisu Pepper, bez ceny regularnej i terminu; przy 3,5 Nm do cięższych zadań się nie nadaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF ZBDongle-E - koordynator Zigbee 3.0 USB (EFR32MG21)",
+   "url": "https://sklep.sonoff.com.pl/pl/products/inteligentne-bramki-i-przekazniki/bramka-zigbee-3-0-sonoff-zbdongle-e-dongle-home-assistant-openhab-zigbee2mqtt-26221",
+   "price": "99,90 zł",
+   "original_price": null,
+   "shop": "Sonoff sklep PL",
+   "promo_end": null,
+   "image_url": "https://sklep.sonoff.com.pl/hpeciai/e858c601bf0805767652776ab5a86a31/pol_ps_Bramka-ZigBee-3-0-SONOFF-ZBDongle-E-Dongle-Home-Assistant-openHAB-Zigbee2MQTT-26221_1.jpg",
+   "notes": "Cena katalogowa, bez promocji. Działa z ZHA i Zigbee2MQTT (nie jednocześnie na jednym donglu). Dostępny, wysyłka tego samego dnia przy zamówieniu do 20:00.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-03P - czujnik ruchu PIR Zigbee z baterią",
+   "url": "https://botland.com.pl/sonoff-inteligentne-sterowniki-wifi/29652-sonoff-snzb-03p-czujnik-ruchu-pir-z-bateria-zigbee-aplikacja-android-ios-6920075740639.html",
+   "price": "49,90 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": "https://cdn3.botland.com.pl/148851-large_default/sonoff-snzb-03p-czujnik-ruchu-pir-z-bateria-zigbee-aplikacja-android-ios.jpg",
+   "notes": "Cena katalogowa, bez promocji. Zigbee 3.0, zgodny z Zigbee2MQTT i ZHA (w ZHA przez skrypt producenta). Zamówienie rezerwuje sztukę z nadchodzącej dostawy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Trefl Boom Boom Śmierdziaki - gra rodzinna",
+   "url": "https://www.pepper.pl/promocje/trefl-boom-boom-smierdziaki-dynamiczna-gra-rodzinna-1413256",
+   "price": "29,25 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/Epo6I/1413256_1/re/768x768/qt/60/1413256_1.jpg",
+   "notes": "Dynamiczna gra familijna. Cena i sklep z tytułu wpisu Pepper, na Amazon niesprawdzane; brak ceny regularnej i terminu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Gra zręcznościowa Flipper Mix (Mega Creative)",
+   "url": "https://www.empik.com/gra-flipper-mix-mega-creative-mega-creative,p1381250543,zabawki-p",
+   "price": "10,93 zł",
+   "original_price": null,
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": "https://ecsmedia.pl/cir/n/gra-flipper-mix-mega-creative-gra-zrecznosciowa-4534344952353343797/3099d1e6fd0b4d50a21e0f5bddb5ce39.webp",
+   "notes": "Tania gra zręcznościowa na prezent. Cena ze strony produktu, bez ceny regularnej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "GL.iNet Beryl AX GL-MT3000 - router Wi-Fi 6 VPN OpenWrt",
+   "url": "https://www.komputronik.pl/product/1030175/router-router-gl-inet-beryl-ax-gl-mt3000-wi-fi-6.html",
+   "price": "499,00 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETWL02541-1.jpg",
+   "notes": "Z notatki: GL.iNet GL-MT3000 AX3000 - router Wi-Fi 6 VPN OpenWrt. Nowy, dostępny w magazynie głównym. Cena sklepowa bez oznaczenia promocji.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p945ead8f",
+  "pb2c47f5f",
+  "pd4c4c2fd",
+  "p0333b995",
+  "pf8796dfa",
+  "p2d787a89",
+  "pf8ee0d8c",
+  "pb126e443",
+  "p1144047a",
+  "pecc8bc6a"
+ ]
+}
