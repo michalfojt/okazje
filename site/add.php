@@ -25,6 +25,11 @@ if ($saved === '' || !hash_equals($saved, $given)) { usleep(400000); say('Zły t
 try {
     $text = $in['text'] ?? '';
     $text = is_array($text) ? implode("\n", array_filter($text, 'is_string')) : (string)$text;
+    // skrót „Do moich rzeczy”: link albo nazwa trafia do spisu właściciela
+    if (($in['mode'] ?? '') === 'thing') {
+        require_once __DIR__ . '/lib27.php';
+        say(things_from_phone(mb_substr($text, 0, 2000)));
+    }
     // skrót „Przepis do zakupów”: ten sam adres i token, grupa na liście zakupów właściciela
     if (($in['mode'] ?? '') === 'recipe_info') {
         require_once __DIR__ . '/lib25.php';

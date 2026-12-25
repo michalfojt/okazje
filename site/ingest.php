@@ -229,6 +229,14 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly && snap_settings()['token'] !== '
 // 6. raporty e-mail: trzy w ciągu dnia i wieczorem raport dnia
 if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     try {
+        require_once __DIR__ . '/lib27.php';
+        if (gaz_settings()['key'] !== '' && things_pending(things_all()['items'])) {
+            $tr = things_enrich(60);
+            $log("moje rzeczy: opisane {$tr['done']}, czeka {$tr['left']}" . ($tr['err'] !== '' ? ', ' . $tr['err'] : ''));
+        }
+    } catch (Throwable $e) { error_log('okazje moje rzeczy: ' . $e->getMessage()); }
+
+    try {
         require_once __DIR__ . '/lib15.php';
         if (($nr = rep_run()) > 0) $log("raporty e-mail: wysłane $nr");
     } catch (Throwable $ex) {

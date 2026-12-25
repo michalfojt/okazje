@@ -56,6 +56,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <link rel="stylesheet" href="assets/arch.css?v=<?= $v('arch.css') ?>">
 <link rel="stylesheet" href="assets/groups.css?v=<?= $v('groups.css') ?>">
 <link rel="stylesheet" href="assets/ui.css?v=<?= $v('ui.css') ?>">
+<link rel="stylesheet" href="assets/things.css?v=<?= $v('things.css') ?>">
 </head>
 <?php if (!$user): ?>
 <body class="login-page">
@@ -85,6 +86,7 @@ if ($owner) $menu[] = ['dzis', 'Dziś', '<circle cx="12" cy="12" r="4"/><path d=
 if (!$guest) $menu[] = ['lista', 'Lista zakupów', '<circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.6 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/>', 'Lista'];
 $menu[] = ['gazetki', 'Gazetki', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'];
 if (!$guest) $menu[] = ['produkty', 'Śledzone', '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'];
+if ($owner) $menu[] = ['rzeczy', 'Rzeczy', '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'];
 if ($owner) $menu[] = ['archiwum', 'Archiwum', '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>'];
 $menu[] = ['wiecej', 'Więcej', '<path d="M4 6h16M4 12h16M4 18h16"/>'];
 foreach ($menu as $m): [$key, $label, $path] = $m; ?>
@@ -112,6 +114,7 @@ foreach ($menu as $m): [$key, $label, $path] = $m; ?>
 <?php if ($owner): ?><script src="assets/paid.js?v=<?= $v('paid.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/groups.js?v=<?= $v('groups.js') ?>"></script><?php endif; ?>
 <script src="assets/app3.js?v=<?= $v('app3.js') ?>"></script>
+<?php if ($owner): ?><script src="assets/things.js?v=<?= $v('things.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/arch.js?v=<?= $v('arch.js') ?>"></script><?php endif; ?>
 </body>
 <?php endif; ?>

@@ -1,0 +1,72 @@
+/* „Moje rzeczy”. Zmienne z app.css, wspólne elementy (.ui-*) z ui.css. */
+.th-page { width: 100%; max-width: 1100px; margin: 0 auto; }
+.th-narrow { width: 100%; max-width: 720px; margin: 0 auto; }
+.th-add { display: flex; gap: 8px; margin: 0 0 10px; }
+.th-add input { flex: 1; min-width: 0; height: 40px; }
+.th-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.th-bar a.btn { display: inline-flex; align-items: center; }
+.th-more { margin: 0 0 10px; }
+.th-more summary { cursor: pointer; color: var(--ac); font-size: 14px; min-height: 30px; }
+.th-more textarea { width: 100%; margin: 6px 0 8px; }
+.th-more ol { padding-left: 20px; color: var(--mut); font-size: 14px; overflow-wrap: anywhere; }
+.th-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.th-page .th-filters input[type="search"] { flex: 1 1 240px; width: auto; margin: 0; }
+.th-group { margin: 0 0 22px; }
+.th-group h2 { font-size: 16px; margin: 0 0 8px; }
+.th-group h2 small { color: var(--mut); font-weight: 400; }
+.th-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.th-tile { display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--s1); text-align: left; cursor: pointer; }
+.th-tile:hover { border-color: var(--line2); background: var(--s2); }
+.th-tile.gone { opacity: .6; }
+.th-pic { width: 64px; height: 64px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: var(--s2); color: var(--faint); }
+.th-pic img { width: 100%; height: 100%; object-fit: cover; }
+.th-pic.big { width: 160px; height: 160px; }
+.th-pic.big img { object-fit: contain; }
+.th-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.th-text b { font-weight: 600; }
+.th-text small { color: var(--mut); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.th-text small.th-empty { color: var(--faint); }
+.th-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.th-badges i { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--ac-bg); color: var(--ac); }
+.th-form { display: flex; flex-direction: column; gap: 12px; }
+.th-form textarea { width: 100%; }
+.th-photo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.th-photo .th-pic { margin-right: 4px; }
+.th-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.th-field > span { color: var(--mut); font-size: 13px; }
+.th-field input, .th-field select { width: 100%; }
+.th-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.th-check { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; font-size: 14px; }
+.th-check input { margin-top: 3px; flex: none; }
+.th-del { margin-left: auto; color: var(--heart); }
+.th-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.th-stat { display: flex; flex-direction: column; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--s1); }
+.th-stat b { font-size: 22px; }
+.th-stat small { color: var(--mut); }
+.th-claim { padding: 12px 14px; border-top: 1px solid var(--line); }
+.th-claim:first-child { border-top: 0; }
+.th-claim p { margin: 0 0 6px; }
+.th-claim textarea { width: 100%; margin-bottom: 8px; }
+.th-claim .th-bar { margin: 6px 0 0; }
+.th-from { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--mut); font-size: 13px; }
+.th-from button { border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--mut); padding: 1px 9px; font-size: 12px; cursor: pointer; text-align: left; }
+.th-ok { color: var(--ok); font-size: 13px; }
+.th-mark { margin: 6px 0 0; font-size: 13px; color: var(--ac); overflow-wrap: anywhere; }
+.th-mark.has { color: var(--warn); }
+.th-own { border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--mut); padding: 3px 10px; font-size: 12px; cursor: pointer; margin-left: auto; margin-right: 10px; }
+.th-own.done { color: var(--ok); border-color: var(--ok); }
+/* na telefonie sekcja jest pod „Więcej”, dolne menu bez dodatkowej pozycji */
+@media (max-width: 720px) {
+  .tabs a[data-tab="rzeczy"] { display: none; }
+  .th-grid { grid-template-columns: 1fr; }
+  .th-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ósma pozycja menu: na węższych ekranach ciaśniejszy nagłówek, żeby nic nie wystawało */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .top .who { display: none; }
+  .tabs { gap: 0; }
+  .tabs a { padding-left: 8px; padding-right: 8px; }
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .tabs a { padding-left: 5px; padding-right: 5px; font-size: 13px; }
+}

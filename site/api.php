@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note') || str_starts_with($a, 'thing'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -176,11 +176,14 @@ try {
             $what = text($body['what'] ?? '', 1500);
             $how = text($body['how'] ?? '', 1500);
             $name = text($body['name'] ?? '', 60);
-            $res = locked(function () use ($key, $what, $how, $name) {
+            // tylko właściciel; brak pola = bez zmian
+            $search = !$limited && array_key_exists('search', $body) ? (bool)$body['search'] : null;
+            $res = locked(function () use ($key, $what, $how, $name, $search) {
                 $cats = categories();
                 foreach ($cats as &$c) {
                     if ($c['key'] !== $key) continue;
                     $c['what'] = $what; $c['how'] = $how;
+                    if ($search !== null) $c['search'] = $search;
                     if ($c['custom'] && $name !== '') $c['name'] = $name;
                     jwrite('categories', $cats);
                     return true;

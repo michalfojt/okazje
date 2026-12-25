@@ -233,6 +233,7 @@ function card(o, onUnfav) {
         el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))),
     ),
   );
+  art.okzItem = { title: o.title, url: o.url, price: o.price || '', image: o.image || '' };
   return art;
 }
 
@@ -285,6 +286,7 @@ function applyFilters(list, f) {
     desc: (a, b) => (b.price_num || -1) - (a.price_num || -1),
     off: (a, b) => discount(b) - discount(a),
     name: (a, b) => byName(a.title, b.title),
+    mine: (a, b) => (window.OKZ.fit ? window.OKZ.fit(b.title) - window.OKZ.fit(a.title) : 0) || sorters.new(a, b),
   };
   return out.sort(sorters[effSort(f)] || sorters.new);
 }
@@ -389,7 +391,7 @@ async function viewOffers() {
         : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
     if (rest > 0) holder.append(el('div', { class: 'ui-more' }, el('button', { class: 'btn', type: 'button', text: 'Pokaż więcej (' + rest + ')', onclick: () => { shown += 60; paint(); } })));
   };
-  const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']], true) : null;
+  const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat'], ...(window.OKZ.fit ? [['mine', 'Pod mój profil']] : [])], true) : null;
   if (!notesOnly) {
     const panel = el('div', { class: 'ui-filters' + (o.open ? ' open' : '') }, ...[bar, runRow, filters].filter(Boolean));
     const active = !!(o.cat || o.q || o.max || o.back || o.run.startsWith('day:') || (curDay && o.run !== 'latest' && o.run !== 'all'));
@@ -448,7 +450,7 @@ function noteCard(x, offers) {
       el('a', { href: safeHref(f.url), target: '_blank', rel: 'noopener noreferrer', text: (f.price || 'cena na stronie') + (f.shop ? ', ' + f.shop : '') }), diff,
       label === 'Konkurent' || label === 'Zamiennik' ? el('span', { class: 'alt', text: f.title }) : null);
   };
-  return el('article', { class: 'card' }, ...(media ? [media] : []),
+  const art = el('article', { class: 'card' }, ...(media ? [media] : []),
     el('div', { class: 'body' },
       el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(x.cat) }), el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title })),
@@ -462,6 +464,8 @@ function noteCard(x, offers) {
       el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),
         el('span', { class: 'foot-act' }, noteTrash(x),
           el('a', { class: 'open-link', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))))));
+  art.okzItem = { title: x.title, url: x.url, price: x.price || '', image: src || '' };
+  return art;
 }
 
 /* mały kosz na karcie: pierwsze kliknięcie prosi o potwierdzenie, drugie usuwa pozycję z listy */
@@ -558,7 +562,7 @@ async function viewFav() {
         setTimeout(() => { art.remove(); paint(); }, 220);
       }));
   };
-  const filters = f.list.length ? filterBar(f, f.list, paint, [['added', 'Ostatnio dodane'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat']]) : null;
+  const filters = f.list.length ? filterBar(f, f.list, paint, [['added', 'Ostatnio dodane'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat'], ...(window.OKZ.fit ? [['mine', 'Pod mój profil']] : [])]) : null;
   view.replaceChildren(...[head, el('div', { class: 'ui-tabs' }, dealTabs('wybrane')), filters, holder].filter(Boolean));
   paint();
 }
@@ -866,7 +870,7 @@ async function viewCats() {
     const show = () => {
       row.replaceChildren(
         el('div', { class: 'cat-h' },
-          el('h3', { text: c.name }), el('code', { text: c.key }),
+          el('h3', { text: c.name }), el('code', { text: c.key }), c.search === false ? el('small', { text: 'bez szukania okazji' }) : null,
           LIMITED ? null : el('div', { class: 'stats' },
             el('span', {}, el('b', { text: String(c.count) }), ' ' + plural(c.count, 'oferta', 'oferty', 'ofert') + ' z ' + S.retention + ' dni'),
             el('span', {}, el('b', { text: String(c.fav) }), ' ' + plural(c.fav, 'wybrana', 'wybrane', 'wybranych')),
@@ -891,16 +895,19 @@ async function viewCats() {
       const name = c.custom ? el('input', { type: 'text', value: c.name, maxlength: '60', 'aria-label': 'Nazwa kategorii' }) : null;
       const what = el('textarea', { maxlength: '1500', 'aria-label': 'Co to jest' }); what.value = c.what || '';
       const how = el('textarea', { maxlength: '1500', 'aria-label': 'Jak działa' }); how.value = c.how || '';
+      const search = el('input', { type: 'checkbox' }); search.checked = c.search !== false;
       row.replaceChildren(
         el('div', { class: 'cat-h' }, el('h3', { text: c.name }), el('code', { text: c.key })),
         el('div', { class: 'cat-form' },
           name ? el('div', { class: 'full' }, el('label', { text: 'Nazwa' }), name) : null,
           el('div', {}, el('label', { text: 'Co to jest' }), what),
-          el('div', {}, el('label', { text: 'Jak działa' }), how)),
+          el('div', {}, el('label', { text: 'Jak działa' }), how),
+          LIMITED ? null : el('div', { class: 'full' }, el('label', {}, search, ' Szukaj okazji dla tej kategorii'))),
         el('div', { class: 'cat-actions' },
           el('button', { class: 'btn sm primary', type: 'button', onclick: async () => {
             try {
-              await api('cat_save', { method: 'POST', body: { key: c.key, name: name ? name.value : '', what: what.value, how: how.value } });
+              await api('cat_save', { method: 'POST', body: { key: c.key, name: name ? name.value : '', what: what.value, how: how.value, ...(LIMITED ? {} : { search: search.checked }) } });
+              if (!LIMITED) c.search = search.checked;
               c.what = what.value.trim(); c.how = how.value.trim(); if (name && name.value.trim()) c.name = name.value.trim();
               show(); toast('Zapisano opis');
             } catch (e) { toast(e.message, true); }
@@ -999,7 +1006,7 @@ function viewDeals() {
 }
 function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
 /* pozycja menu, pod którą leży dana trasa */
-const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', marki: 'wiecej', pomijane: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
+const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', rzeczy: 'wiecej', marki: 'wiecej', pomijane: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
 const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {
@@ -1009,7 +1016,8 @@ async function route() {
   if (LIMITED && routes[name] && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
   const fn = routes[name];
   if (!fn) return; // trasa z app3.js jeszcze niezarejestrowana
-  const tab = document.querySelector('.tabs a[data-tab=' + name + ']') ? name : TAB[name] || name;
+  const own = document.querySelector('.tabs a[data-tab=' + name + ']');
+  const tab = own && (!TAB[name] || getComputedStyle(own).display !== 'none') ? name : TAB[name] || name;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   const my = ++navId;
   try {

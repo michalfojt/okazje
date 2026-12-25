@@ -16,6 +16,9 @@ function api3(string $a, string $method, array $body): void {
         out(['ok' => true] + $extra);
     };
 
+    // „Moje rzeczy” (tylko właściciel, pilnuje tego api.php)
+    if (str_starts_with($a, 'thing')) { things_api($a, $method, $body, $post); return; }
+
     switch ($a) {
 
         // „notatki iPhone” (tylko właściciel, pilnuje tego api.php)
@@ -484,4 +487,80 @@ function api3(string $a, string $method, array $body): void {
         default:
             return;
     }
+}
+
+function things_api(string $a, string $method, array $body, callable $post): void {
+    require_once __DIR__ . '/lib27.php';
+    $id = text($body['id'] ?? '', 20);
+    $image = function () use ($body): ?string {
+        $u = (string)($body['image'] ?? '');
+        if ($u === '') return null;
+        $bin = str_starts_with($u, 'data:image/jpeg;base64,') ? base64_decode(substr($u, 23), true) : false;
+        $i = $bin !== false && strlen($bin) <= TH_IMG_MAX ? @getimagesizefromstring($bin) : false;
+        return $i && $i[2] === IMAGETYPE_JPEG ? $u : fail('Zdjęcie musi być w formacie JPEG i mieć do 2,5 MB.');
+    };
+    $done = fn(array $extra = []) => out(['ok' => true] + $extra + ['state' => things_state()]);
+    $long = function (): void { session_write_close(); set_time_limit(200); };
+
+    if ($a === 'things') out(things_state());
+    if ($a === 'things_marks') out(['marks' => things_marks()]);
+    if ($a === 'thing_img') {
+        $f = th_img_path((string)($_GET['id'] ?? ''));
+        if (!$f) fail('Brak zdjęcia.', 404);
+        $type = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'gif' => 'image/gif'][pathinfo($f, PATHINFO_EXTENSION)];
+        header('Content-Type: ' . $type);
+        header('Cache-Control: private, max-age=86400');
+        header('Content-Length: ' . filesize($f));
+        readfile($f);
+        exit;
+    }
+    if ($a === 'things_export') {
+        $fmt = ($_GET['format'] ?? '') === 'json' ? 'json' : 'csv';
+        header('Content-Type: ' . ($fmt === 'json' ? 'application/json' : 'text/csv') . '; charset=utf-8');
+        header('Content-Disposition: attachment; filename="moje-rzeczy-' . date('Y-m-d') . '.' . $fmt . '"');
+        echo things_export($fmt);
+        exit;
+    }
+
+    $post();
+    switch ($a) {
+        case 'thing_save': {
+            $in = is_array($body['item'] ?? null) ? $body['item'] : [];
+            $img = $image();
+            if (!empty($in['newcat'])) { $k = things_cat_add((string)$in['newcat']); if ($k !== null) $in['cat'] = $k; }
+            $r = things_save($in, !empty($body['force']));
+            if (isset($r['err'])) fail($r['err'], (int)($r['code'] ?? 400));
+            if (isset($r['dup'])) out(['dup' => $r['dup']]);
+            if ($img !== null) th_img_store($r['id'], (string)base64_decode(substr($img, 23), true));
+            elseif (!empty($body['image_from'])) th_img_from($r['id'], (string)$body['image_from']);
+            elseif (!empty($body['image_remove'])) {
+                th_img_delete($r['id']);
+                things_patch(function (array &$d) use ($r) { foreach ($d['items'] as &$it) if ($it['id'] === $r['id']) $it['img'] = ''; return null; });
+            }
+            $done(['id' => $r['id']]);
+        }
+        case 'things_bulk': $done(things_bulk(mb_substr((string)($body['text'] ?? ''), 0, 20000)));
+        case 'thing_remove': if (!things_remove($id)) fail('Nie ma takiego przedmiotu.', 404); $done();
+        case 'thing_inbox': things_inbox_take(text($body['name'] ?? '', 160), !empty($body['add'])); $done();
+        case 'thing_suggest': {
+            $img = $image();
+            $name = text($body['name'] ?? '', 160);
+            if ($img === null && $name === '') fail('Podaj nazwę albo zdjęcie.');
+            $long();
+            $r = things_suggest($name, $img);
+            if (isset($r['err'])) fail($r['err'], 502);
+            out(['ok' => true, 'suggest' => $r]);
+        }
+        case 'things_enrich': $long(); $done(things_enrich(90));
+        case 'things_profile': {
+            $long();
+            things_enrich(40);
+            $r = things_profile_build();
+            if (isset($r['err'])) fail($r['err'], 502);
+            $done($r);
+        }
+        case 'things_claim': if (!things_claim($id, text($body['action'] ?? '', 5), text($body['text'] ?? '', 300))) fail('Nie ma takiego wniosku.', 404); $done();
+        case 'things_feed': things_patch(function (array &$d) use ($body) { $d['feed'] = !empty($body['on']); return null; }); $done();
+    }
+    fail('Nieznana akcja.', 404);
 }

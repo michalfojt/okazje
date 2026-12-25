@@ -258,6 +258,11 @@ function receipt_import(mixed $files, bool $restore = false): array {
     if (!$receipts) return ['err' => 'Nie rozpoznano paragonu (obsługiwane: JSON z Biedronki i zdjęcie paragonu z aplikacji Lidla).', 'code' => 400];
     uasort($receipts, fn($a, $b) => strcmp($a['date'], $b['date']));
 
+    // narzędzia i sprzęt pominięte w Moich produktach mogą trafić do „Moich rzeczy”
+    if ($oneoff && is_owner()) {
+        require_once __DIR__ . '/lib27.php';
+        things_inbox_add(array_map('strval', array_keys($oneoff)));
+    }
     return locked(function () use ($receipts, $restore, $bad, $oneoff) {
         $list = products();
         $byKey = []; $byName = [];

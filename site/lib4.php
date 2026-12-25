@@ -17,6 +17,11 @@ const SNAP_HEARTBEAT = 21600; // bez zmian treści też odnawiamy plik co 6 h
 function feed_payload(): array {
     $all = categories(); // dołącza też lib7.php
     $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name'], 'what' => $c['what'], 'how' => $c['how']], notes_feed_categories($all));
+    // kategorie tylko do spisu rzeczy nie są szukane
+    $off = array_column(array_filter($all, fn($c) => ($c['search'] ?? true) === false), 'key');
+    $cats = array_values(array_filter($cats, fn($c) => !in_array($c['key'], $off, true)));
+    require_once __DIR__ . '/lib27.php';
+    if (($note = things_feed_note()) !== '' && $cats) $cats[0]['how'] .= "\n" . $note;
     $src = array_values(array_map(
         fn($s) => ['url' => $s['url'], 'category' => $s['category'] ?: null, 'note' => $s['note'] ?: null],
         array_filter(sources_list(), fn($s) => !empty($s['active']))

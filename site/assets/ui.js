@@ -352,6 +352,7 @@ async function viewMore() {
   const ai = document.getElementById('aiMode');
   const rows = [];
   if (OWNER) rows.push(
+    link('#/rzeczy', 'Moje rzeczy', 'Spis sprzętu i gadżetów oraz profil zainteresowań'),
     link('#/archiwum', 'Archiwum cen', 'Historia cen z ofert i gazetek'),
     link('#/kategorie?notatki', 'Do decyzji', 'Nazwy, duplikaty i połączenie z iPhonem'),
     link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
