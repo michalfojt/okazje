@@ -1,0 +1,101 @@
+{
+ "run": "2026-12-25T20:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Mini PC Minisforum UM760 Slim, Ryzen 5 7640HS, 32 GB DDR5, SSD 2 TB, Win11",
+   "url": "https://www.x-kom.pl/p/1547949-nettop-mini-pc-minisforum-um760-slim-ryzen-5-7640hs-32gb-2tb-win11x.html",
+   "price": "5 229,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Nowy mini PC z 6-rdzeniowym Ryzenem 5 7640HS, 32 GB RAM i dyskiem 2 TB, w sklepie dostępny z darmową dostawą. To cena sklepowa, bez przekreślonej ceny wyjściowej. Strona wspomina promocję leasingową PKO do końca roku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "IKEA MYGGSPRAY - bezprzewodowy czujnik ruchu Matter",
+   "url": "https://www.ikea.com/pl/pl/p/myggspray-bezprzewodowy-czujnik-ruchu-smart-30624695/",
+   "price": "39,99 zł",
+   "original_price": null,
+   "shop": "IKEA",
+   "promo_end": null,
+   "image_url": "https://www.ikea.com/pl/pl/images/products/myggspray-bezprzewodowy-czujnik-ruchu-smart__1420239_pe977223_s5.jpg",
+   "notes": "Czujnik ruchu ze standardem Matter, na stronie IKEA za 39,99 zł. To cena katalogowa, nie promocja. Strona nie podaje, czy działa przez Thread.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "TP-Link Tapo C200P2 - zestaw 2 kamer Wi-Fi 1080p",
+   "url": "https://www.pepper.pl/promocje/tp-link-tapo-c200p2-zestaw-2-kamer-wi-fi-do-monitoringu-domowego-1080p-1413441",
+   "price": "155,61 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/UZbe2/1413441_1/re/768x768/qt/60/1413441_1.jpg",
+   "notes": "Dwie kamery 1080p za około 78 zł sztuka. Cena pochodzi z tytułu wpisu Pepper i nie została potwierdzona na Amazonie, więc przed zakupem sprawdź ją w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Mikrofon MOZOS MKIT-GX, USB-C, kardioidalny",
+   "url": "https://www.x-kom.pl/p/1091820-mikrofon-mozos-mkit-gx.html",
+   "price": "169,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Przewodowy mikrofon pojemnościowy ze złączem USB-C. Strona pokazuje dodatkowy rabat 30 zł przy płatności PayPo. Cena nie jest wyraźną promocją.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "8BitDo Retro 18 Mechanical Numpad (wariant N Edition)",
+   "url": "https://www.x-kom.pl/p/1276607-klawiatura-bezprzewodowa-8bitdo-mechanical-numpad-and-calculator-n-ed.html",
+   "price": "189,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: 8BitDo Retro 18 Mechanical Numpad. Oferta dotyczy wariantu N Edition (biało-szary), dostępnego z darmową dostawą. Inne edycje mają osobne ceny i nie były porównywane.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Noctua NH-L9i-17xx chromax.black",
+   "url": "https://mediamarkt.pl/pl/product/_chlodnice-procesora-noctua-nh-l9i-17xx-chbk-czarny-142600501.html",
+   "price": "283,00 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_142600502?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+   "notes": "Z notatki: Noctua NH-L9i-17xx chromax.black - chłodzenie CPU. Dostępne online z darmową dostawą, sprzedawcą jest Action S.A. Ceny z Morele nie udało się sprawdzić, więc porównania nie ma.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Noctua NF-A9 FLX 92 mm",
+   "url": "https://www.komputronik.pl/product/248907/noctua-nf-a9-flx.html",
+   "price": "88,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/WENTNOCTUANFA9FLX-1.jpg",
+   "notes": "Z notatki: Noctua NF-A9 FLX - wentylator obudowy. Na stanie, wysyłka w ok. 1 dzień roboczy. Proshop.pl ma ten sam model za 102,00 zł. Ceny z Morele nie udało się sprawdzić.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p1d42c0ae",
+  "p69990b0b",
+  "p70458bd7",
+  "pc8901b65",
+  "pfaee46ba",
+  "p8d116323",
+  "p8060d80c",
+  "p1ab41a09",
+  "pb63436b4",
+  "pf30de667"
+ ]
+}
