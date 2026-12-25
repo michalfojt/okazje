@@ -1,0 +1,127 @@
+{
+ "run": "2026-12-25T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "zigbee",
+   "title": "Aqara Motion Sensor P1 (MS-S02) - czujnik ruchu i światła Zigbee 3.0",
+   "url": "https://www.komputronik.pl/product/773399/aqara-czujnik-ruchu-i-oswietlenia-p1.html",
+   "price": "86,40 zł",
+   "original_price": "96 zł",
+   "shop": "Komputronik",
+   "promo_end": "2026-12-31",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQAMSS02-1.jpg",
+   "notes": "Cena 86,40 zł dotyczy kodu 10AQARA, ważnego do 31.12 lub do wyczerpania zapasów; bez kodu 96 zł. Najniższa cena z 30 dni to 73,80 zł, więc to nie rekord. Wymaga huba Zigbee; strona nie wymienia ZHA ani Zigbee2MQTT, zgodność z Home Assistant niepotwierdzona.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara czujnik otwarcia drzwi i okien T1 (DW-S03D) Zigbee 3.0",
+   "url": "https://www.x-kom.pl/p/1191197-czujnik-aqara-czujnik-otwarcia-drzwi-i-okien.html",
+   "price": "69,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. x-kom pokazuje \"ostatnie sztuki\". Zgodność z ZHA i Zigbee2MQTT nie jest podana na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Noctua NF-A9 FLX 92 mm",
+   "url": "https://www.komputronik.pl/product/248907/noctua-nf-a9-flx.html",
+   "price": "88,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Noctua NF-A9 FLX - wentylator obudowy. Najtańsza znaleziona oferta, na stanie. Morele ma ten sam wentylator za 91,99 zł (dane z kopii strony z 3.12).",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Noctua NH-L9i-17xx chromax.black",
+   "url": "https://mediamarkt.pl/pl/product/_chlodnice-procesora-noctua-nh-l9i-17xx-chbk-czarny-142600501.html",
+   "price": "283,00 zł",
+   "original_price": null,
+   "shop": "MediaMarkt (marketplace, Action S.A.)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Noctua NH-L9i-17xx chromax.black - chłodzenie CPU. Oferta marketplace, darmowa dostawa; stan nowy nie jest potwierdzony wprost. Strony Morele z notatki nie udało się sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "RØDE PodMic (400400055), czarny, XLR",
+   "url": "https://www.morele.net/mikrofon-rode-podmic-400400055-6331315/",
+   "price": "494,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: RØDE PodMic XLR - czarny. Cena regularna, ostatnie sztuki; 493,59 zł z Morele Max. Stan nowy wynika ze sprzedawcy, nie jest podany wprost.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p56a218bb",
+  "p4f991e40",
+  "p3225a299",
+  "p9682bec8",
+  "pd3e14cb4",
+  "p9edffea9",
+  "p5c9b10bf"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://gemini.pl/pampers-night-pants-6-13-kg-pieluchomajtki-19-sztuk-0092448",
+   "price": "38,89 zł",
+   "original_price": null,
+   "shop": "gemini.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z metadanych strony, bez danych o dostępności i dostawie.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "43,39 zł",
+   "original_price": null,
+   "shop": "doz.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "2,28 zł/szt.; odbiór w aptece 0 zł, dostępność niejednoznaczna.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "11,92 zł",
+   "original_price": "14,90 zł",
+   "shop": "notino.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem sale; dostawa od 6,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO 6x60 szt. (16,50 zł za 60 szt.)",
+   "url": "https://www.morele.net/waterwipes-waterwipes-bio-chusteczki-nawilzane-dla-dzieci-i-niemowlat-6-60szt-15564919/",
+   "price": "98,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Multipack 6 opakowań, 0,27 zł/szt.; dostawa od 9,90 zł.",
+   "confidence": "high"
+  }
+ ]
+}
