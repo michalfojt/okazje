@@ -334,7 +334,7 @@ async function viewOffers() {
   const mine = notesOnly ? (await api('notes')).notes : [];
   if (o.run !== asked) return;
   if (notesOnly) o.list = o.list.map(f => {
-    const x = mine.find(n => ['Z notatki: ', 'Konkurent dla: '].some(p => offerFor(f, p, n)));
+    const x = mine.find(n => ['Z notatki: ', 'Konkurent dla: ', 'Zamiennik dla: '].some(p => offerFor(f, p, n)));
     return x ? { ...f, category: x.cat } : f;
   });
 
@@ -435,6 +435,8 @@ function noteCard(x, offers) {
   const starts = p => offers.filter(f => offerFor(f, p, x));
   const cheap = list => list.slice().sort((a, b) => (a.price_num ?? Infinity) - (b.price_num ?? Infinity))[0];
   const same = cheap(starts('Z notatki: ')), other = cheap(starts('Konkurent dla: '));
+  // najświeższy zamiennik, przy tej samej dacie tańszy
+  const swap = starts('Zamiennik dla: ').sort((a, b) => String(b.last_seen || '').localeCompare(String(a.last_seen || '')) || (a.price_num ?? Infinity) - (b.price_num ?? Infinity))[0];
   const src = x.image || (same && same.image);
   const got = x.price ? null : x.found;
   const media = src ? el('div', { class: 'media' }, el('img', { src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' })) : null; // bez zdjęcia karta jest niska
@@ -444,7 +446,7 @@ function noteCard(x, offers) {
     const diff = a && b && label === 'Najtaniej znalezione' && Math.abs(a - b) >= 0.5 ? (b < a ? ' (taniej o ' : ' (drożej o ') + Math.abs(a - b).toFixed(2).replace('.', ',') + ' zł)' : '';
     return el('p', { class: 'found' + (a && b && b < a ? ' good' : '') }, label + ': ',
       el('a', { href: safeHref(f.url), target: '_blank', rel: 'noopener noreferrer', text: (f.price || 'cena na stronie') + (f.shop ? ', ' + f.shop : '') }), diff,
-      label === 'Zamiennik' ? el('span', { class: 'alt', text: f.title }) : null);
+      label === 'Konkurent' || label === 'Zamiennik' ? el('span', { class: 'alt', text: f.title }) : null);
   };
   return el('article', { class: 'card' }, ...(media ? [media] : []),
     el('div', { class: 'body' },
@@ -454,7 +456,7 @@ function noteCard(x, offers) {
         x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),
       got ? el('p', { class: 'found' }, (got.via === 'search' ? 'najniższa znaleziona: ' : 'cena w sklepie: '),
         el('a', { href: safeHref(got.url), target: '_blank', rel: 'noopener noreferrer', text: got.shop || hostName(got.url) }), ', ' + fmtShort(got.at)) : null,
-      line('Najtaniej znalezione', same), line('Zamiennik', other),
+      line('Najtaniej znalezione', same), line('Konkurent', other), line('Zamiennik', swap),
       (x.aliases || []).length ? el('p', { class: 'found' }, 'Ten sam produkt w innych sklepach: ',
         ...x.aliases.flatMap((a, i) => [i ? ', ' : '', el('a', { href: safeHref(a.url), target: '_blank', rel: 'noopener noreferrer', text: (a.shop || hostName(a.url)) + (a.price ? ' ' + a.price : '') })])) : null,
       el('div', { class: 'foot' }, el('span', { text: 'dodano ' + fmtShort(x.added) }),

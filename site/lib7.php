@@ -11,11 +11,12 @@ const NOTES_PER_REQUEST = 500; // linków w jednym wysłaniu
 const NOTES_PER_RUN = 6;      // produktów przekazywanych w jednym uruchomieniu wyszukiwania
 const NOTES_PER_RUN_PRICELESS = 4; // w tym najwyżej tyle bez ceny, gdy czekają też inne
 const NOTES_FOUND_DAYS = 14;  // po tylu dniach znalezioną cenę szukamy od nowa
+const NOTES_ALT_PER_DAY = 20; // pozycji, dla których raz dziennie szukamy zamiennika (przebieg o 14:00)
 
 function notes_category(): array {
     return [
         'key' => NOTES_CAT, 'name' => 'notatki iPhone', 'custom' => false, 'aliases' => [],
-        'what' => 'Produkty z linków zapisanych na iPhonie: ten sam produkt w najlepszej cenie i bezpośredni konkurenci.',
+        'what' => 'Produkty z linków zapisanych na iPhonie: ten sam produkt w najlepszej cenie, bezpośredni konkurenci i zamienniki.',
         'how' => 'Link wysłany skrótem z iPhone’a trafia na listę. Zadanie wyszukujące bierze po kilka produktów z listy na każde uruchomienie, dopóki ich nie usuniesz. Listę edytujesz w zakładce „notatki iPhone” w Kategoriach.',
     ];
 }
@@ -303,8 +304,8 @@ function notes_sync_prices(): int {
             $best = null;
             foreach ($offers as $o) {
                 $note = (string)($o['notes'] ?? '');
-                // „Konkurent dla:” to inny produkt, więc jego cena się nie liczy
-                if (str_starts_with($note, 'Konkurent dla: ')) continue;
+                // „Konkurent dla:” i „Zamiennik dla:” to inne produkty, więc ich cena się nie liczy
+                if (str_starts_with($note, 'Konkurent dla: ') || str_starts_with($note, 'Zamiennik dla: ')) continue;
                 $same = in_array(norm_url((string)$o['url']), $urls, true);
                 foreach ($names as $t) if (!$same && str_starts_with($note, "Z notatki: $t.")) $same = true;
                 if ($same && ($best === null || $o['price_num'] < $best['price_num'])) $best = $o;
@@ -411,6 +412,24 @@ function notes_for_run(?int $now = null): array {
     return array_merge($pick, $rotate($left(), NOTES_PER_RUN - count($pick)));
 }
 
+/**
+ * Pozycje do szukania zamienników: tylko w oknie przebiegu o 14:00, po NOTES_ALT_PER_DAY dziennie, po kolei.
+ * Pomija pozycje bez nazwy („link z …”), bo nie wiadomo, jaką funkcję pełnią.
+ */
+function notes_for_alternatives(?int $now = null): array {
+    $now ??= time();
+    $h = (int)date('G', $now);
+    if ($h < 11 || $h >= 18) return [];
+    $rows = array_values(array_filter(notes_list(), fn($n) => !str_starts_with((string)$n['title'], 'link z ')));
+    // od najstarszych, żeby nowe pozycje dochodziły na końcu kolejki
+    $rows = array_reverse($rows);
+    $count = count($rows);
+    $day = (int)floor(strtotime(date('Y-m-d', $now) . ' 12:00 UTC') / 86400);
+    $out = [];
+    for ($i = 0; $i < min(NOTES_ALT_PER_DAY, $count); $i++) $out[] = $rows[($day * NOTES_ALT_PER_DAY + $i) % $count];
+    return $out;
+}
+
 /** Kategorie dla feedu: przy „notatki iPhone” dopisana lista produktów; bez produktów kategoria nie jest przekazywana. */
 function notes_feed_categories(array $cats): array {
     $pick = notes_for_run();
@@ -427,6 +446,12 @@ function notes_feed_categories(array $cats): array {
             . "Pole notes zaczynaj dokładnie od „Z notatki: <nazwa przepisana z listy bez zmian>.” albo „Konkurent dla: <nazwa przepisana z listy bez zmian>.”, bo po tym strona przypisuje ofertę do produktu. "
             . "Dla tej kategorii obniżka od ceny wyjściowej nie jest wymagana, a oferty z poprzednich uruchomień można powtórzyć.\n"
             . implode("\n", $lines);
+        $alt = notes_for_alternatives();
+        if ($alt) {
+            $c['how'] .= "\nZAMIENNIKI (osobne zadanie, poza powyższym): dla pozycji z listy poniżej znajdź inny przedmiot lub rozwiązanie, które pełni tę samą funkcję w podobny sposób "
+                . "(nie ten sam model i nie prosty wariant). Oceń trafienia i dodaj 5-10 najlepszych. Pole notes zaczynaj dokładnie od „Zamiennik dla: <nazwa przepisana z listy bez zmian>.”.";
+            foreach ($alt as $i => $n) $c['how'] .= "\nZ" . ($i + 1) . '. ' . $n['title'] . ' | ' . $n['url'];
+        }
         $out[] = $c;
     }
     return $out;
