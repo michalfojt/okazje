@@ -1,0 +1,89 @@
+{
+ "run": "2026-12-25T20:20:00+01:00",
+ "offers": [
+  {
+   "category": "notatki-iphone",
+   "title": "Sonoff SNZB-06P, czujnik obecności Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-obecnosci-sonoff-snzb-06p-zigbee-bialy-148833383.html",
+   "price": "58,00 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Aqara Presence Sensor FP300 - bateryjny. Radar 5,8 GHz z czujnikiem światła, działa z ZHA i Zigbee2MQTT, ok. 130 zł taniej niż FP300 z notatki. Wymaga zasilania USB, FP300 jest na baterie. Dostawa 9,90 zł; cena z wyszukiwarki, sprawdź na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "IKEA ALPSTUGA, czujnik CO2, PM2.5, temperatury i wilgotności",
+   "url": "https://www.ikea.com/pl/pl/p/alpstuga-czujnik-jakosci-powietrza-smart-50604187/",
+   "price": "149,00 zł",
+   "original_price": null,
+   "shop": "IKEA",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: SwitchBot Meter Pro CO₂ - monitor jakości powietrza. Mierzy też pyły PM2.5, łączy się przez Matter over Thread (w Home Assistant potrzebny Thread Border Router). Kabel i ładowarka osobno, użytkownicy zgłaszają uwagi do dokładności CO2.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Elegoo Centauri Carbon, drukarka 3D CoreXY z zamkniętą komorą",
+   "url": "https://www.neonet.pl/p/1342523-drukarka-3d-elegoo-centauri-carbon.html",
+   "price": "1 369,00 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Bambu Lab P2S Combo. Pole robocze 256×256×256 mm i zamknięta komora za wyraźnie mniej niż klasa P2S. Ta wersja drukuje jednym kolorem, wielokolorowa to Centauri Carbon 2 Combo (ok. 1 599 zł). Cena z wyszukiwarki, sprawdź na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "UGREEN NASync DH2300, NAS 2-kieszeniowy 4 GB RAM",
+   "url": "https://www.komputronik.pl/product/996409/ugreen-dh2300-2-dyskowy-a72-a53-4gb-ddr4-1gbe-4k-kabel-hdmi.html",
+   "price": "1 059,00 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: QNAP TS-233. Dwie kieszenie, 4 GB RAM i HDMI 4K za cenę zbliżoną do TS-233 z notatki (1 079,49 zł); LAN tylko 1 GbE. Na Amazon bywał za 779 zł (Pepper, promocja do 20.12, zakończona).",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Minisforum MS-01 i9-13900H, barebone 2×10G SFP+",
+   "url": "https://www.x-kom.pl/p/1546614-nettop-mini-pc-minisforum-ms-01-core-i9-13900h-barebone.html",
+   "price": "3 299,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Minisforum MS-A2 - barebone. Starszy krewny MS-A2 na Intelu: 2×SFP+ 10G, 2×2,5G, 3×M.2 i slot PCIe, dobry pod Proxmox; ok. 530 zł taniej niż MS-A2 z notatki. Bez RAM i dysku; cena z kopii strony z 19.10, sprawdź na stronie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Lanberg WF10-2309-10B, szafa wisząca 10 cali 9U",
+   "url": "https://www.komputronik.pl/product/586613/lanberg-wf10-2309-10b.html",
+   "price": "159,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: DeskPi RackMate T1 Black 8U - czarna szafa rack 10 cali 8U. Zamknięta szafka 10 cali ze szklanymi drzwiami, o 1U więcej niż RackMate T1 i dostępna w polskim sklepie. Głębokość zewnętrzna 310 mm, przed zakupem zmierz sprzęt. Cena z wyszukiwarki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Baseus Blade H1 20000 mAh 100 W, płaski powerbank do laptopa",
+   "url": "https://www.komputronik.pl/product/964675/powerbank-baseus-blade-h1-20000mah-100w-czarny.html",
+   "price": "159,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Anker Laptop Power Bank 25 000 mAh 165 W. Grubość 17,8 mm i wyświetlacz, ok. 90 zł taniej niż Anker z notatki (248 zł). Mniejsza pojemność i moc: 74 Wh, do 100 W. Cena z wyszukiwarki, sprawdź na stronie.",
+   "confidence": "medium"
+  }
+ ]
+}
