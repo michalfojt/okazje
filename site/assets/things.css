@@ -80,6 +80,10 @@
 .th-wish-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .th-wish-edit { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .th-wish-add { flex-wrap: wrap; }
+.th-wish-lists { margin-top: 6px; }
+.th-wish-h { margin-top: 18px; }
+.th-wish-main small.th-warn { color: var(--ink); font-weight: 600; }
+.th-wish-edit textarea { width: 100%; font: inherit; }
 .th-page .th-wish-add input[inputmode="decimal"] { flex: 0 1 170px; }
 @media (max-width: 720px) {
   .th-page .th-wish-add input:first-child { flex: 1 1 100%; }

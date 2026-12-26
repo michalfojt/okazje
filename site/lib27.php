@@ -131,7 +131,7 @@ function th_apply(array $it, array $in): array {
  * @return array{ok?:true,id?:string,dup?:array,err?:string,code?:int}
  */
 function things_save(array $in, bool $force = false): array {
-    return things_patch(function (array &$d) use ($in, $force) {
+    $r = things_patch(function (array &$d) use ($in, $force) {
         $id = th_str($in['id'] ?? '', 20);
         if ($id !== '') {
             foreach ($d['items'] as &$it) {
@@ -154,6 +154,12 @@ function things_save(array $in, bool $force = false): array {
         array_unshift($d['items'], $it);
         return ['ok' => true, 'id' => $it['id']];
     });
+    // nowa rzecz (albo taka, którą już masz) znika z „Chcę to mieć” i list życzeń; poza blokadą spisu
+    if (th_str($in['id'] ?? '', 20) === '' && !isset($r['err'])) {
+        require_once __DIR__ . '/lib28.php';
+        $GLOBALS['wish_removed'] = array_merge($GLOBALS['wish_removed'] ?? [], wish_got(th_str($in['name'] ?? '', 200), trim((string)($in['url'] ?? ''))));
+    }
+    return $r;
 }
 
 /** Wiele linii naraz. @return array{added:int,dup:int,ids:list<string>} */

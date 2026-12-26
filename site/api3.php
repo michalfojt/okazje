@@ -500,7 +500,7 @@ function things_api(string $a, string $method, array $body, callable $post): voi
         $i = $bin !== false && strlen($bin) <= TH_IMG_MAX ? @getimagesizefromstring($bin) : false;
         return $i && $i[2] === IMAGETYPE_JPEG ? $u : fail('Zdjęcie musi być w formacie JPEG i mieć do 2,5 MB.');
     };
-    $done = fn(array $extra = []) => out(['ok' => true] + $extra + ['state' => things_state()]);
+    $done = fn(array $extra = []) => out(['ok' => true] + $extra + ['unwished' => $GLOBALS['wish_removed'] ?? [], 'state' => things_state()]);
     $long = function (): void { session_write_close(); set_time_limit(200); };
 
     if ($a === 'things') out(things_state());
@@ -531,7 +531,7 @@ function things_api(string $a, string $method, array $body, callable $post): voi
             if (!empty($in['newcat'])) { $k = things_cat_add((string)$in['newcat']); if ($k !== null) $in['cat'] = $k; }
             $r = things_save($in, !empty($body['force']));
             if (isset($r['err'])) fail($r['err'], (int)($r['code'] ?? 400));
-            if (isset($r['dup'])) out(['dup' => $r['dup']]);
+            if (isset($r['dup'])) out(['dup' => $r['dup'], 'unwished' => $GLOBALS['wish_removed'] ?? []]);
             if ($img !== null) th_img_store($r['id'], (string)base64_decode(substr($img, 23), true));
             elseif (!empty($body['image_from'])) th_img_from($r['id'], (string)$body['image_from']);
             elseif (!empty($body['image_remove'])) {
@@ -580,6 +580,10 @@ function wish_api(string $a, array $body, callable $post): void {
             $done();
         }
         case 'wish_save': if (!wish_save($id, (string)($body['name'] ?? ''), $body['target'] ?? null)) fail('Nie ma takiej pozycji.', 404); $done();
+        case 'wish_list_new': { $r = wl_new((string)($body['name'] ?? '')); if (isset($r['err'])) fail($r['err']); $done(); }
+        case 'wish_list_del': wl_delete($id); $done();
+        case 'wish_list_item': if (!wl_toggle($id, text($body['item'] ?? '', 20), !empty($body['on']))) fail('Nie ma takiej listy albo pozycji.', 404); $done();
+        case 'wish_card': if (!wl_card_save($id, (string)($body['title'] ?? ''), (string)($body['desc'] ?? ''), (string)($body['url'] ?? ''))) fail('Nie ma takiej pozycji.', 404); $done();
         // pozycja z serduszkiem: najpierw api fav (on=false), potem to czyści dopiski
         case 'wish_remove': wish_forget($id); $done();
     }

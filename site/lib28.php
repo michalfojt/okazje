@@ -82,6 +82,8 @@ function wish_save(string $id, string $name, mixed $target): bool {
     $name = mb_substr(trim(mb_scrub($name)), 0, 200);
     return locked(function () use ($id, $name, $target) {
         $d = wish_data();
+        $before = null;
+        foreach (wish_items() as $w) if ($w['id'] === $id) $before = [$w['name'], $w['target'] === null ? null : (float)$w['target']];
         $t = wish_target($target);
         $found = false;
         foreach ($d['manual'] as &$x) if ($x['id'] === $id) { if ($name !== '') $x['name'] = $name; $x['target'] = $t; $found = true; }
@@ -90,7 +92,7 @@ function wish_save(string $id, string $name, mixed $target): bool {
             if (!isset(jread('favorites', [])[$id])) return false;
             $d['meta'][$id] = ['name' => $name, 'target' => $t];
         }
-        unset($d['sent'][$id]); // nowe warunki: alert liczy się od początku
+        if ($before !== [$name !== '' ? $name : ($before[0] ?? ''), $t]) unset($d['sent'][$id]); // nowe warunki: alert liczy się od początku
         jwrite('wish', $d);
         return true;
     });
@@ -103,7 +105,37 @@ function wish_forget(string $id): void {
         $d['manual'] = array_values(array_filter($d['manual'], fn($x) => $x['id'] !== $id));
         unset($d['meta'][$id], $d['sent'][$id]);
         jwrite('wish', $d);
+        $l = wl_data();
+        foreach ($l['lists'] as &$x) $x['items'] = array_values(array_diff($x['items'], [$id]));
+        unset($x, $l['res'][$id], $l['cards'][$id]);
+        jwrite('wishlists', $l);
     });
+}
+
+/**
+ * Rzecz trafiła do spisu („Mam to”): pasujące pozycje znikają z listy, z Wybranych i z list życzeń.
+ * @return list<string> usunięte id
+ */
+function wish_got(string $name, string $url = ''): array {
+    $items = wish_items();
+    if (!$items) return [];
+    $oid = $url !== '' && is_http_url($url) ? oid($url) : '';
+    $offer = $oid !== '' ? (jread('offers', ['offers' => []])['offers'][$oid] ?? null) : null;
+    $offer ??= ['title' => $name];
+    $gone = [];
+    foreach ($items as $w) {
+        $hit = ($url !== '' && $w['url'] === $url) || $w['id'] === $oid || slug($w['name']) === slug($name)
+            || wish_match($w, $oid, $offer) !== null;
+        if ($hit) $gone[] = $w['id'];
+    }
+    foreach ($gone as $id) {
+        locked(function () use ($id) {
+            $fav = jread('favorites', []);
+            if (isset($fav[$id])) { unset($fav[$id]); jwrite('favorites', $fav); }
+        });
+        wish_forget($id);
+    }
+    return $gone;
 }
 
 /* ---------- dopasowanie ofert ---------- */
@@ -155,7 +187,7 @@ function wish_found(array $items): array {
             // tylko to, co widziano po dopisaniu pozycji do listy
             if ((string)($o['last_seen'] ?? '') <= $w['added']) continue;
             $good = wish_good($w, $o, $how);
-            $row = ['title' => (string)$o['title'], 'url' => (string)$o['url'], 'shop' => $o['shop'] ?? null, 'price' => $o['price'] ?? null,
+            $row = ['image' => $o['image'] ?? null, 'title' => (string)$o['title'], 'url' => (string)$o['url'], 'shop' => $o['shop'] ?? null, 'price' => $o['price'] ?? null,
                 'price_num' => (float)$o['price_num'], 'promo_end' => $o['promo_end'] ?? null, 'seen' => $o['last_seen'] ?? null,
                 'notes' => trim((string)preg_replace('/^\s*Chcę to \[[a-z0-9]+\]\.?\s*/u', '', (string)($o['notes'] ?? ''))), 'good' => $good];
             $old = $out[$w['id']] ?? null;
@@ -172,7 +204,12 @@ function wish_state(): array {
     $sent = wish_data()['sent'];
     foreach ($items as &$w) { $w['best'] = $found[$w['id']] ?? null; $w['alerted'] = $sent[$w['id']]['at'] ?? null; }
     unset($w);
-    return ['items' => $items, 'mail' => wish_mail_to(), 'drop' => (int)round(100 * (1 - WISH_DROP))];
+    $cards = wl_cards($items, $found);
+    foreach ($items as &$w) $w['card'] = $cards[$w['id']];
+    unset($w);
+    // bez rezerwacji: właściciel nie powinien widzieć, co kto mu szykuje
+    $lists = array_values(array_map(fn($l) => ['id' => $l['id'], 'name' => $l['name'], 'token' => $l['token'], 'items' => $l['items']], wl_data()['lists']));
+    return ['lists' => $lists, 'items' => $items, 'mail' => wish_mail_to(), 'drop' => (int)round(100 * (1 - WISH_DROP))];
 }
 
 /* ---------- ALERT ---------- */
@@ -250,4 +287,171 @@ function wish_feed_categories(array $cats): array {
         $out[] = $c;
     }
     return $out;
+}
+
+/* ---------- listy życzeń dla bliskich ---------- */
+
+// data/wishlists.json: lists (id => nazwa, token z linku, id pozycji), res (id pozycji => lista, która rezerwuje),
+// cards (id pozycji => nazwa/opis/link dla bliskich oraz ostatnio znaleziony link i zdjęcie).
+// Stronę dla bliskich pokazuje zyczenia.php.
+
+const WL_MAX = 30;
+
+function wl_data(): array {
+    $d = jread('wishlists', []);
+    return (is_array($d) ? $d : []) + ['lists' => [], 'res' => [], 'cards' => []];
+}
+
+/** Hasło listy to jej nazwa; bez znaczenia wielkość liter i nadmiarowe spacje (telefon sam zmienia pierwszą literę). */
+function wl_norm(string $s): string { return mb_strtolower(trim((string)preg_replace('/\s+/u', ' ', mb_scrub($s)))); }
+
+/** Teksty na stronie dla bliskich nie pokazują cen. */
+function wl_no_price(string $s): string {
+    $s = (string)preg_replace('/(?:\b(?:za|od|cena:?)\s+)?\d{1,3}(?:[ .\x{a0}]?\d{3})*(?:[.,]\d{1,2})?\s*(?:zł|zl\b|pln\b|€|eur\b|usd\b|\$)/iu', '', $s);
+    $s = (string)preg_replace('/(?<![\p{L}\d])[-−–]\s?\d{1,2}\s?%/u', '', $s);
+    return trim((string)preg_replace('/\(\s*\)|[ \t]{2,}/u', ' ', $s), " \t\n-–|,:");
+}
+
+/** Losowy token linku, który na pewno nie zawiera nazwy listy. */
+function wl_token(string $name): string {
+    $bad = slug($name);
+    do { $t = bin2hex(random_bytes(12)); } while ($bad !== '' && str_contains($t, $bad));
+    return $t;
+}
+
+/** @return array{ok?:true,err?:string} */
+function wl_new(string $name): array {
+    $name = mb_substr(trim((string)preg_replace('/\s+/u', ' ', mb_scrub($name))), 0, 40);
+    if ($name === '') return ['err' => 'Podaj nazwę listy.'];
+    return locked(function () use ($name) {
+        $d = wl_data();
+        if (count($d['lists']) >= WL_MAX) return ['err' => 'Limit ' . WL_MAX . ' list.'];
+        foreach ($d['lists'] as $l) if (wl_norm($l['name']) === wl_norm($name)) return ['err' => 'Lista o tej nazwie już jest.'];
+        $id = 'l' . bin2hex(random_bytes(5));
+        $d['lists'][$id] = ['id' => $id, 'name' => $name, 'token' => wl_token($name), 'items' => [], 'created' => date('c')];
+        jwrite('wishlists', $d);
+        return ['ok' => true];
+    });
+}
+
+/** Usunięcie listy zwalnia jej rezerwacje, a link przestaje działać. */
+function wl_delete(string $lid): void {
+    locked(function () use ($lid) {
+        $d = wl_data();
+        unset($d['lists'][$lid]);
+        $d['res'] = array_filter($d['res'], fn($r) => $r['list'] !== $lid);
+        jwrite('wishlists', $d);
+    });
+}
+
+function wl_toggle(string $lid, string $item, bool $on): bool {
+    return locked(function () use ($lid, $item, $on) {
+        $d = wl_data();
+        if (!isset($d['lists'][$lid]) || ($on && !in_array($item, array_column(wish_items(), 'id'), true))) return false;
+        $rows = array_values(array_diff($d['lists'][$lid]['items'], [$item]));
+        if ($on) $rows[] = $item;
+        elseif (($d['res'][$item]['list'] ?? null) === $lid) unset($d['res'][$item]);
+        $d['lists'][$lid]['items'] = $rows;
+        jwrite('wishlists', $d);
+        return true;
+    });
+}
+
+/** Nazwa, opis i link dla bliskich (puste = domyślne). */
+function wl_card_save(string $item, string $title, string $desc, string $url): bool {
+    if (!in_array($item, array_column(wish_items(), 'id'), true)) return false;
+    $url = trim($url);
+    return locked(function () use ($item, $title, $desc, $url) {
+        $d = wl_data();
+        $c = $d['cards'][$item] ?? [];
+        $c['title'] = mb_substr(trim(mb_scrub($title)), 0, 200);
+        $c['desc'] = mb_substr(trim(mb_scrub($desc)), 0, 600);
+        $c['url'] = $url !== '' && is_http_url($url) ? mb_substr($url, 0, 1000) : '';
+        $d['cards'][$item] = $c;
+        jwrite('wishlists', $d);
+        return true;
+    });
+}
+
+/**
+ * To, co zobaczą bliscy. Link: wpisany ręcznie, z oferty z serduszkiem, a bez nich z wyszukiwania.
+ * Znaleziony link i zdjęcie zostają zapamiętane, bo oferty z wyszukiwania wygasają.
+ * @return array<string,array{title:string,desc:string,url:string,image:?string,own:array}>
+ */
+function wl_cards(array $items, ?array $found = null): array {
+    $found ??= wish_found($items);
+    $d = wl_data();
+    $offers = jread('offers', ['offers' => []])['offers'] ?? [];
+    $out = [];
+    $keep = [];
+    foreach ($items as $w) {
+        $id = $w['id'];
+        $c = $d['cards'][$id] ?? [];
+        $f = $found[$id] ?? null;
+        if ($f && $f['url'] !== '' && $f['url'] !== ($c['auto_url'] ?? '')) $keep[$id]['auto_url'] = $f['url'];
+        if ($f && $f['image'] && $f['image'] !== ($c['auto_image'] ?? '')) $keep[$id]['auto_image'] = $f['image'];
+        $url = ($c['url'] ?? '') ?: $w['url'] ?: ($f['url'] ?? '') ?: ($c['auto_url'] ?? '');
+        $img = $w['image'] ?: ($offers[$id]['image'] ?? null) ?: ($f['image'] ?? null) ?: ($c['auto_image'] ?? null);
+        $out[$id] = [
+            'title' => wl_no_price(($c['title'] ?? '') ?: $w['name']) ?: 'Prezent',
+            'desc' => wl_no_price($c['desc'] ?? ''),
+            'url' => is_http_url((string)$url) ? (string)$url : '',
+            'image' => is_string($img) && preg_match('#^(img/[A-Za-z0-9_.?=&-]+|https://\S+)$#D', $img) ? $img : null,
+            'own' => ['title' => $c['title'] ?? '', 'desc' => $c['desc'] ?? '', 'url' => $c['url'] ?? ''],
+        ];
+    }
+    if ($keep) locked(function () use ($keep) {
+        $d = wl_data();
+        foreach ($keep as $id => $v) $d['cards'][$id] = $v + ($d['cards'][$id] ?? []);
+        jwrite('wishlists', $d);
+    });
+    return $out;
+}
+
+function wl_by_token(string $token): ?array {
+    if (!preg_match('/^[a-f0-9]{24}$/D', $token)) return null;
+    foreach (wl_data()['lists'] as $l) if (hash_equals($l['token'], $token)) return $l;
+    return null;
+}
+
+/** Pozycje listy ze stanem rezerwacji: free, mine (ta lista) albo taken (inna lista). Bez cen i bez nazw innych list. */
+function wl_view(array $list): array {
+    $items = array_values(array_filter(wish_items(), fn($w) => in_array($w['id'], $list['items'], true)));
+    $cards = wl_cards($items);
+    $res = wl_data()['res'];
+    $out = [];
+    foreach ($items as $w) {
+        $by = $res[$w['id']]['list'] ?? null;
+        $out[] = ['id' => $w['id'], 'state' => $by === null ? 'free' : ($by === $list['id'] ? 'mine' : 'taken')] + $cards[$w['id']];
+    }
+    return $out;
+}
+
+/** Rezerwacja lub jej odwołanie z linku listy. Cudzej rezerwacji nie da się ruszyć. */
+function wl_reserve(string $lid, string $item, bool $on): bool {
+    $exists = in_array($item, array_column(wish_items(), 'id'), true);
+    return locked(function () use ($lid, $item, $on, $exists) {
+        $d = wl_data();
+        if (!$exists || !in_array($item, $d['lists'][$lid]['items'] ?? [], true)) return false;
+        $by = $d['res'][$item]['list'] ?? null;
+        if ($by !== null && $by !== $lid) return false;
+        if ($on) $d['res'][$item] = ['list' => $lid, 'at' => date('c')];
+        else unset($d['res'][$item]);
+        jwrite('wishlists', $d);
+        return true;
+    });
+}
+
+/** Sprawdzenie hasła z limitem prób na adres IP i listę. @return array{0:bool,1:string} */
+function wl_login(array $list, string $pass): array {
+    $key = client_ip() . '|' . $list['id'];
+    $now = time();
+    $th = array_filter(jread('wish_throttle', []), fn($v) => ($v['t'] ?? 0) > $now - 900);
+    $n = (int)($th[$key]['n'] ?? 0);
+    if ($n >= 10) return [false, 'Za dużo prób. Spróbuj za 15 minut.'];
+    if (wl_norm($pass) === wl_norm($list['name'])) return [true, ''];
+    $th[$key] = ['n' => $n + 1, 't' => $now];
+    locked(fn() => jwrite('wish_throttle', $th));
+    usleep(300000);
+    return [false, 'Nieprawidłowe hasło.'];
 }

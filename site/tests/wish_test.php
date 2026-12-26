@@ -66,6 +66,46 @@ wish_forget($m['id']);
 $ok(count(wish_items()) === 1, 'usunięcie ręcznej');
 $ok(!in_array(WISH_CAT, array_column(things_cats_of($site), 'key'), true), 'kategorii nie ma w słowniku spisu');
 
+// listy życzeń dla bliskich
+$a = wl_new('Marta'); $b = wl_new('Tata');
+$ok(isset($a['ok'], $b['ok']) && isset(wl_new(' marta ')['err']) && isset(wl_new('  ')['err']), 'tworzenie list');
+[$la, $lb] = array_values(wl_data()['lists']);
+$ok(preg_match('/^[a-f0-9]{24}$/', $la['token']) === 1 && !str_contains($la['token'], 'marta') && $la['token'] !== $lb['token'], 'anonimowy token');
+$ok(wl_by_token($la['token'])['id'] === $la['id'] && wl_by_token('x') === null, 'lista po tokenie');
+$ok(wl_toggle($la['id'], $id, true) && wl_toggle($lb['id'], $id, true) && !wl_toggle($la['id'], 'brak', true), 'ta sama rzecz na dwóch listach');
+$va = fn() => wl_view(wl_data()['lists'][$la['id']]);
+$vb = fn() => wl_view(wl_data()['lists'][$lb['id']]);
+$ok($va()[0]['state'] === 'free' && $va()[0]['url'] === 'https://sklep.example/dysk' && !isset($va()[0]['price']), 'pozycja bez ceny, z linkiem');
+$ok(wl_reserve($la['id'], $id, true) && $va()[0]['state'] === 'mine' && $vb()[0]['state'] === 'taken', 'rezerwacja widoczna u innych');
+$ok(!wl_reserve($lb['id'], $id, true) && !wl_reserve($lb['id'], $id, false) && $va()[0]['state'] === 'mine', 'cudzej rezerwacji nie ruszy');
+$ok(wl_reserve($la['id'], $id, false) && $vb()[0]['state'] === 'free', 'odwołanie zwalnia');
+wl_reserve($la['id'], $id, true); wl_toggle($la['id'], $id, false);
+$ok($va() === [] && $vb()[0]['state'] === 'free', 'zdjęcie z listy zwalnia rezerwację');
+wl_reserve($lb['id'], $id, true); wl_toggle($la['id'], $id, true); wl_delete($lb['id']);
+$ok($va()[0]['state'] === 'free' && wl_by_token($lb['token']) === null, 'usunięcie listy');
+$ok(wl_card_save($id, 'Dysk za 999 zł -20%', 'Czerwony, ok. 1 000 PLN. 100% nowy', 'javascript:alert(1)'), 'karta');
+$c = $va()[0];
+$ok($c['title'] === 'Dysk' && !str_contains($c['desc'], 'PLN') && str_contains($c['desc'], '100% nowy') && $c['url'] === 'https://sklep.example/dysk', 'bez cen i złych linków');
+$st = wish_state();
+$ok(!isset($st['lists'][0]['res']) && !str_contains(json_encode($st), '"state"'), 'właściciel nie widzi rezerwacji');
+$ok(wl_login($la, 'mArta ')[0] && !wl_login($la, 'Tata')[0], 'hasło to nazwa listy');
+for ($i = 0; $i < 10; $i++) wl_login($la, "zle$i");
+$ok(!wl_login($la, 'Marta')[0], 'limit prób');
+wish_forget($id);
+$ok(wl_data()['lists'][$la['id']]['items'] === [] && wl_data()['res'] === [], 'usunięta rzecz znika z list');
+
+// „Mam to” zdejmuje rzecz z listy, z Wybranych i z list życzeń
+require_once "$site/lib27.php";
+$uid = oid('https://sklep.example/mysz');
+jwrite('favorites', [$uid => ['added' => date('c'), 'offer' => ['id' => $uid, 'title' => 'Mysz Logitech MX Master 3S', 'url' => 'https://sklep.example/mysz']]]);
+$k = wish_add('Kindle Paperwhite 12', null);
+wl_toggle($la['id'], $uid, true); wl_toggle($la['id'], $k['id'], true); wl_reserve($la['id'], $uid, true);
+things_save(['name' => 'Mysz Logitech MX Master 3S', 'url' => 'https://sklep.example/mysz']);
+$ok(!isset(jread('favorites', [])[$uid]) && wl_data()['lists'][$la['id']]['items'] === [$k['id']] && wl_data()['res'] === [], 'Mam to: z oferty');
+things_save(['name' => 'Kindle Paperwhite 12']);
+$ok(wish_items() === [] && wl_data()['lists'][$la['id']]['items'] === [], 'Mam to: po nazwie');
+$ok(count($GLOBALS['wish_removed']) === 2, 'usunięte id dla ekranu');
+
 function things_cats_of(string $site): array { require_once "$site/lib27.php"; return things_cats(); }
 
 echo $fail ? "wish_test: $fail błędów z $n\n" : "wish_test: OK ($n sprawdzeń)\n";

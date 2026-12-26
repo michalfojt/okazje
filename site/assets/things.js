@@ -25,6 +25,17 @@ Object.assign(ICON, {
 const post = async (a, body) => {
   const r = await api(a, { method: 'POST', body: body || {} });
   if (r.state) { data = r.state; marks = null; }
+  if (r.unwished?.length) {
+    // rzecz już jest w spisie: gaśnie serduszko i znika z „Chcę to mieć” oraz list życzeń
+    r.unwished.forEach(id => {
+      O.S.fav.delete(id);
+      document.querySelectorAll('article.card').forEach(c => { if (c.okzItem?.id === id) c.querySelector('.heart')?.setAttribute('aria-pressed', 'false'); });
+    });
+    const n = document.getElementById('nFav');
+    if (n) { n.textContent = O.S.fav.size; n.hidden = O.S.fav.size === 0; }
+    wish = null;
+    toast('Usunięte z „Chcę to mieć” i list życzeń');
+  }
   return r;
 };
 const busy = async (btn, label, fn) => {
@@ -351,9 +362,18 @@ function wishRow(w) {
   const edit = () => {
     const name = el('input', { type: 'text', maxlength: '200', value: w.name, 'aria-label': 'Nazwa do szukania' });
     const target = targetInput(w.target);
+    const c = w.card.own;
+    const title = el('input', { type: 'text', maxlength: '200', value: c.title, placeholder: 'Nazwa dla bliskich (domyślnie jak wyżej)', 'aria-label': 'Nazwa dla bliskich' });
+    const desc = el('textarea', { maxlength: '600', rows: '3', placeholder: 'Opis dla bliskich, np. kolor, rozmiar', 'aria-label': 'Opis dla bliskich' });
+    desc.value = c.desc;
+    const url = el('input', { type: 'url', maxlength: '1000', value: c.url, placeholder: 'Inny link do sklepu (opcjonalnie)', 'aria-label': 'Link do sklepu dla bliskich' });
     const form = el('form', { class: 'th-wish-edit', novalidate: true }, name, target,
+      el('small', { text: 'Na liście życzeń:' }), title, desc, url,
       el('div', { class: 'th-bar' }, el('button', { class: 'btn sm primary', type: 'submit', text: 'Zapisz' }), button('Anuluj', draw, 'sm ghost')));
-    form.addEventListener('submit', e => { e.preventDefault(); run(() => wishPost('wish_save', { id: w.id, name: name.value, target: target.value }))(); });
+    form.addEventListener('submit', e => { e.preventDefault(); run(async () => {
+      await wishPost('wish_save', { id: w.id, name: name.value, target: target.value });
+      await wishPost('wish_card', { id: w.id, title: title.value, desc: desc.value, url: url.value });
+    })(); });
     row.replaceChildren(form);
     name.focus();
   };
@@ -366,16 +386,54 @@ function wishRow(w) {
       el('small', { text: facts }),
       b ? el('small', { class: b.good ? 'th-ok' : '' }, (b.good ? 'Okazja: ' : 'Ostatnio znalezione: '), link(b.url, (b.price || '') + (b.shop ? ', ' + b.shop : '')), b.good ? ' (' + b.good + ')' : '')
         : el('small', { class: 'th-empty', text: 'jeszcze nic nie znaleziono' }),
-      w.alerted ? el('small', { text: 'ALERT wysłany ' + fmtShort(w.alerted) }) : null),
+      w.alerted ? el('small', { text: 'ALERT wysłany ' + fmtShort(w.alerted) }) : null,
+      w.card.desc ? el('small', { text: 'Opis: ' + w.card.desc }) : null,
+      wish.lists.length ? el('div', { class: 'ui-chips th-wish-lists', role: 'group', 'aria-label': 'Listy życzeń z tą rzeczą' }, ...wish.lists.map(l => {
+        const on = l.items.includes(w.id);
+        return el('button', { type: 'button', class: 'ui-chip' + (on ? ' on' : ''), 'aria-pressed': String(on), text: (on ? '✓ ' : '+ ') + l.name,
+          onclick: run(() => wishPost('wish_list_item', { id: l.id, item: w.id, on: !on })) });
+      })) : null,
+      !w.card.url && wish.lists.some(l => l.items.includes(w.id)) ? el('small', { class: 'th-warn', text: 'Brak linku do sklepu. Dodaj go w „Edytuj”.' }) : null),
     el('div', { class: 'th-wish-acts' },
       button('Edytuj', edit, 'sm'),
-      button('Kupione', run(async () => {
+      button('Mam to', run(async () => {
         if (!await saveItem({ name: w.name.slice(0, 160), url: w.url, price: w.price || '' }, { image_from: w.image ? w.image.split('?')[0] : undefined })) return;
         await drop();
         toast('Przeniesione do spisu');
       }), 'sm ghost'),
       button('Usuń', run(async () => { if (confirm('Usunąć „' + w.name + '” z listy?' + (w.manual ? '' : ' Zniknie też z Wybranych.'))) await drop(); }), 'sm ghost')));
   return row;
+}
+
+const listUrl = l => new URL('zyczenia.php?k=' + l.token, location.href.split('#')[0]).href;
+
+function wishLists() {
+  const name = el('input', { type: 'text', maxlength: '40', placeholder: 'Nazwa listy, np. imię', 'aria-label': 'Nazwa nowej listy życzeń' });
+  const add = el('button', { class: 'btn', type: 'submit' }, icon('plus'), 'Utwórz listę');
+  const form = el('form', { class: 'th-add th-wish-add', novalidate: true }, name, add);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!name.value.trim()) { name.focus(); return; }
+    busy(add, 'Tworzę…', async () => { await wishPost('wish_list_new', { name: name.value }); draw(); });
+  });
+  const copy = async l => {
+    try { await navigator.clipboard.writeText(listUrl(l)); toast('Link skopiowany'); } catch (e) { prompt('Skopiuj link:', listUrl(l)); }
+  };
+  const rows = wish.lists.map(l => {
+    const n = l.items.filter(id => wish.items.some(w => w.id === id)).length;
+    return el('div', { class: 'th-wish' },
+      el('div', { class: 'th-wish-main' }, el('b', { text: l.name }), el('small', { text: 'pozycji: ' + n + ' · hasło: ' + l.name })),
+      el('div', { class: 'th-wish-acts' },
+        button('Kopiuj link', () => copy(l), 'sm primary'),
+        el('a', { class: 'btn sm ghost', href: listUrl(l), target: '_blank', rel: 'noopener', text: 'Podgląd' }),
+        button('Usuń listę', async () => {
+          if (!confirm('Usunąć listę „' + l.name + '”? Link przestanie działać, a jej rezerwacje znikną.')) return;
+          try { await wishPost('wish_list_del', { id: l.id }); draw(); } catch (e) { toast(e.message, true); }
+        }, 'sm ghost')));
+  });
+  return el('section', { class: 'th-group' }, el('h2', { text: 'Listy życzeń dla bliskich' }),
+    el('p', { class: 'sub', text: 'Utwórz listę, zaznacz przy rzeczach, co ma na niej być, i wyślij link. Hasłem jest nazwa listy. Rezerwacji tu nie zobaczysz, żeby nie psuć niespodzianki.' }),
+    form, rows.length ? el('div', { class: 'ui-box' }, ...rows) : null);
 }
 
 function wishView() {
@@ -392,6 +450,8 @@ function wishView() {
   return el('div', {},
     el('p', { class: 'sub', text: 'Tu trafia wszystko z serduszkiem. ALERT na ' + wish.mail + ' przychodzi, gdy cena spadnie do docelowej, a bez niej o co najmniej ' + wish.drop + '% względem ceny z chwili zapisania.' }),
     form,
+    wishLists(),
+    el('h2', { class: 'th-wish-h', text: 'Twoje rzeczy' }),
     wish.items.length ? el('div', { class: 'ui-box' }, ...wish.items.map(wishRow))
       : el('div', { class: 'ui-box' }, el('p', { class: 'ui-none', text: 'Lista jest pusta. Kliknij serduszko przy ofercie albo dopisz rzecz powyżej.' })));
 }
