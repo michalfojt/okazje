@@ -121,6 +121,17 @@ $removed = locked(function () {
 });
 if ($removed > 0) $log("usunięto starych ofert: $removed");
 
+// lista „Chcę to mieć”: ALERT, gdy w zaimportowanych ofertach jest dobra cena
+if (!$localOnly && !$pruneOnly && !$imagesOnly) {
+    try {
+        require_once __DIR__ . '/lib28.php';
+        if (($wa = wish_alert()) > 0) $log("chcę to mieć: wysłany ALERT, pozycji $wa");
+    } catch (Throwable $ex) {
+        $log('chcę to mieć: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'chcę to mieć', 'msg' => $ex->getMessage()]);
+    }
+}
+
 // nazwy pozycji gazetek: reguły i słownik marek na tym, co już zapisane (przed dopasowaniem trafień i archiwum)
 if (!$pruneOnly && !$imagesOnly) {
     try {

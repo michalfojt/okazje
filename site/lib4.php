@@ -16,7 +16,7 @@ const SNAP_HEARTBEAT = 21600; // bez zmian treści też odnawiamy plik co 6 h
 /** Treść feedu (to samo, co zwraca feed.php). */
 function feed_payload(): array {
     $all = categories(); // dołącza też lib7.php
-    $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name'], 'what' => $c['what'], 'how' => $c['how']], notes_feed_categories($all));
+    $cats = array_map(fn($c) => ['key' => $c['key'], 'name' => $c['name'], 'what' => $c['what'], 'how' => $c['how']], wish_feed_categories(notes_feed_categories($all)));
     // kategorie tylko do spisu rzeczy nie są szukane
     $off = array_column(array_filter($all, fn($c) => ($c['search'] ?? true) === false), 'key');
     $cats = array_values(array_filter($cats, fn($c) => !in_array($c['key'], $off, true)));

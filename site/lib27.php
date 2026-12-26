@@ -41,7 +41,7 @@ function things_patch(callable $fn): mixed {
 function things_cats(): array {
     $out = [];
     foreach (categories() as $c) {
-        if ($c['key'] === NOTES_CAT || !empty($c['virtual'])) continue;
+        if ($c['key'] === NOTES_CAT || $c['key'] === WISH_CAT || !empty($c['virtual'])) continue;
         $out[] = ['key' => $c['key'], 'name' => $c['name'], 'search' => ($c['search'] ?? true) !== false];
     }
     $out[] = ['key' => 'inne', 'name' => 'Inne', 'search' => false];

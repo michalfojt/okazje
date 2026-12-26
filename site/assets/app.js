@@ -189,7 +189,7 @@ function card(o, onUnfav) {
   if (h && h.state !== 'worse') flags.append(el('span', { class: 'flag back', text: h.state === 'best' ? 'wraca taniej' : 'wraca w najlepszej cenie' }));
   if (flags.children.length) media.append(flags);
 
-  const heart = el('button', { class: 'heart', type: 'button', 'aria-pressed': String(S.fav.has(o.id)), 'aria-label': 'Dodaj do wybranych', title: 'Wybrane' }, icon('heart'));
+  const heart = el('button', { class: 'heart', type: 'button', 'aria-pressed': String(S.fav.has(o.id)), 'aria-label': 'Chcę to mieć (dodaj do wybranych)', title: 'Chcę to mieć' }, icon('heart'));
   heart.addEventListener('click', async () => {
     const on = heart.getAttribute('aria-pressed') !== 'true';
     heart.setAttribute('aria-pressed', String(on));

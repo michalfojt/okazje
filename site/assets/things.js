@@ -13,6 +13,8 @@ const AGAIN = { '': 'nie wiem', yes: 'tak', no: 'nie' };
 const KINDS = { interest: 'Zainteresowania', style: 'Jak korzystasz', unused: 'Leży nieużywane', gap: 'Czego może brakować', duplicate: 'Dublujące się' };
 
 let data = null;
+let wish = null;
+const askedTab = () => location.hash.includes('?chce') ? 'wish' : null;
 const F = { q: '', cat: '', status: 'own', tag: '', tab: 'list', mode: 'list', edit: null, skipped: new Set() };
 
 Object.assign(ICON, {
@@ -321,23 +323,99 @@ function profileView() {
     el('p', { class: 'sub', text: 'Darmowi dostawcy modeli mogą zapisywać zapytania. Rzeczy oznaczone „nie dla AI” nie są wysyłane.' }));
 }
 
+/* ---------- „Chcę to mieć” ---------- */
+let wishLoading = false;
+async function loadWish() {
+  if (wishLoading) return;
+  wishLoading = true;
+  try { wish = await api('wish'); draw(); } catch (e) { toast(e.message, true); }
+  wishLoading = false;
+}
+// nie przez post(): r.state to tutaj lista życzeń, nie spis
+const wishPost = async (a, body) => { const r = await api(a, { method: 'POST', body }); wish = r.state; return r; };
+const zl = v => v.toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ' zł';
+const targetInput = value => el('input', { type: 'text', inputmode: 'decimal', maxlength: '20', value: value == null ? '' : String(value).replace('.', ','),
+  placeholder: 'Cena docelowa (zł)', 'aria-label': 'Cena docelowa w złotych' });
+
+function wishRow(w) {
+  const row = el('div', { class: 'th-wish' });
+  const link = (url, text) => el('a', { href: safeHref(url), target: '_blank', rel: 'noopener noreferrer', text });
+  const drop = async () => {
+    if (!w.manual) {
+      await api('fav', { method: 'POST', body: { id: w.id, on: false } });
+      O.S.fav.delete(w.id);
+    }
+    await wishPost('wish_remove', { id: w.id });
+  };
+  const run = fn => async () => { try { await fn(); draw(); } catch (e) { toast(e.message, true); } };
+  const edit = () => {
+    const name = el('input', { type: 'text', maxlength: '200', value: w.name, 'aria-label': 'Nazwa do szukania' });
+    const target = targetInput(w.target);
+    const form = el('form', { class: 'th-wish-edit', novalidate: true }, name, target,
+      el('div', { class: 'th-bar' }, el('button', { class: 'btn sm primary', type: 'submit', text: 'Zapisz' }), button('Anuluj', draw, 'sm ghost')));
+    form.addEventListener('submit', e => { e.preventDefault(); run(() => wishPost('wish_save', { id: w.id, name: name.value, target: target.value }))(); });
+    row.replaceChildren(form);
+    name.focus();
+  };
+  const b = w.best;
+  const facts = [w.price ? 'przy zapisaniu: ' + w.price + (w.shop ? ', ' + w.shop : '') : null,
+    w.target != null ? 'cel: ' + zl(w.target) : null, w.added ? 'dodano ' + fmtShort(w.added) : null].filter(Boolean).join(' · ');
+  row.append(el('span', { class: 'th-pic' }, w.image ? el('img', { src: w.image, alt: '', loading: 'lazy' }) : icon('box')),
+    el('div', { class: 'th-wish-main' },
+      el('b', {}, w.url ? link(w.url, w.name) : w.name),
+      el('small', { text: facts }),
+      b ? el('small', { class: b.good ? 'th-ok' : '' }, (b.good ? 'Okazja: ' : 'Ostatnio znalezione: '), link(b.url, (b.price || '') + (b.shop ? ', ' + b.shop : '')), b.good ? ' (' + b.good + ')' : '')
+        : el('small', { class: 'th-empty', text: 'jeszcze nic nie znaleziono' }),
+      w.alerted ? el('small', { text: 'ALERT wysłany ' + fmtShort(w.alerted) }) : null),
+    el('div', { class: 'th-wish-acts' },
+      button('Edytuj', edit, 'sm'),
+      button('Kupione', run(async () => {
+        if (!await saveItem({ name: w.name.slice(0, 160), url: w.url, price: w.price || '' }, { image_from: w.image ? w.image.split('?')[0] : undefined })) return;
+        await drop();
+        toast('Przeniesione do spisu');
+      }), 'sm ghost'),
+      button('Usuń', run(async () => { if (confirm('Usunąć „' + w.name + '” z listy?' + (w.manual ? '' : ' Zniknie też z Wybranych.'))) await drop(); }), 'sm ghost')));
+  return row;
+}
+
+function wishView() {
+  if (!wish) return el('div', { class: 'skel', style: 'height:160px' });
+  const text = el('input', { type: 'text', maxlength: '1200', placeholder: 'Nazwa z modelem albo link', 'aria-label': 'Nazwa albo link' });
+  const target = targetInput(null);
+  const add = el('button', { class: 'btn primary', type: 'submit' }, icon('plus'), 'Dodaj');
+  const form = el('form', { class: 'th-add th-wish-add', novalidate: true }, text, target, add);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!text.value.trim()) { text.focus(); return; }
+    busy(add, 'Dodaję…', async () => { await wishPost('wish_add', { text: text.value, target: target.value }); draw(); });
+  });
+  return el('div', {},
+    el('p', { class: 'sub', text: 'Tu trafia wszystko z serduszkiem. ALERT na ' + wish.mail + ' przychodzi, gdy cena spadnie do docelowej, a bez niej o co najmniej ' + wish.drop + '% względem ceny z chwili zapisania.' }),
+    form,
+    wish.items.length ? el('div', { class: 'ui-box' }, ...wish.items.map(wishRow))
+      : el('div', { class: 'ui-box' }, el('p', { class: 'ui-none', text: 'Lista jest pusta. Kliknij serduszko przy ofercie albo dopisz rzecz powyżej.' })));
+}
+
 /* ---------- ekran ---------- */
 function draw() {
   if (here() !== 'rzeczy' || !data) return;
   if (F.mode === 'edit') { view.replaceChildren(el('div', { class: 'th-page' }, editView())); return; }
   if (F.mode === 'fill') { view.replaceChildren(el('div', { class: 'th-page' }, fillView())); return; }
   const tab = (key, text) => el('button', { type: 'button', class: F.tab === key ? 'on' : '', 'aria-pressed': String(F.tab === key), text, onclick: () => { F.tab = key; draw(); } });
+  if (F.tab === 'wish' && !wish) { loadWish(); }
   view.replaceChildren(el('div', { class: 'th-page' },
     el('div', { class: 'ui-head' }, el('div', {}, el('h1', { text: 'Moje rzeczy' }), el('p', { class: 'sub', text: 'Widoczne tylko dla Ciebie' }))),
-    el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Widok' }, tab('list', 'Spis'), tab('profile', 'Profil')),
-    F.tab === 'list' ? listView() : profileView()));
+    el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Widok' }, tab('list', 'Spis'), tab('wish', 'Chcę to mieć'), tab('profile', 'Profil')),
+    F.tab === 'list' ? listView() : F.tab === 'wish' ? wishView() : profileView()));
 }
 
 async function viewThings() {
   if (here() !== 'rzeczy') return;
   view.replaceChildren(el('div', { class: 'skel', style: 'height:240px' }));
   data = await api('things');
+  wish = null;
   F.mode = 'list'; F.edit = null;
+  F.tab = askedTab() || F.tab;
   draw();
 }
 O.routes.rzeczy = viewThings;

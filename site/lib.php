@@ -624,6 +624,9 @@ function categories(): array {
     // „notatki iPhone” istnieje zawsze, także przy zapisanej wcześniej liście kategorii
     require_once __DIR__ . '/lib7.php';
     if (!in_array(NOTES_CAT, array_column($c, 'key'), true)) $c[] = notes_category();
+    // „Chcę to” pojawia się, gdy lista życzeń nie jest pusta
+    require_once __DIR__ . '/lib28.php';
+    if (!in_array(WISH_CAT, array_column($c, 'key'), true) && wish_has_items()) $c[] = wish_category();
     return $c;
 }
 

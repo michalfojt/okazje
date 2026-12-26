@@ -18,6 +18,7 @@ function api3(string $a, string $method, array $body): void {
 
     // „Moje rzeczy” (tylko właściciel, pilnuje tego api.php)
     if (str_starts_with($a, 'thing')) { things_api($a, $method, $body, $post); return; }
+    if (str_starts_with($a, 'wish')) { wish_api($a, $body, $post); return; }
 
     switch ($a) {
 
@@ -561,6 +562,26 @@ function things_api(string $a, string $method, array $body, callable $post): voi
         }
         case 'things_claim': if (!things_claim($id, text($body['action'] ?? '', 5), text($body['text'] ?? '', 300))) fail('Nie ma takiego wniosku.', 404); $done();
         case 'things_feed': things_patch(function (array &$d) use ($body) { $d['feed'] = !empty($body['on']); return null; }); $done();
+    }
+    fail('Nieznana akcja.', 404);
+}
+
+// „Chcę to mieć” (tylko właściciel, pilnuje tego api.php)
+function wish_api(string $a, array $body, callable $post): void {
+    require_once __DIR__ . '/lib28.php';
+    $done = fn() => out(['ok' => true, 'state' => wish_state()]);
+    if ($a === 'wish') out(wish_state());
+    $post();
+    $id = text($body['id'] ?? '', 20);
+    switch ($a) {
+        case 'wish_add': {
+            $r = wish_add(mb_substr((string)($body['text'] ?? ''), 0, 1200), $body['target'] ?? null);
+            if (isset($r['err'])) fail($r['err']);
+            $done();
+        }
+        case 'wish_save': if (!wish_save($id, (string)($body['name'] ?? ''), $body['target'] ?? null)) fail('Nie ma takiej pozycji.', 404); $done();
+        // pozycja z serduszkiem: najpierw api fav (on=false), potem to czyści dopiski
+        case 'wish_remove': wish_forget($id); $done();
     }
     fail('Nieznana akcja.', 404);
 }
