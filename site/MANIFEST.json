@@ -1,5 +1,5 @@
 {
- "commit": "ba26abbfafae9acbfd8e7d97a875d9d68c4ed255",
+ "commit": "074dc380ca008cfe54c809ddef8a596b344ac0d6",
  "files": {
   ".htaccess": "dd44696a94cf52acfa0c1a9687a01b99d4ee7c58e9c08b1f325e99de9b636ff8",
   "add.php": "f711d965b35e59fac2d2d0bfe714e8d28911b1a5f42ddfc51536c301ab2876f6",
@@ -62,5 +62,5 @@
   "users.php": "5bf86770a19a0170a41e5ed46c84b17686e9d8878683948b6e45f873e3c39025",
   "zyczenia.php": "c55c616cb837e813efc4739fc59173554fc92dab8e0da227097f1cc1f3730ab3"
  },
- "generated": "2026-12-27T00:05:44+01:00"
+ "generated": "2026-12-27T00:06:31+01:00"
 }
