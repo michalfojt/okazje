@@ -94,6 +94,8 @@ wl_reserve($la['id'], $id, false);
 $ok(wl_login($la, 'mArta ')[0] && !wl_login($la, 'Tata')[0], 'hasło to nazwa listy');
 for ($i = 0; $i < 10; $i++) wl_login($la, "zle$i");
 $ok(!wl_login($la, 'Marta')[0], 'limit prób');
+$ok(wish_ceneo('Sony WH-1000XM6 (czarne) używany') === 'https://www.ceneo.pl/;szukaj-Sony+WH-1000XM6', 'link Ceneo');
+$ok(str_starts_with($va()[0]['ceneo'], 'https://www.ceneo.pl/;szukaj-Dysk+WD') && str_starts_with(wish_state()['items'][0]['ceneo'], 'https://www.ceneo.pl/;szukaj-'), 'Ceneo na listach');
 wish_forget($id);
 $ok(wl_data()['lists'][$la['id']]['items'] === [] && wl_data()['res'] === [], 'usunięta rzecz znika z list');
 

@@ -396,6 +396,7 @@ function wishRow(w) {
       })) : null,
       !w.card.url && wish.lists.some(l => l.items.includes(w.id)) ? el('small', { class: 'th-warn', text: 'Brak linku do sklepu. Dodaj go w „Edytuj”.' }) : null),
     el('div', { class: 'th-wish-acts' },
+      el('a', { class: 'btn sm th-ceneo', href: safeHref(w.ceneo), target: '_blank', rel: 'noopener noreferrer', title: 'Szukaj w Ceneo', 'aria-label': 'Szukaj w Ceneo: ' + w.name + ' (nowe okno)' }),
       button('Edytuj', edit, 'sm'),
       button('Mam to', run(async () => {
         if (!await saveItem({ name: w.name.slice(0, 160), url: w.url, price: w.price || '' }, { image_from: w.image ? w.image.split('?')[0] : undefined })) return;

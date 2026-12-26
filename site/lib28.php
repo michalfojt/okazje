@@ -138,6 +138,13 @@ function wish_got(string $name, string $url = ''): array {
     return $gone;
 }
 
+/** Wyszukiwanie rzeczy w Ceneo (bez cen i dopisku „używany” w zapytaniu). */
+function wish_ceneo(string $name): string {
+    $q = (string)preg_replace('/\b(?:używan\p{L}*|uzywan\p{L}*)|[;\/\\?#]/iu', ' ', wl_no_price(title_query($name)));
+    $words = preg_split('/\s+/u', $q, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    return 'https://www.ceneo.pl/;szukaj-' . implode('+', array_map('rawurlencode', $words));
+}
+
 /* ---------- dopasowanie ofert ---------- */
 
 /** Czy oferta dotyczy pozycji: ta sama strona, znacznik „Chcę to [id]” od zadania albo ścisła zgodność nazwy. */
@@ -208,6 +215,7 @@ function wish_state(): array {
     $d = wl_data();
     foreach ($items as &$w) {
         $w['card'] = $cards[$w['id']];
+        $w['ceneo'] = wish_ceneo($w['name']);
         $r = $d['res'][$w['id']] ?? null;
         $l = $r ? ($d['lists'][$r['list']] ?? null) : null;
         $w['reserved'] = $l ? ['list' => $l['id'], 'name' => $l['name'], 'at' => $r['at']] : null;
@@ -401,6 +409,7 @@ function wl_cards(array $items, ?array $found = null): array {
             'title' => wl_no_price(($c['title'] ?? '') ?: $w['name']) ?: 'Prezent',
             'desc' => wl_no_price($c['desc'] ?? ''),
             'url' => is_http_url((string)$url) ? (string)$url : '',
+            'ceneo' => wish_ceneo($w['name']),
             'image' => is_string($img) && preg_match('#^(img/[A-Za-z0-9_.?=&-]+|https://\S+)$#D', $img) ? $img : null,
             'own' => ['title' => $c['title'] ?? '', 'desc' => $c['desc'] ?? '', 'url' => $c['url'] ?? ''],
         ];
