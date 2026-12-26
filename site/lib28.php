@@ -205,9 +205,14 @@ function wish_state(): array {
     foreach ($items as &$w) { $w['best'] = $found[$w['id']] ?? null; $w['alerted'] = $sent[$w['id']]['at'] ?? null; }
     unset($w);
     $cards = wl_cards($items, $found);
-    foreach ($items as &$w) $w['card'] = $cards[$w['id']];
+    $d = wl_data();
+    foreach ($items as &$w) {
+        $w['card'] = $cards[$w['id']];
+        $r = $d['res'][$w['id']] ?? null;
+        $l = $r ? ($d['lists'][$r['list']] ?? null) : null;
+        $w['reserved'] = $l ? ['list' => $l['id'], 'name' => $l['name'], 'at' => $r['at']] : null;
+    }
     unset($w);
-    // bez rezerwacji: właściciel nie powinien widzieć, co kto mu szykuje
     $lists = array_values(array_map(fn($l) => ['id' => $l['id'], 'name' => $l['name'], 'token' => $l['token'], 'items' => $l['items']], wl_data()['lists']));
     return ['lists' => $lists, 'items' => $items, 'mail' => wish_mail_to(), 'drop' => (int)round(100 * (1 - WISH_DROP))];
 }

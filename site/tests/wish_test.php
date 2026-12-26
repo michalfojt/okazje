@@ -87,7 +87,10 @@ $ok(wl_card_save($id, 'Dysk za 999 zł -20%', 'Czerwony, ok. 1 000 PLN. 100% now
 $c = $va()[0];
 $ok($c['title'] === 'Dysk' && !str_contains($c['desc'], 'PLN') && str_contains($c['desc'], '100% nowy') && $c['url'] === 'https://sklep.example/dysk', 'bez cen i złych linków');
 $st = wish_state();
-$ok(!isset($st['lists'][0]['res']) && !str_contains(json_encode($st), '"state"'), 'właściciel nie widzi rezerwacji');
+$ok(array_column($st['items'], 'reserved', 'id')[$id] === null, 'bez rezerwacji: brak etykiety');
+wl_reserve($la['id'], $id, true);
+$ok((array_column(wish_state()['items'], 'reserved', 'id')[$id]['name'] ?? '') === 'Marta', 'właściciel widzi, która lista rezerwuje');
+wl_reserve($la['id'], $id, false);
 $ok(wl_login($la, 'mArta ')[0] && !wl_login($la, 'Tata')[0], 'hasło to nazwa listy');
 for ($i = 0; $i < 10; $i++) wl_login($la, "zle$i");
 $ok(!wl_login($la, 'Marta')[0], 'limit prób');

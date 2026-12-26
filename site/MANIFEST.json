@@ -1,5 +1,5 @@
 {
- "commit": "7353cb8e0af921f4fc62d1cea5e42c8adfe2d966",
+ "commit": "5cdfa5158e8d54a3466ae0fc6d859bef4069d7a8",
  "files": {
   ".htaccess": "dd44696a94cf52acfa0c1a9687a01b99d4ee7c58e9c08b1f325e99de9b636ff8",
   "add.php": "f711d965b35e59fac2d2d0bfe714e8d28911b1a5f42ddfc51536c301ab2876f6",
@@ -16,8 +16,8 @@
   "assets/groups.css": "89f09a443b7250f4f06b9568a69661693216aea39a02f6fd521f331fdeec45c4",
   "assets/groups.js": "222141e074eefe20c499607670a8d93143be9d9a17cdb38c91c06a19b744346d",
   "assets/paid.js": "8a03e3f84fc0078d5a844886c79dfe8d0cec7f20bc4e8906e023002aa50a1cf2",
-  "assets/things.css": "53f229d35269425cb3d2b1fdd21fe13bb285615eab5cab40d249216432a7b8c0",
-  "assets/things.js": "7a3bd2ab2135fa2bb2a7c2334ceb1793848ce3225f170539cab7ca747e51d5f1",
+  "assets/things.css": "21e420b26aac43f78055567cc225d9d51ab83d3eaf0cc9170ce72eeb46ab4d0a",
+  "assets/things.js": "8396bb219033a342048659700634ae4d39d14bd300c9653dd362884c26825438",
   "assets/ui.css": "5900a209c1e49f1bb5669c1056d3028b57d288080414186510f12b2f026ae5ef",
   "assets/ui.js": "527cc06842cae740d3b8ee7e7f8baf77dc0a7c6ada74a5e2759a1a905860f55a",
   "deploy.php": "c3946da1a9a4a332f1adf88182a33dfaa119d3b1eff9aea5defcc7225bb57abf",
@@ -47,7 +47,7 @@
   "lib25.php": "c2a025e40f3ade5b2c09ad6cd0c244ca0da4c4ddadec669aaa239c62769ce30c",
   "lib26.php": "0af4a7738247d9c88021557adf5c31130ac3b5335effa4290bbed187cba547b5",
   "lib27.php": "4477fe154bdf8811e1d730a04cd83eac39bacdd3ea81a8a6eb1a0c7a76e3c77b",
-  "lib28.php": "10da3e32c98d38adfb6b75d5f0a748d9c804d697c62ec10e0cc0332caf889573",
+  "lib28.php": "b7cf558ee6d9d0c82919c112341bd278ff8d9866929da75e6c5d6ae33245ff6b",
   "lib3.php": "5d7a6b2b8814c8e61b78ae96ffa0f473dff299ffbe8403b3b222bb462e827672",
   "lib4.php": "ef1a02eb2be752273d4e0d049b78af3b30ece90a677f89ccc132a293346e765d",
   "lib5.php": "b79ef7d26288a87ad065c3b2044c691605b2fc20e4e433b4e304caa0a03abd18",
@@ -62,5 +62,5 @@
   "users.php": "5bf86770a19a0170a41e5ed46c84b17686e9d8878683948b6e45f873e3c39025",
   "zyczenia.php": "81fcf967c2f1ccadea2b553d0c86b0204066f4dcabf66d552714654186f5a0dd"
  },
- "generated": "2026-12-26T23:35:12+01:00"
+ "generated": "2026-12-26T23:44:11+01:00"
 }

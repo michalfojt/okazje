@@ -82,7 +82,8 @@
 .th-wish-add { flex-wrap: wrap; }
 .th-wish-lists { margin-top: 6px; }
 .th-wish-h { margin-top: 18px; }
-.th-wish-main small.th-warn { color: var(--ink); font-weight: 600; }
+.th-wish-main small.th-res { align-self: flex-start; margin: 2px 0; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ok); color: var(--ok); font-weight: 700; }
+.th-wish-main small.th-warn { font-weight: 600; }
 .th-wish-edit textarea { width: 100%; font: inherit; }
 .th-page .th-wish-add input[inputmode="decimal"] { flex: 0 1 170px; }
 @media (max-width: 720px) {

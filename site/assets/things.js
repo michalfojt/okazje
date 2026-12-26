@@ -383,6 +383,7 @@ function wishRow(w) {
   row.append(el('span', { class: 'th-pic' }, w.image ? el('img', { src: w.image, alt: '', loading: 'lazy' }) : icon('box')),
     el('div', { class: 'th-wish-main' },
       el('b', {}, w.url ? link(w.url, w.name) : w.name),
+      w.reserved ? el('small', { class: 'th-res', text: 'Zarezerwowane: ' + w.reserved.name + ' (' + fmtShort(w.reserved.at) + ')' }) : null,
       el('small', { text: facts }),
       b ? el('small', { class: b.good ? 'th-ok' : '' }, (b.good ? 'Okazja: ' : 'Ostatnio znalezione: '), link(b.url, (b.price || '') + (b.shop ? ', ' + b.shop : '')), b.good ? ' (' + b.good + ')' : '')
         : el('small', { class: 'th-empty', text: 'jeszcze nic nie znaleziono' }),
@@ -421,8 +422,10 @@ function wishLists() {
   };
   const rows = wish.lists.map(l => {
     const n = l.items.filter(id => wish.items.some(w => w.id === id)).length;
+    const got = wish.items.filter(w => w.reserved?.list === l.id).map(w => w.name);
     return el('div', { class: 'th-wish' },
-      el('div', { class: 'th-wish-main' }, el('b', { text: l.name }), el('small', { text: 'pozycji: ' + n + ' · hasło: ' + l.name })),
+      el('div', { class: 'th-wish-main' }, el('b', { text: l.name }), el('small', { text: 'pozycji: ' + n + ' · hasło: ' + l.name }),
+        got.length ? el('small', { class: 'th-res', text: 'Zarezerwowane: ' + got.join(', ') }) : null),
       el('div', { class: 'th-wish-acts' },
         button('Kopiuj link', () => copy(l), 'sm primary'),
         el('a', { class: 'btn sm ghost', href: listUrl(l), target: '_blank', rel: 'noopener', text: 'Podgląd' }),
@@ -432,7 +435,7 @@ function wishLists() {
         }, 'sm ghost')));
   });
   return el('section', { class: 'th-group' }, el('h2', { text: 'Listy życzeń dla bliskich' }),
-    el('p', { class: 'sub', text: 'Utwórz listę, zaznacz przy rzeczach, co ma na niej być, i wyślij link. Hasłem jest nazwa listy. Rezerwacji tu nie zobaczysz, żeby nie psuć niespodzianki.' }),
+    el('p', { class: 'sub', text: 'Utwórz listę, zaznacz przy rzeczach, co ma na niej być, i wyślij link. Hasłem jest nazwa listy. Przy zarezerwowanej rzeczy zobaczysz, z której listy ją zarezerwowano.' }),
     form, rows.length ? el('div', { class: 'ui-box' }, ...rows) : null);
 }
 
