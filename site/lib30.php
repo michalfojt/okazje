@@ -334,6 +334,60 @@ function yt_view(string $vid): ?array {
     return ['id' => $vid, 'url' => yt_url($vid)] + $v;
 }
 
+/* ---------- produkty z filmów na stronie „Okazje” ---------- */
+
+function yt_moment(string $vid, mixed $sec): array {
+    return ['id' => $vid, 'sec' => max(0, (int)$sec)];
+}
+
+/** Czy oferta dotyczy tego produktu z filmu: marka i symbol modelu z cyfrą muszą być w tytule. */
+function yt_same_offer(array $p, string $title): bool {
+    $brand = yt_norm((string)($p['brand'] ?? ''));
+    if ($brand === '' || !preg_match('/\d/', (string)($p['model'] ?? ''))) return false;
+    return str_contains(yt_norm($title), $brand) && yt_matches($p, $title);
+}
+
+/**
+ * Oznacza oferty, o których mówi przeanalizowany film, a w zakresie „latest” i „all”
+ * dokłada produkty z filmów, dla których znaleziono link z ceną.
+ * @param list<array<string,mixed>> $offers
+ * @return list<array<string,mixed>>
+ */
+function yt_offers(array $offers, string $run): array {
+    $videos = array_filter(yt_data()['videos'], fn($v) => ($v['status'] ?? '') === 'done' && empty($v['hidden']) && empty($v['bad']));
+    uasort($videos, fn($a, $b) => strcmp((string)$b['done'], (string)$a['done'])); // najnowszy film wygrywa
+    $add = $run === 'latest' || $run === 'all';
+    $cut = date('c', time() - retention_days() * 86400);
+    $seen = [];
+    $new = [];
+    foreach ($videos as $vid => $v) {
+        $vid = (string)$vid;
+        foreach ($v['a']['products'] ?? [] as $p) {
+            $shown = false;
+            foreach ($offers as &$o) {
+                if (!yt_same_offer($p, (string)($o['title'] ?? ''))) continue;
+                $o['yt'] ??= yt_moment($vid, $p['sec'] ?? 0);
+                $shown = true;
+            }
+            unset($o);
+            $link = $p['link'] ?? null;
+            if ($shown || !$add || (string)$v['done'] < $cut || empty($link['url']) || empty($link['price'])) continue;
+            if (!empty($p['valid_to']) && $p['valid_to'] < date('Y-m-d')) continue;
+            if (isset($seen[$link['url']])) continue;
+            $seen[$link['url']] = true;
+            $title = trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''));
+            $title = $title !== '' && !empty($p['model']) ? $title . ', ' . $p['name'] : trim(($p['brand'] ?? '') . ' ' . $p['name']);
+            $new[] = ['id' => 'yt-' . substr(sha1($link['url']), 0, 12), 'title' => $title, 'shop' => $link['shop'] ?? null,
+                'price' => $link['price'], 'price_num' => parse_price($link['price']), 'url' => $link['url'], 'category' => 'inne',
+                'notes' => trim((string)($p['opinion'] ?? '')) ?: null, 'promo_end' => $p['valid_to'] ?? null,
+                'confidence' => empty($link['sure']) ? 'low' : null, 'image' => 'https://i.ytimg.com/vi/' . rawurlencode($vid) . '/mqdefault.jpg',
+                'image_via' => 'yt', 'added' => $v['done'], 'last_seen' => $v['done'], 'virtual' => true,
+                'yt' => yt_moment($vid, $p['sec'] ?? 0)];
+        }
+    }
+    return array_merge($offers, $new);
+}
+
 /** Akcje api.php?a=yt_* (tylko właściciel, pilnuje tego api.php). */
 function yt_api_action(string $a, array $body, callable $post): void {
     $s = fn(string $k, int $max = 100) => text($body[$k] ?? '', $max);

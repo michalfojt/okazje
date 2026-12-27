@@ -152,6 +152,7 @@ function mountImage(media, o) {
     const img = el('img', { src: o.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.remove(); o.image = null; mountImage(media, o); });
     media.prepend(img);
+    if (o.image_via === 'yt') media.append(el('span', { class: 'via', text: 'kadr z filmu' }));
     if (o.image_via === 'search') media.append(el('span', { class: 'via', text: 'zdjęcie poglądowe', title: 'Znalezione w wyszukiwarce obrazów, może przedstawiać inny model' }));
     if (o.image_via === 'ai' && !GUEST && !LIMITED) {
       media.append(el('button', { class: 'via', type: 'button', text: 'złe zdjęcie?', title: 'Dobrane przez model AI z wyszukiwarki obrazów. Kliknij, żeby usunąć i szukać innego.', onclick: async () => {
@@ -176,6 +177,13 @@ function mountImage(media, o) {
     }
   });
   media.prepend(el('span', { class: 'ph', text: 'brak zdjęcia' }), btn);
+}
+
+/* znaczek „z YouTube”: otwiera film w nowej karcie od chwili, w której mowa o produkcie */
+function ytBadge(y) {
+  const at = y.sec ? ' od ' + Math.floor(y.sec / 60) + ':' + String(y.sec % 60).padStart(2, '0') : '';
+  return el('a', { class: 'yt-badge', href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(y.id) + (y.sec ? '&t=' + y.sec + 's' : ''),
+    target: '_blank', rel: 'noopener noreferrer', title: 'Zobacz w filmie' + at, 'aria-label': 'Zobacz w filmie na YouTube' + at });
 }
 
 function card(o, onUnfav) {
@@ -206,7 +214,8 @@ function card(o, onUnfav) {
       toast(e.message, true);
     }
   });
-  if (!GUEST) media.append(heart);
+  // produkt dołożony z filmu nie jest w bazie ofert, więc nie da się go zapisać w Wybranych
+  if (!GUEST && !o.virtual) media.append(heart);
 
   const d = discount(o);
   const priceRow = el('div', { class: 'price-row' },
@@ -226,7 +235,7 @@ function card(o, onUnfav) {
   const art = el('article', { class: 'card' + (o.confidence === 'low' ? ' low' : '') },
     media,
     el('div', { class: 'body' },
-      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' })),
+      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' }), o.yt ? ytBadge(o.yt) : null),
       el('h3', { class: 'title' }, el('a', { href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer', text: o.title })),
       priceRow, h ? historyBox(h) : o.first ? el('span', { class: 'first-seen', text: 'Pierwszy zapis, brak historii' }) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
@@ -332,7 +341,7 @@ async function viewOffers() {
   const data = await api('offers', { params: { run: notesOnly ? 'all' : asked } });
   if (o.run !== asked) return;
   o.list = notesOnly ? data.offers.filter(isNote) : data.offers; o.meta = data.meta;
-  if (!GUEST) o.list = o.list.map(x => (!x.hist && x.price_num > 0 && !/^\s*od\b|€|\$|£/i.test(x.price || '') ? { ...x, first: true } : x));
+  if (!GUEST) o.list = o.list.map(x => (!x.hist && x.price_num > 0 && !/^\s*od\b|€|\$|£/i.test(x.price || '') ? { ...x, first: !x.virtual } : x));
   const mine = notesOnly ? (await api('notes')).notes : [];
   if (o.run !== asked) return;
   if (notesOnly) o.list = o.list.map(f => {

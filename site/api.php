@@ -83,6 +83,11 @@ try {
             require_once __DIR__ . '/lib8.php';
             $v = offers_view((string)($_GET['run'] ?? 'latest'));
             $v['offers'] = hist_annotate($v['offers']);
+            // tylko właściciel tu dochodzi; błąd modułu YouTube nie może zabrać listy ofert
+            if (is_file(__DIR__ . '/lib30.php')) {
+                try { require_once __DIR__ . '/lib30.php'; $v['offers'] = yt_offers($v['offers'], (string)($_GET['run'] ?? 'latest')); }
+                catch (Throwable $e) { error_log('okazje yt: ' . $e->getMessage()); }
+            }
             out($v);
         }
 

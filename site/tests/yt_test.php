@@ -115,6 +115,20 @@ $ok($code === 403, 'POST bez CSRF');
 $ok($code === 200 && in_array('nowa fraza', array_column(yt_data()['phrases'], 'text'), true), 'POST z CSRF');
 [$code] = $http('api.php?a=yt_link', ['id' => $done, 'i' => 1, 'fresh' => true], $jar, ["X-CSRF: $csrf"]);
 $ok($code === 200, "link przez API ($code)");
+// produkty z filmów na stronie „Okazje”
+$ok(!empty($video($done)['bad']) && !array_filter(yt_offers([], 'latest'), fn($o) => $o['yt']['id'] === $done), 'film oznaczony „Nie to” nie daje okazji');
+yt_patch(function (array &$d) use ($done) { unset($d['videos'][$done]['bad']); });
+$Y = yt_offers([], 'latest');
+$ok(count($Y) >= 1 && !array_filter($Y, fn($o) => !$o['virtual'] || empty($o['price']) || !is_int($o['yt']['sec'])), 'produkty z ceną jako oferty');
+$ok(yt_offers([], 'day:2026-01-01') === [], 'w widoku dnia nic nie dokładamy');
+$p0 = ['name' => 'Blender', 'brand' => 'Acme', 'model' => 'XB-200'];
+$ok(yt_same_offer($p0, 'Blender Acme XB200 800 W') && !yt_same_offer($p0, 'Blender XB200') && !yt_same_offer($p0, 'Blender Acme XB900'), 'ta sama oferta');
+$a = yt_data()['videos'][$done]['a']['products'][1];
+$M = yt_offers([['id' => 'x', 'title' => trim($a['brand'] . ' ' . $a['model'] . ' ' . $a['name'])]], 'all');
+$ok(isset($M[0]['yt']) && $M[0]['yt']['id'] === $done && count($M) === count($Y), 'istniejąca oferta oznaczona, bez duplikatu');
+[$code, $body] = $http('api.php?a=offers&run=latest', null, $jar);
+$j = json_decode($body, true);
+$ok($code === 200 && array_filter($j['offers'] ?? [], fn($o) => !empty($o['yt'])), "oferty z filmów w API ($code)");
 user_save('dom', 'haslohaslo12');
 user_save('gosc', 'haslohaslo12', 'guest');
 foreach (['dom', 'gosc'] as $u) {
