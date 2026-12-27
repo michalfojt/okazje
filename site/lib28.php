@@ -415,6 +415,18 @@ function wl_toggle(string $lid, string $item, bool $on): bool {
     });
 }
 
+/** Dokłada do listy wszystko, co jest teraz w „Chcę to mieć”. Rezerwacje zostają bez zmian. */
+function wl_add_all(string $lid): bool {
+    $ids = array_column(wish_items(), 'id'); // poza blokadą: wish_items() samo może ją zakładać
+    return locked(function () use ($lid, $ids) {
+        $d = wl_data();
+        if (!isset($d['lists'][$lid])) return false;
+        $d['lists'][$lid]['items'] = array_values(array_unique(array_merge($d['lists'][$lid]['items'], $ids)));
+        jwrite('wishlists', $d);
+        return true;
+    });
+}
+
 /** Nazwa, opis i link dla bliskich (puste = domyślne). */
 function wl_card_save(string $item, string $title, string $desc, string $url): bool {
     if (!in_array($item, array_column(wish_items(), 'id'), true)) return false;

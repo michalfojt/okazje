@@ -76,6 +76,8 @@ $ok(wl_toggle($la['id'], $id, true) && wl_toggle($lb['id'], $id, true) && !wl_to
 $va = fn() => wl_view(wl_data()['lists'][$la['id']]);
 $vb = fn() => wl_view(wl_data()['lists'][$lb['id']]);
 $ok($va()[0]['state'] === 'free' && $va()[0]['url'] === 'https://sklep.example/dysk' && !isset($va()[0]['price']), 'pozycja bez ceny, z linkiem');
+$ok(wl_add_all($lb['id']) && wl_add_all($lb['id']) && !wl_add_all('brak') && count(wl_data()['lists'][$lb['id']]['items']) === count(wish_items()), 'dodaj wszystkie');
+foreach (wl_data()['lists'][$lb['id']]['items'] as $x) if ($x !== $id) wl_toggle($lb['id'], $x, false);
 $ok(wl_reserve($la['id'], $id, true) && $va()[0]['state'] === 'mine' && $vb()[0]['state'] === 'taken', 'rezerwacja widoczna u innych');
 $ok(!wl_reserve($lb['id'], $id, true) && !wl_reserve($lb['id'], $id, false) && $va()[0]['state'] === 'mine', 'cudzej rezerwacji nie ruszy');
 $ok(wl_reserve($la['id'], $id, false) && $vb()[0]['state'] === 'free', 'odwołanie zwalnia');

@@ -431,6 +431,9 @@ function wishLists() {
         got.length ? el('small', { class: 'th-res', text: 'Zarezerwowane: ' + got.join(', ') }) : null),
       el('div', { class: 'th-wish-acts' },
         button('Kopiuj link', () => copy(l), 'sm primary'),
+        n < wish.items.length ? button('Dodaj wszystkie', async () => {
+          try { await wishPost('wish_list_all', { id: l.id }); draw(); toast('Na liście „' + l.name + '” są wszystkie rzeczy'); } catch (e) { toast(e.message, true); }
+        }, 'sm') : null,
         el('a', { class: 'btn sm ghost', href: listUrl(l), target: '_blank', rel: 'noopener', text: 'Podgląd' }),
         button('Usuń listę', async () => {
           if (!confirm('Usunąć listę „' + l.name + '”? Link przestanie działać, a jej rezerwacje znikną.')) return;
