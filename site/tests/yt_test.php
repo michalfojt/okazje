@@ -132,6 +132,13 @@ $ok($code === 200 && array_key_exists('image', json_decode($body, true) ?? []) &
 [$code, $body] = $http('api.php?a=offers&run=latest', null, $jar);
 $j = json_decode($body, true);
 $ok($code === 200 && array_filter($j['offers'] ?? [], fn($o) => !empty($o['yt'])), "oferty z filmów w API ($code)");
+// serduszko na karcie z filmu
+$fid = $Y[array_key_first($Y)]['fav_id'];
+[$code] = $http('api.php?a=fav', ['id' => $fid, 'on' => true], $jar, ["X-CSRF: $csrf"]);
+$favs = json_decode($http('api.php?a=favorites', null, $jar)[1], true)['offers'] ?? [];
+$ok($code === 200 && count($favs) === 1 && $favs[0]['id'] === $fid && !empty($favs[0]['yt']) && empty($favs[0]['virtual']), "serduszko na produkcie z filmu ($code)");
+[$code] = $http('api.php?a=fav', ['id' => $fid, 'on' => false], $jar, ["X-CSRF: $csrf"]);
+$ok($code === 200 && json_decode($http('api.php?a=favorites', null, $jar)[1], true)['offers'] === [], "zdjęcie serduszka ($code)");
 // playlista właściciela
 [$code] = $http('api.php?a=yt_playlist_add', ['text' => 'https://youtube.com/playlist?list=WL'], $jar, ["X-CSRF: $csrf"]);
 $ok($code === 400, "„Do obejrzenia” odrzucone ($code)");

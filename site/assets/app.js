@@ -216,25 +216,25 @@ function card(o, onUnfav, onHide) {
   if (h && h.state !== 'worse') flags.append(el('span', { class: 'flag back', text: h.state === 'best' ? 'wraca taniej' : 'wraca w najlepszej cenie' }));
   if (flags.children.length) media.append(flags);
 
-  const heart = el('button', { class: 'heart', type: 'button', 'aria-pressed': String(S.fav.has(o.id)), 'aria-label': 'Chcę to mieć (dodaj do wybranych)', title: 'Chcę to mieć' }, icon('heart'));
+  const fid = o.fav_id || o.id; // produkt z filmu zapisuje się pod samym skrótem linku
+  const heart = el('button', { class: 'heart', type: 'button', 'aria-pressed': String(S.fav.has(fid)), 'aria-label': 'Chcę to mieć (dodaj do wybranych)', title: 'Chcę to mieć' }, icon('heart'));
   heart.addEventListener('click', async () => {
     const on = heart.getAttribute('aria-pressed') !== 'true';
     heart.setAttribute('aria-pressed', String(on));
     heart.classList.remove('pop'); void heart.offsetWidth; if (on) heart.classList.add('pop');
-    on ? S.fav.add(o.id) : S.fav.delete(o.id);
+    on ? S.fav.add(fid) : S.fav.delete(fid);
     updateFavCount();
     try {
-      await api('fav', { method: 'POST', body: { id: o.id, on } });
+      await api('fav', { method: 'POST', body: { id: fid, on } });
       if (!on && onUnfav) onUnfav(o, art);
     } catch (e) {
       heart.setAttribute('aria-pressed', String(!on));
-      on ? S.fav.delete(o.id) : S.fav.add(o.id);
+      on ? S.fav.delete(fid) : S.fav.add(fid);
       updateFavCount();
       toast(e.message, true);
     }
   });
-  // produkt dołożony z filmu nie jest w bazie ofert, więc nie da się go zapisać w Wybranych
-  if (!GUEST && !o.virtual) media.append(heart);
+  if (!GUEST) media.append(heart);
 
   const d = discount(o);
   const priceRow = el('div', { class: 'price-row' },

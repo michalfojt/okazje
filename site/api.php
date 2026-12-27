@@ -106,7 +106,7 @@ try {
             $fav = jread('favorites', []);
             $rows = [];
             foreach ($fav as $id => $f) {
-                $o = $f['offer']; $o['fav'] = true; $o['added'] = $f['added'] ?? null; unset($o['image_src']);
+                $o = $f['offer']; $o['id'] = (string)$id; $o['fav'] = true; $o['added'] = $f['added'] ?? null; unset($o['image_src']);
                 $rows[] = $o;
             }
             usort($rows, fn($x, $y) => strcmp((string)$y['added'], (string)$x['added']));
@@ -118,15 +118,23 @@ try {
             $id = text($body['id'] ?? '', 20);
             $on = (bool)($body['on'] ?? false);
             if (!preg_match('/^[a-f0-9]{12}$/', $id)) fail('Nieprawidłowe id oferty.');
-            $n = locked(function () use ($id, $on) {
+            // produktu z filmu nie ma w bazie ofert: dane karty bierzemy z modułu YouTube
+            $video = null;
+            if ($on && is_file(__DIR__ . '/lib30.php') && !isset(jread('offers', ['offers' => []])['offers'][$id])) {
+                require_once __DIR__ . '/lib30.php';
+                $video = yt_fav_offer($id);
+            }
+            $n = locked(function () use ($id, $on, $video) {
                 $fav = jread('favorites', []);
                 if ($on) {
                     $db = jread('offers', ['offers' => [], 'batches' => []]);
                     if (isset($fav[$id])) return count($fav);
-                    if (!isset($db['offers'][$id])) return -1;
-                    $fav[$id] = ['added' => date('c'), 'offer' => $db['offers'][$id]];
+                    $offer = $db['offers'][$id] ?? $video;
+                    if (!$offer) return -1;
+                    $fav[$id] = ['added' => date('c'), 'offer' => $offer];
                 } else {
-                    $img = $fav[$id]['offer']['image'] ?? null;
+                    // zdjęcia produktu z filmu nie kasujemy, korzysta z niego zakładka YouTube
+                    $img = empty($fav[$id]['offer']['yt']) ? ($fav[$id]['offer']['image'] ?? null) : null;
                     unset($fav[$id]);
                     // zdjęcie oferty, której nie ma już na liście ofert, nie jest nikomu potrzebne
                     $db = jread('offers', ['offers' => [], 'batches' => []]);

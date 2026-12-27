@@ -395,7 +395,8 @@ function yt_offers(array $offers, string $run): array {
             $seen[$link['url']] = true;
             $title = trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''));
             $title = $title !== '' && !empty($p['model']) ? $title . ', ' . $p['name'] : trim(($p['brand'] ?? '') . ' ' . $p['name']);
-            $new[] = ['id' => 'yt-' . substr(sha1($link['url']), 0, 12), 'title' => $title, 'shop' => $link['shop'] ?? null,
+            $hash = substr(sha1($link['url']), 0, 12);
+            $new[] = ['id' => 'yt-' . $hash, 'fav_id' => $hash, 'title' => $title, 'shop' => $link['shop'] ?? null,
                 'price' => $link['price'], 'price_num' => parse_price($link['price']), 'url' => $link['url'], 'category' => 'inne',
                 'notes' => trim((string)($p['opinion'] ?? '')) ?: null, 'promo_end' => $p['valid_to'] ?? null,
                 'confidence' => empty($link['sure']) ? 'low' : null, 'image' => ($link['image'] ?? '') ?: null,
@@ -404,6 +405,16 @@ function yt_offers(array $offers, string $run): array {
         }
     }
     return array_merge($offers, $new);
+}
+
+/** Karta produktu z filmu w postaci do zapisania w Wybranych albo null. */
+function yt_fav_offer(string $id): ?array {
+    foreach (yt_offers([], 'all') as $o) {
+        if ($o['fav_id'] !== $id) continue;
+        unset($o['id'], $o['fav_id'], $o['virtual'], $o['yt_img']);
+        return $o;
+    }
+    return null;
 }
 
 /* ---------- newsletter z filmów ---------- */
