@@ -1,0 +1,101 @@
+{
+ "run": "2026-12-27T13:52:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Apple Mac Studio M2 Ultra (24-rdz. CPU, 60-rdz. GPU), 64 GB RAM, 1 TB SSD, srebrny - outlet",
+   "url": "https://lantre.pl/apple-mac-studio-m2-ultra-24-core-cpu-60-core-gpu-64gb-ram-1tb-ssd-srebrny-silver-mqh63-a-z138.html",
+   "price": "8 499 zł",
+   "original_price": null,
+   "shop": "lantre.pl",
+   "promo_end": null,
+   "image_url": "https://lantre.pl/media/catalog/product/cache/0f7431f5367b37c067ffd8dcd36cc722/a/p/apple-mac-studio-m2-ultra-24-core-cpu-60-core-gpu-64gb-ram-1tb-ssd-srebrny-silver-outlet-mqh63-a-z138_1.jpg",
+   "notes": "Egzemplarz outletowy (zwrot, sprawny, według opisu uszkodzone opakowanie). Spełnia wymóg 64 GB RAM. Gwarancji i terminu oferty strona nie podaje, warto zapytać sklep. Inne Mac Studio 64 GB+ znalezione dziś były niedostępne.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Eve Light Switch - inteligentny włącznik ścienny (Thread/Matter)",
+   "url": "https://www.x-kom.pl/p/1110918-inteligentny-wlacznik-swiatla-eve-light-switch-wlacznik-scienny-thread.html",
+   "price": "289 zł",
+   "original_price": "389 zł",
+   "shop": "x-kom",
+   "promo_end": "2027-01-31",
+   "image_url": null,
+   "notes": "Cena 289 zł obowiązuje po wpisaniu kodu xsale1, bez kodu 389 zł. Kod ważny do 31.01.2027 lub do wyczerpania limitu. Włącznik wymaga neutralnego przewodu w puszce.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Inteligentne gniazdko Shelly Plug M Gen3 (czarne lub białe)",
+   "url": "https://www.pepper.pl/promocje/inteligentne-gniazdko-shelly-plug-m-gen3-czarne-lub-biale-1410065",
+   "price": "39,90 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/LxAwS/1410065_1/re/768x768/qt/60/1410065_1.jpg",
+   "notes": "Cena z wątku Pepper, aktualności w sklepie nie potwierdzono. Wsparcie Matter też nie zostało sprawdzone na stronie, trzeba zweryfikować przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff ZBDongle-E - koordynator Zigbee 3.0 USB (Home Assistant)",
+   "url": "https://www.x-kom.pl/p/1489999-centralka-smart-home-sonoff-bramka-zigbee-30-zbdongle-e-usb-dongle-home-assistant-ope.html",
+   "price": "99,90 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://cdn.x-kom.pl/i/produkt/product-new-big,{SEO},2026/2/pr_2026_2_16_14_25_8_633_00.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji. Układ EFR32MG21, popularny w Zigbee2MQTT i ZHA.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Logitech MX Master 4 - mysz, grafit",
+   "url": "https://www.neonet.pl/p/1365779-myszka-logitech-mx-master-4-grafit.html",
+   "price": "469,00 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [345230a281d4]. Nowa, dostępna najwcześniej pojutrze. Cena równa cenie z zapisu (469 zł), bez obniżki.",
+   "confidence": "high"
+  },
+  {
+   "category": "chce-to",
+   "title": "Apple Magic Mouse USB-C, biała (MXK53ZM/A)",
+   "url": "https://lantre.pl/apple-magic-mouse-mysz-z-obszarem-multi-touch-usb-c-biala-mxk53zm-a.html",
+   "price": "399,00 zł",
+   "original_price": null,
+   "shop": "Lantre",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [a8bb5ef72413]. Nowa, w magazynie, cena producenta. Droższa niż 316 zł z zapisu: tamta oferta na Amazon.pl nie dała się dziś sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Icy Box IB-1817M-C31 - obudowa M.2 NVMe, USB-C",
+   "url": "https://www.komputronik.pl/product/747445/icy-box-m-2-nvme-ssd-type-c-dla-dyskow-m-2-nvme-ssd.html",
+   "price": "109,00 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/IB-1817M-C31-1.jpg",
+   "notes": "Chcę to [3e92bf23bea4]. Wysyłka z magazynu zewnętrznego w 2-3 dni robocze. Cena wyższa niż 82 zł z zapisu.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p8cb1908c",
+  "p2ec772fb",
+  "pcea5f4a7",
+  "pb083c707",
+  "pfc8e4d84",
+  "p0ccf7546",
+  "p162963a5",
+  "p5f9689ce",
+  "p410b43d6",
+  "pb99eee15"
+ ]
+}
