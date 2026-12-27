@@ -185,6 +185,7 @@ function yt_link_product(string $vid, int $i, bool $fresh = false): array {
         $d['videos'][$vid]['a']['products'][$i]['link'] = $link;
         $d['cache'][$key] = ['at' => time(), 'link' => $link];
     });
+    if (!empty($link['url']) && !empty($link['price'])) $link['image'] = yt_product_image($vid, $i) ?? '';
     return ['link' => $link];
 }
 
@@ -336,6 +337,23 @@ function yt_view(string $vid): ?array {
 
 /* ---------- produkty z filmów na stronie „Okazje” ---------- */
 
+/**
+ * Zdjęcie produktu ze strony, do której prowadzi jego link. Zapisuje ścieżkę w linku;
+ * pusty napis oznacza „sprawdzone, strona nie daje zdjęcia” (nie próbujemy drugi raz).
+ */
+function yt_product_image(string $vid, int $i): ?string {
+    $p = yt_data()['videos'][$vid]['a']['products'][$i] ?? null;
+    $url = (string)($p['link']['url'] ?? '');
+    if ($url === '') return null;
+    if (isset($p['link']['image'])) return $p['link']['image'] ?: null;
+    $img = resolve_image(['id' => 'yt-' . substr(sha1($url), 0, 12), 'url' => $url, 'title' => yt_query($p)]);
+    $path = $img['path'] ?? '';
+    yt_patch(function (array &$d) use ($vid, $i, $url, $path) {
+        if (($d['videos'][$vid]['a']['products'][$i]['link']['url'] ?? '') === $url) $d['videos'][$vid]['a']['products'][$i]['link']['image'] = $path;
+    });
+    return $path ?: null;
+}
+
 function yt_moment(string $vid, mixed $sec): array {
     return ['id' => $vid, 'sec' => max(0, (int)$sec)];
 }
@@ -362,7 +380,7 @@ function yt_offers(array $offers, string $run): array {
     $new = [];
     foreach ($videos as $vid => $v) {
         $vid = (string)$vid;
-        foreach ($v['a']['products'] ?? [] as $p) {
+        foreach ($v['a']['products'] ?? [] as $i => $p) {
             $shown = false;
             foreach ($offers as &$o) {
                 if (!yt_same_offer($p, (string)($o['title'] ?? ''))) continue;
@@ -380,8 +398,8 @@ function yt_offers(array $offers, string $run): array {
             $new[] = ['id' => 'yt-' . substr(sha1($link['url']), 0, 12), 'title' => $title, 'shop' => $link['shop'] ?? null,
                 'price' => $link['price'], 'price_num' => parse_price($link['price']), 'url' => $link['url'], 'category' => 'inne',
                 'notes' => trim((string)($p['opinion'] ?? '')) ?: null, 'promo_end' => $p['valid_to'] ?? null,
-                'confidence' => empty($link['sure']) ? 'low' : null, 'image' => 'https://i.ytimg.com/vi/' . rawurlencode($vid) . '/mqdefault.jpg',
-                'image_via' => 'yt', 'added' => $v['done'], 'last_seen' => $v['done'], 'virtual' => true,
+                'confidence' => empty($link['sure']) ? 'low' : null, 'image' => ($link['image'] ?? '') ?: null,
+                'image_via' => empty($link['image']) ? null : 'page', 'yt_img' => isset($link['image']) ? null : $i, 'added' => $v['done'], 'last_seen' => $v['done'], 'virtual' => true,
                 'yt' => yt_moment($vid, $p['sec'] ?? 0)];
         }
     }
@@ -410,6 +428,10 @@ function yt_api_action(string $a, array $body, callable $post): void {
     }
     $post();
     switch ($a) {
+        case 'yt_img': {
+            session_write_close(); // pobieranie zdjęcia nie może blokować reszty strony
+            out(['image' => yt_product_image($vid, (int)($body['i'] ?? -1))]);
+        }
         case 'yt_settings':
             $e = yt_settings_save($body);
             if ($e !== null) fail($e);

@@ -144,6 +144,19 @@ function discount(o) {
   return 0;
 }
 
+/* zdjęcia produktów z filmów pobieramy po jednym */
+let ytQueue = Promise.resolve();
+function ytImage(media, o, ph) {
+  const i = o.yt_img;
+  o.yt_img = null;
+  o.ytWait = o.ytWait || ytQueue.then(() => api('yt_img', { method: 'POST', body: { id: o.yt.id, i } })).catch(() => ({ image: null }));
+  ytQueue = o.ytWait;
+  o.ytWait.then(r => {
+    if (r.image) { o.image = r.image; mountImage(media, o); }
+    else ph.textContent = 'brak zdjęcia';
+  });
+}
+
 /* zdjęcie albo miejsce na zdjęcie z przyciskiem „Znajdź zdjęcie" */
 function mountImage(media, o) {
   media.querySelectorAll('img, .ph, .find-img, .via').forEach(n => n.remove());
@@ -152,7 +165,6 @@ function mountImage(media, o) {
     const img = el('img', { src: o.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => { img.remove(); o.image = null; mountImage(media, o); });
     media.prepend(img);
-    if (o.image_via === 'yt') media.append(el('span', { class: 'via', text: 'kadr z filmu' }));
     if (o.image_via === 'search') media.append(el('span', { class: 'via', text: 'zdjęcie poglądowe', title: 'Znalezione w wyszukiwarce obrazów, może przedstawiać inny model' }));
     if (o.image_via === 'ai' && !GUEST && !LIMITED) {
       media.append(el('button', { class: 'via', type: 'button', text: 'złe zdjęcie?', title: 'Dobrane przez model AI z wyszukiwarki obrazów. Kliknij, żeby usunąć i szukać innego.', onclick: async () => {
@@ -163,7 +175,13 @@ function mountImage(media, o) {
     return;
   }
   media.classList.add('noimg');
-  if (GUEST) { media.prepend(el('span', { class: 'ph', text: 'brak zdjęcia' })); return; }
+  // produktu z filmu nie ma w bazie ofert: zdjęcie bierzemy tylko ze strony, do której prowadzi link
+  if (GUEST || o.virtual) {
+    const ph = el('span', { class: 'ph', text: 'brak zdjęcia' });
+    media.prepend(ph);
+    if (o.virtual && o.yt_img != null) { ph.textContent = 'szukam zdjęcia…'; ytImage(media, o, ph); }
+    return;
+  }
   const btn = el('button', { class: 'btn sm find-img', type: 'button', text: 'Znajdź zdjęcie' });
   btn.addEventListener('click', async () => {
     btn.disabled = true; btn.textContent = 'Szukam…';

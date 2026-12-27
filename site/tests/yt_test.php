@@ -126,6 +126,9 @@ $ok(yt_same_offer($p0, 'Blender Acme XB200 800 W') && !yt_same_offer($p0, 'Blend
 $a = yt_data()['videos'][$done]['a']['products'][1];
 $M = yt_offers([['id' => 'x', 'title' => trim($a['brand'] . ' ' . $a['model'] . ' ' . $a['name'])]], 'all');
 $ok(isset($M[0]['yt']) && $M[0]['yt']['id'] === $done && count($M) === count($Y), 'istniejąca oferta oznaczona, bez duplikatu');
+$ok(!array_filter($Y, fn($o) => str_contains((string)$o['image'], 'ytimg')), 'bez miniatur filmów');
+[$code, $body] = $http('api.php?a=yt_img', ['id' => $done, 'i' => 1], $jar, ["X-CSRF: $csrf"]);
+$ok($code === 200 && array_key_exists('image', json_decode($body, true) ?? []) && preg_match('#^img/yt-[a-f0-9]{12}\.png$#', json_decode($body, true)['image'] ?? '') === 1, "zdjęcie produktu ($code $body)");
 [$code, $body] = $http('api.php?a=offers&run=latest', null, $jar);
 $j = json_decode($body, true);
 $ok($code === 200 && array_filter($j['offers'] ?? [], fn($o) => !empty($o['yt'])), "oferty z filmów w API ($code)");

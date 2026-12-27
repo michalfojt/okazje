@@ -63,7 +63,14 @@ if (str_starts_with($path, '/yt/')) {
 
 if ($path === '/go/t55') { header("Location: $self/shop/t55", true, 302); exit; }
 $page = fn(string $title, string $price = '') => print("<html><head><title>$title</title>" . ($price !== '' ? "<meta property=\"product:price:amount\" content=\"$price\"><meta property=\"product:price:currency\" content=\"PLN\">" : '') . '</head></html>');
-if ($path === '/shop/t55') { $page('Toster Acme T-55', '89.00'); exit; }
+if ($path === '/foto.png') {
+    $chunk = fn(string $t, string $d) => pack('N', strlen($d)) . $t . $d . pack('N', crc32($t . $d));
+    $rows = str_repeat("\0" . str_repeat("\x80\x40\x20", 200), 200);
+    header('Content-Type: image/png');
+    echo "\x89PNG\r\n\x1a\n" . $chunk('IHDR', pack('NNCCCCC', 200, 200, 8, 2, 0, 0, 0)) . $chunk('IDAT', gzcompress($rows, 0)) . $chunk('IEND', '');
+    exit;
+}
+if ($path === '/shop/t55') { echo "<meta property=\"og:image\" content=\"$self/foto.png\">"; $page('Toster Acme T-55', '89.00'); exit; }
 if ($path === '/shop/xb200') { $page('Blender Acme XB-200 sklep', '179.90'); exit; }
 if ($path === '/shop/inny') { $page('Blender Acme XB-900', '1.00'); exit; }
 if ($path === '/maker/zz1') { $page('Zupownik ZZ-1 localhost'); exit; }
