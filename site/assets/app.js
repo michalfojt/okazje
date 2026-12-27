@@ -242,7 +242,7 @@ function card(o, onUnfav) {
         el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))),
     ),
   );
-  art.okzItem = { title: o.title, url: o.url, price: o.price || '', image: o.image || '' };
+  art.okzItem = { id: o.id, title: o.title, url: o.url, price: o.price || '', image: o.image || '' };
   return art;
 }
 

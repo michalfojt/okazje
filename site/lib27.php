@@ -157,9 +157,45 @@ function things_save(array $in, bool $force = false): array {
     // nowa rzecz (albo taka, którą już masz) znika z „Chcę to mieć” i list życzeń; poza blokadą spisu
     if (th_str($in['id'] ?? '', 20) === '' && !isset($r['err'])) {
         require_once __DIR__ . '/lib28.php';
-        $GLOBALS['wish_removed'] = array_merge($GLOBALS['wish_removed'] ?? [], wish_got(th_str($in['name'] ?? '', 200), trim((string)($in['url'] ?? ''))));
+        $url = trim((string)($in['url'] ?? ''));
+        $names = [];
+        foreach (wish_items() as $w) $names[$w['id']] = $w['name'];
+        $gone = wish_got(th_str($in['name'] ?? '', 200), $url);
+        $GLOBALS['wish_removed'] = array_merge($GLOBALS['wish_removed'] ?? [], $gone);
+        // także przy duplikacie: ta oferta to rzecz, którą już masz
+        $target = (string)($r['id'] ?? $r['dup']['id'] ?? '');
+        if ($target !== '') {
+            things_remember($target, array_merge($url !== '' && is_http_url($url) ? [oid($url)] : [], $gone),
+                array_merge(isset($r['dup']) ? [th_str($in['name'] ?? '', 200)] : [], array_values(array_intersect_key($names, array_flip($gone)))));
+        }
     }
     return $r;
+}
+
+/** Id ofert i nazwy, pod którymi ta rzecz pojawiała się w okazjach. */
+function things_remember(string $id, array $ids, array $names): void {
+    if (!$ids && !$names) return;
+    things_patch(function (array &$d) use ($id, $ids, $names) {
+        foreach ($d['items'] as &$it) {
+            if ($it['id'] !== $id) continue;
+            $it['seen_ids'] = array_slice(array_values(array_unique(array_merge($it['seen_ids'] ?? [], $ids))), -30);
+            $it['seen_names'] = array_slice(array_values(array_unique(array_merge($it['seen_names'] ?? [], array_filter($names)))), -10);
+        }
+        return null;
+    });
+}
+
+/** Posiadane rzeczy znikają z „Chcę to mieć”. „Chcę wymienić” zostaje: nowy egzemplarz bywa celem. @return list<string> */
+function things_sweep_wish(): array {
+    require_once __DIR__ . '/lib28.php';
+    $owned = array_values(array_filter(things_all()['items'], fn($it) => !in_array($it['status'], ['gone', 'replace'], true)));
+    if (!$owned) return [];
+    $gone = [];
+    foreach (wish_sweep($owned) as $id => $list) {
+        things_remember((string)$id, array_column($list, 'id'), array_column($list, 'name'));
+        $gone = array_merge($gone, array_column($list, 'id'));
+    }
+    return $gone;
 }
 
 /** Wiele linii naraz. @return array{added:int,dup:int,ids:list<string>} */
@@ -477,7 +513,10 @@ function things_marks(): array {
         if (count($full) >= 2 && count($full) <= 6) $own[implode('-', $full)] = $full;
         $acc = [];
         foreach ($it['ai']['acc'] ?? [] as $a) { $w = $words($a); if ($w && strlen(implode('', $w)) >= 6) $acc[] = $w; }
-        $out[] = ['id' => $it['id'], 'name' => $it['name'], 'own' => array_values($own), 'acc' => $acc, 'topics' => array_map('slug', $it['ai']['topics'] ?? [])];
+        $url = (string)$it['url'];
+        $out[] = ['id' => $it['id'], 'name' => $it['name'], 'status' => $it['status'], 'url' => $url,
+            'ids' => array_values(array_unique(array_merge($url !== '' && is_http_url($url) ? [oid($url)] : [], $it['seen_ids'] ?? []))),
+            'names' => array_values(array_unique(array_merge([$it['name']], $it['seen_names'] ?? []))), 'own' => array_values($own), 'acc' => $acc, 'topics' => array_map('slug', $it['ai']['topics'] ?? [])];
     }
     return $out;
 }

@@ -25,19 +25,21 @@ Object.assign(ICON, {
 const post = async (a, body) => {
   const r = await api(a, { method: 'POST', body: body || {} });
   if (r.state) { data = r.state; marks = null; }
-  if (r.unwished?.length) {
-    // rzecz już jest w spisie: gaśnie serduszko i znika z „Chcę to mieć” oraz list życzeń
-    r.unwished.forEach(id => {
-      O.S.fav.delete(id);
-      document.querySelectorAll('article.card').forEach(c => { if (c.okzItem?.id === id) c.querySelector('.heart')?.setAttribute('aria-pressed', 'false'); });
-    });
-    const n = document.getElementById('nFav');
-    if (n) { n.textContent = O.S.fav.size; n.hidden = O.S.fav.size === 0; }
-    wish = null;
-    toast('Usunięte z „Chcę to mieć” i list życzeń');
-  }
+  unwish(r.unwished);
   return r;
 };
+/* rzecz już jest w spisie: gaśnie serduszko i znika z „Chcę to mieć” oraz list życzeń */
+function unwish(ids) {
+  if (!ids?.length) return;
+  ids.forEach(id => {
+    O.S.fav.delete(id);
+    document.querySelectorAll('article.card').forEach(c => { if (c.okzItem?.id === id) c.querySelector('.heart')?.setAttribute('aria-pressed', 'false'); });
+  });
+  const n = document.getElementById('nFav');
+  if (n) { n.textContent = O.S.fav.size; n.hidden = O.S.fav.size === 0; }
+  wish = null;
+  toast('Masz to już, więc usunięte z „Chcę to mieć” i list życzeń');
+}
 const busy = async (btn, label, fn) => {
   const old = [...btn.childNodes];
   btn.disabled = true; btn.replaceChildren(label);
@@ -399,7 +401,7 @@ function wishRow(w) {
       el('a', { class: 'btn sm th-ceneo', href: safeHref(w.ceneo), target: '_blank', rel: 'noopener noreferrer', title: 'Szukaj w Ceneo', 'aria-label': 'Szukaj w Ceneo: ' + w.name + ' (nowe okno)' }),
       button('Edytuj', edit, 'sm'),
       button('Mam to', run(async () => {
-        if (!await saveItem({ name: w.name.slice(0, 160), url: w.url, price: w.price || '' }, { image_from: w.image ? w.image.split('?')[0] : undefined })) return;
+        await post('thing_save', { item: { name: w.name.slice(0, 160), url: w.url, price: w.price || '' }, image_from: w.image ? w.image.split('?')[0] : undefined });
         await drop();
         toast('Przeniesione do spisu');
       }), 'sm ghost'),
@@ -490,41 +492,64 @@ const words = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('
 const stem = (word, have) => word.length >= 5 ? have.startsWith(word.slice(0, -1)) : have === word;
 const FOR = new Set(['do', 'dla', 'pod', 'for']);
 
-function match(title) {
-  const t = words(title);
+/* słowa, po których widać, że oferta to dodatek do rzeczy, a nie ona sama */
+const PARTS = new Set(['etui', 'pokrowiec', 'zasilacz', 'ladowarka', 'kabel', 'przewod', 'dysk', 'pamiec', 'bateria', 'akumulator', 'filtr', 'uchwyt', 'szklo', 'folia', 'adapter', 'pasek', 'wklad', 'koncowka', 'kask', 'torba', 'bagaznik', 'mocowanie', 'stojak', 'ramka', 'obudowa']);
+
+/* „masz już”: ta sama oferta, ta sama nazwa albo kod modelu; reszta to „pasuje do” */
+function match(o) {
+  const t = words(o.title), line = t.join(' ');
   let has = null, fits = null, topic = 0;
   for (const m of marks || []) {
-    for (const set of m.own) {
+    const name = words(m.name);
+    const addon = t.some(w => (FOR.has(w) || PARTS.has(w)) && !name.includes(w));
+    let own = (o.id && m.ids.includes(o.id)) || (o.url && m.url === o.url) || m.names.some(n => words(n).join(' ') === line);
+    if (!own && name.length >= 3 && (name.length >= 4 || name.some(w => w.length >= 4 && /\d/.test(w) && /[a-z]/.test(w)))) {
+      // długie nazwy ze sklepów: większość słów i wszystkie z cyframi
+      const hit = name.filter(w => t.includes(w)).length;
+      if (hit >= 3 && hit >= 0.8 * name.length && name.every(w => !/\d/.test(w) || t.includes(w))) { if (addon) fits = fits || m; else own = true; }
+    }
+    if (own) has = has || m;
+    else for (const set of m.own) {
       if (!set.every(w => t.includes(w))) continue;
-      const first = Math.min(...set.map(w => t.indexOf(w)));
-      // „etui do iPhone 15” to akcesorium, nie ten sam przedmiot
-      if (t.slice(0, first).some(w => FOR.has(w))) fits = fits || m; else has = has || m;
+      if (addon) fits = fits || m; else has = has || m;
     }
     if (m.acc.some(a => a.every(w => t.some(x => stem(w, x))))) fits = fits || m;
     if (m.topics.some(x => t.includes(x))) topic = 1;
   }
   return { has, fits: has ? null : fits, score: has ? 0 : (fits ? 3 : 0) + topic };
 }
-O.fit = title => match(title).score;
+O.fit = title => match({ title }).score;
 
-const loadMarks = () => loading ||= api('things_marks').then(r => { marks = r.marks; }).catch(() => { marks = []; }).finally(() => { loading = null; });
+const loadMarks = () => loading ||= api('things_marks').then(r => { marks = r.marks; unwish(r.unwished); }).catch(() => { marks = []; }).finally(() => { loading = null; });
+
+/* posiadana rzecz: wyraźny znaczek, bez serduszka i bez „Mam to”; przy „chcę wymienić” serduszko zostaje */
+function mark(card) {
+  const o = card.okzItem, m = match(o), foot = card.querySelector('.foot');
+  card.querySelectorAll('.th-mark, .th-own, .th-badge').forEach(x => x.remove());
+  const owned = !!m.has && m.has.status !== 'replace';
+  card.classList.toggle('th-owned', owned);
+  if (!foot) return;
+  if (owned) (card.querySelector('.media') || card.querySelector('.body') || card).prepend(el('span', { class: 'th-badge', text: '✓ Mam to już' }));
+  if (m.has || m.fits) foot.before(el('p', { class: 'th-mark' + (m.has ? ' has' : ''),
+    text: m.has ? (owned ? 'Mam to już: ' : 'Mam to (chcę wymienić): ') + m.has.name : 'Pasuje do: ' + m.fits.name }));
+  if (m.has) return;
+  const btn = el('button', { class: 'th-own', type: 'button', text: 'Mam to', title: 'Dodaj do Moich rzeczy' });
+  btn.addEventListener('click', () => busy(btn, 'Dodaję…', async () => {
+    const r = await post('thing_save', { item: { name: o.title.slice(0, 160), url: o.url, price: o.price }, image_from: o.image ? o.image.split('?')[0] : undefined });
+    toast(r.dup ? 'Mam to już: ' + r.dup.name : 'Dodano do Moich rzeczy');
+    marks = null;
+    await loadMarks();
+    view.querySelectorAll('article.card').forEach(c => { if (c.okzItem) mark(c); });
+  }));
+  foot.insertBefore(btn, foot.lastElementChild);
+}
 
 async function decorate() {
   const cards = [...view.querySelectorAll('article.card')].filter(c => c.okzItem && !c.okzDone);
   if (!cards.length) return;
   cards.forEach(c => { c.okzDone = true; });
   if (!marks) await loadMarks();
-  for (const card of cards) {
-    const o = card.okzItem, m = match(o.title), foot = card.querySelector('.foot');
-    if (!foot) continue;
-    if (m.has || m.fits) foot.before(el('p', { class: 'th-mark' + (m.has ? ' has' : ''), text: m.has ? 'Masz już: ' + m.has.name : 'Pasuje do: ' + m.fits.name }));
-    const btn = el('button', { class: 'th-own', type: 'button', text: 'Mam to', title: 'Dodaj do Moich rzeczy' });
-    btn.addEventListener('click', () => busy(btn, 'Dodaję…', async () => {
-      const id = await saveItem({ name: o.title.slice(0, 160), url: o.url, price: o.price }, { image_from: o.image ? o.image.split('?')[0] : undefined });
-      if (id) { toast('Dodano do Moich rzeczy'); setTimeout(() => btn.replaceChildren('W spisie'), 0); btn.classList.add('done'); }
-    }));
-    foot.insertBefore(btn, foot.lastElementChild);
-  }
+  cards.forEach(mark);
 }
 new MutationObserver(() => { decorate(); }).observe(view, { childList: true, subtree: true });
 

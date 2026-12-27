@@ -511,7 +511,7 @@ function things_api(string $a, string $method, array $body, callable $post): voi
     $long = function (): void { session_write_close(); set_time_limit(200); };
 
     if ($a === 'things') out(things_state());
-    if ($a === 'things_marks') out(['marks' => things_marks()]);
+    if ($a === 'things_marks') { $gone = things_sweep_wish(); out(['marks' => things_marks(), 'unwished' => $gone]); }
     if ($a === 'thing_img') {
         $f = th_img_path((string)($_GET['id'] ?? ''));
         if (!$f) fail('Brak zdjęcia.', 404);
@@ -577,7 +577,7 @@ function things_api(string $a, string $method, array $body, callable $post): voi
 function wish_api(string $a, array $body, callable $post): void {
     require_once __DIR__ . '/lib28.php';
     $done = fn() => out(['ok' => true, 'state' => wish_state()]);
-    if ($a === 'wish') out(wish_state());
+    if ($a === 'wish') { require_once __DIR__ . '/lib27.php'; things_sweep_wish(); out(wish_state()); }
     $post();
     $id = text($body['id'] ?? '', 20);
     switch ($a) {

@@ -73,6 +73,25 @@ things_claim($c['id'], 'no');
 $ok(things_all()['claims'] === [] && things_all()['rejected'] === ['Prowadzisz domowy serwer.'], 'odrzucenie');
 $ok(isset(things_profile_build()['err']), 'odrzucony nie wraca');
 
+// rzecz posiadana a „Chcę to mieć”
+require_once "$site/lib28.php";
+$w = wish_add('Ekspres kolbowy Sage Bambino', '')['id'];
+things_patch(function (array &$d) { $d['items'][] = ['id' => '1234567890', 'name' => 'Sage Bambino ekspres kolbowy', 'brand' => '', 'model' => '', 'cat' => 'inne', 'usage' => '', 'status' => 'replace', 'freq' => '', 'again' => '', 'tags' => [], 'year' => null, 'price' => '', 'url' => '', 'img' => '', 'noai' => false, 'added' => date('c'), 'updated' => date('c'), 'hist' => []]; return null; });
+$ok(things_sweep_wish() === [], '„chcę wymienić” zostaje na liście życzeń');
+things_patch(function (array &$d) { foreach ($d['items'] as &$x) if ($x['id'] === '1234567890') $x['status'] = 'use'; return null; });
+$ok(things_sweep_wish() === [$w] && !in_array($w, array_column(wish_items(), 'id'), true), 'posiadana rzecz schodzi z listy');
+$m = array_column(things_marks(), null, 'id')['1234567890'];
+$ok(in_array($w, $m['ids'], true) && in_array('Ekspres kolbowy Sage Bambino', $m['names'], true), 'karta pozna ją po id i nazwie');
+things_save(['name' => 'Sage Bambino ekspres kolbowy', 'url' => 'https://example.com/sklep/bambino']);
+$m = array_column(things_marks(), null, 'id')['1234567890'];
+$ok(in_array(oid('https://example.com/sklep/bambino'), $m['ids'], true), 'duplikat z oferty zapamiętuje jej adres');
+
+$long = wish_add('Ekspres kolbowy De Longhi Dedica stalowy EC885 nowy', '')['id'];
+$case = wish_add('Etui do De Longhi Dedica EC885 czarne', '')['id'];
+things_save(['name' => 'De Longhi Dedica EC885']);
+$left = array_column(wish_items(), 'id');
+$ok(!in_array($long, $left, true) && in_array($case, $left, true), 'długi tytuł schodzi z listy, dodatek zostaje');
+
 // znaczniki i eksport
 $marks = array_column(things_marks(), null, 'id');
 $ok(in_array(['ts', '864eu'], $marks[$a['id']]['own'], true), 'kod modelu w znacznikach');

@@ -15,6 +15,9 @@ const WISH_AGAIN = 0.97;     // kolejny alert dopiero po spadku o co najmniej 3%
 const WISH_DOC_OFF = 0.85;   // bez ceny odniesienia: udokumentowana obniżka co najmniej 15%
 const WISH_MANUAL_MAX = 200;
 
+const WISH_ADDON = ['do', 'dla', 'pod', 'for', 'etui', 'pokrowiec', 'zasilacz', 'ladowarka', 'kabel', 'przewod', 'dysk', 'pamiec', 'bateria', 'akumulator',
+    'filtr', 'uchwyt', 'szklo', 'folia', 'adapter', 'pasek', 'wklad', 'koncowka', 'kask', 'torba', 'bagaznik', 'mocowanie', 'stojak', 'ramka', 'obudowa'];
+
 function wish_category(): array {
     return ['key' => WISH_CAT, 'name' => 'Chcę to', 'custom' => false, 'aliases' => [],
         'what' => 'Przedmioty z listy „Chcę to mieć”: ten sam produkt w atrakcyjnej cenie.',
@@ -125,17 +128,45 @@ function wish_got(string $name, string $url = ''): array {
     $gone = [];
     foreach ($items as $w) {
         $hit = ($url !== '' && $w['url'] === $url) || $w['id'] === $oid || slug($w['name']) === slug($name)
-            || wish_match($w, $oid, $offer) !== null;
+            || wish_match($w, $oid, $offer) !== null || wish_owned($w['name'], $name);
         if ($hit) $gone[] = $w['id'];
     }
-    foreach ($gone as $id) {
+    wish_drop($gone);
+    return $gone;
+}
+
+/**
+ * Pozycje z listy, które odpowiadają rzeczom już posiadanym (dodanym wcześniej albo inną drogą).
+ * Kryteria jak w wish_got; lista i oferty czytane raz. @param list<array> $owned
+ * @return array<string,list<array{id:string,name:string}>> id przedmiotu => usunięte pozycje
+ */
+function wish_sweep(array $owned): array {
+    $items = wish_items();
+    $hits = [];
+    foreach ($items as $w) {
+        foreach ($owned as $it) {
+            $url = (string)$it['url'];
+            $oid = $url !== '' && is_http_url($url) ? oid($url) : '';
+            if (($url !== '' && $w['url'] === $url) || $w['id'] === $oid || slug($w['name']) === slug($it['name'])
+                || wish_match($w, $oid, ['title' => $it['name']]) !== null || wish_owned($w['name'], $it['name'])) {
+                $hits[$it['id']][] = ['id' => $w['id'], 'name' => $w['name']];
+                break;
+            }
+        }
+    }
+    foreach ($hits as $list) wish_drop(array_column($list, 'id'));
+    return $hits;
+}
+
+/** Usunięcie z „Chcę to mieć”, Wybranych i list życzeń. @param list<string> $ids */
+function wish_drop(array $ids): void {
+    foreach ($ids as $id) {
         locked(function () use ($id) {
             $fav = jread('favorites', []);
             if (isset($fav[$id])) { unset($fav[$id]); jwrite('favorites', $fav); }
         });
         wish_forget($id);
     }
-    return $gone;
 }
 
 /** Wyszukiwanie rzeczy w Ceneo (bez cen i dopisku „używany” w zapytaniu). */
@@ -146,6 +177,20 @@ function wish_ceneo(string $name): string {
 }
 
 /* ---------- dopasowanie ofert ---------- */
+
+/**
+ * Pozycja z dłuższym, sklepowym tytułem niż nazwa w spisie: większość słów nazwy i wszystkie z cyframi są w pozycji.
+ * Tylko dla nazw z kodem modelu albo co najmniej 4 słowami, bez dodatków („etui do …”), bo to usuwa z listy.
+ */
+function wish_owned(string $wish, string $own): bool {
+    $w = array_values(array_filter(explode('-', slug($wish)), 'strlen'));
+    $n = array_values(array_unique(array_filter(explode('-', slug($own)), 'strlen')));
+    $code = preg_grep('/^(?=.*[a-z])(?=.*\d).{4,}$/', $n);
+    if (count($n) < 3 || (count($n) < 4 && !$code)) return false;
+    if (array_diff(array_intersect($w, WISH_ADDON), $n)) return false;
+    $hit = count(array_intersect($n, $w));
+    return $hit >= 3 && $hit >= 0.8 * count($n) && !array_diff(preg_grep('/\d/', $n), $w);
+}
 
 /** Czy oferta dotyczy pozycji: ta sama strona, znacznik „Chcę to [id]” od zadania albo ścisła zgodność nazwy. */
 function wish_match(array $w, string $oid, array $o): ?string {
