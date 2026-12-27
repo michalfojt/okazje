@@ -1,0 +1,92 @@
+{
+ "run": "2026-12-27T20:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Zasilacz Lenovo 65W USB-C 20V (4X20M26272)",
+   "url": "https://www.komputronik.pl/product/395079/lenovo-65w-20v-wtyk-usb-c-.html",
+   "price": "139 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/4X20M26272-1.jpg",
+   "notes": "Zasilacz USB-C 65 W, 20 V, dostępny w magazynie głównym. Zgodność z ThinkPadem oraz stan (nowy czy używany) niepotwierdzone na stronie. Dla ThinkPadów z USB-C to mocny kandydat do sprawdzenia przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Hub USB-C Anker 332, 5w1, HDMI 4K, USB-C PD 100 W, 2x USB-A, 5 Gb/s",
+   "url": "https://www.pepper.pl/promocje/hub-usb-c-anker-332-5w1-hdmi-4k-usb-c-pd-100-w-2-usb-a-5-gbs-1420729",
+   "price": "48,97 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/ctRBd/1420729_1/re/768x768/qt/60/1420729_1.jpg",
+   "notes": "Cena z wpisu Pepper, sklep Amazon.pl. Brak daty końca i potwierdzenia, że cena nadal obowiązuje. Hub 5 w 1 z HDMI 4K i PD 100 W, do MacBooka i Maca mini.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-03P - czujnik ruchu PIR z baterią, Zigbee",
+   "url": "https://botland.com.pl/sonoff-inteligentne-sterowniki-wifi/29652-sonoff-snzb-03p-czujnik-ruchu-pir-z-bateria-zigbee-aplikacja-android-ios-6920075740639.html",
+   "price": "49,90 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena KATALOGOWA, nie promocja. Strona podaje obsługę Zigbee2MQTT i ZHA (dla ZHA skrypt producenta). Czujnik ruchu PIR na baterii.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "SONOFF SNZB-02D ZigBee Mini - czujnik temperatury i wilgotności z LCD",
+   "url": "https://www.pepper.pl/promocje/sonoff-snzb-02d-zigbee-mini-czujnik-temperatury-i-wilgotnosci-wyswietlacz-lcd-kompatybilny-z-alexagoogle-home-1366607",
+   "price": "47,49 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/xVdVX/1366607_1/re/768x768/qt/60/1366607_1.jpg",
+   "notes": "Cena promocyjna z wpisu Pepper, bez ceny katalogowej i daty końca. Zgodność z ZHA i Zigbee2MQTT niepotwierdzona na stronie. Aktualność ceny niepewna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Apple Mac Studio M4 Max 16-core CPU, 40-core GPU, 64GB RAM, 1TB SSD, srebrny",
+   "url": "https://lantre.pl/apple-mac-studio-m4-max-16-core-cpu-40-core-gpu-64gb-ram-1tb-ssd-srebrny-silver-mu963ze-a-p1-r2-d1.html",
+   "price": "16 799 zł",
+   "original_price": null,
+   "shop": "lantre.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [5ca9c377060d]. Konfiguracja zgodna z pozycją, w magazynie lantre.pl. Cena o 500 zł wyższa niż przy zapisaniu (16 299 zł).",
+   "confidence": "medium"
+  }
+ ],
+ "images": [],
+ "searched_products": [
+  "p60b051a0",
+  "p533c970e",
+  "p4ec8ca41",
+  "pccfc9229",
+  "p17a6a159",
+  "p9045675d",
+  "p8f54cb88",
+  "p90a146d3",
+  "p59265bdf",
+  "p584ddb21"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pccfc9229",
+   "title": "FRISCO FRESH Brokuł 500 g (pochodzenie: Hiszpania)",
+   "url": "https://frisco.pl/pid,4042/n,frisco-fresh-brokul/stn,product",
+   "price": "5,99 zł",
+   "original_price": null,
+   "shop": "Frisco.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zwykła cena sklepu, nie promocja. Cena za kg 11,98 zł. Dostępny, koszt dostawy nieznany.",
+   "confidence": "medium"
+  }
+ ]
+}
