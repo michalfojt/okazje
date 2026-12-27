@@ -20,6 +20,7 @@ const YT_VIDEOS_MAX = 600;
 const YT_SEARCH_PER_DAY = 90;             // limit Google: 100 wywołań search.list na dobę
 const YT_CHANNEL_EVERY = 21600;
 const YT_PHRASE_EVERY = 43200;
+const YT_PLAYLIST_EVERY = 600;
 const YT_TRIES_MAX = 2;
 const YT_AUTO_LINK_SCORE = 7;
 
@@ -27,7 +28,7 @@ function yt_defaults(): array {
     return [
         'settings' => ['on' => false, 'age_days' => 30, 'min_min' => 3, 'max_min' => 30, 'threshold' => 6,
             'model' => YT_MODEL, 'budget' => 5.0, 'per_run' => 2, 'per_day' => 20, 'exclude' => ''],
-        'channels' => [], 'phrases' => [],
+        'channels' => [], 'phrases' => [], 'playlists' => [],
         'profile' => ['text' => '', 'avoid' => '', 'phrases' => [], 'explore' => [], 'dirty' => false, 'edited' => false, 'at' => ''],
         'videos' => [], 'tests' => [], 'cache' => [], 'quota' => ['day' => '', 'search' => 0], 'last' => ['at' => '', 'msg' => ''],
         'done_count' => 0, 'refresh_at' => 0,
@@ -337,9 +338,82 @@ function yt_phrase_add(string $text): array {
     });
 }
 
-/** Przełączenie albo usunięcie kanału lub frazy. */
+/** Playlista „to mnie ciekawi”: publiczna albo niepubliczna, czytana samym kluczem API. */
+function yt_playlist_add(string $text): array {
+    $text = trim($text);
+    if (preg_match('/[?&]list=([A-Za-z0-9_-]+)/', $text, $m)) $id = $m[1];
+    elseif (preg_match('/^[A-Za-z0-9_-]{12,}$/', $text)) $id = $text;
+    else return ['err' => 'Wklej link do playlisty (youtube.com/playlist?list=…).'];
+    if (preg_match('/^(WL|LL|LM|RD)/', $id)) return ['err' => 'Tej listy nie da się odczytać. Utwórz własną playlistę jako „Niepubliczną”.'];
+    [$j, $e] = yt_api('playlists', ['part' => 'snippet', 'id' => $id]);
+    if ($j === null) return ['err' => $e];
+    $it = $j['items'][0] ?? null;
+    if (!$it) return ['err' => 'Nie widzę tej playlisty. Sprawdź, czy nie jest prywatna.'];
+    return yt_patch(function (array &$d) use ($id, $it) {
+        foreach ($d['playlists'] as $p) if ($p['id'] === $id) return ['ok' => true];
+        if (count($d['playlists']) >= 5) return ['err' => 'Limit 5 playlist.'];
+        $d['playlists'][] = ['id' => $id, 'title' => v3_str($it['snippet']['title'] ?? null, 100) ?? $id, 'on' => true, 'last' => 0, 'seen' => []];
+        return ['ok' => true];
+    });
+}
+
+/**
+ * Nowe filmy z playlist trafiają do kolejki poza kolejnością (bez sita i oceny tytułu) i stają się wzorcami.
+ * Każdy film bierzemy raz, więc późniejsze „Nie to” nie jest nadpisywane.
+ * @return array{found:int,err:string}
+ */
+function yt_playlists_sync(bool $force = false): array {
+    $found = 0; $err = '';
+    foreach (yt_data()['playlists'] as $pl) {
+        if (!$pl['on'] || (!$force && time() - (int)$pl['last'] < YT_PLAYLIST_EVERY)) continue;
+        $ids = []; $page = ''; $ok = true;
+        for ($i = 0; $i < 10; $i++) { // nowe pozycje są zwykle na końcu listy, więc czytamy ją całą
+            [$j, $e] = yt_api('playlistItems', ['part' => 'contentDetails', 'playlistId' => $pl['id'], 'maxResults' => 50] + ($page !== '' ? ['pageToken' => $page] : []));
+            if ($j === null) { $err = $e; $ok = false; break; }
+            foreach ((array)($j['items'] ?? []) as $it) {
+                $vid = yt_video_id((string)($it['contentDetails']['videoId'] ?? ''));
+                if ($vid !== null) $ids[$vid] = true;
+            }
+            $page = (string)($j['nextPageToken'] ?? '');
+            if ($page === '') break;
+        }
+        if (!$ok) continue;
+        $new = array_slice(array_values(array_diff(array_map('strval', array_keys($ids)), $pl['seen'])), 0, 100);
+        $d = yt_data();
+        $unknown = array_values(array_filter($new, fn($v) => !isset($d['videos'][$v])));
+        $det = [];
+        if ($unknown) { [$det, $e] = yt_details($unknown); if ($e !== '') $err = $e; }
+        $found += (int)yt_patch(function (array &$d) use ($pl, $new, $det) {
+            $n = 0; $seen = [];
+            foreach ($new as $vid) {
+                $v = $d['videos'][$vid] ?? null;
+                if ($v === null) {
+                    if (empty($det[$vid])) continue; // usunięty albo prywatny: spróbujemy później
+                    $v = $det[$vid] + yt_new_video('playlist', $pl['title']);
+                }
+                unset($v['bad'], $v['hidden']);
+                $v['example'] = true; $v['listed'] = true;
+                if ($v['status'] !== 'done') { $v['status'] = 'queued'; $v['reason'] = ''; $v['tries'] = 0; $v['manual'] = true; }
+                $d['videos'][$vid] = $v;
+                $seen[] = $vid; $n++;
+            }
+            foreach ($d['playlists'] as &$p) {
+                if ($p['id'] !== $pl['id']) continue;
+                $p['last'] = time();
+                $p['seen'] = array_slice(array_merge($p['seen'], $seen), -1000);
+            }
+            unset($p);
+            if ($n) $d['profile']['dirty'] = true;
+            yt_prune($d);
+            return $n;
+        });
+    }
+    return ['found' => $found, 'err' => $err];
+}
+
+/** Przełączenie albo usunięcie kanału, frazy lub playlisty. */
 function yt_source_set(string $kind, string $id, ?bool $on): bool {
-    $k = $kind === 'channel' ? 'channels' : 'phrases';
+    $k = ['channel' => 'channels', 'playlist' => 'playlists'][$kind] ?? 'phrases';
     return (bool)yt_patch(function (array &$d) use ($k, $id, $on) {
         foreach ($d[$k] as $i => $x) {
             if ($x['id'] !== $id) continue;
@@ -375,7 +449,8 @@ function yt_discover(int $deadline, bool $force = false): array {
     $s = $d['settings'];
     $now = time();
     $after = gmdate('Y-m-d\TH:i:s\Z', $now - $s['age_days'] * 86400);
-    $cands = []; $err = ''; $done = [];
+    $mine = yt_playlists_sync($force);
+    $cands = []; $err = $mine['err']; $done = [];
 
     foreach ($d['channels'] as $c) {
         if (!$c['on'] || (!$force && $now - (int)$c['last'] < YT_CHANNEL_EVERY)) continue;
@@ -441,7 +516,7 @@ function yt_discover(int $deadline, bool $force = false): array {
         yt_prune($d);
         return $n;
     });
-    return ['found' => (int)$found, 'err' => $err];
+    return ['found' => (int)$found + $mine['found'], 'err' => $err];
 }
 
 /** Trzyma limit liczby filmów: najpierw wypadają najstarsze odrzucone, potem najstarsze bez znacznika wzorca. */

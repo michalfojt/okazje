@@ -132,6 +132,17 @@ $ok($code === 200 && array_key_exists('image', json_decode($body, true) ?? []) &
 [$code, $body] = $http('api.php?a=offers&run=latest', null, $jar);
 $j = json_decode($body, true);
 $ok($code === 200 && array_filter($j['offers'] ?? [], fn($o) => !empty($o['yt'])), "oferty z filmów w API ($code)");
+// playlista właściciela
+[$code] = $http('api.php?a=yt_playlist_add', ['text' => 'https://youtube.com/playlist?list=WL'], $jar, ["X-CSRF: $csrf"]);
+$ok($code === 400, "„Do obejrzenia” odrzucone ($code)");
+[$code] = $http('api.php?a=yt_playlist_add', ['text' => 'https://youtube.com/playlist?list=PLprywatna001'], $jar, ["X-CSRF: $csrf"]);
+$ok($code === 400, "prywatna odrzucona ($code)");
+[$code, $body] = $http('api.php?a=yt_playlist_add', ['text' => 'https://www.youtube.com/playlist?list=PLmojalista01&si=x'], $jar, ["X-CSRF: $csrf"]);
+$pv = $video('DDDDDDDDDD2');
+$ok($code === 200 && $pv && $pv['status'] === 'queued' && $pv['origin'] === 'playlist' && !empty($pv['example']) && !empty($video('DDDDDDDDDD1')['manual']), "filmy z obu stron playlisty w kolejce ($code $body)");
+yt_patch(function (array &$d) { unset($d['videos']['DDDDDDDDDD1']['example']); $d['videos']['DDDDDDDDDD1']['bad'] = true; });
+$r = yt_playlists_sync(true);
+$ok($r['found'] === 0 && !empty($video('DDDDDDDDDD1')['bad']), 'ten sam film nie jest brany drugi raz');
 user_save('dom', 'haslohaslo12');
 user_save('gosc', 'haslohaslo12', 'guest');
 foreach (['dom', 'gosc'] as $u) {

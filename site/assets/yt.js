@@ -104,7 +104,7 @@ function viewVideos() {
   const set = k => v => { filt[k] = k === 'score' || k === 'age' ? Number(v) : v; draw(); };
   const filters = el('div', { class: 'yt-filters' },
     select([['done', 'przeanalizowane'], ['', 'wszystkie'], ['queued', 'w kolejce'], ['skipped', 'odrzucone'], ['error', 'z błędem']], filt.status, set('status'), 'Status'),
-    select([['', 'każde źródło'], ['channel', 'z kanałów'], ['phrase', 'z fraz'], ['profile', 'z profilu'], ['user', 'moje linki']], filt.origin, set('origin'), 'Źródło'),
+    select([['', 'każde źródło'], ['channel', 'z kanałów'], ['phrase', 'z fraz'], ['profile', 'z profilu'], ['playlist', 'z playlisty'], ['user', 'moje linki']], filt.origin, set('origin'), 'Źródło'),
     select([['0', 'każda ocena'], ['5', 'od 5'], ['7', 'od 7'], ['9', 'od 9']], filt.score, set('score'), 'Ocena'),
     select([['0', 'każda data'], ['7', '7 dni'], ['30', '30 dni'], ['90', '90 dni']], filt.age, set('age'), 'Data publikacji'),
     btn('Szukaj teraz', async () => {
@@ -193,7 +193,7 @@ function sourceList(kind, items, label) {
     cb.addEventListener('change', async () => { try { await post('yt_source', { kind, sid: x.id, on: cb.checked }); x.on = cb.checked; } catch (e) { toast(e.message, true); cb.checked = x.on; } });
     return el('div', { class: 'ui-row' }, cb, el('div', { class: 'ui-main' }, el('b', { text: label(x) })),
       btn('Usuń', async () => { await post('yt_source', { kind, sid: x.id }); await reload(); }));
-  }) : [none(kind === 'channel' ? 'Brak kanałów.' : 'Brak fraz.')]));
+  }) : [none({ channel: 'Brak kanałów.', playlist: 'Brak playlist.' }[kind] || 'Brak fraz.')]));
 }
 
 function addLine(placeholder, action) {
@@ -212,6 +212,10 @@ function viewSources() {
   const phrases = el('textarea', { rows: '8', maxlength: '3000', 'aria-label': 'Frazy z profilu' }); phrases.value = p.phrases.map(x => x.text).join('\n');
   const examples = data.videos.filter(v => v.example);
   page('zrodla',
+    el('h2', { class: 'yt-h', text: 'Moje playlisty' }),
+    el('p', { class: 'sub', text: 'Filmy, które dodasz do playlisty w YouTube, strona analizuje poza kolejnością i traktuje jako wzorce. Ustaw playlistę jako „Niepubliczną”.' + (data.settings.on ? '' : ' Analiza ruszy po włączeniu „Automatu” w Ustawieniach.') }),
+    sourceList('playlist', data.playlists, x => x.title + ' (' + x.count + ')'),
+    addLine('Link do playlisty', 'yt_playlist_add'),
     el('h2', { class: 'yt-h', text: 'Kanały' }), sourceList('channel', data.channels, x => x.title),
     addLine('Link do kanału albo do filmu z kanału', 'yt_channel_add'),
     data.suggest.length ? box(...data.suggest.map(c => el('div', { class: 'ui-row' }, el('div', { class: 'ui-main' }, el('b', { text: c.title }), el('small', { text: 'Masz z tego kanału co najmniej 2 dobre filmy' })),

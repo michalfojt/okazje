@@ -205,7 +205,7 @@ function yt_bad_link(string $vid, int $i): bool {
 function yt_links_pending(int $deadline): int {
     $n = 0;
     foreach (yt_data()['videos'] as $vid => $v) {
-        if ($v['status'] !== 'done' || ($v['a']['usefulness'] ?? 0) < YT_AUTO_LINK_SCORE || !empty($v['hidden']) || !empty($v['bad'])) continue;
+        if ($v['status'] !== 'done' || (($v['a']['usefulness'] ?? 0) < YT_AUTO_LINK_SCORE && empty($v['listed'])) || !empty($v['hidden']) || !empty($v['bad'])) continue;
         foreach ($v['a']['products'] as $i => $p) {
             if ($p['link'] !== null || ($p['tries'] ?? 0) >= YT_TRIES_MAX) continue;
             if (time() > $deadline - 40 || $n >= 12) return $n;
@@ -323,7 +323,7 @@ function yt_overview(): array {
     usort($videos, fn($a, $b) => strcmp($b['found'] . $b['published'], $a['found'] . $a['published']));
     $suggest = [];
     foreach ($byChannel as $id => $names) if (count($names) >= 2) $suggest[] = ['id' => $id, 'title' => $names[0]];
-    return ['videos' => $videos, 'settings' => $d['settings'], 'channels' => $d['channels'], 'phrases' => $d['phrases'], 'profile' => $d['profile'],
+    return ['videos' => $videos, 'settings' => $d['settings'], 'channels' => $d['channels'], 'phrases' => $d['phrases'], 'playlists' => array_map(fn($p) => ['id' => $p['id'], 'title' => $p['title'], 'on' => $p['on'], 'count' => count($p['seen'])], $d['playlists']), 'profile' => $d['profile'],
         'tests' => $d['tests'], 'suggest' => $suggest, 'models' => yt_models(), 'spent' => yt_spent(), 'last' => $d['last'],
         'has_key' => yt_key() !== '', 'has_or' => gaz_settings()['key'] !== '', 'today' => yt_done_today($d)];
 }
@@ -438,6 +438,10 @@ function yt_api_action(string $a, array $body, callable $post): void {
             break;
         case 'yt_channel_add': $err(yt_channel_add($s('text', 300))); break;
         case 'yt_phrase_add': $err(yt_phrase_add($s('text'))); break;
+        case 'yt_playlist_add':
+            $err(yt_playlist_add($s('text', 300)));
+            $long(fn() => ['sync' => yt_playlists_sync(true)]); // filmy widać od razu
+            break;
         case 'yt_source':
             if (!yt_source_set($s('kind', 10), $s('sid', 40), array_key_exists('on', $body) ? (bool)$body['on'] : null)) fail('Nie ma takiej pozycji.', 404);
             break;

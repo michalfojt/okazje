@@ -51,6 +51,11 @@ if (str_starts_with($path, '/yt/')) {
     $now = gmdate('Y-m-d\TH:i:s\Z', time() - 86400);
     $what = substr($path, 4);
     if ($what === 'channels') $j(['items' => [['id' => 'UC' . str_repeat('a', 22), 'snippet' => ['title' => 'Kanał AGD'], 'contentDetails' => ['relatedPlaylists' => ['uploads' => 'UUx']]]]]);
+    if ($what === 'playlists') $j(['items' => $_GET['id'] === 'PLmojalista01' ? [['id' => 'PLmojalista01', 'snippet' => ['title' => 'Okazje']]] : []]);
+    if ($what === 'playlistItems' && ($_GET['playlistId'] ?? '') === 'PLmojalista01') {
+        $second = ($_GET['pageToken'] ?? '') === 'p2';
+        $j(['items' => [['contentDetails' => ['videoId' => $second ? 'DDDDDDDDDD2' : 'DDDDDDDDDD1']]]] + ($second ? [] : ['nextPageToken' => 'p2']));
+    }
     if ($what === 'playlistItems') $j(['items' => array_map(fn($id) => ['contentDetails' => ['videoId' => $id, 'videoPublishedAt' => $now]], ['AAAAAAAAAA1', 'AAAAAAAAAA2', 'AAAAAAAAAA3'])]);
     if ($what === 'search') $j(['items' => [['id' => ['videoId' => 'BBBBBBBBBB1'], 'snippet' => ['channelId' => 'UCz']]]]);
     if ($what === 'videos') {
