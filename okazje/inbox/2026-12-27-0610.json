@@ -1,0 +1,302 @@
+{
+ "run": "2026-12-27T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "apple",
+   "title": "Odnowiony Apple Mac mini M4 (10-rdz. CPU i GPU)",
+   "url": "https://www.apple.com/pl/shop/refurbished/mac",
+   "price": "5 099 zł",
+   "original_price": "5 999 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony z gwarancją Apple, 900 zł taniej niż nowy. Lista nie pokazuje RAM i dysku, konfigurację trzeba sprawdzić na karcie produktu. Oferta mogła wrócić z poprzednich uruchomień.",
+   "confidence": "high"
+  },
+  {
+   "category": "apple",
+   "title": "Hub USB-C Anker 332, 5w1 (HDMI 4K, USB-C PD 100 W, 2x USB-A)",
+   "url": "https://www.pepper.pl/promocje/hub-usb-c-anker-332-5w1-hdmi-4k-usb-c-pd-100-w-2-usb-a-5-gbs-1420729",
+   "price": "48,97 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": "",
+   "image_url": "https://static.pepper.pl/threads/raw/ctRBd/1420729_1/re/768x768/qt/60/1420729_1.jpg",
+   "notes": "Mały hub do MacBooka lub Maca mini: HDMI 4K, ładowanie przez USB-C do 100 W, dwa USB-A. Cena pochodzi z wpisu Pepper, aktualności na Amazon nie potwierdzono.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Sonoff MINIR4M Extreme, przełącznik Matter, 2 szt.",
+   "url": "https://www.komputronik.pl/product/1028876/sterownik-inteligentny-przelacznik-sonoff-minir4m-extreme-matter-2pak.html",
+   "price": "87,90 zł",
+   "original_price": "",
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/STERINT1246489-1.jpg",
+   "notes": "Zestaw dwóch mikromodułów Matter przez Wi-Fi, bez huba, do 2400 W, czyli około 44 zł za sztukę. Strona nie podaje, czy potrzebny jest przewód neutralny. To cena sklepu bez potwierdzonej promocji.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Aqara Motion and Light Sensor P2 (Thread/Matter)",
+   "url": "https://www.komputronik.pl/product/937430/aqara-motion-and-light-sensor-p2-czujnik-swiatla-i-ruchu-thread-bluetooth-5-0.html",
+   "price": "89,10 zł",
+   "original_price": "99 zł",
+   "shop": "Komputronik",
+   "promo_end": "2026-12-31",
+   "image_url": "https://static.komputronik.pl/product-picture/11/SPORTEX5907695580034832861744-1.jpg",
+   "notes": "Czujnik ruchu i światła na Thread. Cena wymaga kodu 10AQARA, ważnego do 31.12.2026. Potrzebny router Thread (Border Router), więc przed zakupem sprawdź zgodność z Twoim Home Assistant.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Smart żarówka Shelly (cena za sztukę)",
+   "url": "https://www.pepper.pl/promocje/smart-zarowka-shelly-cena-za-sztuke-3375-zl-1420599",
+   "price": "45 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": "",
+   "image_url": "https://static.pepper.pl/threads/raw/yKPiN/1420599_1/re/768x768/qt/60/1420599_1.jpg",
+   "notes": "We wpisie Pepper 45 zł za sztukę, a przy zakupie 4 sztuk 33,75 zł za sztukę. Model i data końca promocji nie są podane, cena tylko z wpisu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-04P, czujnik otwarcia drzwi i okien Zigbee",
+   "url": "https://www.morele.net/sonoff-czujnik-otwarcia-drzwi-i-okien-zigbee-snzb-04p-bateria-14394941/",
+   "price": "49,90 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14394941_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji, wg kopii strony z 25.10.2026. Zigbee 3.0, bateria w zestawie. Zgodność z ZHA i Zigbee2MQTT nie jest podana na stronie, ale model jest szeroko używany w obu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Home Assistant Connect ZBT-2",
+   "url": "https://elecena.pl/product/29522129/home-assistant-connect-zbt-2",
+   "price": "200,50 zł",
+   "original_price": null,
+   "shop": "elecena.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Home Assistant Connect ZBT-2 - adapter USB Zigbee/Thread. Notatka nie podaje ceny. Cena z agregatora, sprzedawca zagraniczny (The Pi Hut), dostępność niepotwierdzona, traktuj orientacyjnie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Accura obudowa M.2 NVMe USB-C, aluminium z radiatorem",
+   "url": "https://www.komputronik.pl/product/946390/obudowa-do-dysku-accura-m-2-nvme-usb-c-aluminium-z-radiatorem-czarna.html",
+   "price": "139 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/6/ACC4132-1.jpg",
+   "notes": "Z notatki: Accura obudowa M.2 NVMe USB-C, aluminium z radiatorem. Notatka nie podaje ceny. Dostępna w magazynie sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Adapter DJI Mic Series Mobile USB-C do USB-C, czarny",
+   "url": "https://mediamarkt.pl/pl/product/_adapter-dji-mic-series-mobile-usb-c-do-usb-c-czarny-1503613.html",
+   "price": "39 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Adapter DJI Mic Series Mobile USB-C do USB-C, czarny. Notatka nie podaje ceny. Dostępny online.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "DJI Mic Mini 2 (2 TX + 1 RX + etui ładujące)",
+   "url": "https://www.neonet.pl/p/1517182-mikrofon-dji-mic-mini-2-2-tx-1-rx-etui-ladujace.html",
+   "price": "433,70 zł",
+   "original_price": null,
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: DJI Mic Mini 2 (2 TX + 1 RX + etui ładujące). Notatka nie podaje ceny. Nowy, dostępny w sklepie i online.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Dron DJI Neo 2 (Drone Only, bez kontrolera), szary",
+   "url": "https://mediamarkt.pl/pl/product/_dron-dji-neo-2-drone-only-szary-166790139.html",
+   "price": "919 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Dron DJI Neo 2 (Drone Only, bez kontrolera), szary. Notatka nie podaje ceny. Darmowa dostawa, dostępny online.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Logitech G RS50 System PC - zestaw kierownicy",
+   "url": "https://www.neonet.pl/p/1601593-kierownica-do-konsol-logitech-rs50-system-pc.html",
+   "price": "1797 zł",
+   "original_price": "2499 zł",
+   "shop": "Neonet",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Logitech G RS50 System PC - zestaw kierownicy. Notatka nie podaje ceny. Cena regularna 2499 zł, najniższa z 30 dni 1899 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Logitech MX Master 4 - mysz, grafit",
+   "url": "https://www.morele.net/mysz-logitech-mx-master-4-grafitowa-910-007562-15541760/",
+   "price": "399,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15541760_7_i1064.jpg",
+   "notes": "Z notatki: Logitech MX Master 4 - mysz, grafit. Notatka nie podaje ceny. Dostępna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Sonoff SNZB-06P, czujnik obecności Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-obecnosci-sonoff-snzb-06p-zigbee-bialy-148833383.html",
+   "price": "58 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Sonoff SNZB-06P, czujnik obecności Zigbee. Notatka nie podaje ceny. Dostawa 9,90 zł, w x-kom ten sam model za 62 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "TerraMaster F8 SSD Plus - NAS Intel Core i3-N305, 16 GB DDR5",
+   "url": "https://www.kaufland.pl/product/511943444/",
+   "price": "3709,99 zł",
+   "original_price": null,
+   "shop": "Kaufland",
+   "promo_end": null,
+   "image_url": "https://media.cdn.kaufland.de/product-images/1024x1024/5099f8c16143f8d9cb15bb5aaf34d668.webp",
+   "notes": "Z notatki: TerraMaster F8 SSD Plus - NAS Intel Core i3-N305, 16 GB DDR5. Notatka nie podaje ceny. Wysyłka 12,99 zł, dostawa szacowana na 30.12-04.01; porównania z innym sklepem nie udało się zrobić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "UGREEN NASync DH2300, NAS 2-kieszeniowy 4 GB RAM",
+   "url": "https://www.morele.net/serwer-plikow-ugreen-dh2300-2-dyskowy-a72-a53-4gb-ddr4-1gbe-4k-szary-bez-dyskow-z-kablem-hdmi-95998-15863580/",
+   "price": "998,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15863580_0_i1064.jpg",
+   "notes": "Z notatki: UGREEN NASync DH2300, NAS 2-kieszeniowy 4 GB RAM. Notatka nie podaje ceny. Wersja bez dysków, z kablem HDMI; strona Komputronika z notatki nie otworzyła się.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Ubiquiti UniFi Cloud Gateway Ultra (UCG-Ultra)",
+   "url": "https://www.morele.net/router-ubiquiti-unifi-cloud-gateway-ultra-ucg-ultra-13301918/",
+   "price": "1584,52 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13301918_11_i1064.jpg",
+   "notes": "Z notatki: Ubiquiti UniFi Cloud Gateway Ultra (UCG-Ultra). Notatka nie podaje ceny. Bez obniżki; strona Komputronika z notatki nie otworzyła się.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Unitek stacja ładująca 10x USB 2.4A, 60 W, biała",
+   "url": "https://www.morele.net/unitek-unitek-stacja-ladujaca-10xusb-2-4a-60w-biala-14394681/",
+   "price": "179,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/14394681_0_i1064.jpg",
+   "notes": "Z notatki: Unitek stacja ładująca 10x USB 2.4A, 60 W, biała. Notatka nie podaje ceny. Zewnętrzny sprzedawca na tej stronie ma 152 zł, ale oferty nie zweryfikowano.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Aqara Camera Hub G5 Pro Wi-Fi, biała (CH-C07DW)",
+   "url": "https://www.komputronik.pl/product/958407/kamera-ip-do-monitoringu-aqara-camera-hub-g5-pro-wi-fi-biala-kamera-ip-1520p-zigbee-ch-c07dw.html",
+   "price": "590,40 zł",
+   "original_price": "656 zł",
+   "shop": "Komputronik",
+   "promo_end": "2026-12-31",
+   "image_url": null,
+   "notes": "Z notatki: Aqara Camera Hub G5 Pro (Wi-Fi) - kamera zewnętrzna, biała. Cena z kodem 10AQARA (do 31.12.2026), czyli wyższa niż 559 zł z notatki; tej ceny nie potwierdzono w żadnym sklepie.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p38314a1e",
+  "p9e002d0f",
+  "pe8f78102",
+  "p6350689c",
+  "pe8c8457e",
+  "p0fcc0df3",
+  "p4f335f15",
+  "pf9693a69",
+  "p049a6c03",
+  "pe4290372"
+ ],
+ "product_offers": [
+  {
+   "product_id": "p4f335f15",
+   "title": "Piątnica Jogurt Pitny Skyr naturalny 1l",
+   "url": "https://hurtownia-spozywcza.pl/piatnica-jogurt-pitny-skyr-naturalny-1l.html",
+   "price": "11,54 zł",
+   "original_price": "13,85 zł",
+   "shop": "hurtownia-spozywcza.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Hurtownia: minimum zamówienia 100 zł, dostawa 14-20 zł, więc nieopłacalne na pojedynczą sztukę.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pf9693a69",
+   "title": "PIĄTNICA Skyr jogurt pitny wanilia 350 g",
+   "url": "https://www.frisco.pl/pid,143661/n,piatnica-skyr-jogurt-pitny-typu-islandzkiego-wanilia/stn,product",
+   "price": "5,69 zł",
+   "original_price": null,
+   "shop": "Frisco",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Tylko wariant waniliowy; skrót z paragonu nie rozstrzyga smaku. Koszt dostawy nie podany.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl Katalog - od poniedziałku 28.12 (grudzień 2026)",
+   "url": "https://www.gazetkonosz.pl/lidl/lidl-katalog-od-poniedzialku-28-12-2026-151636/",
+   "valid_from": "2026-12-28",
+   "valid_to": "2027-01-03",
+   "cover_url": null,
+   "items": [
+    {
+     "name": "SilverCrest frytkownica beztłuszczowa Air Fryer 6,7 l 2150 W",
+     "brand": "SilverCrest",
+     "size": "6,7 l",
+     "scope": "item",
+     "price": "151 zł",
+     "valid_from": "2026-12-29",
+     "notes": "Cena z wpisu Pepper (od 29.12), w gazetce niepotwierdzona."
+    },
+    {
+     "name": "SilverCrest garnki żeliwne z pokrywką 4,8-5,6 l",
+     "brand": "SilverCrest",
+     "size": "4,8-5,6 l",
+     "scope": "item",
+     "price": "107,50 zł",
+     "valid_from": "2026-12-29",
+     "notes": "Cena z wpisu Pepper (od 29.12), w gazetce niepotwierdzona."
+    }
+   ]
+  }
+ ]
+}
