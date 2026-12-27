@@ -359,6 +359,7 @@ async function viewMore() {
     link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
     link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
     link('#/dziskat', 'Kategorie na „Dziś”', 'Grupy produktów na ekranie „Dziś” i ich kolejność'),
+    link('#/nieciekawe', 'Nie interesuje mnie', 'Ukryte okazje: przywracanie i „nie proponuj więcej”'),
     link('#/pomijane', 'Pomijane kategorie', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
@@ -368,6 +369,42 @@ async function viewMore() {
     act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
     act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
   view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Więcej'), box(...rows.filter(Boolean))));
+}
+
+/* ---------- Okazje oznaczone „nie interesuje mnie” ---------- */
+async function viewNoInterest() {
+  if (here() !== 'nieciekawe') return;
+  view.replaceChildren(el('div', { class: 'skel' }));
+  let data;
+  try { data = await api('noint'); } catch (e) { view.replaceChildren(el('div', { class: 'ui-narrow' }, none(e.message))); return; }
+  if (here() !== 'nieciekawe') return;
+  const holder = el('div', { class: 'ui-col' });
+  const change = async (a, body, done) => {
+    try { data = await api(a, { method: 'POST', body }); toast(done); draw(); }
+    catch (e) { toast(e.message, true); }
+  };
+  const row = x => {
+    const what = x.type || 'podobne nazwy';
+    const never = el('input', { type: 'checkbox', 'aria-label': 'Nie proponuj tego więcej: ' + x.title });
+    never.checked = x.never;
+    never.addEventListener('change', () => change('noint_never', { id: x.id, never: never.checked },
+      never.checked ? 'Nie będę proponować: ' + what : 'Zdjęto blokadę'));
+    const state = x.never ? 'zablokowane na stałe' : x.days_left ? 'rzadziej jeszcze przez ' + x.days_left + ' ' + plural(x.days_left, 'dzień', 'dni', 'dni') : 'podobne pokazują się już normalnie';
+    return el('div', { class: 'ui-row noint-row' },
+      el('div', { class: 'ui-main' },
+        x.url ? el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' }, el('b', { text: x.title })) : el('b', { text: x.title }),
+        el('small', { text: [x.price, x.shop, 'oznaczone ' + fmtShort(x.t)].filter(Boolean).join(', ') }),
+        el('small', { text: 'Rodzaj: ' + what + ' · ' + state }),
+        el('label', { class: 'noint-never' }, never, ' Nie proponuj tego więcej')),
+      el('button', { class: 'btn sm ghost', type: 'button', text: 'Przywróć', onclick: () => change('noint_remove', { id: x.id }, 'Przywrócono') }));
+  };
+  function draw() {
+    holder.replaceChildren(data.items.length ? box(...data.items.map(row)) : box(none('Nic tu nie ma. Ofertę ukryjesz ikoną przekreślonego oka na karcie w Okazjach.')));
+  }
+  draw();
+  view.replaceChildren(el('div', { class: 'ui-narrow' },
+    head('Nie interesuje mnie', 'Ukryte okazje. Przez ' + data.days + ' dni podobne pokazują się o połowę rzadziej (po kilku oznaczeniach co czwarta). „Nie proponuj tego więcej” wycina cały rodzaj na stałe.'),
+    holder));
 }
 
 /* ---------- Kategorie na „Dziś” ---------- */
@@ -563,7 +600,7 @@ Object.assign(ICON, {
 /* ---------- trasy ---------- */
 O.routes.wiecej = viewMore;
 if (!GUEST) { O.routes.lista = viewList; O.routes.integracje = viewIntegrations; O.routes.szukaj = viewSearch; }
-if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; O.routes.pomijane = viewSkipCats; O.routes.dziskat = viewDayCats; }
+if (OWNER) { O.routes.dzis = viewToday; O.routes.marki = viewBrands; O.routes.pomijane = viewSkipCats; O.routes.nieciekawe = viewNoInterest; O.routes.dziskat = viewDayCats; }
 
 const top = document.getElementById('topSearch');
 if (top) top.addEventListener('submit', e => {
@@ -573,5 +610,5 @@ if (top) top.addEventListener('submit', e => {
   if (here() === 'szukaj') O.route(); else location.hash = '#/szukaj';
 });
 
-if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje', 'pomijane', 'dziskat'].includes(here())) O.route();
+if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje', 'pomijane', 'dziskat', 'nieciekawe'].includes(here())) O.route();
 })();

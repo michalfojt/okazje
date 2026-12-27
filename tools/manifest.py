@@ -14,7 +14,7 @@ from pathlib import Path
 # Biała lista jak w deploy.php (spec, sekcja 7). config.php nigdy.
 ALLOWED = re.compile(r"(?:[a-z0-9_]+\.php|assets/[a-z0-9_]+\.(?:js|css)|\.htaccess)")
 NEVER = {"config.php"}
-NEWEST = {"lib29.php", "lib30.php", "assets/yt.js", "assets/yt.css"}
+NEWEST = {"lib29.php", "lib30.php", "lib31.php", "assets/yt.js", "assets/yt.css"}
 # Pomijane po cichu: nie są częścią wdrożenia.
 SILENT_NAMES = {"MANIFEST.json", "README.md", ".gitattributes"}
 SILENT_DIRS = {"tests"}

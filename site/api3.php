@@ -422,6 +422,22 @@ function api3(string $a, string $method, array $body): void {
             out(['ok' => true, 'changed' => skip_set($names, (bool)($body['skip'] ?? true))]);
         }
 
+        // „nie interesuje mnie” przy ofertach (lib31.php)
+        case 'noint': case 'noint_add': case 'noint_remove': case 'noint_never': {
+            if (!is_owner()) fail('Brak dostępu.', 403);
+            require_once __DIR__ . '/lib31.php';
+            if ($a === 'noint') out(ni_view());
+            $post();
+            $id = text($body['id'] ?? '', 20);
+            if ($a === 'noint_add') {
+                $err = ni_add($id, is_array($body['offer'] ?? null) ? array_filter($body['offer'], 'is_string') : []);
+                if ($err !== null) fail($err);
+                out(['ok' => true, 'hide' => ni_mask(is_array($body['shown'] ?? null) ? $body['shown'] : [])]);
+            }
+            if (!ni_change($id, $a === 'noint_remove' ? null : (bool)($body['never'] ?? true))) fail('Nie ma takiej pozycji.', 404);
+            out(['ok' => true] + ni_view());
+        }
+
         case 'hist_split': {
             $post();
             if (!arch_split_set(text($body['pair'] ?? '', 40), (bool)($body['split'] ?? true))) fail('Nieprawidłowe porównanie.');

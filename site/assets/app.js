@@ -18,6 +18,7 @@ const ICON = {
   trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  eyeoff: '<path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 10 8 10 8a13 13 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/>',
 };
 function icon(n, cls = '') {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -204,7 +205,7 @@ function ytBadge(y) {
     target: '_blank', rel: 'noopener noreferrer', title: 'Zobacz w filmie' + at, 'aria-label': 'Zobacz w filmie na YouTube' + at });
 }
 
-function card(o, onUnfav) {
+function card(o, onUnfav, onHide) {
   const media = el('div', { class: 'media' });
   mountImage(media, o);
 
@@ -257,7 +258,9 @@ function card(o, onUnfav) {
       el('h3', { class: 'title' }, el('a', { href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer', text: o.title })),
       priceRow, h ? historyBox(h) : o.first ? el('span', { class: 'first-seen', text: 'Pierwszy zapis, brak historii' }) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
-        el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext'))),
+        el('span', { class: 'foot-act' },
+          onHide && !isNote(o) && o.category !== 'chce-to' ? el('button', { class: 'icon-btn noint-btn', type: 'button', title: 'Nie interesuje mnie', 'aria-label': 'Nie interesuje mnie: ' + o.title, onclick: () => onHide(o) }, icon('eyeoff')) : null,
+          el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))),
     ),
   );
   art.okzItem = { id: o.id, title: o.title, url: o.url, price: o.price || '', image: o.image || '' };
@@ -339,9 +342,9 @@ function filterBar(f, list, repaint, sortOpts, withMax) {
   return el('div', { class: 'filters' }, search, ...(withMax ? [maxInput(f, repaint)] : []), catRow, ...(back ? [back] : []), sort);
 }
 
-function grid(list, emptyMsg, onUnfav, cls = '') {
+function grid(list, emptyMsg, onUnfav, cls = '', onHide) {
   if (!list.length) return el('div', { class: 'empty' }, el('h2', { text: emptyMsg[0] }), el('p', { text: emptyMsg[1] }));
-  return el('div', { class: 'grid compact' + cls }, ...list.map(o => card(o, onUnfav)));
+  return el('div', { class: 'grid compact' + cls }, ...list.map(o => card(o, onUnfav, onHide)));
 }
 
 /* ---------- Oferty ---------- */
@@ -406,6 +409,26 @@ async function viewOffers() {
   const head = el('div', { class: 'page-head' }, el('h1', { text: notesOnly ? 'Śledzone' : 'Okazje' }), el('span', { class: 'sub', id: 'sub' }));
   const holder = el('div');
   let shown = 60;
+  /* „nie interesuje mnie”: oferta znika od razu, a serwer mówi, które podobne też mają zniknąć */
+  const canHide = !GUEST && !LIMITED && !notesOnly;
+  const hide = async x => {
+    try {
+      const r = await api('noint_add', { method: 'POST', body: { id: x.id, offer: x.virtual ? { title: x.title, url: x.url, shop: x.shop || '', price: x.price || '', image: x.image || '', category: x.category } : null,
+        shown: o.list.map(y => ({ id: y.id, title: y.title, category: y.category })) } });
+      const gone = new Set([x.id, ...r.hide]);
+      o.list = o.list.filter(y => !gone.has(y.id));
+      paint();
+      const more = gone.size - 1;
+      const t = el('div', { class: 'toast' }, 'Ukryto' + (more ? ' (i ' + more + ' podobnych)' : '') + '. ',
+        el('button', { class: 'btn sm', type: 'button', text: 'Cofnij', onclick: async () => {
+          t.remove();
+          try { await api('noint_remove', { method: 'POST', body: { id: x.id } }); viewOffers(); }
+          catch (e) { toast(e.message, true); }
+        } }));
+      $('#toasts').append(t);
+      setTimeout(() => t.remove(), 7000);
+    } catch (e) { toast(e.message, true); }
+  };
   const paint = () => {
     const found = applyFilters(o.list, o);
     const rows = [...found.filter(isNote), ...found.filter(x => !isNote(x))]; // „notatki iPhone” zawsze na górze
@@ -415,7 +438,7 @@ async function viewOffers() {
       ? ['Nic nie pasuje do filtrów', 'Zmień kategorię albo wyczyść wyszukiwanie.']
       : notesOnly ? ['Jeszcze brak ofert', 'Pojawią się po najbliższym wyszukiwaniu (6:00, 14:00, 20:00). Listę produktów edytujesz w Kategoriach, zakładka „notatki iPhone”.']
       : S.runs.length ? ['Brak ofert w tym zakresie', 'Wybierz inny dzień albo wyszukiwanie.']
-        : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).']));
+        : ['Brak danych', 'Pierwsze oferty pojawią się po uruchomieniu importu (ingest.php).'], undefined, '', canHide ? hide : undefined));
     if (rest > 0) holder.append(el('div', { class: 'ui-more' }, el('button', { class: 'btn', type: 'button', text: 'Pokaż więcej (' + rest + ')', onclick: () => { shown += 60; paint(); } })));
   };
   const filters = o.list.length ? filterBar(o, o.list, paint, [['new', 'Najnowsze'], ['asc', 'Cena rosnąco'], ['desc', 'Cena malejąco'], ['off', 'Największy rabat'], ...(window.OKZ.fit ? [['mine', 'Pod mój profil']] : [])], true) : null;

@@ -36,7 +36,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note') || str_starts_with($a, 'thing') || str_starts_with($a, 'wish') || $a === 'yt' || str_starts_with($a, 'yt_'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note') || str_starts_with($a, 'thing') || str_starts_with($a, 'wish') || $a === 'yt' || str_starts_with($a, 'yt_') || str_starts_with($a, 'noint'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -87,6 +87,11 @@ try {
             if (is_file(__DIR__ . '/lib30.php')) {
                 try { require_once __DIR__ . '/lib30.php'; $v['offers'] = yt_offers($v['offers'], (string)($_GET['run'] ?? 'latest')); }
                 catch (Throwable $e) { error_log('okazje yt: ' . $e->getMessage()); }
+            }
+            // „nie interesuje mnie”; błąd modułu nie może zabrać listy ofert
+            if (is_file(__DIR__ . '/lib31.php')) {
+                try { require_once __DIR__ . '/lib31.php'; $v['offers'] = ni_filter($v['offers']); }
+                catch (Throwable $e) { error_log('okazje noint: ' . $e->getMessage()); }
             }
             out($v);
         }
