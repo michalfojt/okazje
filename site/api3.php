@@ -20,6 +20,13 @@ function api3(string $a, string $method, array $body): void {
     if (str_starts_with($a, 'thing')) { things_api($a, $method, $body, $post); return; }
     if (str_starts_with($a, 'wish')) { wish_api($a, $body, $post); return; }
 
+    if (($a === 'yt' || str_starts_with($a, 'yt_')) && is_file(__DIR__ . '/lib30.php')) {
+        if (!is_owner()) fail('Brak dostępu.', 403);
+        require_once __DIR__ . '/lib30.php';
+        yt_api_action($a, $body, $post);
+        return;
+    }
+
     switch ($a) {
 
         // „notatki iPhone” (tylko właściciel, pilnuje tego api.php)

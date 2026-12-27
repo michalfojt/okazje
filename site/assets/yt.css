@@ -1,0 +1,32 @@
+/* Zakładka „YouTube”. Zmienne z app.css, układ wierszy z ui.css. */
+.yt { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.yt .ui-head { margin: 0; }
+.yt p { margin: 0; }
+.yt h2 { margin: 0; font-size: 17px; }
+.yt h2.yt-h { margin-top: 8px; }
+.yt-tabs { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.yt-tabs a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 7px; color: var(--mut); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.yt-tabs a.on { background: var(--s2); color: var(--tx); box-shadow: inset 0 0 0 1px var(--line2); }
+.yt-warn { color: var(--warn); }
+.yt-pad { display: flex; flex-direction: column; gap: 10px; padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+.yt input[type="text"], .yt input[type="password"], .yt input[type="number"], .yt select, .yt textarea {
+  width: 100%; min-width: 0; min-height: 40px; background: var(--s1); color: var(--tx); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font: inherit; }
+.yt-field { display: flex; flex-direction: column; gap: 4px; }
+.yt-field > span { color: var(--mut); font-size: 13px; }
+.yt-check { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.yt-check input { width: 20px; height: 20px; flex: none; }
+.yt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.yt-line { display: flex; gap: 8px; }
+.yt-line input { flex: 1; }
+.yt-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.yt .yt-filters select { width: auto; flex: 1 1 140px; }
+.yt-video { align-items: flex-start; }
+.yt-thumb { flex: none; width: 128px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--s2); }
+.yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-link { display: flex; flex-direction: column; margin-top: 4px; }
+.yt-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+.yt-compare ul { margin: 0; padding-left: 18px; }
+@media (max-width: 720px) {
+  .tabs a[data-tab="youtube"] { display: none; }
+  .yt-thumb { width: 96px; }
+}

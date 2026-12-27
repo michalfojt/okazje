@@ -237,6 +237,19 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly && snap_settings()['token'] !== '
     }
 }
 
+// YouTube: szukanie filmów, selekcja i analiza (tylko gdy włączone w zakładce YouTube)
+if (!$localOnly && !$pruneOnly && !$imagesOnly && is_file(__DIR__ . '/lib29.php')) {
+    try {
+        require_once __DIR__ . '/lib29.php';
+        $yr = yt_run(240);
+        if ($yr['found'] || $yr['analyzed'] || $yr['links']) $log("youtube: znalezione {$yr['found']}, przeanalizowane {$yr['analyzed']}, linki {$yr['links']}");
+        if ($yr['err'] !== '') { $log('youtube: ' . $yr['err']); ev_log('err', ['task' => 'youtube', 'msg' => $yr['err']]); }
+    } catch (Throwable $ex) {
+        $log('youtube: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'youtube', 'msg' => $ex->getMessage()]);
+    }
+}
+
 // 6. raporty e-mail: trzy w ciągu dnia i wieczorem raport dnia
 if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     try {

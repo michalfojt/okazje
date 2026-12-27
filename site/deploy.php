@@ -11,7 +11,7 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 
 if (!is_owner()) { header('Location: ./'); exit; }
 
-const DEPLOY_MAX_FILES = 60;
+const DEPLOY_MAX_FILES = 120;
 const DEPLOY_MAX_BYTES = 2097152; // 2 MB na plik
 
 /* ---------- logika wdrażania ---------- */
@@ -46,6 +46,8 @@ function dp_manifest(string $base): array {
     if (!is_array($j) || !isset($j['files']) || !is_array($j['files']) || $j['files'] === [] || array_is_list($j['files'])) {
         return [null, 'Manifest jest niepoprawny: brak pola files z listą plików.'];
     }
+    // "extra": pliki ponad dawny limit 60, żeby starsza wersja deploy.php mogła najpierw wdrożyć nową
+    if (is_array($j['extra'] ?? null) && !array_is_list($j['extra'])) $j['files'] += $j['extra'];
     if (count($j['files']) > DEPLOY_MAX_FILES) {
         return [null, 'Manifest zawiera za dużo plików (limit ' . DEPLOY_MAX_FILES . ').'];
     }

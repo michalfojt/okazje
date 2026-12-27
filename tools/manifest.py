@@ -14,10 +14,13 @@ from pathlib import Path
 # Biała lista jak w deploy.php (spec, sekcja 7). config.php nigdy.
 ALLOWED = re.compile(r"(?:[a-z0-9_]+\.php|assets/[a-z0-9_]+\.(?:js|css)|\.htaccess)")
 NEVER = {"config.php"}
+NEWEST = {"lib29.php", "lib30.php", "assets/yt.js", "assets/yt.css"}
 # Pomijane po cichu: nie są częścią wdrożenia.
 SILENT_NAMES = {"MANIFEST.json", "README.md", ".gitattributes"}
 SILENT_DIRS = {"tests"}
 MAX_FILES = 60
+# deploy.php sprzed podniesienia limitu przyjmuje najwyżej 60 plików w "files" i ignoruje "extra".
+MAX_EXTRA = 60
 MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -41,9 +44,15 @@ def main() -> int:
             continue
         files[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
 
-    if len(files) > MAX_FILES:
-        print(f"Za dużo plików: {len(files)} (limit {MAX_FILES})", file=sys.stderr)
+    if len(files) > MAX_FILES + MAX_EXTRA:
+        print(f"Za dużo plików: {len(files)} (limit {MAX_FILES + MAX_EXTRA})", file=sys.stderr)
         return 1
+    extra = {}
+    if len(files) > MAX_FILES:
+        # nadmiar (najnowsze moduły) trafia do "extra"; deploy.php musi zostać w "files"
+        names = sorted(files, key=lambda n: (n != "deploy.php", n in NEWEST, n))
+        extra = {n: files[n] for n in names[MAX_FILES:]}
+        files = {n: files[n] for n in names[:MAX_FILES]}
 
     try:
         commit = subprocess.run(
@@ -57,12 +66,14 @@ def main() -> int:
         "commit": commit,
         "files": files,
     }
+    if extra:
+        manifest["extra"] = extra
     (root / "MANIFEST.json").write_text(
         json.dumps(manifest, sort_keys=True, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
     for s in skipped:
         print(f"pominięto (poza białą listą): {s}", file=sys.stderr)
-    print(f"MANIFEST.json: {len(files)} plików, commit {commit or 'null'}")
+    print(f"MANIFEST.json: {len(files)} + {len(extra)} plików, commit {commit or 'null'}")
     return 0
 
 

@@ -7,7 +7,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
 
 $err = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -57,6 +57,7 @@ $tag = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2
 <link rel="stylesheet" href="assets/groups.css?v=<?= $v('groups.css') ?>">
 <link rel="stylesheet" href="assets/ui.css?v=<?= $v('ui.css') ?>">
 <link rel="stylesheet" href="assets/things.css?v=<?= $v('things.css') ?>">
+<link rel="stylesheet" href="assets/yt.css?v=<?= $v('yt.css') ?>">
 </head>
 <?php if (!$user): ?>
 <body class="login-page">
@@ -88,6 +89,7 @@ $menu[] = ['gazetki', 'Gazetki', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h
 if (!$guest) $menu[] = ['produkty', 'Śledzone', '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'];
 if ($owner) $menu[] = ['rzeczy', 'Rzeczy', '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'];
 if ($owner) $menu[] = ['archiwum', 'Archiwum', '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>'];
+if ($owner && is_file(__DIR__ . '/lib30.php')) $menu[] = ['youtube', 'YouTube', '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'];
 $menu[] = ['wiecej', 'Więcej', '<path d="M4 6h16M4 12h16M4 18h16"/>'];
 foreach ($menu as $m): [$key, $label, $path] = $m; ?>
     <a href="#/<?= $key ?>" data-tab="<?= $key ?>"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><?= $path ?></svg><?php if (isset($m[3])): ?><span class="l-long"><?= $label ?></span><span class="l-short"><?= $m[3] ?></span><?php else: ?><?= $label ?><?php endif; ?></a>
@@ -115,6 +117,7 @@ foreach ($menu as $m): [$key, $label, $path] = $m; ?>
 <?php if ($owner): ?><script src="assets/groups.js?v=<?= $v('groups.js') ?>"></script><?php endif; ?>
 <script src="assets/app3.js?v=<?= $v('app3.js') ?>"></script>
 <?php if ($owner): ?><script src="assets/things.js?v=<?= $v('things.js') ?>"></script><?php endif; ?>
+<?php if ($owner): ?><script src="assets/yt.js?v=<?= $v('yt.js') ?>"></script><?php endif; ?>
 <?php if ($owner): ?><script src="assets/arch.js?v=<?= $v('arch.js') ?>"></script><?php endif; ?>
 </body>
 <?php endif; ?>

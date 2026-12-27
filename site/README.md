@@ -100,6 +100,19 @@ Przycisk „+” przy pozycji promocji dodaje ją do „Moich produktów” (naz
 - Dopóki zgoda trwa, `paid_consent()` zwraca model, a funkcje AI w tle pytają go jako pierwszy, darmowe zostają zapasem: `or_plan()` (nazwy, duplikaty, opisy produktów), `group_ask()` (łączenie produktów), `imgai_choose()` (zdjęcia AI), `rep_ask()` (raporty). Wgrywanie PDF ma własny przycisk płatnego modelu i zgody nie używa.
 - Koszt każdego płatnego zapytania (usage.cost z odpowiedzi OpenRoutera) dopisuje `gaz_post()` do data/or_spend.log; panel pokazuje sumę od początku zgody.
 
+## YouTube (lib29.php, lib30.php, assets/yt.js)
+
+Zakładka „YouTube” (tylko właściciel; na telefonie w „Więcej”). Dane w `data/youtube.json`, koszty w `data/yt_spend.log`.
+
+- Źródła: kanały (lista przesłanych, co 6 h), frazy i frazy z profilu (`search.list`, co 12-72 h, najwyżej 90 wyszukiwań na dobę), ręcznie wklejone linki. Wymaga klucza YouTube Data API v3 (`data/youtube_key.json`); bez niego działa tylko ręczne dodawanie.
+- Sito (wiek, długość, transmisje, słowa wykluczone), potem ocena tytułu i opisu 0-10 darmowym modelem (gdy darmowe nie odpowiadają: płatnym, w budżecie).
+- Analiza filmu: płatny model Gemini przez OpenRouter, dostawca `google-ai-studio` (tylko on przyjmuje linki YouTube). Gdy odpowiedź nie pokazuje zużycia tokenów wideo, wynik jest odrzucany.
+- Budżet miesięczny YouTube jest osobny i nie zależy od przycisku „AI”. Wszystkie płatne zapytania idą przez `yt_paid()`.
+- Linki: z opisu filmu, potem wyszukiwarka (`openrouter:web_search`, adresy tylko z cytowań), potem strona producenta. Strona musi pasować do modelu produktu. Cena ze sklepu, który blokuje serwer, ma oznaczenie „niepotwierdzona”.
+- Automat jest domyślnie wyłączony („Ustawienia”). Cron (`ingest.php`) analizuje kilka filmów na przebieg.
+- Tytuły i opisy z API są po 29 dniach odświeżane albo usuwane (`yt_refresh()`).
+- Test na atrapach: `tests/yt_test.php`.
+
 ## Cron
 
 Import działa co 15 minut:
@@ -125,6 +138,8 @@ Adres: `feed.php?token=...`. Token jest w `config.php` jako `feed_token`. Bez po
 2. Otwórz https://michalfojt.pl/okazje/deploy.php.
 3. Sprawdź listę plików. Statusy: zgodny, inny, brak na serwerze. Porównanie idzie po sha256 z `site/MANIFEST.json` w repo.
 4. Kliknij „Wdróż zmienione".
+
+Manifest ma w `files` najwyżej 60 plików, reszta jest w `extra`. Starsza wersja `deploy.php` widzi tylko `files`: po pierwszym „Wdróż zmienione” trzeba odświeżyć stronę i kliknąć drugi raz.
 
 Przed nadpisaniem każdy zmieniony plik trafia do `data/backup/<RRRRmmdd-HHMMSS>/`. Deploy nie rusza `config.php`, katalogów `data/`, `img/`, `inbox/` ani plików spoza manifestu.
 
