@@ -1,0 +1,161 @@
+{
+ "run": "2026-12-27T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "foto",
+   "title": "Karta pamięci SanDisk Ultra SDSQUAC 256 GB",
+   "url": "https://www.pepper.pl/promocje/karta-pamieci-sandisk-ultra-sdsquac-256gb-1420555",
+   "price": "169 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/ti1Al/1420555_1/re/768x768/qt/60/1420555_1.jpg",
+   "notes": "Karta microSDXC 256 GB z wpisu na Pepper (tag świąteczny). Cena pochodzi z wpisu, bez ceny przed obniżką i bez daty końca, więc przed zakupem sprawdź ją na Amazon.pl.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Karta pamięci SanDisk microSDXC Extreme Pro 128 GB",
+   "url": "https://www.pepper.pl/promocje/karta-pamieci-sandisk-micro-sdxc-extreme-pro-128gb-1420256",
+   "price": "139 zł",
+   "original_price": null,
+   "shop": "Amazon.pl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/CcO9F/1420256_1/re/768x768/qt/60/1420256_1.jpg",
+   "notes": "Szybka karta do kamer sportowych i dronów. Cena z wpisu na Pepper, bez ceny wyjściowej i bez daty końca, aktualność niepotwierdzona w sklepie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "IKEA ALPSTUGA - czujnik jakości powietrza, smart",
+   "url": "https://www.ikea.com/pl/pl/p/alpstuga-czujnik-jakosci-powietrza-smart-50604187/",
+   "price": "149,00 zł",
+   "original_price": null,
+   "shop": "IKEA",
+   "promo_end": null,
+   "image_url": "https://www.ikea.com/pl/pl/images/products/alpstuga-czujnik-jakosci-powietrza-smart__1515884_pe1011656_s5.jpg",
+   "notes": "Chcę to [1093aefdf508]. Cena bez zmian względem zapisanej (149 zł). Dostępność niepotwierdzona, strona pokazywała sprawdzanie dostępności. Oferta na Allegro za ok. 109 zł wygasła.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Logitech MX Master 4 - mysz, grafit",
+   "url": "https://www.x-kom.pl/p/1365779-myszka-bezprzewodowa-logitech-mx-master-4-grafit.html",
+   "price": "469,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15541760_7_i1064.jpg",
+   "notes": "Chcę to [345230a281d4]. Cena bez zmian (469 zł), ta sama w Morele. Wersja outlet za 389 zł to inna oferta, pominięta.",
+   "confidence": "high"
+  },
+  {
+   "category": "chce-to",
+   "title": "Apple Magic Mouse USB-C, biała (MXK53ZM/A)",
+   "url": "https://www.mediaexpert.pl/komputery-i-tablety/myszy-komputerowe/myszki-uniwersalne/mysz-apple-magic-mouse-1",
+   "price": "329,99 zł",
+   "original_price": null,
+   "shop": "Media Expert",
+   "promo_end": null,
+   "image_url": "https://www.mediaexpert.pl/media/cache/gallery/images/71/7121784/Mysz-APPLE-Magic-Mouse-1.jpg",
+   "notes": "Chcę to [a8bb5ef72413]. Drożej niż zapisane 316 zł; ceny z Amazon.pl nie dało się sprawdzić. Media Expert: nowa, dostępna od ręki.",
+   "confidence": "high"
+  },
+  {
+   "category": "chce-to",
+   "title": "Icy Box IB-1817M-C31 - obudowa M.2 NVMe USB-C",
+   "url": "https://www.komputronik.pl/product/747445/icy-box-m-2-nvme-ssd-type-c-dla-dyskow-m-2-nvme-ssd.html",
+   "price": "81,00 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/11/IB-1817M-C31-1.jpg",
+   "notes": "Chcę to [3e92bf23bea4]. O 1 zł taniej niż zapisane 82 zł. Dostępna w magazynie głównym; koszt dostawy niepotwierdzony.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "RODE Wireless PRO - bezprzewodowy system mikrofonowy",
+   "url": "https://fotoforma.pl/bezprzewodowy-system-mikrofonowy-rode-wireless-pro",
+   "price": "1049,00 zł",
+   "original_price": null,
+   "shop": "Fotoforma",
+   "promo_end": null,
+   "image_url": "https://fotoforma.pl/environment/cache/images/productGfx_199471_500_500/bezprzewodowy-system-mikrofonowy-rode-wireless-pro_01.jpg",
+   "notes": "Z notatki: Rode Wireless PRO - bezprzewodowy system mikrofonowy. Dostępny, wysyłka w 24 h. Komputronik ma ten sam model za 1099 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "DJI Mic 3 - 2 TX + 1 RX + Etui ładujące",
+   "url": "https://dji-ars.pl/product-pol-54159-DJI-Mic-3-2-TX-1-RX-Etui-ladujace.html",
+   "price": "1092,00 zł",
+   "original_price": null,
+   "shop": "DJI ARS",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: DJI Mic 3 - 2 TX + 1 RX + Etui ładujące. Dostępny, wysyłka w następny dzień roboczy. Taniej jest w Komputroniku (1069 zł), ale tam chwilowo niedostępny.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Organizer na kable UGREEN LP987 (45097), magnetyczny, czarny",
+   "url": "https://allegro.pl/oferta/organizer-na-kable-ugreen-lp987-magnetyczny-czarny-ugreen-18741356331",
+   "price": "31,29 zł",
+   "original_price": null,
+   "shop": "Allegro (everactive)",
+   "promo_end": null,
+   "image_url": "https://shop.baltrade.eu/img/product/big/magnetyczny-organizer-na-kable-ugreen-lp987-45097.png",
+   "notes": "Z notatki: UGREEN LP987 - organizer na kable magnetyczny, czarny. Nowy, dostawa przed 30.12. Strona podaje nietypową liczbę sztuk, więc sprawdź, czy cena dotyczy 1 szt. Zdjęcie ze sklepu baltrade.eu (ten sam model).",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Obudowa Thermaltake Retro 260 TG Micro ATX, USB-C, szkło hartowane (beżowa)",
+   "url": "https://allegro.pl/oferta/obudowa-thermaltake-retro-260-tg-micro-atx-usb-c-szklo-hartowane-18675333727",
+   "price": "249,99 zł",
+   "original_price": null,
+   "shop": "Allegro (M-W-Store)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Z notatki: Thermaltake Retro 260 TG - obudowa Micro ATX USB-C, szkło hartowane. Cena dotyczy wersji beżowej, inne kolory nie sprawdzone. Dostawa 14,99 zł albo gratis przy Allegro Smart.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Sonoff Zigbee 3.0 USB Dongle Plus ZBDongle-E",
+   "url": "https://elecena.pl/product/27744794/itead-sonoff-zigbee-3-0-usb-dongle-plus-zbdongle-e",
+   "price": "100,68 zł",
+   "original_price": null,
+   "shop": "elecena.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Home Assistant Connect ZBT-2 - adapter USB Zigbee/Thread. Koordynator USB działa z Home Assistant, ale obsługuje tylko Zigbee, bez Thread. Cena z agregatora, niepewne czy brutto.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "MikroTik CRS305-1G-4S+IN",
+   "url": "https://www.x-kom.pl/p/1587751-switche-mikrotik-crs305-1g-4sin.html",
+   "price": "559,00 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Zamiennik dla: Ubiquiti UniFi Switch Flex XG - przełącznik sieciowy 10 GbE. Cztery porty SFP+ i jeden 1G, moduły SFP+ kupuje się osobno. Cena z kopii strony z października, może być nieaktualna.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p3843a80d",
+  "pd9deaed7",
+  "p772ed338",
+  "p05e4aa68",
+  "p8d806d0e",
+  "pb32a60a7",
+  "pb6b6fa37",
+  "p0580a7f0",
+  "p8b2aec4b",
+  "p9f9b998b"
+ ]
+}
