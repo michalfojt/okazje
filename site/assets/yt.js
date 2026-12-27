@@ -247,8 +247,19 @@ function viewSettings() {
   const models = data.models.map(m => [m.id, m.id.replace('google/', '') + ' · ' + m.in_m + ' / ' + m.out_m + ' USD za 1 mln']);
   if (!data.models.some(m => m.id === s.model)) models.unshift([s.model, s.model]);
   const model = select(models, s.model, null, 'Model');
+  const nOn = el('input', { type: 'checkbox' }); nOn.checked = data.news.on;
+  const nTo = el('input', { type: 'email', maxlength: '120', value: data.news.to });
+  const nHour = num(data.news.hour, 0, 23);
+  const news = () => ({ on: nOn.checked, to: nTo.value.trim(), hour: nHour.value });
+  const newsBox = box(el('div', { class: 'yt-pad' },
+    el('label', { class: 'yt-check' }, nOn, el('span', { text: 'Newsletter z filmów raz dziennie' })),
+    field('Adres e-mail', nTo), field('Godzina wysyłki', nHour),
+    data.news.last ? el('p', { class: 'sub', text: 'Ostatnio ' + data.news.last }) : null,
+    el('div', { class: 'yt-actions' },
+      btn('Zapisz', async () => { await post('yt_news_save', news()); toast('Zapisane'); await reload(); }, 'btn sm'),
+      btn('Wyślij teraz', async () => { await post('yt_news_save', news()); const r = await post('yt_news_send', {}); toast(r.msg); await reload(); }, 'btn sm ghost', 'przygotowuję…'))));
   const key = el('input', { type: 'password', maxlength: '80', autocomplete: 'off', placeholder: data.has_key ? 'klucz zapisany (wpisz, żeby zmienić)' : 'AIza…' });
-  page('ustawienia', box(el('div', { class: 'yt-pad' },
+  page('ustawienia', el('h2', { class: 'yt-h', text: 'Newsletter' }), newsBox, el('h2', { class: 'yt-h', text: 'Szukanie i analiza' }), box(el('div', { class: 'yt-pad' },
     el('label', { class: 'yt-check' }, on, el('span', { text: 'Automat: szukaj i analizuj w tle co 15 minut' })),
     el('p', { class: 'sub', text: 'Analiza filmu jest płatna (OpenRouter). Ten budżet działa niezależnie od przycisku „AI”; po jego wyczerpaniu nic więcej nie jest wysyłane do płatnego modelu.' }),
     field('Budżet miesięczny w USD', f.budget),

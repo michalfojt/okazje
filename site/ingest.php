@@ -250,6 +250,17 @@ if (!$localOnly && !$pruneOnly && !$imagesOnly && is_file(__DIR__ . '/lib29.php'
     }
 }
 
+// newsletter z filmów YouTube, raz dziennie o ustawionej godzinie
+if (!$localOnly && !$pruneOnly && !$imagesOnly && is_file(__DIR__ . '/lib30.php')) {
+    try {
+        require_once __DIR__ . '/lib30.php';
+        if (($nl = yt_news_run()) !== null) $log('newsletter YouTube: ' . $nl['msg']);
+    } catch (Throwable $ex) {
+        $log('newsletter YouTube: ' . $ex->getMessage());
+        ev_log('err', ['task' => 'youtube', 'msg' => $ex->getMessage()]);
+    }
+}
+
 // 6. raporty e-mail: trzy w ciągu dnia i wieczorem raport dnia
 if (!$localOnly && !$pruneOnly && !$imagesOnly) {
     try {

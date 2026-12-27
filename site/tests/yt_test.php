@@ -143,6 +143,18 @@ $ok($code === 200 && $pv && $pv['status'] === 'queued' && $pv['origin'] === 'pla
 yt_patch(function (array &$d) { unset($d['videos']['DDDDDDDDDD1']['example']); $d['videos']['DDDDDDDDDD1']['bad'] = true; });
 $r = yt_playlists_sync(true);
 $ok($r['found'] === 0 && !empty($video('DDDDDDDDDD1')['bad']), 'ten sam film nie jest brany drugi raz');
+// newsletter
+$mails = [];
+$spy = function (string $to, string $subject, string $html) use (&$mails) { $mails[] = [$to, $subject, $html]; return true; };
+yt_patch(function (array &$d) { $d['news']['day'] = ''; $d['news']['last'] = ''; $d['news']['sent'] = []; });
+$ok(yt_news_run(strtotime('today 08:00'), $spy) === null, 'przed godziną nie wysyła');
+$nl = yt_news_run(strtotime('today 15:01'), $spy);
+$ok($nl && $nl['ok'] && $nl['count'] > 0 && $mails[0][0] === 'michal@fojt.pl' && str_contains($mails[0][2], 'youtube.com/watch?v=') && str_contains($mails[0][2], 'Toster'), 'newsletter wysłany: ' . json_encode($nl));
+$ok(yt_news_run(strtotime('today 16:00'), $spy) === null && count($mails) === 1, 'raz dziennie');
+yt_patch(function (array &$d) { $d['news']['day'] = ''; });
+$nl = yt_news_run(strtotime('today 15:30'), $spy);
+$ok($nl && $nl['count'] === 0 && count($mails) === 1, 'bez powtórek i bez pustych maili');
+$ok(yt_news_save(['to' => 'zle']) !== null && yt_news_save(['to' => 'a@b.pl', 'hour' => 30, 'on' => true]) === null && yt_data()['news']['hour'] === 23, 'ustawienia newslettera');
 user_save('dom', 'haslohaslo12');
 user_save('gosc', 'haslohaslo12', 'guest');
 foreach (['dom', 'gosc'] as $u) {

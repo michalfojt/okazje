@@ -29,6 +29,7 @@ function yt_defaults(): array {
         'settings' => ['on' => false, 'age_days' => 30, 'min_min' => 3, 'max_min' => 30, 'threshold' => 6,
             'model' => YT_MODEL, 'budget' => 5.0, 'per_run' => 2, 'per_day' => 20, 'exclude' => ''],
         'channels' => [], 'phrases' => [], 'playlists' => [],
+        'news' => ['on' => true, 'hour' => 15, 'to' => 'michal@fojt.pl', 'day' => '', 'tries' => ['day' => '', 'n' => 0], 'sent' => [], 'last' => ''],
         'profile' => ['text' => '', 'avoid' => '', 'phrases' => [], 'explore' => [], 'dirty' => false, 'edited' => false, 'at' => ''],
         'videos' => [], 'tests' => [], 'cache' => [], 'quota' => ['day' => '', 'search' => 0], 'last' => ['at' => '', 'msg' => ''],
         'done_count' => 0, 'refresh_at' => 0,
@@ -41,6 +42,7 @@ function yt_data(): array {
     $d = is_array($d) ? $d + $def : $def;
     $d['settings'] += $def['settings'];
     $d['profile'] += $def['profile'];
+    $d['news'] += $def['news'];
     return $d;
 }
 
