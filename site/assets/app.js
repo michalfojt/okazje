@@ -261,7 +261,7 @@ function card(o, onUnfav, onHide) {
       priceRow, h ? historyBox(h) : o.first ? el('span', { class: 'first-seen', text: 'Pierwszy zapis, brak historii' }) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
         el('span', { class: 'foot-act' },
-          onHide && !isNote(o) && o.category !== 'chce-to' ? el('button', { class: 'icon-btn noint-btn', type: 'button', title: 'Nie interesuje mnie', 'aria-label': 'Nie interesuje mnie: ' + o.title, onclick: () => onHide(o) }, icon('eyeoff')) : null,
+          onHide && o.category !== 'chce-to' ? el('button', { class: 'icon-btn noint-btn', type: 'button', title: 'Nie interesuje mnie', 'aria-label': 'Nie interesuje mnie: ' + o.title, onclick: () => onHide(o) }, icon('eyeoff')) : null,
           el('a', { class: 'open-link', href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer' }, 'Otwórz', icon('ext')))),
     ),
   );
@@ -415,7 +415,7 @@ async function viewOffers() {
   const holder = el('div');
   let shown = 60;
   /* „nie interesuje mnie”: oferta znika od razu, a serwer mówi, które podobne też mają zniknąć */
-  const canHide = !GUEST && !LIMITED && !notesOnly;
+  const canHide = !GUEST && !LIMITED;
   const hide = async x => {
     try {
       const r = await api('noint_add', { method: 'POST', body: { id: x.id, offer: x.virtual ? { title: x.title, url: x.url, shop: x.shop || '', price: x.price || '', image: x.image || '', category: x.category } : null,

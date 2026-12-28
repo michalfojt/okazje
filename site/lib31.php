@@ -7,14 +7,16 @@ if (!defined('OKZ')) { http_response_code(403); exit; }
 // Oznaczona oferta (i ta sama z innego sklepu) znika z listy. Przez NI_DAYS dni oferty tego samego
 // rodzaju (np. „słuchawki”) są pokazywane o połowę rzadziej, a po dwóch i więcej oznaczeniach
 // co czwarta. „Nie proponuj więcej” (tylko na liście ukrytych) wycina cały rodzaj na stałe.
-// Ofert z listy „notatki iPhone” i „Chcę to mieć” nic z tego nie dotyczy.
+// Oferty z „notatek iPhone” też można ukryć, ale oznaczenia zwykłych ofert ich nie przerzedzają
+// (to rzeczy, które sam dodałeś). „Chcę to mieć” nic z tego nie dotyczy.
 
 require_once __DIR__ . '/lib3.php';
 require_once __DIR__ . '/lib8.php';
 
 const NI_DAYS = 30;
 const NI_MAX = 2000;
-const NI_KEEP = ['notatki-iphone', 'chce-to']; // NOTES_CAT, WISH_CAT: to, czego sam szukasz
+const NI_KEEP = ['chce-to'];       // WISH_CAT
+const NI_OWN = 'notatki-iphone';   // NOTES_CAT
 
 /** Rodzaje: nazwa => początki słów (tekst po fold_text). W tytule wygrywa trafienie najbliżej początku. */
 const NI_TYPES = [
@@ -90,6 +92,7 @@ function ni_hidden(array $o, array $marks, ?int $now = null): bool {
     $fresh = 0;
     foreach ($marks as $m) {
         if (ni_same($m, $o)) return true;
+        if (($o['category'] ?? '') === NI_OWN && ($m['category'] ?? '') !== NI_OWN) continue;
         if (!ni_kin($m, $o, $type)) continue;
         if (!empty($m['never'])) return true;
         if (strtotime((string)($m['t'] ?? '')) > $now - NI_DAYS * 86400) $fresh++;

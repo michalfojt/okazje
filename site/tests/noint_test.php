@@ -29,7 +29,12 @@ $ok(array_column(ni_filter([$mine, $twin, $other]), 'id') === [$other['id']], 'u
 $one = $left();
 $ok($one > 150 && $one < 250, "o połowę rzadziej ($one z 400)");
 $ok($left() === $one, 'stały wynik');
-$ok(count(ni_filter([$o('https://d.example/1', 'Słuchawki Sony WH-1000XM6', 'notatki-iphone')])) === 1, 'notatek nie rusza');
+$notes = array_map(fn($x) => ['category' => 'notatki-iphone'] + $x, $similar);
+$ok(count(ni_filter($notes)) === 400, 'oznaczenie zwykłej oferty nie przerzedza notatek');
+$note = $o('https://n.example/1', 'Kosiarka Bosch Rotak 37', 'notatki-iphone');
+jwrite('offers', ['offers' => [$mine['id'] => $mine, $note['id'] => $note], 'batches' => []]);
+$ok(ni_add($note['id']) === null && ni_filter([$note]) === [], 'ofertę z notatek można ukryć');
+$ok(ni_change($note['id'], null) && count(ni_filter([$note])) === 1, 'i przywrócić');
 
 $ok(ni_add('yt-0123456789ab', ['title' => 'Słuchawki nauszne X', 'url' => 'https://e.example/x', 'category' => 'inne']) === null, 'produkt z filmu');
 $two = $left();
