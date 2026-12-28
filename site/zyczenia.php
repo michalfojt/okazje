@@ -22,7 +22,7 @@ if (!$list) {
     http_response_code(404);
 } else {
     boot_session();
-    $pass = hash('sha256', wl_norm($list['name']));
+    $pass = hash('sha256', wl_secret($list));
     $open = ($_SESSION['wl'][$token] ?? null) === $pass;
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $act = (string)($_POST['act'] ?? '');

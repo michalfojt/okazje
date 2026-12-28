@@ -423,14 +423,24 @@ function wishLists() {
   const copy = async l => {
     try { await navigator.clipboard.writeText(listUrl(l)); toast('Link skopiowany'); } catch (e) { prompt('Skopiuj link:', listUrl(l)); }
   };
+  const copyPass = async p => {
+    try { await navigator.clipboard.writeText(p); toast('Hasło skopiowane'); } catch (e) { prompt('Skopiuj hasło:', p); }
+  };
+  const newPass = async l => {
+    if (l.pass && !confirm('Wygenerować nowe hasło dla listy „' + l.name + '”? Stare przestanie działać.')) return;
+    try { await wishPost('wish_list_pass', { id: l.id }); draw(); toast('Nowe hasło jest przy liście'); } catch (e) { toast(e.message, true); }
+  };
   const rows = wish.lists.map(l => {
     const n = l.items.filter(id => wish.items.some(w => w.id === id)).length;
     const got = wish.items.filter(w => w.reserved?.list === l.id).map(w => w.name);
     return el('div', { class: 'th-wish' },
-      el('div', { class: 'th-wish-main' }, el('b', { text: l.name }), el('small', { text: 'pozycji: ' + n + ' · hasło: ' + l.name }),
+      el('div', { class: 'th-wish-main' }, el('b', { text: l.name }), el('small', { text: 'pozycji: ' + n + (l.pass ? '' : ' · hasło: ' + l.name) }),
+        l.pass ? el('small', {}, 'hasło: ', el('code', { class: 'th-pass', text: l.pass })) : null,
         got.length ? el('small', { class: 'th-res', text: 'Zarezerwowane: ' + got.join(', ') }) : null),
       el('div', { class: 'th-wish-acts' },
         button('Kopiuj link', () => copy(l), 'sm primary'),
+        l.pass ? button('Kopiuj hasło', () => copyPass(l.pass), 'sm') : null,
+        button(l.pass ? 'Nowe hasło' : 'Wygeneruj hasło', () => newPass(l), 'sm ghost'),
         n < wish.items.length ? button('Dodaj wszystkie', async () => {
           try { await wishPost('wish_list_all', { id: l.id }); draw(); toast('Na liście „' + l.name + '” są wszystkie rzeczy'); } catch (e) { toast(e.message, true); }
         }, 'sm') : null,
@@ -441,7 +451,7 @@ function wishLists() {
         }, 'sm ghost')));
   });
   return el('section', { class: 'th-group' }, el('h2', { text: 'Listy życzeń dla bliskich' }),
-    el('p', { class: 'sub', text: 'Utwórz listę, zaznacz przy rzeczach, co ma na niej być, i wyślij link. Hasłem jest nazwa listy. Przy zarezerwowanej rzeczy zobaczysz, z której listy ją zarezerwowano.' }),
+    el('p', { class: 'sub', text: 'Utwórz listę, zaznacz przy rzeczach, co ma na niej być, i wyślij link. Hasłem jest nazwa listy, chyba że wygenerujesz trudniejsze. Przy zarezerwowanej rzeczy zobaczysz, z której listy ją zarezerwowano.' }),
     form, rows.length ? el('div', { class: 'ui-box' }, ...rows) : null);
 }
 

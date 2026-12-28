@@ -266,7 +266,7 @@ function wish_state(): array {
         $w['reserved'] = $l ? ['list' => $l['id'], 'name' => $l['name'], 'at' => $r['at']] : null;
     }
     unset($w);
-    $lists = array_values(array_map(fn($l) => ['id' => $l['id'], 'name' => $l['name'], 'token' => $l['token'], 'items' => $l['items']], wl_data()['lists']));
+    $lists = array_values(array_map(fn($l) => ['id' => $l['id'], 'name' => $l['name'], 'token' => $l['token'], 'items' => $l['items'], 'pass' => $l['pass'] ?? ''], wl_data()['lists']));
     return ['lists' => $lists, 'items' => $items, 'mail' => wish_mail_to(), 'drop' => (int)round(100 * (1 - WISH_DROP))];
 }
 
@@ -390,6 +390,29 @@ function wl_new(string $name): array {
         jwrite('wishlists', $d);
         return ['ok' => true];
     });
+}
+
+/**
+ * Losowe hasło zamiast nazwy listy: 16 znaków bez łatwych do pomylenia (0/o, 1/l/i), w grupach po 4.
+ * Trzymane jawnie w data/, żeby właściciel mógł je ponownie wysłać.
+ */
+function wl_gen_pass(string $lid): bool {
+    $abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    $p = '';
+    for ($i = 0; $i < 16; $i++) $p .= ($i && $i % 4 === 0 ? '-' : '') . $abc[random_int(0, strlen($abc) - 1)];
+    return locked(function () use ($lid, $p) {
+        $d = wl_data();
+        if (!isset($d['lists'][$lid])) return false;
+        $d['lists'][$lid]['pass'] = $p;
+        jwrite('wishlists', $d);
+        return true;
+    });
+}
+
+/** Sekret, który otwiera listę. Wygenerowane hasło można wpisać z myślnikami albo bez. */
+function wl_secret(array $list, ?string $typed = null): string {
+    $s = wl_norm($typed ?? (($list['pass'] ?? '') ?: $list['name']));
+    return empty($list['pass']) ? $s : str_replace(['-', ' '], '', $s);
 }
 
 /** Usunięcie listy zwalnia jej rezerwacje, a link przestaje działać. */
@@ -520,7 +543,7 @@ function wl_login(array $list, string $pass): array {
     $th = array_filter(jread('wish_throttle', []), fn($v) => ($v['t'] ?? 0) > $now - 900);
     $n = (int)($th[$key]['n'] ?? 0);
     if ($n >= 10) return [false, 'Za dużo prób. Spróbuj za 15 minut.'];
-    if (wl_norm($pass) === wl_norm($list['name'])) return [true, ''];
+    if (hash_equals(wl_secret($list), wl_secret($list, $pass))) return [true, ''];
     $th[$key] = ['n' => $n + 1, 't' => $now];
     locked(fn() => jwrite('wish_throttle', $th));
     usleep(300000);

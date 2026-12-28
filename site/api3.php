@@ -605,6 +605,7 @@ function wish_api(string $a, array $body, callable $post): void {
         case 'wish_save': if (!wish_save($id, (string)($body['name'] ?? ''), $body['target'] ?? null)) fail('Nie ma takiej pozycji.', 404); $done();
         case 'wish_list_new': { $r = wl_new((string)($body['name'] ?? '')); if (isset($r['err'])) fail($r['err']); $done(); }
         case 'wish_list_all': if (!wl_add_all($id)) fail('Nie ma takiej listy.', 404); $done();
+        case 'wish_list_pass': if (!wl_gen_pass($id)) fail('Nie ma takiej listy.', 404); $done();
         case 'wish_list_del': wl_delete($id); $done();
         case 'wish_list_item': if (!wl_toggle($id, text($body['item'] ?? '', 20), !empty($body['on']))) fail('Nie ma takiej listy albo pozycji.', 404); $done();
         case 'wish_card': if (!wl_card_save($id, (string)($body['title'] ?? ''), (string)($body['desc'] ?? ''), (string)($body['url'] ?? ''))) fail('Nie ma takiej pozycji.', 404); $done();
