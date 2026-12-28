@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
 const LIMITED = document.body.hasAttribute('data-limited');
 const GUEST = document.body.hasAttribute('data-guest'); // tylko odczyt: Oferty i Gazetki
-const HOME = LIMITED ? 'produkty' : 'oferty';
+const HOME = LIMITED ? 'gazetki' : 'oferty';
 
 /* ---------- ikony (statyczne ścieżki, lucide) ---------- */
 const ICON = {
@@ -92,8 +92,8 @@ function segLinks(items, on) {
     ...items.map(([key, text, hash]) => el('a', { href: hash, class: key === on ? 'on' : '', 'aria-current': key === on ? 'page' : null, text,
       onclick: () => { if (location.hash === hash) route(); } })));
 }
-const dealTabs = on => segLinks([['recent', 'Nowe', '#/oferty'], ['all', S.retention + ' dni', '#/oferty?dni'], ['wybrane', 'Wybrane', '#/wybrane']], on);
-const trackTabs = on => segLinks([['produkty', 'Moje produkty', '#/produkty'], ['notatki', 'Z iPhone’a', '#/notatki']], on);
+const dealTabs = on => segLinks([['recent', 'Nowe', '#/oferty'], ['all', S.retention + ' dni', '#/oferty?dni'], ['wraca', 'W dobrej cenie', '#/oferty?wraca'], ['wybrane', 'Wybrane', '#/wybrane']], on);
+const trackTabs = on => segLinks([['produkty', 'Moje produkty', '#/produkty'], ['notatki', 'Z iPhone’a', '#/notatki'], ['chce', 'Chcę to mieć', '#/rzeczy?chce']], on);
 async function listAdd(item) {
   const r = await api('list_add', { method: 'POST', body: item });
   toast(r.existed ? 'Już jest na liście: ' + item.name : 'Dodano do listy: ' + item.name);
@@ -381,7 +381,7 @@ async function viewOffers() {
   const go = run => { o.run = run; o.cat = ''; viewOffers(); };
   const seg = GUEST ? el('div', { class: 'seg', role: 'group', 'aria-label': 'Zakres' },
     el('button', { type: 'button', class: o.run === 'recent' ? 'on' : '', text: 'Nowe', onclick: () => go('recent') }),
-    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') })) : dealTabs(o.run);
+    el('button', { type: 'button', class: o.run === 'all' ? 'on' : '', text: S.retention + ' dni', onclick: () => go('all') })) : dealTabs(o.wraca ? 'wraca' : o.run);
 
   const dayEls = [];
   const win = [];
@@ -1071,7 +1071,7 @@ function viewDeals() {
 }
 function viewIphone() { S.off.run = 'notes'; S.off.cat = ''; return viewOffers(); }
 /* pozycja menu, pod którą leży dana trasa */
-const TAB = { wybrane: 'oferty', notatki: 'produkty', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', rzeczy: 'wiecej', youtube: 'wiecej', marki: 'wiecej', pomijane: 'wiecej', dziskat: 'wiecej', nieciekawe: 'wiecej', integracje: 'wiecej', szukaj: 'dzis' };
+const TAB = { wybrane: 'oferty', notatki: 'produkty', dzis: 'gazetki', lista: 'gazetki', archiwum: 'wiecej', kategorie: 'wiecej', rzeczy: 'wiecej', youtube: 'wiecej', marki: 'wiecej', pomijane: 'wiecej', dziskat: 'wiecej', nieciekawe: 'wiecej', integracje: 'wiecej' };
 const routes = GUEST ? { oferty: viewDeals } : LIMITED ? { kategorie: viewCats } : { oferty: viewDeals, notatki: viewIphone, wybrane: viewFav, kategorie: viewCats };
 let navId = 0;
 async function route() {
@@ -1081,7 +1081,7 @@ async function route() {
   if (LIMITED && routes[name] && location.hash !== '#/' + name) history.replaceState(null, '', '#/' + name);
   const fn = routes[name];
   const own = document.querySelector('.tabs a[data-tab=' + name + ']');
-  const tab = own && (!TAB[name] || getComputedStyle(own).display !== 'none') ? name : TAB[name] || name;
+  const tab = name === 'rzeczy' && location.hash.includes('?chce') ? 'produkty' : own && (!TAB[name] || getComputedStyle(own).display !== 'none') ? name : TAB[name] || name;
   document.querySelectorAll('.tabs a').forEach(a => {
     a.classList.toggle('on', a.dataset.tab === tab);
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

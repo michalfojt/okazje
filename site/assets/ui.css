@@ -1,7 +1,6 @@
 /* Menu, ekrany „Dziś”, „Lista zakupów”, „Więcej”, „Szukaj” i zwarte karty okazji. Zmienne z app.css. */
 .tabs a .i { display: none; }
 .tabs .l-short { display: none; }
-.ui-mob { display: none; }
 .top-search { flex: 1 1 220px; max-width: 420px; margin: 0; }
 .top-search input { width: 100%; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; height: 36px; padding: 0 12px; }
 main input[type="search"] { width: 100%; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; height: 40px; padding: 0 12px; margin-bottom: 18px; }
@@ -76,7 +75,6 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
   .tabs a.on::after { display: none; }
   main { padding: 14px 14px 96px; }
   #toasts { bottom: 76px; }
-  .ui-mob { display: inline-grid; width: 44px; height: 44px; }
   h1 { font-size: 24px; }
 
   .grid.compact { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -104,24 +102,10 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 .ui-row[hidden] { display: none; }
 .ui-more { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: var(--ac); cursor: pointer; font: inherit; font-size: 14px; }
 
-/* sześć zakładek: na węższym komputerze i tablecie ciaśniejszy pasek, wyszukiwanie pod lupą na „Dziś” */
-@media (min-width: 721px) and (max-width: 1240px) {
-  .top .top-search { display: none; }
-  .top .who { display: none; }
-  .ui-mob { display: inline-grid; width: 44px; height: 44px; }
-}
-@media (min-width: 861px) and (max-width: 1060px) {
-  .top { gap: 10px; padding-left: 14px; padding-right: 14px; }
-  .tabs { gap: 0; }
-  .tabs a { padding-left: 8px; padding-right: 8px; }
-  .top .tools { gap: 4px; }
-  .top .tools a[href="users.php"] { display: none; }
-}
-
-/* siedem zakładek na wąskim telefonie */
-@media (max-width: 420px) {
-  .tabs a { font-size: 10.5px; letter-spacing: -.01em; padding: 0; }
-  .tabs { padding-left: 2px; padding-right: 2px; }
+/* pięć zakładek; poniżej 1080 px wyszukiwanie wszędzie jest w „Więcej” */
+.tabs a { white-space: nowrap; }
+@media (min-width: 721px) and (max-width: 1080px) {
+  .top .top-search, .top .who { display: none; }
 }
 
 /* marki własne */
@@ -175,7 +159,9 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 
 /* szukanie ofert obok zakresu, zawsze widoczne */
 .ui-tabs .search { flex: 1 1 240px; max-width: 420px; }
-@media (max-width: 720px) { .ui-tabs .search { order: 3; flex-basis: 100%; max-width: none; } }
+@media (max-width: 720px) { .ui-tabs .search { order: 2; flex: 1 1 180px; max-width: none; } .ui-tabs .chip { order: 3; } }
 .more-range { margin: 16px 0 0; color: var(--mut); font-size: 14px; }
 button.ui-link { border: 0; background: none; padding: 6px 0; cursor: pointer; font: inherit; font-size: 14px; color: var(--ac); }
 .ui-skip { align-self: flex-start; }
+.gr-tabs a.btn { text-decoration: none; }
+@media (max-width: 480px) { .ui-tabs .seg { width: 100%; overflow-x: auto; } .ui-tabs .seg a { padding: 0 9px; } }

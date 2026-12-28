@@ -36,13 +36,15 @@ Katalogi, których nie ma w repo, istnieją tylko na serwerze:
 - Dotyczy ofert, ofert produktów, gazetek, trafień i „notatek iPhone”. Ceny zapisane wcześniej przelicza jednorazowo cron (`data/fx_backfill.json`), po kursie z chwili przeliczenia.
 - Gdy NBP nie odpowiada i nie ma kursu z ostatnich 7 dni, cena zostaje w oryginale.
 
-## Zakładki
+## Menu
 
-- Oferty - najnowsze oferty z partii, z filtrem kategorii.
-- Wybrane - oferty oznaczone gwiazdką.
-- Moje produkty (v3) - lista produktów do śledzenia, oferty każdego produktu i trafienia w gazetkach.
-- Gazetki (v3) - sklepy z gazetkami, aktualne gazetki i wyszukiwarka po produktach w gazetkach.
-- Kategorie - lista kategorii i ich opisy dla zadania wyszukującego.
+Dwie główne funkcje to Okazje i Gazetki, reszta jest dodatkiem.
+
+- Okazje (`#/oferty`): Nowe (ostatnia doba), 14 dni (`?dni`), W dobrej cenie (`?wraca`), Wybrane (`#/wybrane`).
+- Gazetki: Dla mnie (`#/dzis`), Wszystkie promocje (`#/gazetki`), Połączone (`?polaczone`), ukryte produkty (`?ukryte`).
+- Lista zakupów (`#/lista`).
+- Śledzone: Moje produkty (`#/produkty`), Z iPhone'a (`#/notatki`), Chcę to mieć (`#/rzeczy?chce`).
+- Więcej: dodatki (YouTube, Moje rzeczy, Archiwum cen), ustawienia okazji, ustawienia gazetek, konto.
 
 ## Format partii
 

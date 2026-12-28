@@ -27,7 +27,6 @@
 .yt-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
 .yt-compare ul { margin: 0; padding-left: 18px; }
 @media (max-width: 720px) {
-  .tabs a[data-tab="youtube"] { display: none; }
   .yt-thumb { width: 96px; }
 }
 

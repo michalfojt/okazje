@@ -103,7 +103,7 @@ $login = function (string $u, string $p) use ($http): array {
     return [$jar, $m[1] ?? '', $page];
 };
 [$jar, $csrf, $page] = $login('michal', 'testtesttest');
-$ok(str_contains($page, 'assets/yt.js') && str_contains($page, 'data-tab="youtube"'), 'zakładka u właściciela');
+$ok(str_contains($page, 'assets/yt.js') && !str_contains($page, 'data-tab="youtube"') && str_contains((string)file_get_contents($site . '/assets/ui.js'), "'#/youtube'"), 'YouTube u właściciela w „Więcej”');
 [$code, $body] = $http('api.php?a=yt', null, $jar);
 $o = json_decode($body, true);
 $ok($code === 200 && count($o['videos']) >= 5 && $o['has_key'] && !str_contains($body, 'AIza') && !str_contains($body, 'sk-or-'), "podgląd bez kluczy ($code)");

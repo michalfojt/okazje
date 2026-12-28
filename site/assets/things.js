@@ -473,8 +473,9 @@ function draw() {
   const tab = (key, text) => el('button', { type: 'button', class: F.tab === key ? 'on' : '', 'aria-pressed': String(F.tab === key), text, onclick: () => { F.tab = key; draw(); } });
   if (F.tab === 'wish' && !wish) { loadWish(); }
   view.replaceChildren(el('div', { class: 'th-page' },
-    el('div', { class: 'ui-head' }, el('div', {}, el('h1', { text: 'Moje rzeczy' }), el('p', { class: 'sub', text: 'Widoczne tylko dla Ciebie' }))),
-    el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Widok' }, tab('list', 'Spis'), tab('wish', 'Chcę to mieć'), tab('profile', 'Profil')),
+    el('div', { class: 'ui-head' }, el('div', {}, el('h1', { text: F.tab === 'wish' ? 'Śledzone' : 'Moje rzeczy' }), el('p', { class: 'sub', text: 'Widoczne tylko dla Ciebie' }))),
+    F.tab === 'wish' ? el('div', { class: 'ui-tabs' }, O.trackTabs('chce'))
+      : el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Widok' }, tab('list', 'Spis'), tab('profile', 'Profil')),
     F.tab === 'list' ? listView() : F.tab === 'wish' ? wishView() : profileView()));
 }
 
@@ -484,7 +485,7 @@ async function viewThings() {
   data = await api('things');
   wish = null;
   F.mode = 'list'; F.edit = null;
-  F.tab = askedTab() || F.tab;
+  F.tab = askedTab() || (F.tab === 'wish' ? 'list' : F.tab);
   draw();
 }
 O.routes.rzeczy = viewThings;

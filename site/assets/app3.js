@@ -987,10 +987,11 @@ async function viewLeaflets() {
   }
 
   const pdf = O.pdfUpload ? O.pdfUpload(reload) : null; // tylko właściciel (gaz.js)
-  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), O.GUEST ? null : el('a', { class: 'ui-link ui-list-link', href: '#/lista', text: 'Lista zakupów' }), pdf && pdf.btn);
+  const head = el('div', { class: 'page-head' }, el('h1', { text: 'Gazetki' }), pdf && pdf.btn);
+  if (location.hash.endsWith('?ukryte')) { G.pskip = true; skipSw.cb.checked = true; } // z „Więcej”: produkty oznaczone „nie interesuje mnie”
   gui = O.groupsUI ? O.groupsUI({ refresh: refreshPromos, onSelect: drawPromos, main: promoMain }) : null; // tylko właściciel (groups.js)
   promoMain.replaceChildren(
-    el('div', { class: 'section-title' }, el('h2', { text: 'Promocje w gazetkach' }), promoSub),
+    el('div', { class: 'section-title' }, el('h2', { text: 'Wszystkie promocje' }), promoSub),
     el('p', { class: 'hint', text: 'Atrakcyjność 1-10 liczona z realnego rabatu po spełnieniu warunku i z porównania z wcześniejszymi promocjami w archiwum. „3?” oznacza brak podstaw do oceny. Dotknij oceny, żeby zobaczyć uzasadnienie.' }),
     promoTools, promoList, promoMore,
     el('div', { class: 'section-title' }, el('h2', { text: 'Aktualne gazetki' }), leafSub),
