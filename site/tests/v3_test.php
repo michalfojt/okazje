@@ -425,6 +425,13 @@ eq(404, $HP('prod_toggle', ['id' => 'pdeadbeef', 'active' => true])[0], 'prod_to
 $f = $H('GET', '/feed.php?token=tok')[2];
 check(!in_array($C, array_column($f['products'] ?? [], 'id'), true), 'feed: wyłączony produkt pominięty');
 
+// produkt z paragonu bez wskazanych sklepów nie idzie do wyszukiwania (zostaje dopasowanie do gazetek)
+{
+    check(product_leaflet_only(['source' => 'receipt', 'sites' => []]), 'paragon bez sklepów: tylko gazetki');
+    check(!product_leaflet_only(['source' => 'receipt', 'sites' => ['x-kom.pl']]), 'paragon ze sklepem: szukany');
+    check(!product_leaflet_only(['sites' => []]), 'produkt dodany ręcznie: szukany');
+}
+
 // shops
 [$code, , $j] = $H('GET', '/api.php?a=shops');
 eq(200, $code, 'shops: 200');

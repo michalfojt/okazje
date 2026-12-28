@@ -927,9 +927,14 @@ function leaflet_search(string $q, int $limit = 100): array {
 
 /* ---------- widoki dla feed.php ---------- */
 
-/** Aktywne produkty; najpierw nigdy nie szukane, potem najdawniej szukane. */
+/** Produkt z paragonu bez wskazanych sklepów: porównywany tylko z gazetkami, bez szukania w internecie. */
+function product_leaflet_only(array $p): bool {
+    return ($p['source'] ?? '') === 'receipt' && empty($p['sites']);
+}
+
+/** Produkty do wyszukiwania; najpierw nigdy nie szukane, potem najdawniej szukane. */
 function feed_products(): array {
-    $rows = array_values(array_filter(products(), fn($p) => !empty($p['active'])));
+    $rows = array_values(array_filter(products(), fn($p) => !empty($p['active']) && !product_leaflet_only($p)));
     usort($rows, function ($a, $b) {
         $la = $a['last_searched'] ?? null; $lb = $b['last_searched'] ?? null;
         if ($la === $lb) return 0;

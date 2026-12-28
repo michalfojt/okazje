@@ -256,7 +256,8 @@ function productItem(p, reload) {
     const stats = el('div', { class: 'pr-stats' },
       best,
       el('span', { text: n + ' ' + plural(n, 'oferta', 'oferty', 'ofert') }),
-      el('span', { text: p.last_searched ? 'wyszukiwano ' + fmtIso(p.last_searched) : 'jeszcze nie wyszukiwano' }));
+      el('span', { text: p.source === 'receipt' && !(p.sites || []).length ? 'tylko gazetki'
+        : p.last_searched ? 'wyszukiwano ' + fmtIso(p.last_searched) : 'jeszcze nie wyszukiwano' }));
 
     const parts = [top, stats];
     if (p.receipt) parts.splice(1, 0, el('div', { class: 'pr-receipt', text: receiptInfo(p.receipt) }));
