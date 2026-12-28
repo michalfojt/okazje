@@ -198,9 +198,9 @@ function create(ctx) {
   }
 
   /* --- zakładki i raport --- */
-  const tabPromos = el('button', { class: 'btn sm on', type: 'button', text: 'Promocje' });
-  const tabReport = el('button', { class: 'btn sm', type: 'button', text: 'Połączone produkty' });
-  const tabs = el('div', {}, el('div', { class: 'gr-tabs' }, tabPromos, tabReport), prog);
+  const tabPromos = el('button', { class: 'btn sm on', type: 'button', text: 'Wszystkie promocje' });
+  const tabReport = el('button', { class: 'btn sm', type: 'button', text: 'Połączone' });
+  const tabs = el('div', {}, el('div', { class: 'gr-tabs' }, el('a', { class: 'btn sm', href: '#/dzis', text: 'Dla mnie' }), tabPromos, tabReport), prog);
   const report = el('div', { class: 'gr-report', hidden: true });
   const setTab = t => {
     tab = t;
@@ -210,6 +210,7 @@ function create(ctx) {
     report.hidden = t !== 'report';
     drawBar();
     if (t === 'report') loadReport();
+    history.replaceState(null, '', '#/gazetki' + (t === 'report' ? '?polaczone' : ''));
   };
   tabPromos.addEventListener('click', () => setTab('promos'));
   tabReport.addEventListener('click', () => setTab('report'));
@@ -390,7 +391,7 @@ function create(ctx) {
         el('ul', {}, ...data.log.map(l => el('li', { text: l.at.slice(0, 16).replace('T', ' ') + ' · ' + l.text }))))] : []));
   }
 
-  loadReport();
+  if (location.hash.endsWith('?polaczone')) setTab('report'); else loadReport();
   setTimeout(poll, 0); // po wstawieniu widoku na stronę
   return { tabs, report, bar, checkbox };
 }

@@ -60,20 +60,9 @@
 .card .media { position: relative; }
 .th-own { border: 1px solid var(--line2); border-radius: 999px; background: transparent; color: var(--mut); padding: 3px 10px; font-size: 12px; cursor: pointer; margin-left: auto; margin-right: 10px; }
 .th-own.done { color: var(--ok); border-color: var(--ok); }
-/* na telefonie sekcja jest pod „Więcej”, dolne menu bez dodatkowej pozycji */
 @media (max-width: 720px) {
-  .tabs a[data-tab="rzeczy"] { display: none; }
   .th-grid { grid-template-columns: 1fr; }
   .th-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* ósma pozycja menu: na węższych ekranach ciaśniejszy nagłówek, żeby nic nie wystawało */
-@media (min-width: 861px) and (max-width: 1400px) {
-  .top .who { display: none; }
-  .tabs { gap: 0; }
-  .tabs a { padding-left: 8px; padding-right: 8px; }
-}
-@media (min-width: 861px) and (max-width: 1140px) {
-  .tabs a { padding-left: 5px; padding-right: 5px; font-size: 13px; }
 }
 /* „Chcę to mieć” */
 .th-wish { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; padding: 12px 14px; border-top: 1px solid var(--line); }

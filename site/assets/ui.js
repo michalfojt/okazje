@@ -95,7 +95,7 @@ const worthSection = (d) => {
   const about = el('details', { class: 'ui-profile' }, el('summary', { text: 'Twój profil zakupowy' }),
     el('p', { text: 'Z paragonów: ' + p.receipts + ', produktów: ' + p.products + '. Im częściej coś kupujesz, tym wyżej. Profil uczy się z kolejnych paragonów, listy zakupów i przycisku „Nie interesuje mnie”.' }),
     line('Najczęściej', p.top.map(x => x.name + ' (' + x.n + ')')), line('Rodzaje', p.types), line('Marki', p.brands), line('Grupy', p.cats));
-  const sec = section('Warto dodać do listy', moreLink('#/dziskat', 'Kategorie'),
+  const sec = section('Warto dodać do listy', moreLink('#/dziskat', 'Kolejność grup'),
     d.worth.length ? el('div', { class: 'ui-shops' }, ...d.worth.map(shop)) : box(none('Nic z Twoich produktów nie jest teraz w promocji.')));
   sec.append(about);
   return sec;
@@ -105,14 +105,8 @@ async function viewToday() {
   view.replaceChildren(el('div', { class: 'skel' }));
   const d = await api('today');
   if (here() !== 'dzis') return;
-  const run = S.runs[0];
-  const now = new Date();
   const wd = WEEKDAY[new Date(d.today + 'T12:00:00').getDay()];
   const when = wd + ' ' + Number(d.today.slice(8, 10)) + ' ' + MONTH[Number(d.today.slice(5, 7)) - 1];
-  const hour = now.getHours();
-  const next = [6, 14, 20].find(h => h > hour);
-  const sub = [when, run ? 'ceny z ' + (run.day === d.today ? '' : dm(run.day) + ' ') + run.time : null,
-    'następne sprawdzenie o ' + (next ?? 6) + ':00'].filter(Boolean).join(', ');
 
   /* jeden sklep: nagłówek, 5 pozycji, reszta po kliknięciu */
   const shopGroup = g => {
@@ -129,23 +123,19 @@ async function viewToday() {
     d.ending.length ? el('div', { class: 'ui-shops' }, ...d.ending.map(shopGroup)) : box(none('Dziś i jutro nie kończy się żadna promocja z ceną.')));
   if (d.ending_total > d.ending.length) ending.append(moreLink('#/gazetki', 'Wszystkie promocje w gazetkach'));
 
-  const drops = section('Staniało od ostatniego razu', d.drops_total > d.drops.length ? moreLink('#/oferty?wraca', 'Wszystkie (' + d.drops_total + ')') : null,
-    d.drops.length ? box(...d.drops.map(x => el('a', { class: 'ui-row', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' },
-      el('div', { class: 'ui-main' }, el('b', { class: 'ui-cut', text: x.title }), el('small', { text: x.shop || 'sklep nieznany' })),
-      el('div', { class: 'ui-price' }, el('b', { text: x.price || '' }), el('small', { class: 'ui-good', text: String(x.pct).replace('.', ',') + '% mniej' })))))
-      : box(none('Żadna oferta z ostatniego wyszukiwania nie jest tańsza niż wcześniej.')));
-
   const names = d.decide.leaflet_names + d.decide.note_names + d.decide.merges, total = names + d.decide.matches;
   const todo = (hash, title, sub) => el('a', { class: 'ui-row', href: hash }, el('div', { class: 'ui-main' }, el('b', { text: title }), el('small', { text: sub })), icon('next'));
   const decide = total ? section(total + ' ' + plural(total, 'sprawa czeka', 'sprawy czekają', 'spraw czeka') + ' na decyzję', null, box(
     names ? todo('#/kategorie?notatki', 'Nazwy i duplikaty: ' + names, [d.decide.leaflet_names ? 'nazwy z gazetek: ' + d.decide.leaflet_names : null,
       d.decide.note_names ? 'nazwy produktów: ' + d.decide.note_names : null, d.decide.merges ? 'duplikaty notatek: ' + d.decide.merges : null].filter(Boolean).join(', ')) : '',
-    d.decide.matches ? todo('#/gazetki', 'Połączenia produktów: ' + d.decide.matches, 'Gazetki, zakładka „Połączone produkty”') : '')) : null;
+    d.decide.matches ? todo('#/gazetki?polaczone', 'Połączenia produktów: ' + d.decide.matches, 'Czy to na pewno ten sam produkt') : '')) : null;
 
   view.replaceChildren(
-    head('Dziś', sub, el('a', { class: 'icon-btn ui-mob', href: '#/szukaj', 'aria-label': 'Szukaj wszędzie' }, icon('search'))),
+    head('Gazetki', when),
+    el('div', { class: 'gr-tabs', role: 'group', 'aria-label': 'Widok' }, el('a', { class: 'btn sm on', href: '#/dzis', 'aria-current': 'page', text: 'Dla mnie' }),
+      el('a', { class: 'btn sm', href: '#/gazetki', text: 'Wszystkie promocje' }), el('a', { class: 'btn sm', href: '#/gazetki?polaczone', text: 'Połączone' })),
     el('div', { class: 'ui-cols' },
-      el('div', { class: 'ui-col' }, worthSection(d), ending, drops),
+      el('div', { class: 'ui-col' }, worthSection(d), ending),
       el('div', { class: 'ui-col ui-side' }, addForm(() => { if (here() === 'dzis') viewToday().catch(e => toast(e.message, true)); }), decide)));
 }
 
@@ -241,7 +231,7 @@ async function viewList() {
   }
   draw(); syncDraw();
   view.replaceChildren(el('div', { class: 'ui-narrow' },
-    head('Lista zakupów', null, el('a', { class: 'btn ghost', href: '#/gazetki', text: 'Gazetki' }), el('button', { class: 'btn', type: 'button', text: 'Udostępnij', onclick: share })),
+    head('Lista zakupów', null, el('button', { class: 'btn', type: 'button', text: 'Udostępnij', onclick: share })),
     syncBar, holder));
   if (todoist.on) {
     window.addEventListener('okz-list', onSync);
@@ -350,25 +340,30 @@ async function viewMore() {
   const link = (href, title, sub) => el('a', { class: 'ui-row', href }, el('div', { class: 'ui-main' }, el('b', { text: title }), sub ? el('small', { text: sub }) : null), icon('next'));
   const act = (title, sub, onclick) => el('button', { class: 'ui-row', type: 'button', onclick }, el('div', { class: 'ui-main' }, el('b', { text: title }), sub ? el('small', { text: sub }) : null), icon('next'));
   const ai = document.getElementById('aiMode');
-  const rows = [];
-  if (OWNER) rows.push(
-    link('#/youtube', 'YouTube', 'Filmy z okazjami: streszczenia, produkty, ceny'),
-    link('#/rzeczy', 'Moje rzeczy', 'Spis sprzętu i gadżetów oraz profil zainteresowań'),
-    link('#/archiwum', 'Archiwum cen', 'Historia cen z ofert i gazetek'),
-    link('#/kategorie?notatki', 'Do decyzji i iPhone', 'Nazwy, duplikaty, produkty z iPhone’a i połączenie z telefonem'),
-    link('#/kategorie', 'Kategorie okazji', 'Czego szukać, strony do przeszukiwania, raporty, zdjęcia'),
-    link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
-    link('#/dziskat', 'Kategorie na „Dziś”', 'Grupy produktów na ekranie „Dziś” i ich kolejność'),
-    link('#/nieciekawe', 'Nie interesuje mnie', 'Ukryte okazje: przywracanie i „nie proponuj więcej”'),
-    link('#/pomijane', 'Pomijane przy imporcie gazetek', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
-    ai ? act('AI', ai.textContent, () => ai.click()) : null,
-    link('users.php', 'Użytkownicy'));
-  if (LIMITED) rows.push(link('#/kategorie', 'Kategorie'));
-  if (!GUEST) rows.push(link('#/integracje', 'Integracje', 'Todoist: token i lista zakupów'));
-  rows.push(
-    act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
-    act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit()));
-  view.replaceChildren(el('div', { class: 'ui-narrow' }, head('Więcej'), box(...rows.filter(Boolean))));
+  const groups = [
+    OWNER && ['Dodatki', [
+      link('#/youtube', 'YouTube', 'Filmy z okazjami: streszczenia, produkty, ceny'),
+      link('#/rzeczy', 'Moje rzeczy', 'Spis sprzętu i gadżetów oraz profil zainteresowań'),
+      link('#/archiwum', 'Archiwum cen', 'Historia cen z ofert i gazetek'),
+      link('#/szukaj', 'Szukaj wszędzie', 'Naraz w okazjach, śledzonych i gazetkach'),
+      link('#/kategorie?notatki', 'Do decyzji i iPhone', 'Nazwy, duplikaty, produkty z iPhone’a i połączenie z telefonem')]],
+    OWNER && ['Ustawienia okazji', [
+      link('#/kategorie', 'Kategorie okazji', 'Czego szukać, strony do przeszukiwania, raporty, zdjęcia'),
+      link('#/nieciekawe', 'Ukryte okazje', 'Oznaczone „nie interesuje mnie”: przywracanie i „nie proponuj więcej”')]],
+    OWNER && ['Ustawienia gazetek', [
+      link('#/gazetki?ukryte', 'Ukryte produkty', 'Oznaczone „nie interesuje mnie” w gazetkach, na końcu listy promocji'),
+      link('#/dziskat', 'Kolejność grup w „Dla mnie”', 'Które grupy produktów pokazywać i w jakiej kolejności'),
+      link('#/pomijane', 'Pomijane przy imporcie', 'Produkty odznaczane przy wgrywaniu PDF, np. karma dla zwierząt'),
+      link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty')]],
+    ['Konto', [
+      LIMITED ? link('#/kategorie', 'Kategorie') : null,
+      GUEST ? null : link('#/integracje', 'Integracje', 'Todoist: token i lista zakupów'),
+      ai ? act('Modele AI', ai.textContent.replace(/\s+/g, ' ').replace('AI :', 'AI:'), () => ai.click()) : null,
+      OWNER ? link('users.php', 'Użytkownicy') : null,
+      act('Motyw', document.documentElement.getAttribute('data-theme') === 'dark' ? 'ciemny' : 'jasny', () => { document.getElementById('theme').click(); viewMore(); }),
+      act('Wyloguj', (document.querySelector('.who') || {}).textContent, () => document.querySelector('.logout').submit())]],
+  ].filter(Boolean);
+  view.replaceChildren(el('div', { class: 'ui-narrow ui-col' }, head('Więcej'), ...groups.map(([title, rows]) => section(title, null, box(...rows)))));
 }
 
 /* ---------- Okazje oznaczone „nie interesuje mnie” ---------- */
@@ -403,7 +398,7 @@ async function viewNoInterest() {
   }
   draw();
   view.replaceChildren(el('div', { class: 'ui-narrow' },
-    head('Nie interesuje mnie', 'Ukryte okazje. Przez ' + data.days + ' dni podobne pokazują się o połowę rzadziej (po kilku oznaczeniach co czwarta). „Nie proponuj tego więcej” wycina cały rodzaj na stałe.'),
+    head('Ukryte okazje', 'Oznaczone „nie interesuje mnie”. Przez ' + data.days + ' dni podobne pokazują się o połowę rzadziej (po kilku oznaczeniach co czwarta). „Nie proponuj tego więcej” wycina cały rodzaj na stałe.'),
     holder));
 }
 
@@ -448,7 +443,7 @@ async function viewDayCats() {
   function draw() { holder.replaceChildren(box(...data.cats.map(row))); }
   draw();
   view.replaceChildren(el('div', { class: 'ui-narrow' },
-    head('Kategorie na „Dziś”', 'Od góry najważniejsze. Odznaczone grupy trafiają do „Pozostałych” na końcu.'),
+    head('Kolejność grup w „Dla mnie”', 'Od góry najważniejsze. Odznaczone grupy trafiają do „Pozostałych” na końcu.'),
     holder, form));
 }
 
