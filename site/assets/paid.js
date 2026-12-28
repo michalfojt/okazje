@@ -29,8 +29,8 @@ function label() {
   const c = st && st.consent;
   btn.classList.toggle('on', !!c);
   const long = text => el('span', { class: 'ai-long', text });
-  btn.replaceChildren(...(!c ? ['AI', long(': darmowe')]
-    : ['AI', long(': płatne ·'), ' ', long(c.budget ? 'zostało ' : 'jeszcze '), c.budget ? pl(Math.max(0, c.budget - c.spent), 2) + ' USD' : leftText(left())]));
+  btn.replaceChildren(el('span', {}, ...(!c ? ['AI', long(': darmowe')]
+    : ['AI', long(': płatne ·'), ' ', long(c.budget ? 'zostało ' : 'jeszcze '), c.budget ? pl(Math.max(0, c.budget - c.spent), 2) + ' USD' : leftText(left())])));
 }
 
 async function refresh() {

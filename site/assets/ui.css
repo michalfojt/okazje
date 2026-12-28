@@ -178,3 +178,4 @@ a.ui-row:hover, button.ui-row:hover { background: var(--s2); }
 @media (max-width: 720px) { .ui-tabs .search { order: 3; flex-basis: 100%; max-width: none; } }
 .more-range { margin: 16px 0 0; color: var(--mut); font-size: 14px; }
 button.ui-link { border: 0; background: none; padding: 6px 0; cursor: pointer; font: inherit; font-size: 14px; color: var(--ac); }
+.ui-skip { align-self: flex-start; }
