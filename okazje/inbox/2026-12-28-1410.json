@@ -1,0 +1,1880 @@
+{
+ "run": "2026-12-28T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "Monitor PEAQ PMO S275-VFC 27\"",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2469076",
+   "price": "299 zł",
+   "original_price": "499,99 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Monitor 27\" tańszy o 200 zł. Rozdzielczości i matrycy zestawienie nie podaje, sprawdź przed zakupem. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Samsung P7 - dysk zewnętrzny SSD 1 TB",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2454712",
+   "price": "1099 zł",
+   "original_price": "1399 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Przenośny SSD 1 TB, o 300 zł taniej. Porównaj jeszcze z Ceneo, bo rabat liczony jest od ceny tego sklepu. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo 700 - cicha mysz bezprzewodowa, szara",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2468613",
+   "price": "59,99 zł",
+   "original_price": "79,99 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cicha mysz Lenovo, np. do ThinkPada. Obniżka o 20 zł. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "UGREEN PB527 - powerbank 10000 mAh 30 W, szary",
+   "url": "https://www.pepper.pl/promocje/ugreen-pb527-10000mah-30w-szary-1422590",
+   "price": "119 zł",
+   "original_price": null,
+   "shop": "RTV Euro AGD",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/4lmIo/1422590_1/re/768x768/qt/60/1422590_1.jpg",
+   "notes": "Mały powerbank z 30 W, naładuje telefon i słuchawki, na laptopa to za mało. Cena z tytułu wpisu Pepper, bez ceny wyjściowej i terminu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro 256 GB",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2455528",
+   "price": "5999 zł",
+   "original_price": "6299 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Aktualny model Pro w podstawowej pojemności, 300 zł taniej. Kolor sprawdź na karcie produktu. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iMac 24\" M6 16 GB / 512 GB, srebrny (MH154ZE/A)",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2455367",
+   "price": "8499 zł",
+   "original_price": "8999 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Komputer all-in-one z M6, 500 zł taniej. Wersja 24 GB/512 GB w niebieskim kosztuje tam tyle samo (MH1N4ZE/A), więc to lepszy wybór. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iMac 24\" M6 24 GB / 512 GB, niebieski (MH1N4ZE/A)",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2469218",
+   "price": "8499 zł",
+   "original_price": "8999 zł",
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "24 GB RAM w cenie srebrnej wersji 16 GB. Cena z zestawienia i.pl z 28.12; jako wcześniejszą podano najniższą cenę z 30 dni przed obniżką.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 15 Pro 128 GB, tytan błękitny (odnowiony)",
+   "url": "https://kodyrabatowe.naszemiasto.pl/produkt/2468755",
+   "price": "3399 zł",
+   "original_price": null,
+   "shop": "Media Markt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Sprzęt odnowiony. Zestawienie nie podaje klasy, stanu baterii ani gwarancji i nie ma ceny wyjściowej, więc to raczej punkt odniesienia niż promocja.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance 12 V - młotowiertarka z akumulatorem 5 Ah",
+   "url": "https://www.pepper.pl/promocje/parkside-performance-zestaw-12-v-akumulatorowa-mlotowiertarka-z-akumulatorem-5-ah-cell-balancing-zestaw-1421180",
+   "price": "226 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/utlz0/1421180_1/re/768x768/qt/60/1421180_1.jpg",
+   "notes": "Zestaw z akumulatorem 5 Ah do lekkich prac na działce. Cena z tytułu wpisu Pepper, bez ceny wyjściowej i terminu; sprawdź dostępność w Lidlu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff ZBMINIR2 - mini przełącznik Zigbee do puszki",
+   "url": "https://morele.net/sonoff-inteligentny-mini-przelacznik-zigbee-sonoff-zbminir2-15790348",
+   "price": "53,89 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15790348_0_i1064.jpg",
+   "notes": "Cena katalogowa, bez potwierdzonej promocji; \"ostatnie sztuki\". Zigbee, zgodności z ZHA/Z2M sklep nie podaje.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff AirGuard TH SNZB-02DR2 - czujnik temperatury i wilgotności z LCD",
+   "url": "https://www.morele.net/sonoff-czujnik-temperatury-i-wilgotnosci-zigbee-lcd-sonoff-airguard-th-snzb-02dr2-15838866/",
+   "price": "67,89 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/15838866_0_i1064.jpg",
+   "notes": "Cena katalogowa z kopii strony z 21.12, \"ostatnie sztuki\". Zigbee z wyświetlaczem; zgodność z ZHA/Z2M sprawdź przed zakupem, to nowsza rewizja.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-02P - czujnik temperatury i wilgotności",
+   "url": "https://www.morele.net/sonoff-inteligentny-czujnik-temperatury-i-wilgotnosci-zigbee-snzb-02p-okragly-13166990/",
+   "price": "54,43 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13166990_0_i1064.jpg",
+   "notes": "Cena katalogowa z kopii strony z 3.12, może być nieaktualna. Popularny czujnik Zigbee bez wyświetlacza.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "WaterWipes BIO Soapberry - chusteczki 720 szt.",
+   "url": "https://www.pepper.pl/promocje/waterwipes-bio-soapberry-chusteczki-nawilzane-dla-dzieci-z-ekstraktem-z-orzecha-mydlanego-720-szt-w-inpost-z-kodem-vonhalsky-taniej-1403391",
+   "price": "89,99 zł",
+   "original_price": "104,99 zł",
+   "shop": "InPost",
+   "promo_end": null,
+   "image_url": "https://static.pepper.pl/threads/raw/JXrky/1403391_1/re/768x768/qt/60/1403391_1.jpg",
+   "notes": "Ok. 0,12 zł za chusteczkę z kodem VONHALSKY. To wariant Soapberry, nie zwykłe BIO z Twojej listy; data końca nieznana i nie wiadomo, czy kod jeszcze działa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Obudowa Jonsbo N3 czarna (Mini-ITX)",
+   "url": "https://www.morele.net/obudowa-jonsbo-n3-czarna-13132896/",
+   "price": "673,99 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/13132896_0_i1064.jpg",
+   "notes": "Z notatki: Jonsbo N3 - obudowa komputerowa Mini-ITX. Nowa, dostępna, bez obniżki (kopia strony z 25.12).",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Noctua NH-L9i-17xx - chłodzenie CPU",
+   "url": "https://www.morele.net/chlodzenie-cpu-noctua-nh-l9i-17xx-9571583/",
+   "price": "219 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": "https://images.morele.net/i1064/9571583_0_i1064.jpg",
+   "notes": "Z notatki: Noctua NH-L9i-17xx - chłodzenie CPU. Nowe i dostępne. Taniej niż wersja chromax.black z wcześniejszych tur (283 zł).",
+   "confidence": "high"
+  },
+  {
+   "category": "chce-to",
+   "title": "DJI Mic 3 (2 TX + 1 RX + etui ładujące), czarny",
+   "url": "https://mediamarkt.pl/pl/product/_system-mikrofonow-bezprzewodowych-dji-dji-mic-3-2-tx-1-rx-etui-ladujace-czarny-161465797.html",
+   "price": "1179 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_160207267/fee_786_587_png",
+   "notes": "Chcę to [77e078b3fdbb]. Dostępny online. Drożej niż 1029 zł przy zapisaniu i niż 1049 zł z porannej tury.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Apple iPhone Duo 512 GB, Gwiezdna Biel",
+   "url": "https://mediamarkt.pl/pl/product/_apple-iphone-duo-5g-512-gb-gwiezdna-biel-mk2f4hxa-1507397.html",
+   "price": "10999 zł",
+   "original_price": null,
+   "shop": "MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [a802bf3d1cd1]. Cena taka jak przy zapisaniu, bez obniżki.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p058fba18",
+  "p7d506b0a",
+  "p77e53273",
+  "pea360b49",
+  "pce24fa6f",
+  "p85fcd809",
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://allegro.pl/produkt/pieluchomajtki-na-noc-pampers-night-pants-maxi-rozmiar-6-15-kg-19-sztuk-efb808b4-2b64-4106-acc0-1006818c17e8",
+   "price": "29,99 zł",
+   "shop": "Allegro - e-msgroup",
+   "notes": "EAN i liczba sztuk potwierdzone; 1,58 zł/szt. Dostawa 10,49 zł lub 0 zł ze Smart!, limit 2 szt.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "notes": "Cena z kodem SALE, dostawa od 6,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://allegro.pl/oferta/dove-zel-450ml-hydrate-15797709694",
+   "price": "10 zł",
+   "shop": "Allegro - alleloombard1077",
+   "notes": "EAN zgodny. Jeden sprzedawca, dostawa 10,49 zł lub 0 zł ze Smart!.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "11,92 zł",
+   "original_price": "14,90 zł",
+   "shop": "Notino",
+   "notes": "Cena z kodem; EAN na stronie niepodany. Dostawa od 6,90 zł.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://www.gazetkonosz.pl/lidl/lidl-gazetka-kazdego-dnia-tanio-od-piatku-27-11-2026-150992/",
+   "item_name": "Ser gouda w plastrach XXL",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Mleko UHT 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Mleko UHT 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "pcea5f4a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Czosnek 1 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "pee578859",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Ziemniaki 1 kg",
+   "alerted": true
+  },
+  {
+   "product_id": "p9e002d0f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Ziemniaki 1 kg",
+   "alerted": true
+  },
+  {
+   "product_id": "pe8f78102",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1471",
+   "item_name": "Ziemniaki 1 kg",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4c4c2fd",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym 147 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p3d587938",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym 147 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pef9fd830",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Delicje Szampańskie o smaku pomarańczowym 147 g",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Pilos Ser gouda w plastrach XXL 500 g",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Pilos Ser gouda w plasterkach 300 g",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Pilos Ser gouda w plasterkach XXL 500 g",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Pilos Ser gouda w plasterkach XXL 1 kg",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Solevita Sok 100% tłoczony z jabłek 3 l",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Oliwa z oliwek Chania Kritis 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p0fcc0df3",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Mąka pszenna tortowa typ 450",
+   "alerted": true
+  },
+  {
+   "product_id": "p0fcc0df3",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Mąka pszenna tortowa typ 450 (1 kg)",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Floralys Ręcznik papierowy 2-warstwowy big size",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Floralys Papier toaletowy rumiankowy 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Floralys Papier toaletowy nawilżany dla dzieci 60 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Floralys Ręcznik papierowy 2-warstwowy, big size (1 rolka)",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Floralys Ręcznik papierowy 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Velvet Turbo Ręcznik papierowy 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Mleko Bebiko 2, 2R, 3, 3R, 4 lub 5",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Lidl",
+   "leaflet_url": "https://iulotka.pl/?gazetka=71ace1311fb8d20a",
+   "item_name": "Mleko Bebiko 2, 2R, 3, 3R, 4 lub 5",
+   "alerted": true
+  },
+  {
+   "product_id": "p56a218bb",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Banany",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Wszystkie ogórki niechtodzowe w sklepach",
+   "alerted": true
+  },
+  {
+   "product_id": "pfc8e4d84",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Wszystkie ogórki niechtodzowe w sklepach",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Awokado zielone 1 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Awokado zielone 1 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Awokado zielone 1 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Awokado zielone 1 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Ogórek długi",
+   "alerted": true
+  },
+  {
+   "product_id": "pfc8e4d84",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Ogórek długi",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Kiwi Gold sztuka",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42c0ae",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "pfaee46ba",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "p9fee425c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "pb3c97f09",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "p4a023d6f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "pd9deaed7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "pb32a60a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "p4f335f15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "pf9693a69",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Jogurt Skyr",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Oliwa z oliwek extra virgin Costa D'Oro 1 l",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Ser Gouda z Żuromina 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Polędwiczki z fileta z piersi polskiego kurczaka 400 g opakowanie",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Polędwiczki z fileta z piersi polskiego kurczaka 400 g opakowanie",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Kostka z fileta z piersi kurczaka 400 g opakowanie",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Kostka z fileta z piersi kurczaka 400 g opakowanie",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet łososia atlantyckiego wędzony na zimno 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet łososia atlantyckiego wędzony na zimno 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet łososia atlantyckiego wędzony na zimno 100 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p0c8910e8",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet gotowany z kurczaka lub indyka 160 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet gotowany z kurczaka lub indyka 160 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Filet gotowany z kurczaka lub indyka 160 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Szynka Królewska 120 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Szynka od Szwagra 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p4693ce4f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Primo Jogurt naturalny 370 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pf8796dfa",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Batony Pawełek, WW i Crush marki E. Wedel",
+   "alerted": true
+  },
+  {
+   "product_id": "p60b051a0",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "INKA Kawa zbożowa rozpuszczalna 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p410b43d6",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Cisowianka Woda mineralna gazowana, niegazowana, lekko gazowana 1,5 l",
+   "alerted": true
+  },
+  {
+   "product_id": "p162963a5",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Tymbark Sok 100% jabłkowy 1 l butelka",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Foxy Camilla Papier toaletowy 3-warstwowy 8 szt. opakowanie",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Regina Absorb ręcznik papierowy 2 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Karolka ręcznik papierowy 3-warstwowy 70 m",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Velvet papier toaletowy zapachowy 3-warstwowy 16 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Oliwki zielone",
+   "alerted": true
+  },
+  {
+   "product_id": "p945ead8f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Paluszki do chrupania",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Filet z piersi kurczaka Kraina Mięs Mega Paka",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Filet z piersi kurczaka Kraina Mięs Mega Paka",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwa w puszkach: Żubr, Tyskie, Lech Premium 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwa w puszkach: Żubr, Tyskie, Lech Premium 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko UHT Wypasione 3,2%",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko UHT Wypasione 3,2%",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko UHT 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko UHT 3,2% Mlekovita",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ser żółty Gouda w plasterach Światowid",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś wędzony Marinero",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś wędzony Marinero",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś wędzony Marinero",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo w puszkach 500 ml: Zubr, Tyskie, Lech Premium",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo w puszkach 500 ml: Zubr, Tyskie, Lech Premium",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Papier toaletowy Queen Supreme 9 rolek",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Papier toaletowy Queen Supreme 9 rolek",
+   "alerted": true
+  },
+  {
+   "product_id": "pee578859",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ziemniaki jadalne polskie",
+   "alerted": true
+  },
+  {
+   "product_id": "p9e002d0f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ziemniaki jadalne polskie",
+   "alerted": true
+  },
+  {
+   "product_id": "pe8f78102",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ziemniaki jadalne polskie",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska",
+   "alerted": true
+  },
+  {
+   "product_id": "pcea5f4a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Czosnek polski",
+   "alerted": true
+  },
+  {
+   "product_id": "p5b4380b3",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Maliny Driscoll's, opak. 125 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska Driscoll's, opak. 125 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska Driscoll's, opak. 125 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Borówka amerykańska Driscoll's, opak. 125 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szynka Alpen Delikatessen",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki Donatello, 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Nuggetsy z fileta z kurczaka panierowane Yeemy",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Nuggetsy z fileta z kurczaka panierowane Yeemy",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś sałatkowy Koral 90 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś sałatkowy Koral 90 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Łosoś sałatkowy Koral 90 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Świeży filet z piersi kurczaka Kraina Mięs, Mega Paka (wariant 2)",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Świeży filet z piersi kurczaka Kraina Mięs, Mega Paka (wariant 2)",
+   "alerted": true
+  },
+  {
+   "product_id": "p0c8910e8",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Filet z indyka pakowany próżniowo Kraina Mięs",
+   "alerted": true
+  },
+  {
+   "product_id": "pd8b00188",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Paski z fileta z kurczaka 400 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p764e1cbe",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Paski z fileta z kurczaka 400 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szynka eksportowa wieprzowa Krakus, 120 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szynka od śwagra Krakus, 150 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szynka zawędzana Kraina Wędlin, 250 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p533c970e",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko 3,2% Mleczna Dolina",
+   "alerted": true
+  },
+  {
+   "product_id": "p8297c4e7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mleko 3,2% Mleczna Dolina",
+   "alerted": true
+  },
+  {
+   "product_id": "pfaee46ba",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p9fee425c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p4a023d6f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pd9deaed7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pb32a60a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pf9693a69",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Fruvita 360 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42c0ae",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pfaee46ba",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p9fee425c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb6b6fa37",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb3c97f09",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p4a023d6f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pd9deaed7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb32a60a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p4f335f15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pf9693a69",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Jogurt pitny Skyr Piątnica 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p32c0ecd9",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Brokuł różyczki Mrożna Kraina 450 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pccfc9229",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Brokuł różyczki Mrożna Kraina 450 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8060d80c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szpinak rozdrobniony Mrożna Kraina 450 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p5b4380b3",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Maliny mrożone Mrożna Kraina 500 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8060d80c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Szpinak Baby Vital Fresh 200 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Wszystkie oliwy z oliwek",
+   "alerted": true
+  },
+  {
+   "product_id": "p4f991e40",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Galaretka i żelatyna Bakello",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Inne Beczki Fire Place 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Inne Beczki Fire Place 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Inne Beczki North Pole 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Inne Beczki North Pole 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Komes, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Komes, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Amber IPA, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Amber IPA, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Franziskaner Weissbier, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Franziskaner Weissbier, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Franziskaner Dunkel, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Franziskaner Dunkel, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Karmi Żurawina, 400 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Karmi Żurawina, 400 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Grimbergen Blonde, 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Grimbergen Blonde, 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo 1664 Blanc 0.0%, 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo 1664 Blanc 0.0%, 330 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pbd1696a5",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mydła Dove",
+   "alerted": true
+  },
+  {
+   "product_id": "p23ca471d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Mydła Dove",
+   "alerted": true
+  },
+  {
+   "product_id": "p23ca471d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Żele pod prysznic Nivea",
+   "alerted": true
+  },
+  {
+   "product_id": "p23ca471d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Żele pod prysznic Palmolive",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ręczniki papierowe Queen Milla 2=4 rolki",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ręczniki papierowe Queen Milla 2=4 rolki",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ręcznik papierowy 3-warstwowy Foxy Tornado 1 rolka",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ręczniki papierowe Queen Strong 2=4 rolki",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Ręczniki papierowe Queen Strong 2=4 rolki",
+   "alerted": true
+  },
+  {
+   "product_id": "pd4e8b2fc",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Papier toaletowy Queen Komfort 10 rolek",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Papier toaletowy Queen Komfort 10 rolek",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Papier toaletowy rumiankowy Regina Mega Paczka 16 rolek",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Nawilżany papier toaletowy o zapachu maliny Dada Kids 60 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwka dla dzieci Bambino 300 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p772ed338",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Worki na śmieci wiązane Zosia 60 l 18 szt",
+   "alerted": true
+  },
+  {
+   "product_id": "pb63436b4",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Tulipan 9 szt. wysokość 35 cm",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Perła Chmielowa, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Perła Chmielowa, 500 ml",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Perła Export",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Piwo Perła Export",
+   "alerted": true
+  },
+  {
+   "product_id": "p1144047a",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=af0aeb0fe86b1b77",
+   "item_name": "Bułka fitness pszenno-żytna 75 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p143b7b6e",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Ogórek szklarniowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p55df13cc",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Ogórek szklarniowy",
+   "alerted": true
+  },
+  {
+   "product_id": "pfc8e4d84",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Ogórek szklarniowy",
+   "alerted": true
+  },
+  {
+   "product_id": "p3f63dbfb",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Kalafior",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ec8ca41",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Kalafior",
+   "alerted": true
+  },
+  {
+   "product_id": "p9d396919",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Wszystkie chłodzone lunchboxy",
+   "alerted": true
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "pe3e12692",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Borówki amerykańskie 300 g",
+   "alerted": true
+  },
+  {
+   "product_id": "pdbe132aa",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Borówki amerykańskie 300 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p1ab41a09",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Borówki amerykańskie 300 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Kiwi",
+   "alerted": true
+  },
+  {
+   "product_id": "p69990b0b",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Szynka szwarcwaldzka",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki wędzony",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki wędzony",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki wędzony",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś pieczony",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś pieczony",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś pieczony",
+   "alerted": true
+  },
+  {
+   "product_id": "paec81324",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Milsani Ser Gouda w plasterkach",
+   "alerted": true
+  },
+  {
+   "product_id": "p6e78f6e1",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Żywiec Zdrój Woda źródlana Mocny Gaz",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Namysłów",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Namysłów",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Schultenbräu Pils",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Schultenbräu Pils",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Perła Export",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Perła Export",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Kasztelan niepasteryzowane",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Kasztelan niepasteryzowane",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Lech Premium",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Lech Premium",
+   "alerted": true
+  },
+  {
+   "product_id": "p2d787a89",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Kokett Ręczniki papierowe 2-warstwowe",
+   "alerted": true
+  },
+  {
+   "product_id": "p51661d8c",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Sublimo Papier toaletowy 3-warstwowy",
+   "alerted": true
+  },
+  {
+   "product_id": "pb99eee15",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Budweiser",
+   "alerted": true
+  },
+  {
+   "product_id": "p3843a80d",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Piwo Budweiser",
+   "alerted": true
+  },
+  {
+   "product_id": "p56a218bb",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Banany (wariant 2)",
+   "alerted": true
+  },
+  {
+   "product_id": "p38314a1e",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Mandarynki",
+   "alerted": true
+  },
+  {
+   "product_id": "p4ab37d75",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p584ddb21",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p334ba01a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Łosoś atlantycki filet ze skórą",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki czarne Gallo 120 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki zielone Gallo 120 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki zielone Ektos 180 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki czarne Ektos 180 g",
+   "alerted": true
+  },
+  {
+   "product_id": "p8f54cb88",
+   "shop": "Biedronka",
+   "leaflet_url": "https://iulotka.pl/?gazetka=cd45ea10a6fb45d5",
+   "item_name": "Oliwki Kalamata Ektos 180 g",
+   "alerted": true
+  }
+ ]
+}
