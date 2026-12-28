@@ -374,8 +374,8 @@ function yt_same_offer(array $p, string $title): bool {
 function yt_offers(array $offers, string $run): array {
     $videos = array_filter(yt_data()['videos'], fn($v) => ($v['status'] ?? '') === 'done' && empty($v['hidden']) && empty($v['bad']));
     uasort($videos, fn($a, $b) => strcmp((string)$b['done'], (string)$a['done'])); // najnowszy film wygrywa
-    $add = $run === 'latest' || $run === 'all';
-    $cut = date('c', time() - retention_days() * 86400);
+    $add = in_array($run, ['recent', 'latest', 'all'], true);
+    $cut = date('c', time() - ($run === 'recent' ? 1 : retention_days()) * 86400);
     $seen = [];
     $new = [];
     foreach ($videos as $vid => $v) {

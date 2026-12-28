@@ -37,6 +37,8 @@ for f in ext lib lib3 lib4 lib5 lib6 lib7 lib8 lib9 lib10 lib13 lib14 lib15 lib1
 done
 [ "$rc" -eq 0 ] || exit 1
 
+timeout 60 php -d error_reporting=-1 "$HERE/core_test.php" "$SITE" "$DATA" || exit 1
+rm -f "$DATA"/*.json
 php -d error_reporting=-1 "$HERE/users_test.php" "$SITE" "$DATA" || exit 1
 rm -f "$DATA"/*.json
 bash "$HERE/guest_test.sh" "$SITE" "$DATA" || exit 1

@@ -375,5 +375,4 @@ async function viewArchive(keep) {
 
 window.addEventListener('hashchange', () => { if (!/^#\/?archiwum/.test(location.hash)) view.classList.remove('arch'); });
 O.routes.archiwum = () => viewArchive();
-if (/^#\/?archiwum/.test(location.hash)) O.route();
 })();

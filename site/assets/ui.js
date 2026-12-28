@@ -129,7 +129,7 @@ async function viewToday() {
     d.ending.length ? el('div', { class: 'ui-shops' }, ...d.ending.map(shopGroup)) : box(none('Dziś i jutro nie kończy się żadna promocja z ceną.')));
   if (d.ending_total > d.ending.length) ending.append(moreLink('#/gazetki', 'Wszystkie promocje w gazetkach'));
 
-  const drops = section('Staniało od ostatniego razu', d.drops_total > d.drops.length ? moreLink('#/oferty', 'Wszystkie (' + d.drops_total + ')') : null,
+  const drops = section('Staniało od ostatniego razu', d.drops_total > d.drops.length ? moreLink('#/oferty?wraca', 'Wszystkie (' + d.drops_total + ')') : null,
     d.drops.length ? box(...d.drops.map(x => el('a', { class: 'ui-row', href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer' },
       el('div', { class: 'ui-main' }, el('b', { class: 'ui-cut', text: x.title }), el('small', { text: x.shop || 'sklep nieznany' })),
       el('div', { class: 'ui-price' }, el('b', { text: x.price || '' }), el('small', { class: 'ui-good', text: String(x.pct).replace('.', ',') + '% mniej' })))))
@@ -355,12 +355,12 @@ async function viewMore() {
     link('#/youtube', 'YouTube', 'Filmy z okazjami: streszczenia, produkty, ceny'),
     link('#/rzeczy', 'Moje rzeczy', 'Spis sprzętu i gadżetów oraz profil zainteresowań'),
     link('#/archiwum', 'Archiwum cen', 'Historia cen z ofert i gazetek'),
-    link('#/kategorie?notatki', 'Do decyzji', 'Nazwy, duplikaty i połączenie z iPhonem'),
-    link('#/kategorie', 'Kategorie i ustawienia', 'Kategorie, strony do przeszukiwania, raporty, zdjęcia'),
+    link('#/kategorie?notatki', 'Do decyzji i iPhone', 'Nazwy, duplikaty, produkty z iPhone’a i połączenie z telefonem'),
+    link('#/kategorie', 'Kategorie okazji', 'Czego szukać, strony do przeszukiwania, raporty, zdjęcia'),
     link('#/marki', 'Marki własne marketów', 'Nazwy marek, po których program rozpoznaje produkty'),
     link('#/dziskat', 'Kategorie na „Dziś”', 'Grupy produktów na ekranie „Dziś” i ich kolejność'),
     link('#/nieciekawe', 'Nie interesuje mnie', 'Ukryte okazje: przywracanie i „nie proponuj więcej”'),
-    link('#/pomijane', 'Pomijane kategorie', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
+    link('#/pomijane', 'Pomijane przy imporcie gazetek', 'Produkty z gazetek odznaczone przy imporcie, np. karma dla zwierząt'),
     ai ? act('AI', ai.textContent, () => ai.click()) : null,
     link('users.php', 'Użytkownicy'));
   if (LIMITED) rows.push(link('#/kategorie', 'Kategorie'));
@@ -495,7 +495,7 @@ async function viewSkipCats() {
   }
   draw();
   view.replaceChildren(el('div', { class: 'ui-narrow' },
-    head('Pomijane kategorie', 'Pozycje z tych kategorii są odznaczone na starcie w tabeli importu PDF. Słowo pasuje do początku słowa w nazwie, bez względu na ogonki.'),
+    head('Pomijane przy imporcie gazetek', 'Pozycje z tych kategorii są odznaczone na starcie w tabeli importu PDF. Słowo pasuje do początku słowa w nazwie, bez względu na ogonki.'),
     form, holder));
 }
 
@@ -609,6 +609,4 @@ if (top) top.addEventListener('submit', e => {
   top.elements.q.value = '';
   if (here() === 'szukaj') O.route(); else location.hash = '#/szukaj';
 });
-
-if (O.routes[here()] && ['dzis', 'lista', 'wiecej', 'szukaj', 'marki', 'integracje', 'pomijane', 'dziskat', 'nieciekawe'].includes(here())) O.route();
 })();

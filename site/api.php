@@ -19,6 +19,7 @@ function text(mixed $v, int $max): string { return mb_substr(trim((string)($v ??
 if (!auth_user()) fail('Sesja wygasła. Zaloguj się ponownie.', 401);
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method === 'GET') session_release();
 $a = (string)($_GET['a'] ?? '');
 // gość ma osobną obsługę z zamkniętą listą akcji; dalsza część pliku go nie dotyczy
 if (is_guest()) {

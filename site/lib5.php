@@ -20,7 +20,7 @@ const SCORE_UNKNOWN = 3;
 /** Pierwsza liczba z tekstu ceny ("1 299,00 zł" -> 1299.0) albo null. */
 function money_num(mixed $v): ?float {
     if (!is_string($v) && !is_numeric($v)) return null;
-    $s = (string)preg_replace('/(?<=\d)[ \x{00a0}](?=\d{3}(?!\d))/u', '', (string)$v);
+    $s = price_plain((string)$v);
     return preg_match('/(\d+(?:[.,]\d+)?)/', $s, $m) ? (float)str_replace(',', '.', $m[1]) : null;
 }
 

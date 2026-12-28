@@ -45,6 +45,9 @@ function leafStatus(l) {
   return { key: 'on', text: 'trwa' };
 }
 
+/* promocja, która jeszcze się nie zaczęła */
+const soonTag = r => { const s = leafStatus(r); return s.key === 'soon' ? el('span', { class: 'lf-st soon', text: s.text }) : null; };
+
 /* przycisk usuwania z potwierdzeniem drugim kliknięciem */
 function armBtn(label, onConfirm) {
   const b = el('button', { class: 'btn sm ghost', type: 'button' }, icon('trash'), el('span', { text: label }));
@@ -863,6 +866,8 @@ async function viewLeaflets() {
     if (tag) main.append(tag);
     if (r.scope === 'brand' || r.scope === 'category') main.append(el('span', { class: 'pr-tag', text: (r.scope === 'category' ? 'kategoria: ' : 'cała marka: ') + (r.applies_to || '') }));
     (r.mine || []).forEach(m => main.append(el('span', { class: 'lf-hit-tag', text: 'Twój produkt: ' + (m.name || '') })));
+    const soon = soonTag(r);
+    if (soon) main.append(soon);
     const per = period(r.valid_from, r.valid_to);
     main.append(el('small', { text: (r.shop || 'sklep') + (per ? ' · ' + per : '') + (r.notes ? ' · ' + r.notes : '') }));
     if (r.check) main.append(el('small', { class: 'gr-warn-tag', text: 'Sprawdź cenę: ' + r.check }));
@@ -891,6 +896,8 @@ async function viewLeaflets() {
     const tag = turboTag(r.score);
     if (tag) main.append(tag);
     if (u.rows.some(x => (x.mine || []).length)) main.append(el('span', { class: 'lf-hit-tag', text: 'Twój produkt' }));
+    const soon = soonTag(r);
+    if (soon) main.append(soon);
     const per = period(r.valid_from, r.valid_to);
     main.append(el('small', { text: (best ? 'najtaniej ' + unitPrice(best.variant) + ': ' + best.variant.label + ' · ' : 'najlepsza: ') + (r.shop || 'sklep') + ' · ' + r.name + (per ? ' · ' + per : '') }));
     if (variants.length > 1) main.append(el('small', { text: 'warianty: ' + variants.join(', ') }));
@@ -1000,5 +1007,4 @@ async function viewLeaflets() {
 /* ---------- rejestracja tras ---------- */
 if (!O.GUEST) O.routes.produkty = viewProducts;
 O.routes.gazetki = viewLeaflets;
-if (O.LIMITED || /^#\/?(produkty|gazetki)/.test(location.hash)) O.route();
 })();

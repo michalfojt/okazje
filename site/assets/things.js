@@ -556,6 +556,4 @@ async function decorate() {
 }
 new MutationObserver(() => { decorate(); }).observe(view, { childList: true, subtree: true });
 
-if (here() === 'rzeczy') O.route();
-else loadMarks().then(decorate);
 })();

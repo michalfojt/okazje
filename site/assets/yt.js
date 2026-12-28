@@ -325,5 +325,4 @@ O.routes.youtube = async () => {
   view.replaceChildren(el('div', { class: 'skel' }));
   await reload();
 };
-if (here()) O.route();
 })();

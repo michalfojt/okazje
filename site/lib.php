@@ -48,10 +48,14 @@ function jwrite(string $name, mixed $data): void {
     rename($tmp, $f);
 }
 
+/** Zmiana danych pod blokadą. Wywołanie wewnątrz innego locked() korzysta z już założonej blokady (inaczej proces czekałby sam na siebie). */
 function locked(callable $fn): mixed {
+    static $depth = 0;
+    if ($depth > 0) return $fn();
     $fh = fopen(data_dir() . '/.lock', 'c');
-    flock($fh, LOCK_EX);
-    try { return $fn(); } finally { flock($fh, LOCK_UN); fclose($fh); }
+    if ($fh === false || !flock($fh, LOCK_EX)) throw new RuntimeException('Nie można założyć blokady danych.');
+    $depth++;
+    try { return $fn(); } finally { $depth--; flock($fh, LOCK_UN); fclose($fh); }
 }
 
 /* ---------- dziennik zdarzeń automatów (dla raportów) ---------- */
@@ -82,8 +86,15 @@ function is_https(): bool {
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 }
 
+/** Zwalnia plik sesji, gdy skrypt już tylko czyta: równoległe zapytania strony nie czekają wtedy na siebie. */
+function session_release(): void {
+    if (session_status() !== PHP_SESSION_ACTIVE) return;
+    session_write_close();
+    $GLOBALS['okz_session_released'] = true; // $_SESSION zostaje w pamięci, sesji nie otwieramy drugi raz
+}
+
 function boot_session(): void {
-    if (session_status() === PHP_SESSION_ACTIVE) return;
+    if (session_status() === PHP_SESSION_ACTIVE || !empty($GLOBALS['okz_session_released'])) return;
     $life = 14 * 86400;
     $sd = data_dir() . '/sessions';
     if (!is_dir($sd)) { @mkdir($sd, 0700, true); }
@@ -244,11 +255,17 @@ function norm_url(string $u): string {
 
 function oid(string $url): string { return substr(sha1(norm_url($url)), 0, 12); }
 
+/** Usuwa separatory tysięcy: „1 299,00”, „1.299,00” i „2,499.00” to 1299,00, 1299,00 i 2499.00. */
+function price_plain(string $s): string {
+    $s = (string)preg_replace_callback('/(?<![\d.,])([1-9]\d{0,2})((?:[ \x{00A0}\x{202F}.]\d{3})+)(?!\d)/u',
+        fn($m) => $m[1] . preg_replace('/\D+/u', '', $m[2]), $s);
+    return (string)preg_replace_callback('/(?<![\d.,])([1-9]\d{0,2})((?:,\d{3})+)(?=\.\d{2}(?!\d))/',
+        fn($m) => $m[1] . str_replace(',', '', $m[2]), $s);
+}
+
 function parse_price(?string $s): ?float {
-    if ($s === null) return null;
-    if (!preg_match('/(\d{1,3}(?:[ \x{00A0}]\d{3})+|\d+)(?:[.,](\d{1,2}))?/u', $s, $m)) return null;
-    $int = preg_replace('/[^\d]/u', '', $m[1]);
-    $v = (float)($int . (isset($m[2]) && $m[2] !== '' ? '.' . $m[2] : ''));
+    if ($s === null || !preg_match('/(\d+)(?:[.,](\d{1,2}))?/', price_plain($s), $m)) return null;
+    $v = (float)($m[1] . (isset($m[2]) ? '.' . $m[2] : ''));
     return $v > 0 ? $v : null;
 }
 
@@ -803,6 +820,10 @@ function offers_view(string $run): array {
     } elseif (str_starts_with($run, 'day:')) {
         $d = substr($run, 4);
         $sel = array_values(array_filter($batches, fn($b) => date('Y-m-d', strtotime($b['ts'])) === $d)); $label = $run;
+    } elseif ($run === 'recent') {
+        // ostatnia doba licząc od najnowszego wyszukiwania: zwykle trzy przebiegi (6:00, 14:00, 20:00)
+        $from = $batches ? strtotime($batches[0]['ts']) - 86400 : 0;
+        $sel = array_values(array_filter($batches, fn($b) => strtotime($b['ts']) > $from)); $label = 'recent';
     } elseif ($run === 'latest' || $run === '') {
         $sel = $batches ? [$batches[0]] : []; $label = $sel ? $sel[0]['id'] : 'latest';
     } else {
@@ -811,6 +832,7 @@ function offers_view(string $run): array {
     $fav = jread('favorites', []);
     $newest = [];
     $rows = [];
+    $selIds = array_column($sel, 'id');
     foreach ($sel as $b) {
         foreach ($b['offer_ids'] as $id) {
             if (!isset($db['offers'][$id])) continue;
@@ -820,7 +842,7 @@ function offers_view(string $run): array {
     foreach (array_keys($newest) as $id) {
         $o = $db['offers'][$id];
         $o['fav'] = isset($fav[$id]);
-        $o['new'] = count($sel) === 1 && ($o['first_batch'] ?? '') === $sel[0]['id'];
+        $o['new'] = (count($sel) === 1 || $run === 'recent') && in_array($o['first_batch'] ?? '', $selIds, true);
         unset($o['image_src']);
         $rows[] = $o;
     }
