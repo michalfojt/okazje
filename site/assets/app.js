@@ -18,6 +18,7 @@ const ICON = {
   trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2M18 14h-8M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
   eyeoff: '<path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 10 8 10 8a13 13 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/>',
 };
 function icon(n, cls = '') {
@@ -141,6 +142,53 @@ function fmtShort(iso) {
 }
 const safeHref = u => (/^https?:\/\//i.test(u) ? u : '#');
 
+/* ---------- „gazeta”: opis techniczny rzeczy ---------- */
+const canDesc = !GUEST && !LIMITED;
+const descCache = new Map();
+let descDlg = null, descOpen = null;
+function descButton(o) {
+  if (!canDesc) return null;
+  return el('button', { class: 'icon-btn desc-btn', type: 'button', title: 'Opis: co to jest i jak działa', 'aria-label': 'Opis: ' + o.title, onclick: () => showDesc(o) }, icon('news'));
+}
+function descBody(o, d) {
+  const block = (name, text) => (text ? [el('h3', { text: name }), el('p', { text })] : []);
+  const list = (name, rows) => (rows && rows.length ? [el('h3', { text: name }), el('ul', {}, ...rows.map(t => el('li', { text: t })))] : []);
+  return [el('p', { class: 'desc-lead', text: d.co }), ...block('Która wersja', d.wariant), ...block('Jak działa', d.jak),
+    ...list('Funkcje i parametry', d.funkcje), ...list('Zalety', d.zalety), ...list('Na co uważać', d.minusy),
+    el('p', { class: 'desc-src', text: 'Opis napisał model AI (' + d.model + ', ' + fmtShort(d.at) + '). ' + (d.page ? 'Korzystał ze strony oferty.' : 'Strony oferty nie udało się pobrać, więc to wiedza modelu i dane z karty.') + ' Przed zakupem sprawdź parametry u sprzedawcy.' }),
+    el('button', { class: 'btn sm', type: 'button', text: 'Napisz od nowa', onclick: () => loadDesc(o, true) })];
+}
+async function loadDesc(o, force) {
+  const body = descDlg.querySelector('.desc-body');
+  const key = o.title;
+  const live = () => descOpen === key;
+  if (!force && descCache.has(key)) { body.replaceChildren(...descBody(o, descCache.get(key))); return; }
+  body.replaceChildren(el('p', { class: 'desc-wait', text: 'Piszę opis, to może potrwać do minuty…' }));
+  try {
+    const r = await api('desc', { method: 'POST', body: { title: o.title, url: o.url, shop: o.shop || '', price: o.price || '', notes: o.notes || '', force } });
+    descCache.set(key, r.desc);
+    if (live()) body.replaceChildren(...descBody(o, r.desc));
+  } catch (e) {
+    if (live()) body.replaceChildren(el('p', { class: 'form-err', text: e.message }),
+      el('button', { class: 'btn sm', type: 'button', text: 'Spróbuj ponownie', onclick: () => loadDesc(o, force) }));
+  }
+}
+function showDesc(o) {
+  if (!descDlg) {
+    descDlg = el('dialog', { class: 'desc-dlg', 'aria-labelledby': 'desc-title' },
+      el('div', { class: 'desc-head' }, el('h2', { id: 'desc-title' }), el('button', { class: 'btn sm', type: 'button', text: 'Zamknij', onclick: () => descDlg.close() })),
+      el('div', { class: 'desc-body' }));
+    descDlg.addEventListener('click', e => { if (e.target === descDlg) descDlg.close(); });
+    descDlg.addEventListener('close', () => { descOpen = null; });
+    window.addEventListener('hashchange', () => descDlg.close());
+    document.body.append(descDlg);
+  }
+  descOpen = o.title;
+  descDlg.querySelector('h2').textContent = o.title;
+  descDlg.showModal();
+  loadDesc(o, false);
+}
+
 /* ---------- karta oferty ---------- */
 function discount(o) {
   if (o.price_num && o.original_num && o.original_num > o.price_num) return Math.round(100 * (1 - o.price_num / o.original_num));
@@ -256,7 +304,7 @@ function card(o, onUnfav, onHide) {
   const art = el('article', { class: 'card' + (o.confidence === 'low' ? ' low' : '') },
     media,
     el('div', { class: 'body' },
-      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' }), o.yt ? ytBadge(o.yt) : null),
+      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(o.category) }), el('span', { class: 'shop', text: o.shop || 'sklep nieznany' }), o.yt ? ytBadge(o.yt) : null, descButton(o)),
       el('h3', { class: 'title' }, el('a', { href: safeHref(o.url), target: '_blank', rel: 'noopener noreferrer', text: o.title })),
       priceRow, h ? historyBox(h) : o.first ? el('span', { class: 'first-seen', text: 'Pierwszy zapis, brak historii' }) : null, notes, more,
       el('div', { class: 'foot' }, el('span', { text: when }),
@@ -511,7 +559,7 @@ function noteCard(x, offers) {
   };
   const art = el('article', { class: 'card' }, ...(media ? [media] : []),
     el('div', { class: 'body' },
-      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(x.cat) }), el('span', { class: 'shop', text: x.shop || hostName(x.url) })),
+      el('div', { class: 'meta' }, el('span', { class: 'tag', text: catName(x.cat) }), el('span', { class: 'shop', text: x.shop || hostName(x.url) }), descButton({ ...x, price: notePrice(x), notes: '' })),
       el('h3', { class: 'title' }, el('a', { href: safeHref(x.url), target: '_blank', rel: 'noopener noreferrer', text: x.title })),
       el('div', { class: 'price-row' }, el('span', { class: 'price' + (notePrice(x) ? '' : ' wait'), text: notePrice(x) || 'ustalam cenę' }),
         x.price ? el('span', { class: 'until', text: 'cena z notatki' }) : null),

@@ -37,7 +37,7 @@ if ($method === 'POST') {
 
 // konto dodatkowe nie ma zakładek Oferty i Wybrane
 $limited = !is_owner();
-if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today'], true) || str_starts_with($a, 'note') || str_starts_with($a, 'thing') || str_starts_with($a, 'wish') || $a === 'yt' || str_starts_with($a, 'yt_') || str_starts_with($a, 'noint'))) fail('Brak dostępu.', 403);
+if ($limited && (in_array($a, ['offers', 'favorites', 'fav', 'img_find', 'img_reject', 'archive', 'today', 'desc'], true) || str_starts_with($a, 'note') || str_starts_with($a, 'thing') || str_starts_with($a, 'wish') || $a === 'yt' || str_starts_with($a, 'yt_') || str_starts_with($a, 'noint'))) fail('Brak dostępu.', 403);
 
 try {
     if ($a === 'state') purge_search_images();
@@ -148,6 +148,17 @@ try {
             });
             if ($n < 0) fail('Tej oferty nie ma już na liście.', 404);
             out(['ok' => true, 'count' => $n]);
+        }
+
+        case 'desc': {
+            if ($method !== 'POST') fail('Metoda niedozwolona.', 405);
+            require_once __DIR__ . '/lib33.php';
+            session_write_close();
+            @set_time_limit(130);
+            $r = desc_get(['title' => $body['title'] ?? '', 'url' => $body['url'] ?? '', 'shop' => $body['shop'] ?? '',
+                'price' => $body['price'] ?? '', 'notes' => $body['notes'] ?? ''], !empty($body['force']));
+            if (isset($r['err'])) fail($r['err'], 502);
+            out(['ok' => true, 'desc' => $r]);
         }
 
         case 'img_reject': {

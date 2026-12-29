@@ -221,3 +221,7 @@ Grupa towarowa: `kategoria` z opisu modelu (`data/groups-class.json`), a gdy jej
 - Test: `tests/recipe_test.php`.
 
 Produkty z paragonów bez wskazanych sklepów nie są szukane w internecie: hosting porównuje je tylko z zapisanymi gazetkami (`product_leaflet_only()`).
+
+## Opis „gazeta” na kartach ofert
+
+Ikonka gazety obok nazwy sklepu (tylko właściciel) pokazuje opis techniczny: co to, która wersja, jak działa, parametry, zalety, na co uważać. `lib33.php` czyta stronę oferty i pyta model przez OpenRouter (darmowy, płatny tylko w trybie płatnym). Wynik zostaje w `data/desc.json` (do 500, klucz z tytułu). Test: `tests/desc_test.php`.
