@@ -1,0 +1,101 @@
+{
+ "run": "2026-12-29T15:59:00+01:00",
+ "offers": [
+  {
+   "category": "szukam",
+   "title": "Apple Mac Studio M2 Ultra 24/60, 64 GB RAM, 1 TB SSD (używany, FV 23%)",
+   "url": "https://www.olx.pl/elektronika/komputery/komputery-stacjonarne/q-mac-studio-m2/",
+   "price": "13 500 zł",
+   "original_price": null,
+   "shop": "OLX (ogłoszenie prywatne, Niestępowo)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [e594c4]. Ogłoszenie z 21.12 z dopiskiem FV23% w tytule. Link prowadzi do listy wyników OLX, bo adresu samego ogłoszenia nie udało się odczytać, a dane pochodzą z kopii listy z 28.12. Na tej samej liście jest drugi M2 Ultra 64 GB/1 TB za 13 200 zł (Wrocław, 1.12), bez informacji o fakturze.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple Mac Studio M2 Max, 64 GB RAM, 1 TB SSD z AppleCare (używany)",
+   "url": "https://www.olx.pl/elektronika/q-mac-studio-m2-max/",
+   "price": "11 900 zł",
+   "original_price": null,
+   "shop": "OLX (ogłoszenie prywatne, Wrocław)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [e594c4]. Cena do negocjacji, o fakturze brak informacji. Kopia listy pochodzi z 8.12, więc ogłoszenie z 20.11 mogło już zniknąć. Link prowadzi do listy wyników, nie do samego ogłoszenia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple Mac Studio M4 Max, 64 GB RAM, 1 TB SSD (nowy)",
+   "url": "https://www.olx.pl/elektronika/komputery/q-mac-studio-64gb/",
+   "price": "13 999 zł",
+   "original_price": null,
+   "shop": "OLX (ogłoszenie, Warszawa)",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [e594c4]. Nowsza generacja niż M2. Ogłoszenie z 16.12: 24.12 miało cenę 14 499 zł, 28.12 już 13 999 zł. Faktura niepodana. Dla porównania Morele sprzedaje ten model za 16 999 zł. Link prowadzi do listy wyników.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple MacBook Pro 16 M2 Max 12/30, 64 GB RAM, 2 TB SSD (używany, klasa B)",
+   "url": "https://mackfan.pl/sklep/macbook-pro-16%E2%80%B3-2023-m2-max-19/",
+   "price": "13 399 zł",
+   "original_price": null,
+   "shop": "Mackfan",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [a5f317]. Sprawdzone dziś: 1 sztuka w magazynie, 12 miesięcy gwarancji sklepu. Klasa B oznacza drobne rysy lub przetarcia, bateria ma 86% kondycji i 115 cykli. Cena z 23% VAT, VAT marży strona nie wymienia.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Lenovo ThinkCentre M920q Tiny i5-8500T, 8 GB, 256 GB SSD (poleasingowy)",
+   "url": "https://www.mdmkomputery.pl/poleasingowe-komputery/10971/lenovo-thinkcentre-m920q-intel-core-i5-8500t-21ghz-8gb-256gb-ssd-windows-11-professional-pl",
+   "price": "899 zł",
+   "original_price": null,
+   "shop": "MDM Komputery",
+   "promo_end": null,
+   "image_url": "https://www.mdmkomputery.pl/foto/4/produkty/10971/116027.jpg",
+   "notes": "Szukam [1dcb9c]. Klasa A, 12 miesięcy gwarancji, sklep pokazuje duży stan magazynowy. Strona nie podaje, czy w zestawie jest zasilacz, czy sklep wystawia fakturę i czy cena jest brutto, więc przed zakupem trzeba o to zapytać.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Bambu Lab P2S Combo z AMS 2 Pro (pakiet Soft Bundle)",
+   "url": "https://botland.com.pl/drukarki-3d-bambu-lab-p2/30349-pakiet-drukarka-3d-bambu-lab-p2s-combo-soft-bundle.html",
+   "price": "2 718 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": "https://cdn1.botland.com.pl/152283-large_default/pakiet-drukarka-3d-bambu-lab-p2s-combo-soft-bundle.jpg",
+   "notes": "Szukam. Oznaczona jako dostępna, realizacja z bieżącej dostawy. Sklep wystawia fakturę VAT firmom. Filamentu w zestawie nie ma, paczki są trzy. To cena regularna pakietu, bez potwierdzonej promocji.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Bambu Lab P2S Combo + 4 filamenty PLA (pakiet)",
+   "url": "https://botland.com.pl/drukarki-3d-bambu-lab-p2/28069-pakiet-drukarka-3d-bambu-lab-p2s-combo-4x-filament-pla.html",
+   "price": "2 919 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": "https://cdn1.botland.com.pl/152922-large_default/pakiet-drukarka-3d-bambu-lab-p2s-combo-4x-filament-pla.jpg",
+   "notes": "Szukam. Dostępny, faktura VAT dla firm. Według sklepu pakiet jest o 158,60 zł tańszy niż te same rzeczy kupione osobno.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Bambu Lab P2S Combo z AMS 2 Pro",
+   "url": "https://www.empik.com/drukarka-3d-bambu-lab-p2s-combo-bambu-lab,p1716193479,elektronika-p",
+   "price": "3 299 zł",
+   "original_price": "3 338,99 zł",
+   "shop": "Empik (sprzedawca 3D ProStore)",
+   "promo_end": null,
+   "image_url": "https://ecsmedia.pl/cir/b/drukarka-3d-bambu-lab-p2s-combo-2026/02/26/2833166460515077133/cf324ec6e3a748a88cc62812580902c7.webp",
+   "notes": "Szukam. Sprzedawca zewnętrzny na EmpikPlace, przewidywana wysyłka za 29-30 dni roboczych, faktura niepodana. Drożej niż w Botlandzie, stan z kopii strony z 26.12.",
+   "confidence": "medium"
+  }
+ ]
+}
