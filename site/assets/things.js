@@ -167,7 +167,7 @@ function tile(it) {
 /* „Szukam teraz”: opis własnymi słowami, pozycje opracowane przez model */
 function seekBox() {
   const s = data.seek || { text: '', items: [] };
-  const area = el('textarea', { rows: '3', maxlength: '1500', 'aria-label': 'Czego teraz szukam',
+  const area = el('textarea', { rows: '6', maxlength: '20000', 'aria-label': 'Czego teraz szukam',
     placeholder: 'Np. „Cichy mini PC na Proxmoxa, 32 GB RAM, do 1500 zł, bez używanych. Do tego robot koszący na 300 m2.”' });
   area.value = s.text;
   const go = el('button', { class: 'btn primary', type: 'button', text: 'Zapisz' });

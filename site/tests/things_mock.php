@@ -22,5 +22,6 @@ if (str_contains($prompt, '"claims"')) {
 } elseif (str_contains($prompt, 'max_zl')) {
     $out = ['items' => [['name' => 'Mini PC', 'want' => 'na Proxmoxa | 32 GB', 'avoid' => 'używane', 'max_zl' => 1500, 'queries' => ['mini pc 32 gb']],
         ['name' => 'mini pc'], ['name' => '']]];
+    if (str_contains($prompt, 'siedem rzeczy')) $out = ['items' => array_map(fn($i) => ['name' => "Rzecz $i"], range(1, 12))];
 } else $out = ['name' => 'Logitech MX Master 3S', 'brand' => 'Logitech', 'model' => 'MX Master 3S', 'cat' => 'komputery'];
 echo json_encode(['choices' => [['message' => ['content' => json_encode($out, JSON_UNESCAPED_UNICODE)]]]], JSON_UNESCAPED_UNICODE);

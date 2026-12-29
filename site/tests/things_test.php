@@ -154,6 +154,8 @@ ingest_batch(['run' => date('c'), 'offers' => [['category' => 'szukam', 'title' 
 $ok(jread('offers', [])['offers'][oid('https://s.example/x')]['category'] === SEEK_CAT, 'import zachowuje kategorię');
 $ok(!seek_drop('ffffff') && seek_drop($sid) && seek_data()['text'] === '', 'usunięcie ostatniej pozycji czyści opis');
 $ok(!in_array(SEEK_CAT, array_column(feed_payload()['categories'], 'key'), true) && in_array(SEEK_CAT, array_column(categories(), 'key'), true), 'bez opisu poza feedem, etykieta zostaje');
+seek_save('siedem rzeczy');
+$ok(count(seek_data()['items']) === 12, 'liczba pozycji bez limitu');
 jwrite('openrouter', []);
 seek_save('robot koszący');
 $ok(seek_data()['err'] !== '' && str_contains(feed_payload()['categories'][0]['how'], 'robot koszący'), 'bez modelu idzie sam opis');
