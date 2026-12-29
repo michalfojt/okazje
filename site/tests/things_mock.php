@@ -19,5 +19,8 @@ if (str_contains($prompt, '"claims"')) {
 } elseif (str_contains($prompt, 'results')) {
     preg_match_all('/^\{"i":(\d+),"nazwa":"([^"]*)"/m', $prompt, $m, PREG_SET_ORDER);
     $out = ['results' => array_map(fn($x) => ['i' => (int)$x[1], 'uses' => ['kopie'], 'topics' => ['homelab'], 'acc' => ['dysk nvme'], 'q' => 'Jak używasz?'], $m)];
+} elseif (str_contains($prompt, 'max_zl')) {
+    $out = ['items' => [['name' => 'Mini PC', 'want' => 'na Proxmoxa | 32 GB', 'avoid' => 'używane', 'max_zl' => 1500, 'queries' => ['mini pc 32 gb']],
+        ['name' => 'mini pc'], ['name' => '']]];
 } else $out = ['name' => 'Logitech MX Master 3S', 'brand' => 'Logitech', 'model' => 'MX Master 3S', 'cat' => 'komputery'];
 echo json_encode(['choices' => [['message' => ['content' => json_encode($out, JSON_UNESCAPED_UNICODE)]]]], JSON_UNESCAPED_UNICODE);

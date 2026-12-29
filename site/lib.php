@@ -644,6 +644,9 @@ function categories(): array {
     // „Chcę to” pojawia się, gdy lista życzeń nie jest pusta
     require_once __DIR__ . '/lib28.php';
     if (!in_array(WISH_CAT, array_column($c, 'key'), true) && wish_has_items()) $c[] = wish_category();
+    // „Szukam teraz” zostaje po pierwszym użyciu, żeby znalezione oferty nie traciły kategorii
+    require_once __DIR__ . '/lib32.php';
+    if (!in_array(SEEK_CAT, array_column($c, 'key'), true) && jread('seek', []) !== []) array_unshift($c, seek_category());
     return $c;
 }
 

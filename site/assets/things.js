@@ -164,6 +164,29 @@ function tile(it) {
       badges.length ? el('span', { class: 'th-badges' }, ...badges.map(b => el('i', { text: b }))) : null));
 }
 
+/* „Szukam teraz”: opis własnymi słowami, pozycje opracowane przez model */
+function seekBox() {
+  const s = data.seek || { text: '', items: [] };
+  const area = el('textarea', { rows: '3', maxlength: '1500', 'aria-label': 'Czego teraz szukam',
+    placeholder: 'Np. „Cichy mini PC na Proxmoxa, 32 GB RAM, do 1500 zł, bez używanych. Do tego robot koszący na 300 m2.”' });
+  area.value = s.text;
+  const go = el('button', { class: 'btn primary', type: 'button', text: 'Zapisz' });
+  go.addEventListener('click', () => busy(go, data.ai ? 'Opracowuję…' : 'Zapisuję…', async () => {
+    await post('thing_seek', { text: area.value });
+    toast(area.value.trim() ? 'Zapisane. Trafi do najbliższego wyszukiwania.' : 'Wyczyszczone');
+    draw();
+  }));
+  const drop = x => async () => { try { await post('thing_seek_drop', { id: x.id }); draw(); } catch (e) { toast(e.message, true); } };
+  const rows = s.items.map(x => el('div', { class: 'ui-row' },
+    el('div', { class: 'ui-main' }, el('b', { text: x.name + (x.max ? ' (do ' + x.max + ' zł)' : '') }),
+      el('small', { text: [x.want.replace(/\.$/, ''), x.avoid ? 'bez: ' + x.avoid : ''].filter(Boolean).join('; ') })),
+    button('Usuń', drop(x), 'sm ghost')));
+  return el('section', { class: 'th-seek' }, el('h2', { text: 'Czego teraz szukam' }), area,
+    el('div', { class: 'th-bar' }, go, el('small', { text: 'Wyszukiwane w pierwszej kolejności (6:00, 14:00, 20:00). Puste pole wyłącza. Opis czyta model przez OpenRouter, więc bez danych osobowych.' })),
+    s.err ? el('p', { class: 'hint', text: 'Model nie opracował opisu, do wyszukiwania pójdzie sam tekst. ' + s.err }) : null,
+    rows.length ? el('div', { class: 'ui-box' }, ...rows) : null);
+}
+
 function listView() {
   const holder = el('div', {});
   const chips = el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Kategoria' });
@@ -486,6 +509,7 @@ function draw() {
     el('div', { class: 'ui-head' }, el('div', {}, el('h1', { text: F.tab === 'wish' ? 'Śledzone' : 'Moje rzeczy' }), el('p', { class: 'sub', text: 'Widoczne tylko dla Ciebie' }))),
     F.tab === 'wish' ? el('div', { class: 'ui-tabs' }, O.trackTabs('chce'))
       : el('div', { class: 'ui-chips', role: 'group', 'aria-label': 'Widok' }, tab('list', 'Spis'), tab('profile', 'Profil')),
+    F.tab === 'wish' ? null : seekBox(),
     F.tab === 'list' ? listView() : F.tab === 'wish' ? wishView() : profileView()));
 }
 

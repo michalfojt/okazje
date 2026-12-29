@@ -86,3 +86,8 @@ code.th-pass { font-size: 1.1em; font-weight: 700; user-select: all; }
   .th-page .th-wish-add input:first-child { flex: 1 1 100%; }
   .th-page .th-wish-add input[inputmode="decimal"] { flex: 1 1 140px; }
 }
+.th-seek { margin: 0 0 18px; }
+.th-seek h2 { margin: 0 0 6px; }
+.th-seek textarea { width: 100%; margin: 0 0 8px; }
+.th-seek small { color: var(--mut); }
+.th-seek .ui-main small { display: block; }

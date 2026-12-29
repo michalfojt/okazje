@@ -22,6 +22,7 @@ function feed_payload(): array {
     $cats = array_values(array_filter($cats, fn($c) => !in_array($c['key'], $off, true)));
     require_once __DIR__ . '/lib27.php';
     if (($note = things_feed_note()) !== '' && $cats) $cats[0]['how'] .= "\n" . $note;
+    $cats = seek_feed_categories($cats); // po profilu, bo ta kategoria idzie na początek
     $src = array_values(array_map(
         fn($s) => ['url' => $s['url'], 'category' => $s['category'] ?: null, 'note' => $s['note'] ?: null],
         array_filter(sources_list(), fn($s) => !empty($s['active']))

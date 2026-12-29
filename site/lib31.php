@@ -92,7 +92,7 @@ function ni_hidden(array $o, array $marks, ?int $now = null): bool {
     $fresh = 0;
     foreach ($marks as $m) {
         if (ni_same($m, $o)) return true;
-        if (($o['category'] ?? '') === NI_OWN && ($m['category'] ?? '') !== NI_OWN) continue;
+        if (in_array($o['category'] ?? '', [NI_OWN, 'szukam'], true) && ($m['category'] ?? '') !== $o['category']) continue;
         if (!ni_kin($m, $o, $type)) continue;
         if (!empty($m['never'])) return true;
         if (strtotime((string)($m['t'] ?? '')) > $now - NI_DAYS * 86400) $fresh++;

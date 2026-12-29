@@ -70,7 +70,7 @@ try {
             $favIds = array_keys($fav);
             if ($limited) {
                 $runs = []; $favIds = [];
-                $cats = array_filter($cats, fn($c) => $c['key'] !== NOTES_CAT && $c['key'] !== WISH_CAT);
+                $cats = array_filter($cats, fn($c) => $c['key'] !== NOTES_CAT && $c['key'] !== WISH_CAT && $c['key'] !== SEEK_CAT);
                 $cats = array_values(array_filter(array_map(fn($c) => ['count' => 0, 'fav' => 0] + $c, $cats), fn($c) => empty($c['virtual'])));
             }
             out([

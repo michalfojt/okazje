@@ -436,7 +436,8 @@ async function viewOffers() {
   };
   const paint = () => {
     const found = applyFilters(o.list, o);
-    const rows = [...found.filter(isNote), ...found.filter(x => !isNote(x))]; // „notatki iPhone” zawsze na górze
+    const rank = x => (x.category === 'szukam' ? 0 : isNote(x) ? 1 : 2);
+    const rows = [...found].sort((a, b) => rank(a) - rank(b)); // „Szukam teraz”, potem „notatki iPhone”; sortowanie stabilne
     $('#sub').textContent = offerCount(rows.length, o.list.length) + subRange(o.meta);
     const rest = rows.length - shown;
     holder.replaceChildren(grid(rows.slice(0, shown), o.list.length

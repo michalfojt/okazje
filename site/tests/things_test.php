@@ -137,10 +137,35 @@ $ok($http('api.php?a=thing_remove', ['id' => $r['id']], ["X-CSRF: $t"])[0] === 2
 
 require_once "$site/lib3.php";
 user_save('guest', 'haslogoscia1', 'guest');
+// „Szukam teraz”: opis, opracowanie przez model, feed, import, usuwanie
+require_once "$site/lib4.php";
+require_once "$site/lib32.php";
+$ok(!in_array(SEEK_CAT, array_column(categories(), 'key'), true), 'bez opisu nie ma kategorii');
+seek_save('Cichy mini PC na Proxmoxa, do 1500 zł');
+$sk = seek_data();
+$ok(count($sk['items']) === 1 && $sk['items'][0]['max'] === 1500 && $sk['items'][0]['want'] === 'na Proxmoxa 32 GB' && $sk['err'] === '', 'pozycje z modelu ' . json_encode($sk));
+$f = feed_payload()['categories'];
+$sid = $sk['items'][0]['id'];
+$ok($f[0]['key'] === SEEK_CAT && str_contains($f[0]['how'], "$sid | Mini PC") && str_contains($f[0]['how'], 'budżet do 1500 zł') && str_contains($f[0]['how'], 'Cichy mini PC'), 'pierwsza w feedzie');
+$ok(!str_contains($f[1]['how'], 'domowy serwer') || $f[1]['key'] !== SEEK_CAT, 'profil nie trafia do „Szukam”');
+$ok(!str_contains($f[0]['how'], 'domowy serwer'), 'profil zostaje przy zwykłych kategoriach');
+$ok(!in_array(SEEK_CAT, array_column(things_cats(), 'key'), true), 'nie jest kategorią spisu');
+ingest_batch(['run' => date('c'), 'offers' => [['category' => 'szukam', 'title' => 'Mini PC X', 'url' => 'https://s.example/x', 'price' => '1400 zł']]], 's1.json');
+$ok(jread('offers', [])['offers'][oid('https://s.example/x')]['category'] === SEEK_CAT, 'import zachowuje kategorię');
+$ok(!seek_drop('ffffff') && seek_drop($sid) && seek_data()['text'] === '', 'usunięcie ostatniej pozycji czyści opis');
+$ok(!in_array(SEEK_CAT, array_column(feed_payload()['categories'], 'key'), true) && in_array(SEEK_CAT, array_column(categories(), 'key'), true), 'bez opisu poza feedem, etykieta zostaje');
+jwrite('openrouter', []);
+seek_save('robot koszący');
+$ok(seek_data()['err'] !== '' && str_contains(feed_payload()['categories'][0]['how'], 'robot koszący'), 'bez modelu idzie sam opis');
+seek_save('  ');
+$ok(seek_data()['text'] === '', 'puste pole wyłącza');
+jwrite('openrouter', ['key' => 'sk-or-' . str_repeat('a', 30)]);
+
 $t = $login('guest', 'haslogoscia1');
 $codes = [];
 foreach (['things', 'things_marks', 'things_export', 'thing_img&id=' . $a['id']] as $x) $codes[] = $http("api.php?a=$x")[0];
 $codes[] = $http('api.php?a=thing_save', ['item' => ['name' => 'od gościa']], ["X-CSRF: $t"])[0];
+$codes[] = $http('api.php?a=thing_seek', ['text' => 'od gościa'], ["X-CSRF: $t"])[0];
 $ok(array_unique($codes) === [403], 'gość bez dostępu: ' . implode(',', $codes));
 $ok(!str_contains($http('index.php')[1], '#/rzeczy'), 'gość bez menu');
 

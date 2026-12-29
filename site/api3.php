@@ -584,6 +584,13 @@ function things_api(string $a, string $method, array $body, callable $post): voi
             $done($r);
         }
         case 'things_claim': if (!things_claim($id, text($body['action'] ?? '', 5), text($body['text'] ?? '', 300))) fail('Nie ma takiego wniosku.', 404); $done();
+        case 'thing_seek': {
+            require_once __DIR__ . '/lib32.php';
+            $long();
+            seek_save((string)($body['text'] ?? ''));
+            $done();
+        }
+        case 'thing_seek_drop': { require_once __DIR__ . '/lib32.php'; if (!seek_drop($id)) fail('Nie ma takiej pozycji.', 404); $done(); }
         case 'things_feed': things_patch(function (array &$d) use ($body) { $d['feed'] = !empty($body['on']); return null; }); $done();
     }
     fail('Nieznana akcja.', 404);

@@ -41,7 +41,7 @@ function things_patch(callable $fn): mixed {
 function things_cats(): array {
     $out = [];
     foreach (categories() as $c) {
-        if ($c['key'] === NOTES_CAT || $c['key'] === WISH_CAT || !empty($c['virtual'])) continue;
+        if ($c['key'] === NOTES_CAT || $c['key'] === WISH_CAT || $c['key'] === SEEK_CAT || !empty($c['virtual'])) continue;
         $out[] = ['key' => $c['key'], 'name' => $c['name'], 'search' => ($c['search'] ?? true) !== false];
     }
     $out[] = ['key' => 'inne', 'name' => 'Inne', 'search' => false];
@@ -553,7 +553,8 @@ function things_export(string $format): string {
 
 /** Cały stan dla ekranu. */
 function things_state(): array {
+    require_once __DIR__ . '/lib32.php';
     $d = things_all();
     return ['items' => $d['items'], 'cats' => things_cats(), 'inbox' => $d['inbox'], 'claims' => $d['claims'], 'profile_at' => $d['profile_at'],
-        'feed' => (bool)$d['feed'], 'pending' => count(things_pending($d['items'])), 'ai' => gaz_settings()['key'] !== ''];
+        'feed' => (bool)$d['feed'], 'pending' => count(things_pending($d['items'])), 'ai' => gaz_settings()['key'] !== '', 'seek' => seek_data()];
 }
