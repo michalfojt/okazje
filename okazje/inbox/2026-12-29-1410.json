@@ -1,0 +1,461 @@
+{
+ "run": "2026-12-29T14:10:00+01:00",
+ "offers": [
+  {
+   "category": "komputery",
+   "title": "HP OmniDesk Mini (Core Ultra 7 356H, 16 GB, 512 GB, W11)",
+   "url": "https://www.komputronik.pl/product/1033255/komputer-hp-omnidesk-mini-ultra-7-356h-16gb-512b-w11h.html",
+   "price": "5490 zł",
+   "original_price": "6590 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/5/KOMDTPHPE1FC5EA-1.jpg",
+   "notes": "Mały komputer z nowym procesorem Intela, o 1100 zł taniej niż bez promocji. Najniższa cena z 30 dni to jednak 6490 zł według sklepu. Cena z listy mini PC.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Synology DS225+ - serwer NAS na 2 dyski",
+   "url": "https://www.komputronik.pl/product/976695/serwer-nas-synology-ds225-.html",
+   "price": "1599 zł",
+   "original_price": "1699 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETSYNDS225P-1.jpg",
+   "notes": "Dwuzatokowy NAS Synology bez dysków. Obniżka mała (100 zł), ale potwierdzona na karcie produktu i kończy się w sylwestra. Kodów rabatowych nie można łączyć z tą ceną.",
+   "confidence": "high"
+  },
+  {
+   "category": "komputery",
+   "title": "HP Victus 15 (Core 5 205H, RTX 3050, 16/512 GB) - bez ładowarki",
+   "url": "https://www.komputronik.pl/product/1034893/laptop-hp-victus-15-core-5-205h-15-6-144hz-16gb-512gb-w11h-rtx3050-brak-ladowarki.html",
+   "price": "3999 zł",
+   "original_price": "6799 zł",
+   "shop": "Komputronik",
+   "notes": "Laptop do gier z ekranem 144 Hz. Uwaga: w zestawie nie ma ładowarki, a jej koszt trzeba doliczyć. Cena z listy wyprzedażowej sklepu, karta produktu nie była otwierana.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Accura USB-C 4w1 - 2x HDMI 4K, PD 100 W, USB-A",
+   "url": "https://www.komputronik.pl/product/969434/adapter-usb-accura-usb-c-konwerter-1x-usb-c-pd-100w-2x-hdmi-4k-60hz.html",
+   "price": "74,90 zł",
+   "original_price": "129,90 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/5/KASWSPLADUS85-1.jpg",
+   "notes": "Przejściówka, która daje dwa monitory z jednego portu USB-C i przepuszcza ładowanie. Port USB-A to tylko 2.0. Cena z listy adapterów.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro Max 256 GB",
+   "url": "https://thinkapple.pl/2026/12/28/apple-iphone-18-pro-max-256-gb-512-gb-promocja-cena-media-expert/",
+   "price": "6549 zł",
+   "original_price": "6799 zł",
+   "shop": "Media Expert, MediaMarkt, x-kom, Cortland (zależnie od koloru)",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/09/iphone-18-pro-max-sprzedaż.jpg",
+   "notes": "Poświąteczna obniżka o 250 zł opisana 28.12. Dostępność sklepu zależy od koloru, linki są w artykule.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro 512 GB",
+   "url": "https://thinkapple.pl/2026/12/28/apple-iphone-18-pro-max-256-gb-512-gb-promocja-cena-media-expert/",
+   "price": "7049 zł",
+   "original_price": "7299 zł",
+   "shop": "Media Expert, RTV Euro AGD, x-kom, Cortland (zależnie od koloru)",
+   "notes": "Taniej niż 7177 zł z oferty Amazonu sprzed tygodnia. Cena z artykułu z 28.12, sklep zależy od koloru.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple MacBook Air 15\" M5, 16 GB / 512 GB",
+   "url": "https://link.amazon/B0ivIrgYe",
+   "price": "6499 zł",
+   "original_price": "7799 zł",
+   "shop": "Amazon.pl",
+   "notes": "1300 zł poniżej ceny regularnej. Cena z zestawienia ThinkApple z 22.12, nie sprawdzona na Amazon.pl, więc mogła już wygasnąć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple Mac mini M6, 16 GB / 512 GB",
+   "url": "https://link.amazon/B0j03u8Sp",
+   "price": "4799 zł",
+   "original_price": "5499 zł",
+   "shop": "Amazon.pl",
+   "notes": "Wersja z dwa razy większym dyskiem niż publikowana rano (3949 zł za 256 GB). Cena z zestawienia ThinkApple z 22.12, nie sprawdzona na Amazon.pl, więc mogła już wygasnąć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods Pro 3",
+   "url": "https://thinkapple.pl/2026/12/22/last-minute-wielka-wyprzedaz-elektroniki-na-amazonie/",
+   "price": "959 zł",
+   "original_price": "1099 zł",
+   "shop": "Amazon.pl",
+   "notes": "Słuchawki z ANC i pomiarem tętna. Cena z zestawienia ThinkApple z 22.12, nie sprawdzona na Amazon.pl, więc mogła już wygasnąć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Shelly Plug M Gen3 (czarne) - gniazdko Matter / Wi-Fi",
+   "url": "https://www.komputronik.pl/product/1027447/inteligentne-gniazdko-inteligentne-gniazdko-shelly-plug-m-gen3-czarne-.html",
+   "price": "39,90 zł",
+   "original_price": "54 zł",
+   "shop": "Komputronik",
+   "promo_end": "30.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETSMH3800238073619-1.jpg",
+   "notes": "Tanie gniazdko działające z Home Assistant, z Matterem. Promocja kończy się jutro.",
+   "confidence": "high"
+  },
+  {
+   "category": "smarthome",
+   "title": "Aqara Camera Hub G5 Pro PoE (biała)",
+   "url": "https://www.komputronik.pl/product/958404/kamera-ip-do-monitoringu-aqara-camera-hub-g5-pro-poe-biala-kamera-ip-1520p-zigbee-ch-c03dw.html",
+   "price": "549 zł",
+   "original_price": "699 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/SPORTEX5907695580034832866037REI1-1.jpg",
+   "notes": "Kamera 1520p zasilana przez PoE, która jest też hubem Zigbee Aqara. Najniższa cena z 30 dni to 598 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 20 V - urządzenie wielofunkcyjne z akumulatorem i ładowarką",
+   "url": "https://antyweb.pl/lidl-konczy-rok-z-przytupem-elektronarzedzia-parkside-smiesznie-tanio",
+   "price": "199 zł",
+   "original_price": "319 zł",
+   "shop": "Lidl",
+   "notes": "Do cięcia i szlifowania w ciasnych miejscach. Cena wymaga kuponu w aplikacji Lidl Plus, przecena od 30.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside Performance - szlifierka mimośrodowa",
+   "url": "https://www.instalki.pl/news/agd/lidl-wyprzedaz-koniec-roku-2026-promocje/",
+   "price": "229 zł",
+   "shop": "Lidl (tylko online)",
+   "notes": "Według Antyweb to obniżka o 80 zł. Tylko w sklepie internetowym, więc dojdzie ewentualny koszt dostawy.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside - nożyce do cięcia blachy 550 W",
+   "url": "https://antyweb.pl/lidl-konczy-rok-z-przytupem-elektronarzedzia-parkside-smiesznie-tanio",
+   "price": "129 zł",
+   "shop": "Lidl",
+   "notes": "Obniżka o 70 zł od 30.12. Daty końca promocji artykuł nie podaje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside X 20 V Team - akumulator 4 Ah (drugi produkt 50% taniej)",
+   "url": "https://www.komputerswiat.pl/dom/lidl-przecenia-elektronarzedzia-sylwestrowa-promocja-na-akumulatory/2c5qjmj",
+   "price": "119 zł",
+   "shop": "Lidl",
+   "promo_end": "31.12.2026",
+   "notes": "Drugi, tańszy produkt z akcji akumulatorowej kosztuje połowę ceny z kuponem Lidl Plus. Opłaca się, jeśli masz już sprzęt z tej serii.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "HOVERAir VERSA Fly Smart Combo",
+   "url": "https://www.komputronik.pl/product/1039431/kamera-sportowa-hoverair-versa-fly-smart-combo.html",
+   "price": "2399 zł",
+   "original_price": "2699 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/5/KAMCYFSPORT104-1.jpg",
+   "notes": "Latająca kamera, która działa też jako gimbal, o 300 zł taniej. To kamera, nie akcesorium. Cena z listy kamer sportowych.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Canon EOS 2000D + obiektyw EF-S 18-55 IS II",
+   "url": "https://www.komputronik.pl/product/496344/canon-eos-2000d-obiektyw-ef-s-18-55-is-ii.html",
+   "price": "1798 zł",
+   "original_price": "2249 zł",
+   "shop": "Komputronik",
+   "notes": "Prosta lustrzanka na start, o 451 zł taniej. Konstrukcja ma już kilka lat. Cena z listy wyprzedażowej sklepu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Presence Sensor FP400 - czujnik obecności (Zigbee, Matter)",
+   "url": "https://www.komputronik.pl/product/1030840/aqara-presence-sensor-fp400-czujnik-obecnosci-zigbee-matter.html",
+   "price": "279 zł",
+   "original_price": "339 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/5/NETAQAFP400-1.jpg",
+   "notes": "Radarowy czujnik obecności; zgodność z ZHA / Zigbee2MQTT nie jest potwierdzona. Cena z listy produktów Aqara, karta się nie otworzyła.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Door & Window Sensor T1 (DW-S03D)",
+   "url": "https://www.komputronik.pl/product/867173/aqara-czujnik-otwarcia-zamkniecia-dw-s03d.html",
+   "price": "53,10 zł",
+   "original_price": "59 zł",
+   "shop": "Komputronik",
+   "notes": "Czujnik otwarcia drzwi i okien, znany z ZHA i Zigbee2MQTT. Cena z kodem 10AQARA, termin kodu nieznany. Odczytana z listy produktów Aqara w Komputroniku, bez otwierania karty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Motion Sensor P1 (MS-S02)",
+   "url": "https://www.komputronik.pl/product/773399/aqara-czujnik-ruchu-i-oswietlenia-p1.html",
+   "price": "66,42 zł",
+   "original_price": "73,80 zł",
+   "shop": "Komputronik",
+   "notes": "Czujnik ruchu i światła, wyraźnie taniej niż 102,59 zł w Morele rano. Cena z kodem 10AQARA, termin kodu nieznany. Odczytana z listy produktów Aqara w Komputroniku, bez otwierania karty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Roller Shade Driver E1 - napęd do rolet (RSD-M01)",
+   "url": "https://www.komputronik.pl/product/738511/aqara-silnik-e1-do-rolet-rsd-m01.html",
+   "price": "170,91 zł",
+   "original_price": "189,90 zł",
+   "shop": "Komputronik",
+   "notes": "Silnik Zigbee do rolet łańcuszkowych. Cena z kodem 10AQARA, termin kodu nieznany. Odczytana z listy produktów Aqara w Komputroniku, bez otwierania karty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Presence Sensor FP300 (PS-S04D)",
+   "url": "https://www.komputronik.pl/product/989658/aqara-presence-sensor-fp300-bateryjny-.html",
+   "price": "164,70 zł",
+   "original_price": "183 zł",
+   "shop": "Komputronik",
+   "notes": "Bateryjny czujnik obecności z Zigbee i Thread. Cena z kodem 10AQARA, termin kodu nieznany. Odczytana z listy produktów Aqara w Komputroniku, bez otwierania karty.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-02D - czujnik temperatury i wilgotności z LCD",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-temperatury-i-wilgotnosci-sonoff-snzb-02d-zigbee-lcd-bialy-148734134.html",
+   "price": "62 zł",
+   "shop": "MediaMarkt",
+   "notes": "Cena katalogowa bez potwierdzonej promocji, dostawa 9,90 zł. Działa w ZHA i Zigbee2MQTT.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Plaud Note Pro",
+   "url": "https://www.morele.net/plaud-note-pro-15706163/",
+   "price": "813,45 zł",
+   "shop": "Morele",
+   "notes": "Chcę to [2c225ed54b0e]. To wciąż więcej niż 699,99 zł z chwili zapisania, kolor na karcie niepodany.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Plaud Note Pro - dyktafon AI, czarny",
+   "url": "https://www.morele.net/plaud-note-pro-15706163/",
+   "price": "813,45 zł",
+   "shop": "Morele",
+   "notes": "Chcę to [b47fc34230fa]. Cena bez zmian, darmowa dostawa; czarny kolor nie jest potwierdzony na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Sonoff SNZB-06P - czujnik obecności Zigbee",
+   "url": "https://mediamarkt.pl/pl/product/_czujnik-obecnosci-sonoff-snzb-06p-zigbee-bialy-148833383.html",
+   "price": "58 zł",
+   "shop": "MediaMarkt",
+   "notes": "Chcę to [c3e3700c283e]. Tyle samo co przy zapisaniu, z wysyłką 67,90 zł.",
+   "confidence": "high"
+  },
+  {
+   "category": "chce-to",
+   "title": "Noctua NH-L9i-17xx - chłodzenie CPU",
+   "url": "https://www.morele.net/chlodzenie-cpu-noctua-nh-l9i-17xx-9571583/",
+   "price": "219 zł",
+   "shop": "Morele",
+   "notes": "Chcę to [0aeccce49cc5]. Cena jak przy zapisaniu, wersja brązowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Baseus E0123300 - ładowarka GaN 45 W USB-C, czarna",
+   "url": "https://www.komputronik.pl/product/1042941/ladowarka-baseus-e0123300-45-w-usb-c-gan-czarna.html",
+   "price": "45 zł",
+   "original_price": "52,96 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026",
+   "image_url": "https://static.komputronik.pl/product-picture/6/GSMLAD1846-1.jpg",
+   "notes": "Zamiennik dla: UGREEN Nexode Air X840 45W - ładowarka sieciowa GaN USB-C szara. Ta sama moc i funkcja w niskiej cenie.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p058fba18",
+  "p7d506b0a",
+  "p77e53273",
+  "pea360b49",
+  "pce24fa6f",
+  "p85fcd809"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants Size 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "50,50 zł",
+   "shop": "Notino",
+   "notes": "Ok. 2,66 zł/szt., z kodem sale 42,92 zł. EAN nie jest potwierdzony na stronie, dostawa od 6,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "14,90 zł",
+   "shop": "Notino",
+   "notes": "Z kodem sale 11,92 zł. Na liście składników brak SLES, EAN nie podany; dostawa od 6,90 zł.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO chusteczki 6 x 60 szt.",
+   "url": "https://www.morele.net/waterwipes-waterwipes-bio-chusteczki-nawilzane-dla-dzieci-i-niemowlat-6-60szt-15564919/",
+   "price": "102,03 zł",
+   "shop": "Morele",
+   "notes": "Ok. 17,01 zł za opakowanie 60 szt. Cena z kopii strony z 28.11, może być nieaktualna.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p8d116323",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "price": "3,49",
+   "old_price": "6,99",
+   "deal": "-50%",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2027-01-02",
+   "page": 3,
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "price": "3,49",
+   "old_price": "6,99",
+   "deal": "-50%",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2027-01-02",
+   "page": 3,
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "price": "3,49",
+   "old_price": "6,99",
+   "deal": "-50%",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2027-01-02",
+   "page": 3,
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "price": "3,49",
+   "old_price": "6,99",
+   "deal": "-50%",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2027-01-02",
+   "page": 3,
+   "alerted": true
+  },
+  {
+   "product_id": "pcea5f4a7",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1474",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (28-29.12)",
+   "item_name": "Czosnek 1 szt",
+   "price": "1,00 zł",
+   "deal": "2+2 gratis",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2026-12-29",
+   "page": 2,
+   "alerted": true
+  },
+  {
+   "product_id": "p9f9b998b",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1474",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (28-29.12)",
+   "item_name": "Kiwi zielone",
+   "price": "1,25 zł",
+   "deal": "1+1 gratis",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2026-12-29",
+   "page": 5,
+   "alerted": true
+  },
+  {
+   "product_id": "pee578859",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1474",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (28-29.12)",
+   "item_name": "Ziemniaki 1 kg",
+   "price": "1,29 zł",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2026-12-29",
+   "page": 1,
+   "alerted": true
+  },
+  {
+   "product_id": "p9e002d0f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1474",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (28-29.12)",
+   "item_name": "Ziemniaki 1 kg",
+   "price": "1,29 zł",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2026-12-29",
+   "page": 1,
+   "alerted": true
+  },
+  {
+   "product_id": "pe8f78102",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1474",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (28-29.12)",
+   "item_name": "Ziemniaki 1 kg",
+   "price": "1,29 zł",
+   "match": "keyword",
+   "valid_from": "2026-12-28",
+   "valid_to": "2026-12-29",
+   "page": 1,
+   "alerted": true
+  }
+ ]
+}
