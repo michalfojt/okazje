@@ -675,7 +675,7 @@
    "valid_from": "2026-12-30",
    "valid_to": "2027-01-02",
    "notes": "Cena za kg, na wagę.",
-   "alerted": false
+   "alerted": true
   },
   {
    "product_id": "p8d116323",
