@@ -1,0 +1,709 @@
+{
+ "run": "2026-12-31T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "szukam",
+   "title": "Apple Mac Studio M2 Ultra 64 GB / 1 TB SSD, GPU 60 rdzeni (odnowiony)",
+   "url": "https://www.refurbed.pl/en-pl/p/apple-mac-studio-2023-m2-ultra",
+   "price": "11 136,80 zł",
+   "original_price": "20 563,86 zł",
+   "shop": "refurbed.pl",
+   "notes": "Szukam [e2dcd8]. Odnowiony, co najmniej 12 miesięcy gwarancji sprzedawcy i 30 dni na zwrot, wysyłka z Holandii. Strona pokazuje \"prawie wyprzedane\", nie wspomina o fakturze i może być starszą kopią, więc przed zakupem trzeba to sprawdzić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple MacBook Pro 16 M2 Max 12/30, 64 GB RAM, 2 TB SSD (używany, klasa B)",
+   "url": "https://mackfan.pl/sklep/macbook-pro-16%E2%80%B3-2023-m2-max-19/",
+   "price": "13 399 zł",
+   "shop": "mackfan.pl",
+   "image_url": "https://mackfan.pl/wp-content/uploads/2026/05/Miniaturka-Allegro-Rozowy-12.jpg",
+   "notes": "Szukam [a5f317]. Używany, klasa B (drobne rysy i przetarcia), jedna sztuka w magazynie. Cena z VAT 23%, rodzaj dokumentu sprzedaży do potwierdzenia.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple Mac mini M5 Pro 18/20, 64 GB RAM, 512 GB SSD (nowy)",
+   "url": "https://lantre.pl/apple-mac-mini-m5-pro-64-gb-512-gb-18-core-cpu-20-core-gpu-gigabit-ethernet-srebrny-silver-mhqn4-p1-r2.html",
+   "price": "13 549 zł",
+   "original_price": "14 499 zł",
+   "shop": "lantre.pl",
+   "image_url": "https://lantre.pl/media/catalog/product/a/p/apple-mac-mini-m5-pro-18-core-cpu-20-core-gpu-64-gb-ram-512-gb-ssd-gigabit-ethernet-srebrny-silver-mhqn4-p1-r2_1.jpg",
+   "notes": "Szukam [da26bc]. Nowy. Sklep pisze jednocześnie \"w magazynie\" i \"na indywidualne zamówienie\", więc termin trzeba potwierdzić przed płatnością.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Lenovo ThinkCentre M920q Tiny i5-8500T, 8 GB, 256 GB SSD (poleasingowy)",
+   "url": "https://www.mdmkomputery.pl/poleasingowe-komputery/10971/lenovo-thinkcentre-m920q-intel-core-i5-8500t-21ghz-8gb-256gb-ssd-windows-11-professional-pl",
+   "price": "899 zł",
+   "shop": "MDM Komputery",
+   "image_url": "https://www.mdmkomputery.pl/foto/4/produkty/10971/116027.jpg",
+   "notes": "Szukam [1dcb9c]. Poleasingowy, klasa A, 12 miesięcy gwarancji, duża dostępność. Windows 11 Pro w zestawie.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Bambu Lab P2S Combo - drukarka 3D",
+   "url": "https://botland.com.pl/drukarki-3d-bambu-lab-p2/27425-bambu-lab-p2s-combo-drukarka-3d-6937285508423.html",
+   "price": "2718 zł",
+   "shop": "Botland",
+   "image_url": "https://cdn2.botland.com.pl/137951-large_default/bambu-lab-p2s-combo-drukarka-3d.jpg",
+   "notes": "Szukam [e22e16]. Dostępna u dystrybutora (stan strony z 30.12). Nie ma ceny sprzed obniżki.",
+   "confidence": "high"
+  },
+  {
+   "category": "szukam",
+   "title": "Bambu Lab P2S Combo",
+   "url": "https://www.empik.com/drukarka-3d-bambu-lab-p2s-combo-bambu-lab,p1716193479,elektronika-p",
+   "price": "3299 zł",
+   "original_price": "3338,99 zł",
+   "shop": "Empik (3D ProStore)",
+   "image_url": "https://ecsmedia.pl/cir/n/drukarka-3d-bambu-lab-p2s-combo-2026/02/26/2833166460515077133/cf324ec6e3a748a88cc62812580902c7.webp",
+   "notes": "Szukam [e22e16]. Sprzedawca z marketplace, wysyłka za 16-21 dni roboczych. Drożej niż w Botlandzie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Apple Mac Studio M4 Max 64 GB / 1 TB, 16-core CPU / 40-core GPU, srebrny",
+   "url": "https://www.morele.net/komputer-apple-mac-studio-m4-max-apple-m4-max-64-gb-1-tb-ssd-macos-15480647/",
+   "price": "16 999 zł",
+   "shop": "Morele",
+   "image_url": "https://images.morele.net/i1064/15480647_4_i1064.jpg",
+   "notes": "Chcę to [5ca9c377060d]. Nowy, w magazynie, 12 miesięcy gwarancji producenta. Drożej niż przy zapisaniu (16 299 zł), tyle samo chce teraz lantre.pl.",
+   "confidence": "high"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "Teltech TCA-11 - kabel USB-C PD 240 W, 1 m, oplot",
+   "url": "https://www.komputronik.pl/product/1024455/kabel-teltech-pd-e-maker-oplot-usb-c-usb-c-240w-1m-bialy-tca-11.html",
+   "price": "42,50 zł",
+   "shop": "Komputronik",
+   "image_url": "https://static.komputronik.pl/product-picture/6/KASWSPLUS11697-1.jpg",
+   "notes": "Z notatki: USB-C - kabel pleciony PD 240W. Oplot i 240 W są w opisie sklepu, dostępny w magazynie. Certyfikatu USB-IF nie sprawdziłem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "notatki-iphone",
+   "title": "HOTO QWLSD001 - akumulatorowy wkrętak precyzyjny z bitami",
+   "url": "https://www.cyberbajt.pl/produkt/21297/akumulatorowy-wkretak-precyzyjny-hoto-qwlsd001-.html",
+   "price": "176,27 zł",
+   "shop": "Cyberbajt",
+   "image_url": "https://www.cyberbajt.pl/dat/prod/21297.jpg",
+   "notes": "Z notatki: HOTO QWLSD001 - zestaw precyzyjny. Cena brutto, ale strona nie podaje stanu magazynowego. Komputronik miał go za 159 zł, tylko że zakończył sprzedaż.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB, 512 GB (poleasingowy, klasa B)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-512-ssd-14-wuxga-w11pro-b-101162.html",
+   "price": "2546 zł",
+   "original_price": "3819 zł",
+   "shop": "rnew.pl",
+   "image_url": "https://rnew.pl/hpeciai/23a68e68f01e6cac40cd288279031915/pol_il_Laptop-Lenovo-ThinkPad-X1-Carbon-Gen-10-i7-1260P-32-GB-512-SSD-14-WUXGA-W11Pro-B-101162.webp",
+   "notes": "Wraca z dużo niższą ceną: 30.12 był za 3819 zł. Używany, klasa B, 12 miesięcy gwarancji, 32 GB RAM w tytule oferty (w Gen 10 pamięć jest wlutowana), ekran 14\" WUXGA.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB, 1 TB (poleasingowy, klasa A-)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-1tb-ssd-14-wuxga-w11pro-a-100644.html",
+   "price": "3438 zł",
+   "original_price": "4149 zł",
+   "shop": "rnew.pl",
+   "image_url": "https://rnew.pl/hpeciai/23a68e68f01e6cac40cd288279031915/pol_il_Laptop-Lenovo-ThinkPad-X1-Carbon-Gen-10-i7-1260P-32-GB-1TB-SSD-14-WUXGA-W11Pro-A-100644.webp",
+   "notes": "Wraca z niższą ceną (29.12: 4149 zł). Używany w bardzo dobrym stanie, 12 miesięcy gwarancji, 32 GB RAM w tytule oferty. Ekran 14\" WUXGA, Windows 11 Pro.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Logitech MX Vertical - pionowa mysz ergonomiczna",
+   "url": "https://www.amazon.pl/dp/B07FNHV4MW",
+   "price": "246 zł",
+   "original_price": "349 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/61KeDjePoS._AC_SL1500_-4.jpg",
+   "notes": "Pionowy chwyt odciąża nadgarstek. Cena z zestawienia thinkapple.pl z 22.12, Amazon mógł ją od tego czasu zmienić.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "INIU - powerbank 20000 mAh, 45 W PD",
+   "url": "https://www.amazon.pl/dp/B0DCYR5VNR",
+   "price": "129 zł",
+   "original_price": "199 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/06/71vl4HvUaxL._AC_SL1500_.jpg",
+   "notes": "Mały powerbank, który podładuje też lżejszego laptopa. Cena z zestawienia thinkapple.pl z 22.12, do sprawdzenia w koszyku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirPods Pro 3",
+   "url": "https://www.amazon.pl/dp/B0FQF32239",
+   "price": "959 zł",
+   "original_price": "1099 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2025/12/AirPods_Pro_3-cena-cyber-monday-2025.jpg",
+   "notes": "Wraca z niższą ceną (21.12 były za 999 zł). Wersja z pomiarem tętna, cena z zestawienia thinkapple.pl z 22.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Air 13 M5 (10/8), północ",
+   "url": "https://www.apple.com/pl/shop/product/fdhe4ze/a",
+   "price": "5799 zł",
+   "original_price": "6799 zł",
+   "shop": "Apple Certified Refurbished",
+   "notes": "Odnowiony przez Apple, z roczną gwarancją. Cena z kopii strony z 19.12, dostępność sztuk szybko się zmienia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Odnowiony MacBook Pro 14 M5 (10/10), gwiezdna czerń",
+   "url": "https://www.apple.com/pl/shop/product/fde04ze/a",
+   "price": "7199 zł",
+   "original_price": "7999 zł",
+   "shop": "Apple Certified Refurbished",
+   "notes": "Odnowiony przez Apple, o 800 zł taniej od nowego. Cena z kopii strony z 19.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "smarthome",
+   "title": "Aqara Smart Lock U200 Kit, czarny - zamek z Thread",
+   "url": "https://www.komputronik.pl/product/919521/aqara-smart-lock-u200-offline-black-.html",
+   "price": "668,71 zł",
+   "original_price": "743 zł",
+   "shop": "Komputronik",
+   "notes": "Nakładka na zamek z HomeKit i Thread, z NFC. Cena z listy promocji sklepu, bez podanego terminu; karty produktu nie udało się otworzyć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 20 V - narzędzie wielofunkcyjne z akumulatorem i ładowarką",
+   "url": "https://antyweb.pl/lidl-konczy-rok-z-przytupem-elektronarzedzia-parkside-smiesznie-tanio#wielofunkcyjne",
+   "price": "199 zł",
+   "original_price": "319 zł",
+   "shop": "Lidl",
+   "notes": "Promocja od 30.12, wymaga kuponu w aplikacji Lidl Plus. Przydaje się do drobnych cięć i szlifowania na działce.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside 550 W - nożyce do blachy",
+   "url": "https://antyweb.pl/lidl-konczy-rok-z-przytupem-elektronarzedzia-parkside-smiesznie-tanio#nozyce",
+   "price": "129 zł",
+   "original_price": "199 zł",
+   "shop": "Lidl",
+   "notes": "Sieciowe, przydatne przy dachu altany czy obróbkach. Promocja od 30.12, cena wcześniejsza wyliczona z podanej obniżki o 70 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Joby Spin - obrotowa głowica do smartfona",
+   "url": "https://joby.pl/produkt/spin/",
+   "price": "299 zł",
+   "original_price": "399 zł",
+   "shop": "joby.pl",
+   "image_url": "https://joby.pl/wp-content/uploads/2022/09/rotator-joby-spin-jb01641-bww-iphone1-600x600.png",
+   "notes": "Do timelapse'ów i panoram, pasuje do uchwytów GripTight i statywów GorillaPod. Sklep pokazuje ostatnią sztukę.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "TetherBoost Pro USB 3.0 - wzmacniacz do tetheringu",
+   "url": "https://fotoforma.pl/pl/p/Przejsciowka-TetherBoost-Pro-USB-3.0/10691",
+   "price": "149 zł",
+   "original_price": "255 zł",
+   "shop": "Fotoforma",
+   "notes": "Dla długich kabli przy fotografowaniu z podglądem na komputerze. Wyprzedaż, mało sztuk.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "Viltrox Spark Z3-N - lampa błyskowa do Nikona, szara",
+   "url": "https://fotoforma.pl/lampa-blyskowa-viltrox-spark-z3-n-szary",
+   "price": "249 zł",
+   "original_price": "279 zł",
+   "shop": "Fotoforma",
+   "notes": "Mała lampa na aparat z wyprzedaży, obniżka skromna (11%). Dostępna.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Aqara Door & Window Sensor T1 - czujnik otwarcia Zigbee",
+   "url": "https://www.komputronik.pl/product/867173/aqara-czujnik-otwarcia-zamkniecia-dw-s03d.html",
+   "price": "53,10 zł",
+   "original_price": "59 zł",
+   "shop": "Komputronik",
+   "promo_end": "31.12.2026 23:59",
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETAQADWS03D-1.jpg",
+   "notes": "Z kodem 10AQARA, tylko dziś do 23:59 (bez kodu 59 zł). Wymaga huba Zigbee; sklep nie pisze o ZHA ani Zigbee2MQTT.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff ZBDongle-E - koordynator Zigbee 3.0 USB",
+   "url": "https://www.homebrainz.pl/p/sonoff-zigbee-3-0-dongle-usb-e",
+   "price": "91,75 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://media.homebrainz.shop/products/upgates/837/i671f6a7de735a-94-1248-sonoff-usb-dongle-e-2.png",
+   "notes": "Popularny koordynator do ZHA i Zigbee2MQTT, w magazynie. To w praktyce cena katalogowa, bo różnica względem drugiej ceny na stronie jest groszowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "RSH Tuya Zigbee - czujnik otwarcia okna",
+   "url": "https://www.homebrainz.pl/p/rsh-tuya-zigbee-inteligentny-czujnik-okna",
+   "price": "34,30 zł",
+   "original_price": "42,10 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://media.homebrainz.shop/products/upgates/5959/269d89f421964d-hd97d3c9459ba47bb8475e33d24ba4f7ae.jpg",
+   "notes": "Tani czujnik z ZHA na liście zgodności sklepu, w magazynie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff MINI-ZBDIM - ściemniacz dopuszkowy Zigbee",
+   "url": "https://www.homebrainz.pl/p/sonoff-mini-ekstremalny-wlacznik-sciemniajacy-zigbee-mini-zbdim",
+   "price": "162,55 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://media.homebrainz.shop/products/upgates/5218/g69638d676aaa4-mini-zbdim-05.webp",
+   "notes": "Moduł do puszki, który dodaje ściemnianie zwykłemu włącznikowi. Cena praktycznie katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple AirTag 2",
+   "url": "https://www.amazon.pl/dp/B0GJTCB2QM",
+   "price": "114 zł",
+   "original_price": "149 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/04/61Qd9Z9caRL._AC_SL1500_.jpg",
+   "notes": "Pojedynczy lokalizator. Cena z zestawienia thinkapple.pl z 22.12, do sprawdzenia w koszyku.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Apple EarPods z USB-C",
+   "url": "https://link.amazon/B00g7NwPE",
+   "price": "89 zł",
+   "original_price": "109 zł",
+   "shop": "Amazon.pl",
+   "image_url": "https://thinkapple.pl/wp-content/uploads/2026/10/41FvaOcSBZL._AC_SL1500_.jpg",
+   "notes": "Przewodowe słuchawki do iPhone'a i MacBooka. Cena z 22.12 wg thinkapple.pl.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee ZG-204ZM - czujnik obecności Zigbee (radar 24 GHz i PIR)",
+   "url": "https://www.homebrainz.pl/p/bezprzewodowy-czujnik-obecnosci-z-pir-i-zigbee-3-0",
+   "price": "76,40 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://media.homebrainz.shop/products/upgates/609/5671f6a3f526c8-88-4-sa5be6c33914d43b59393a576f335b64c2.png",
+   "notes": "Wykrywa też osobę siedzącą bez ruchu. Sklep wymienia go wśród produktów do ZHA; w magazynie, bez ceny sprzed obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Onenuo - czujnik zalania Tuya Zigbee",
+   "url": "https://www.homebrainz.pl/p/onenuo-bezprzewodowy-czujnik-powodzi-zigbee",
+   "price": "63 zł",
+   "shop": "homebrainz.pl",
+   "image_url": "https://media.homebrainz.shop/products/upgates/7334/t6a75c0054b51d-f671f6a5e0f266-82-6-sf3bf5d7a308843d0bca3723fcc659a94f-removebg-preview.png",
+   "notes": "Czujnik zalania na liście ZHA sklepu, w magazynie. Cena praktycznie katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Kinderkraft Bizuu Nea 2 2w1 - wózek",
+   "url": "https://www.pepper.pl/promocje/wozek-kinderkraft-bizuu-nea-2-2w1-dune-whisper-lunar-black-1199-zl-w-smyk-52-z-2499-zl-1419487",
+   "price": "1199 zł",
+   "original_price": "2499 zł",
+   "shop": "Smyk",
+   "image_url": "https://static.pepper.pl/threads/raw/Qa00C/1419487_1/re/768x768/qt/60/1419487_1.jpg",
+   "notes": "52% poniżej ceny wyjściowej podanej na Pepperze. Wpis nie ma daty końca, więc przed zakupem sprawdź w Smyku, czy cena nadal obowiązuje.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dziecko",
+   "title": "Wyprzedaż zabawek w Smyku do -75% (np. Squishmallows Stitch)",
+   "url": "https://www.pepper.pl/promocje/wyprzedaz-zabawek-do-75-np-squishmallows-stitch-za-2999-zl-barbie-fisher-price-gry-at-smyk-1421993",
+   "price": "29,99 zł",
+   "shop": "Smyk",
+   "image_url": "https://static.pepper.pl/threads/raw/WyyQ4/1421993_1/re/768x768/qt/60/1421993_1.jpg",
+   "notes": "29,99 zł dotyczy maskotki Stitch, reszta asortymentu ma różne rabaty. Termin nieznany.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p058fba18",
+  "p7d506b0a",
+  "p77e53273",
+  "pea360b49",
+  "pce24fa6f",
+  "p85fcd809"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://gemini.pl/pampers-night-pants-6-13-kg-pieluchomajtki-19-sztuk-0092448",
+   "price": "38,89 zł",
+   "shop": "Gemini",
+   "notes": "Dostępność i EAN nie są widoczne na stronie; dostawa od 5 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.notino.pl/pampers/night-pants-size-6-pieluchomajtki-na-noc/",
+   "price": "42,92 zł",
+   "original_price": "50,50 zł",
+   "shop": "Notino",
+   "notes": "Z kodem sale, w magazynie; dostawa od 6,90 zł.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://www.doz.pl/p/pampers-night-pants-6-15-kg-pieluchomajtki-jednorazowe-na-noc-19-szt-157286",
+   "price": "43,39 zł",
+   "shop": "DOZ",
+   "notes": "Odbiór w aptece, darmowy od 25 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "pbd1696a5",
+   "title": "Dove Hydrate żel pod prysznic 450 ml",
+   "url": "https://www.notino.pl/dove/hydrate-zel-pod-prysznic/p-16250050/",
+   "price": "11,92 zł",
+   "original_price": "14,90 zł",
+   "shop": "Notino",
+   "notes": "Z kodem sale (bez kodu 14,90 zł); dostawa od 6,90 zł.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO chusteczki, 60 szt.",
+   "url": "https://www.doz.pl/p/waterwipes-chusteczki-dla-noworodkow-i-niemowlat-60-szt-148225",
+   "price": "14,79 zł",
+   "shop": "DOZ",
+   "notes": "Jedno opakowanie, ok. 0,25 zł za chusteczkę.",
+   "confidence": "high"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO 6 x 60 szt. (17,83 zł za opakowanie)",
+   "url": "https://www.morele.net/waterwipes-waterwipes-bio-chusteczki-nawilzane-dla-dzieci-i-niemowlat-6-60szt-15564919/",
+   "price": "107 zł",
+   "shop": "Morele",
+   "notes": "Zestaw 6 opakowań, ostatnia sztuka; dostawa od 12,90 zł.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - gazetka od 30.12 (30.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1530",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-02",
+   "items": [
+    {
+     "name": "Dada Chusteczki nawilżane Aqua",
+     "brand": "Dada",
+     "size": "50/52 szt.",
+     "price": "3,50 zł",
+     "deal": "2+2 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Karta Moja Biedronka, limit dzienny 2 opakowania gratis."
+    },
+    {
+     "name": "Culineo zupa Gorąca Chwila",
+     "brand": "Culineo",
+     "price": "0,83 zł",
+     "deal": "4+2 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 52
+    },
+    {
+     "name": "Culineo koncentrat pomidorowy 190 g",
+     "brand": "Culineo",
+     "price": "1,23 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 52
+    },
+    {
+     "name": "Culineo przecier pomidorowy 500 g",
+     "brand": "Culineo",
+     "price": "2,25 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02"
+    },
+    {
+     "name": "Mlekovita mleko UHT 3,2% 1 l",
+     "brand": "Mlekovita",
+     "price": "1,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Przy 6 szt. z kartą, limit 12."
+    },
+    {
+     "name": "Masło Ekstra 200 g",
+     "price": "1,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Przy 3 szt. z kartą, limit 3."
+    },
+    {
+     "name": "Mleczna Dolina masło ekstra 82% 200 g",
+     "brand": "Mleczna Dolina",
+     "price": "3,49 zł",
+     "deal": "drugi -60%",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Z kartą, limit 10."
+    },
+    {
+     "name": "Tymbark napój 250 ml",
+     "brand": "Tymbark",
+     "price": "2,19 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Różne rodzaje."
+    },
+    {
+     "name": "Kubuś sok jabłko-marchew 300 ml",
+     "brand": "Kubuś",
+     "price": "2,29 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Przy 3 szt."
+    },
+    {
+     "name": "Marinero sardynki",
+     "brand": "Marinero",
+     "price": "2,39 zł",
+     "deal": "2+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Z kartą, limit 2."
+    },
+    {
+     "name": "Herbapol herbatka 20 torebek",
+     "brand": "Herbapol",
+     "price": "3,95 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Przy 2 opakowaniach, limit 4."
+    },
+    {
+     "name": "Puffi karma dla psa 415 g",
+     "brand": "Puffi",
+     "price": "1,87 zł",
+     "deal": "3+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02"
+    },
+    {
+     "name": "Lumia wkład olejowy do zniczy 240 g",
+     "brand": "Lumia",
+     "price": "2,75 zł",
+     "deal": "5+5 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "notes": "Z kartą, limit 10."
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Kraina Świeżości: owoce i warzywa (30.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1538",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-02",
+   "items": [
+    {
+     "name": "Mandarynka na wagę 1 kg",
+     "size": "1 kg",
+     "price": "4,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02"
+    },
+    {
+     "name": "Limonka 1 szt.",
+     "price": "0,99 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 4
+    },
+    {
+     "name": "Kiwi zielone 1 szt.",
+     "price": "1,25 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 1
+    },
+    {
+     "name": "Kiwi Gold 1 szt.",
+     "price": "1,75 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 1
+    },
+    {
+     "name": "Marakuja 1 szt.",
+     "price": "2,49 zł",
+     "deal": "1+1 gratis",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 4
+    },
+    {
+     "name": "Ziemniak jadalny 1 kg",
+     "size": "1 kg",
+     "price": "1,29 zł",
+     "old_price": "1,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 2
+    },
+    {
+     "name": "Marchew 500 g",
+     "size": "500 g",
+     "price": "2,49 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 5
+    },
+    {
+     "name": "Banany na wagę 1 kg",
+     "size": "1 kg",
+     "price": "2,99 zł",
+     "valid_from": "2026-12-31",
+     "valid_to": "2026-12-31",
+     "page": 3,
+     "notes": "Tylko 31.12, z aplikacją, limit 2 kg."
+    },
+    {
+     "name": "Jabłko Jonagold na wagę 1 kg",
+     "size": "1 kg",
+     "price": "2,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 1
+    },
+    {
+     "name": "Vital Fresh Mięta",
+     "brand": "Vital Fresh",
+     "price": "4,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 4
+    },
+    {
+     "name": "Papryczki słodkie mix 200 g",
+     "size": "200 g",
+     "price": "5,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 3
+    },
+    {
+     "name": "Papryczki Padron 250 g",
+     "size": "250 g",
+     "price": "5,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-02",
+     "page": 5
+    }
+   ],
+   "cover_url": "https://tanszykoszyk.pl/media/skany/biedronka/2026-12/page-01-1b86f92f.jpg"
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Kraina Świeżości: mięso (30.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1537",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-02",
+   "items": []
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Lokalny piekarz (30.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1540",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-02",
+   "items": []
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Festiwal nabiału (29.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1521",
+   "valid_from": "2026-12-29",
+   "valid_to": "2027-01-02",
+   "items": []
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "pce24fa6f",
+   "shop": "Biedronka",
+   "leaflet_url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1538",
+   "leaflet_title": "Biedronka - Kraina Świeżości: owoce i warzywa (30.12-02.01)",
+   "item_name": "Mandarynka na wagę 1 kg",
+   "price": "4,99 zł",
+   "match": "item",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-02",
+   "notes": "Cena za kg, na wagę.",
+   "alerted": false
+  },
+  {
+   "product_id": "p8d116323",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  }
+ ]
+}
