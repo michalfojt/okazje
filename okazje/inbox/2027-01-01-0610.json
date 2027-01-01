@@ -1,0 +1,869 @@
+{
+ "run": "2027-01-01T06:10:00+01:00",
+ "offers": [
+  {
+   "category": "szukam",
+   "title": "Apple Mac Studio M2 Ultra 64 GB / 1 TB (odnowiony)",
+   "url": "https://www.refurbed.pl/en-pl/p/apple-mac-studio-2023-m2-ultra",
+   "price": "11 136,80 zł",
+   "original_price": "20 563,86 zł",
+   "shop": "refurbed.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [e2dcd8]. Odnowiony, 12 miesięcy gwarancji sprzedawcy i 30 dni na zwrot, wysyłka z Holandii. Strona oznacza go jako prawie wyprzedany i podaje odległy termin zwykłej dostawy (3-7 kwietnia). O fakturze VAT ani VAT marży strona nie pisze.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple MacBook Pro 16 M2 Max, 64 GB RAM, 2 TB SSD (używany, klasa B)",
+   "url": "https://mackfan.pl/sklep/macbook-pro-16%E2%80%B3-2023-m2-max-19/",
+   "price": "13 399 zł",
+   "original_price": null,
+   "shop": "mackfan.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [a5f317]. Jedna sztuka z drobnymi rysami. Cena z wcześniejszych przebiegów, dziś niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple Mac mini M5 Pro 18/20, 64 GB RAM, 512 GB SSD (nowy)",
+   "url": "https://lantre.pl/apple-mac-mini-m5-pro-64-gb-512-gb-18-core-cpu-20-core-gpu-gigabit-ethernet-srebrny-silver-mhqn4-p1-r2.html",
+   "price": "13 549 zł",
+   "original_price": null,
+   "shop": "lantre.pl",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [da26bc]. Sklep pokazuje jednocześnie „W magazynie” i „Na indywidualne zamówienie”, więc dopytaj o termin. Strona nie pisze o fakturze.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Apple Mac mini M5 Pro 18/20, 64 GB RAM, 512 GB SSD (nowy), Komputronik",
+   "url": "https://www.komputronik.pl/product/1026872/mac-mini-m5-pro-18-20-64gb-512gb.html",
+   "price": "13 999 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [da26bc]. Na zamówienie, termin sklep ustala po zakupie. Cena z 31.12, dziś niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Lenovo ThinkCentre M920q Tiny i5-8500T, 8 GB, 256 GB SSD (poleasingowy)",
+   "url": "https://www.mdmkomputery.pl/poleasingowe-komputery/10971/lenovo-thinkcentre-m920q-intel-core-i5-8500t-21ghz-8gb-256gb-ssd-windows-11-professional-pl",
+   "price": "899 zł",
+   "original_price": null,
+   "shop": "MDM Komputery",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [1dcb9c]. Używany, klasa A, 12 miesięcy gwarancji. Cena z wcześniejszych przebiegów, dziś niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Drukarka 3D Bambu Lab P2S Combo (Botland)",
+   "url": "https://botland.com.pl/drukarki-3d-bambu-lab-p2/27425-bambu-lab-p2s-combo-drukarka-3d-6937285508423.html",
+   "price": "2718 zł",
+   "original_price": null,
+   "shop": "Botland",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Szukam [e22e16]. Najtańsza znaleziona wersja Combo. Stan strony z 30.12, dziś niesprawdzony.",
+   "confidence": "medium"
+  },
+  {
+   "category": "szukam",
+   "title": "Drukarka 3D Bambu Lab P2S Combo (Empik)",
+   "url": "https://www.empik.com/drukarka-3d-bambu-lab-p2s-combo-bambu-lab,p1716193479,elektronika-p",
+   "price": "3299 zł",
+   "original_price": "3338,99 zł",
+   "shop": "Empik",
+   "promo_end": null,
+   "image_url": "https://ecsmedia.pl/cir/n/drukarka-3d-bambu-lab-p2s-combo-2026/02/26/2833166460515077133/cf324ec6e3a748a88cc62812580902c7.webp",
+   "notes": "Szukam [e22e16]. Można zamówić, wysyłka za 16-21 dni roboczych. x-kom i Neonet mają ją po 3199 zł, ale bez stanu w magazynie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB, 256 GB (poleasingowy, A-)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-256-ssd-14-wuxga-w11pro-a-100643.html",
+   "price": "3219 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": "https://rnew.pl/hpeciai/23a68e68f01e6cac40cd288279031915/pol_il_Laptop-Lenovo-ThinkPad-X1-Carbon-Gen-10-i7-1260P-32-GB-256-SSD-14-WUXGA-W11Pro-A-100643.webp",
+   "notes": "Używany, ekran 14\" WUXGA, Windows 11 Pro, gwarancja 12 miesięcy. 32 GB jest podane w ofercie; w tej generacji pamięć jest wlutowana. Dane z listy kategorii sklepu, karty produktu nie otwierałem.",
+   "confidence": "high"
+  },
+  {
+   "category": "komputery",
+   "title": "Lenovo ThinkPad X1 Carbon Gen 10, i7-1260P, 32 GB, 512 GB, ekran dotykowy (poleasingowy, B)",
+   "url": "https://rnew.pl/pl/products/laptop-lenovo-thinkpad-x1-carbon-gen-10-i7-1260p-32-gb-512-ssd-14-wuxga-dotyk-w11pro-b-101047.html",
+   "price": "3227 zł",
+   "original_price": null,
+   "shop": "rnew.pl",
+   "promo_end": null,
+   "image_url": "https://rnew.pl/hpeciai/23a68e68f01e6cac40cd288279031915/pol_il_Laptop-Lenovo-ThinkPad-X1-Carbon-Gen-10-i7-1260P-32-GB-512-SSD-14-WUXGA-DOTYK-W11Pro-B-101047.webp",
+   "notes": "Używany, stan wizualny dobry (klasa B), 12 miesięcy gwarancji. Za 8 zł więcej niż wersja 256 GB klasy A- masz dwa razy większy dysk i dotyk, kosztem wyglądu. Dane z listy kategorii sklepu.",
+   "confidence": "high"
+  },
+  {
+   "category": "komputery",
+   "title": "SMX Bonobo V2 RGB 94 Grey - mysz bezprzewodowa",
+   "url": "https://www.x-kom.pl/p/1514876-myszka-bezprzewodowa-smx-bonobo-v2-rgb-94-grey.html",
+   "price": "49,99 zł",
+   "original_price": "119,99 zł",
+   "shop": "x-kom",
+   "promo_end": "2027-01-31",
+   "image_url": null,
+   "notes": "Cena z kodem xsale1, najwyżej 3 sztuki na kod, do 31.01 lub wyczerpania puli. Dostępna. 119,99 zł to także najniższa cena z 30 dni przed obniżką.",
+   "confidence": "high"
+  },
+  {
+   "category": "komputery",
+   "title": "GOODRAM PX600 1 TB M.2 PCIe Gen4 - dysk SSD",
+   "url": "https://www.x-kom.pl/p/1147122-dysk-ssd-goodram-1tb-m2-pcie-gen4-nvme-px600.html",
+   "price": "579 zł",
+   "original_price": "669 zł",
+   "shop": "x-kom",
+   "promo_end": "2027-01-03",
+   "image_url": null,
+   "notes": "Kod „komponenty” w koszyku, do 3.01. Cena z artykułu ithardware z 28.12, strony sklepu nie udało się otworzyć.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Dark Project ALU87A (G3MS Mech RGB) - klawiatura przewodowa",
+   "url": "https://www.x-kom.pl/p/1301393-klawiatura-przewodowa-dark-project-alu87a-violet-white-g3ms-mech-rgb.html",
+   "price": "189 zł",
+   "original_price": "229 zł",
+   "shop": "x-kom",
+   "promo_end": "2027-01-31",
+   "image_url": null,
+   "notes": "Mechaniczna klawiatura w układzie bez bloku numerycznego. Kod xsale1. Cena z artykułu ithardware z 28.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "komputery",
+   "title": "Gigabyte Radeon AI PRO R9700 AI TOP 32 GB",
+   "url": "https://www.x-kom.pl/p/1370891-karta-graficzna-amd-gigabyte-radeon-ai-pro-r9700-ai-top-32gb-gddr6.html",
+   "price": "9999 zł",
+   "original_price": "10 999 zł",
+   "shop": "x-kom",
+   "promo_end": "2027-01-03",
+   "image_url": null,
+   "notes": "Karta z 32 GB pamięci, przydatna do lokalnych modeli AI. Rabat to tylko 9%, z kodem „komponenty”. Cena z artykułu ithardware z 28.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Neo A18 Pro, srebrny (odnowiony przez Apple)",
+   "url": "https://www.apple.com/pl/shop/product/fhfa4ze/a/",
+   "price": "3199 zł",
+   "original_price": null,
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Wersja z Touch ID kosztuje 3599 zł. Lista nie podaje pamięci ani dysku. Cena z kopii strony z 28.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 13 cali M5, północ (odnowiony przez Apple)",
+   "url": "https://www.apple.com/pl/shop/refurbished/mac/16-gb#air13-m5",
+   "price": "5799 zł",
+   "original_price": "6799 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Około 15% poniżej ceny referencyjnej sklepu, jest też kolor błękitny. Sprawdź pamięć i dysk przed zakupem. Cena z kopii strony z 28.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "MacBook Air 15 cali M5, północ (odnowiony przez Apple)",
+   "url": "https://www.apple.com/pl/shop/refurbished/mac/16-gb#air15-m5",
+   "price": "6599 zł",
+   "original_price": "7799 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "1200 zł poniżej ceny referencyjnej, także w kolorze księżycowej poświaty. Lista nie podaje pamięci ani dysku. Cena z kopii strony z 28.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "Mac mini M4 10/10, Gigabit Ethernet (odnowiony przez Apple)",
+   "url": "https://www.apple.com/pl/shop/product/fcyt4ze/a/Odnowiony-Mac-mini-z-czipem-Apple-M4-10%E2%80%91rdzeniowym-CPU-10%E2%80%91rdzeniowym-GPU-i-portem-Gigabit-Ethernet",
+   "price": "5099 zł",
+   "original_price": "5999 zł",
+   "shop": "Apple Refurbished",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "900 zł taniej od ceny nowego według sklepu. Nie znamy pamięci ani dysku. Kopia strony pochodzi z 12.12, więc sztuki mogło już nie zostać.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro 256 GB",
+   "url": "https://thinkapple.pl/2026/12/28/apple-iphone-18-pro-max-256-gb-512-gb-promocja-cena-media-expert/",
+   "price": "6049 zł",
+   "original_price": "6299 zł",
+   "shop": "Media Expert, x-kom, RTV Euro AGD, MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "250 zł taniej niż zwykle. Dostępność zależy od koloru. Cena z artykułu ThinkApple z 28.12, bez terminu zakończenia.",
+   "confidence": "medium"
+  },
+  {
+   "category": "apple",
+   "title": "iPhone 18 Pro Max 256 GB",
+   "url": "https://thinkapple.pl/2026/12/28/apple-iphone-18-pro-max-256-gb-512-gb-promocja-cena-media-expert/#pro-max",
+   "price": "6549 zł",
+   "original_price": "6799 zł",
+   "shop": "Media Expert, x-kom, RTV Euro AGD, MediaMarkt",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Obniżka o 250 zł. Źródło to ten sam artykuł ThinkApple z 28.12, sklepów osobno nie sprawdzałem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside - detektor wielofunkcyjny lub higrometr",
+   "url": "https://tanszykoszyk.pl/sklep/lidl/gazetka/1514#detektor",
+   "price": "34,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": "2027-01-09",
+   "image_url": null,
+   "notes": "W sklepach od soboty 9.01. Cena z tekstowej wersji katalogu, bez ceny wcześniejszej.",
+   "confidence": "medium"
+  },
+  {
+   "category": "dzialka",
+   "title": "Parkside - zestaw wierteł i bitów, 25 elementów",
+   "url": "https://tanszykoszyk.pl/sklep/lidl/gazetka/1514#wiertla",
+   "price": "19,99 zł",
+   "original_price": null,
+   "shop": "Lidl",
+   "promo_end": "2027-01-09",
+   "image_url": null,
+   "notes": "W sklepach od soboty 9.01. To zwykła cena katalogowa, bez oznaczonej obniżki.",
+   "confidence": "medium"
+  },
+  {
+   "category": "foto",
+   "title": "PNY PRO Elite microSDXC 64 GB - karta pamięci",
+   "url": "https://lp.morele.net/promocja-noworoczna/",
+   "price": "45,99 zł",
+   "original_price": "61,16 zł",
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Cena z kodem rabatowym ze strony akcji. Sklep nie podaje terminu zakończenia. Kopia strony z 31.12.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Philips Hue WCA 810 A60 E27 6 W, 3 sztuki",
+   "url": "https://www.komputronik.pl/product/1030894/inteligentne-oswietlenie-philips-hue-wca-810-a60-eu-e27-6-w-3-szt-.html",
+   "price": "499 zł",
+   "original_price": "601 zł",
+   "shop": "Komputronik",
+   "promo_end": "2027-01-11",
+   "image_url": "https://static.komputronik.pl/product-picture/6/INTOSW00155-1.jpg",
+   "notes": "Promocja do 11.01, najniższa cena z 30 dni to 542 zł. Sklep wymaga mostka Hue; zgodności z ZHA / Zigbee2MQTT strona nie potwierdza.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-03P - czujnik ruchu",
+   "url": "https://www.homebrainz.pl/p/sonoff-snzb-03p-czujnik-ruchu-zigbee-pir",
+   "price": "51,55 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/2297/p677bf7fab37b6-vyr-465-snzb-03p-05.webp",
+   "notes": "W magazynie, o 1,35 zł taniej niż w Komputroniku. W praktyce cena katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Sonoff SNZB-01P - przycisk",
+   "url": "https://www.komputronik.pl/product/887630/sonoff-snzb-01p.html",
+   "price": "44,99 zł",
+   "original_price": null,
+   "shop": "Komputronik",
+   "promo_end": null,
+   "image_url": "https://static.komputronik.pl/product-picture/6/NETSMHSNZB01P-1.jpg",
+   "notes": "W magazynie, cena katalogowa. Typowy przycisk do automatyzacji; zgodności z ZHA sklep nie opisuje.",
+   "confidence": "high"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee - czujnik deszczu Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-czujnik-wykrywania-deszczu",
+   "price": "59,20 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/6005/r69dc9c087ae6f-h3e8cfdb118fb47c8bb501795232e078ah.jpg",
+   "notes": "Przyda się na działce, np. do wstrzymania podlewania. W magazynie, cena katalogowa; zgodność z ZHA / Zigbee2MQTT sprawdź na karcie.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Haozee - sterownik nawadniania i zraszaczy Zigbee",
+   "url": "https://www.homebrainz.pl/p/haozee-zigbee-sterownik-nawadniania-i-zraszaczy",
+   "price": "153 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/7311/46a7590de10c4a-k69dbc048c0a8f-h15e6cf1eb2ab40e1b76ffa80249fed619-removebg-preview.png",
+   "notes": "Do podlewania z Home Assistant. Cena katalogowa, w magazynie. Zgodność z konkretną integracją sprawdź przed zakupem.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "MOES - pilot scen Zigbee, 4 przyciski",
+   "url": "https://www.homebrainz.pl/p/zigbee-smart-scene-switch-przenosny-bezprzewodowy-kontroler-do-12-scen",
+   "price": "70,65 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/3691/m6862f0da7cff4-s3dcb82b23acb43219592c4c2328cd9des-jpg-960x960q75-jpg.png",
+   "notes": "Magnetyczny pilot, do 12 scen, w kilku wariantach. Cena katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "zigbee",
+   "title": "Czujnik temperatury i wilgotności Zigbee 3.0 z ekranem",
+   "url": "https://www.homebrainz.pl/p/inteligentny-czujnik-temperatury-i-wilgotnosci-zigbee-3-0-z-ekranem-led",
+   "price": "38,10 zł",
+   "original_price": null,
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/2134/a67741a98a3201-h15a01ecb3ca74957a0e2dd9ad1d0d530c.webp",
+   "notes": "Tani czujnik z wyświetlaczem, w magazynie. Cena katalogowa.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Noctua NH-L9i-17xx - chłodzenie CPU",
+   "url": "https://www.morele.net/chlodzenie-cpu-noctua-nh-l9i-17xx-9571583/",
+   "price": "219 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [0aeccce49cc5]. Cena jak przy zapisaniu, z 31.12; dziś niesprawdzona.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Plaud Note Pro - dyktafon AI, czarny",
+   "url": "https://www.morele.net/plaud-note-pro-15706163/",
+   "price": "827,45 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [b47fc34230fa]. O 14 zł drożej niż przy zapisaniu, dostawa około 7 dni. x-kom ma go za 829 zł.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Logitech MX Master 4 - mysz, grafit",
+   "url": "https://www.x-kom.pl/p/1365779-logitech-mx-master-4-grafit.html",
+   "price": "469 zł",
+   "original_price": null,
+   "shop": "x-kom",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [d3e33d542081]. Dostępna, taniej niż przy zapisaniu (494,99 zł).",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "RSH Tuya - czujnik otwarcia okna Zigbee",
+   "url": "https://www.homebrainz.pl/p/rsh-tuya-zigbee-inteligentny-czujnik-okna",
+   "price": "34,30 zł",
+   "original_price": "42,10 zł",
+   "shop": "HomeBrainz",
+   "promo_end": null,
+   "image_url": "https://media.homebrainz.shop/products/upgates/5959/269d89f421964d-hd97d3c9459ba47bb8475e33d24ba4f7ae.jpg",
+   "notes": "Chcę to [79349de1066c]. W magazynie, 20 groszy taniej niż przy zapisaniu.",
+   "confidence": "medium"
+  },
+  {
+   "category": "chce-to",
+   "title": "Tether Tools TetherBoost Pro USB 3.0",
+   "url": "https://fotoforma.pl/pl/p/Przejsciowka-TetherBoost-Pro-USB-3.0/10691",
+   "price": "149 zł",
+   "original_price": null,
+   "shop": "Fotoforma",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "Chcę to [7fcd92175192]. Cena jak przy zapisaniu, z 31.12; dziś niesprawdzona.",
+   "confidence": "medium"
+  }
+ ],
+ "searched_products": [
+  "p34d596c4",
+  "pebdfd81a",
+  "pbd1696a5",
+  "p8040af45",
+  "p058fba18",
+  "p7d506b0a",
+  "p77e53273",
+  "pea360b49",
+  "pce24fa6f",
+  "p85fcd809"
+ ],
+ "product_offers": [
+  {
+   "product_id": "pebdfd81a",
+   "title": "Pampers Night Pants 6, 19 szt.",
+   "url": "https://allegro.pl/produkt/pieluchomajtki-na-noc-pampers-night-pants-maxi-rozmiar-6-15-kg-19-sztuk-efb808b4-2b64-4106-acc0-1006818c17e8",
+   "price": "29,99 zł",
+   "original_price": null,
+   "shop": "Allegro",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "1,58 zł za sztukę. Karta podaje zarówno 13 kg+, jak i 15 kg+, więc sprawdź wariant.",
+   "confidence": "medium"
+  },
+  {
+   "product_id": "p8040af45",
+   "title": "WaterWipes BIO 6 x 60 szt.",
+   "url": "https://www.morele.net/waterwipes-waterwipes-bio-chusteczki-nawilzane-dla-dzieci-i-niemowlat-6-60szt-15564919/",
+   "price": "102,03 zł",
+   "original_price": null,
+   "shop": "Morele",
+   "promo_end": null,
+   "image_url": null,
+   "notes": "17,01 zł za paczkę 60 szt. Kopia strony z 28.11, cena mogła się zmienić.",
+   "confidence": "medium"
+  }
+ ],
+ "leaflets": [
+  {
+   "shop_id": "sdca9a40d",
+   "shop": "Lidl",
+   "title": "Lidl - katalog od poniedziałku 4.01 (4.01-9.01)",
+   "url": "https://tanszykoszyk.pl/sklep/lidl/gazetka/1514",
+   "valid_from": "2027-01-04",
+   "valid_to": "2027-01-09",
+   "items": [
+    {
+     "name": "Parkside akcesoria do szlifowania",
+     "scope": "item",
+     "price": "4,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "UHU klej błyskawiczny",
+     "scope": "item",
+     "price": "5,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "UHU"
+    },
+    {
+     "name": "Silvercrest nóż lub zestaw 2 noży",
+     "scope": "item",
+     "price": "6,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Silvercrest organizer do lodówki 1,7 l",
+     "scope": "item",
+     "price": "7,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Silvercrest ostrzałka do noży",
+     "scope": "item",
+     "price": "7,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Silvercrest organizer do lodówki 3,2 l",
+     "scope": "item",
+     "price": "9,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Silvercrest tarka uniwersalna",
+     "scope": "item",
+     "price": "9,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest",
+     "old_price": "14,99 zł"
+    },
+    {
+     "name": "Silvercrest zestaw 5 pojemników",
+     "scope": "item",
+     "price": "11,69 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest",
+     "old_price": "15,99 zł"
+    },
+    {
+     "name": "Ultimate Speed osłona termiczna na szybę 189 x 99 cm",
+     "scope": "item",
+     "price": "9,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Ultimate Speed"
+    },
+    {
+     "name": "Ultimate Speed zestaw gum mocujących",
+     "scope": "item",
+     "price": "12,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Ultimate Speed"
+    },
+    {
+     "name": "Scotch uniwersalna taśma żelowa",
+     "scope": "item",
+     "price": "14,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Scotch"
+    },
+    {
+     "name": "Parkside komplet zacisków",
+     "scope": "item",
+     "price": "14,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Parkside zestaw nakrętek",
+     "scope": "item",
+     "price": "14,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Parkside zestaw wierteł i bitów, 25 elementów",
+     "scope": "item",
+     "price": "19,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Parkside zestaw kołków, gwoździ lub haczyków",
+     "scope": "item",
+     "price": "19,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Ultimate Speed organizer do bagażnika lub mata",
+     "scope": "item",
+     "price": "19,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Ultimate Speed"
+    },
+    {
+     "name": "Ultimate Speed uchwyt na tablet lub smartfon",
+     "scope": "item",
+     "price": "29,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Ultimate Speed"
+    },
+    {
+     "name": "Parkside lina wielofunkcyjna 5 m",
+     "scope": "item",
+     "price": "29,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Parkside zestaw 2 lub 3 pił",
+     "scope": "item",
+     "price": "29,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "Silvercrest pojemnik na lunch 0,65 l",
+     "scope": "item",
+     "price": "29,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Silvercrest podwójna waga kuchenna i jubilerska",
+     "scope": "item",
+     "price": "39,99 zł",
+     "valid_from": "2027-01-07",
+     "valid_to": "2027-01-09",
+     "brand": "Silvercrest"
+    },
+    {
+     "name": "Parkside detektor wielofunkcyjny lub higrometr",
+     "scope": "item",
+     "price": "34,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "Parkside"
+    },
+    {
+     "name": "TRONIC listwa zasilająca, 6 gniazd",
+     "scope": "item",
+     "price": "39,99 zł",
+     "valid_from": "2027-01-09",
+     "valid_to": "2027-01-09",
+     "brand": "TRONIC"
+    },
+    {
+     "name": "Crivit akcesoria do ćwiczeń",
+     "scope": "item",
+     "price": "12,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Crivit"
+    },
+    {
+     "name": "Crivit ręcznik szybkoschnący",
+     "scope": "item",
+     "price": "24,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Crivit"
+    },
+    {
+     "name": "Crivit koszulka funkcyjna męska",
+     "scope": "item",
+     "price": "17,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Crivit"
+    },
+    {
+     "name": "Crivit koszulka funkcyjna damska",
+     "scope": "item",
+     "price": "17,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Crivit"
+    },
+    {
+     "name": "Lupilu figurka z kartą",
+     "scope": "item",
+     "price": "9,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Lupilu"
+    },
+    {
+     "name": "Funko Pop! figurka Harry Potter",
+     "scope": "item",
+     "price": "39,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09",
+     "brand": "Funko"
+    },
+    {
+     "name": "Harry Potter puzzle, 1000 elementów",
+     "scope": "item",
+     "price": "29,99 zł",
+     "valid_from": "2027-01-04",
+     "valid_to": "2027-01-09"
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Od poniedziałku, Z ladą tradycyjną (30.12-05.01)",
+   "url": "https://blix.pl/sklep/biedronka/gazetka/546666/",
+   "valid_from": "2026-12-30",
+   "valid_to": "2027-01-05",
+   "items": [
+    {
+     "name": "Wędliny Sądeckie (boczek rolowany, szynka swojska, karczek, polędwica)",
+     "scope": "item",
+     "price": "4,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05",
+     "brand": "Sądeckie"
+    },
+    {
+     "name": "Kabanosy dojrzewające z serem korycińskim",
+     "scope": "item",
+     "price": "6,49 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Kabanosy dojrzewające klasyczne",
+     "scope": "item",
+     "price": "6,49 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Salami z orzechami",
+     "scope": "item",
+     "price": "7,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Selekcja specjałów z dodatkiem trufli",
+     "scope": "item",
+     "price": "18,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Zestaw wędlin włoskich",
+     "scope": "item",
+     "price": "27,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Zupa ogórkowa",
+     "scope": "item",
+     "price": "6,29 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05"
+    },
+    {
+     "name": "Kabanosy klasyczne z szynką Krakus",
+     "scope": "item",
+     "price": "5,99 zł",
+     "valid_from": "2026-12-30",
+     "valid_to": "2027-01-05",
+     "brand": "Krakus"
+    }
+   ]
+  },
+  {
+   "shop_id": "s6f0be92e",
+   "shop": "Biedronka",
+   "title": "Biedronka - Festiwal nabiału (29.12-02.01)",
+   "url": "https://tanszykoszyk.pl/sklep/biedronka/gazetka/1521",
+   "valid_from": "2026-12-29",
+   "valid_to": "2027-01-02",
+   "items": [
+    {
+     "name": "Mlekovita mleko UHT 3,2% 1 l (przy 6 szt.)",
+     "scope": "item",
+     "price": "1,99 zł",
+     "valid_from": "2026-12-29",
+     "valid_to": "2027-01-02",
+     "brand": "Mlekovita",
+     "old_price": "3,69 zł",
+     "notes": "6 szt. z kartą lub aplikacją, limit 12 szt.",
+     "size": "1 l",
+     "unit_price": "1,99 zł/l"
+    },
+    {
+     "name": "Mlekovita mleko UHT 3,2% 1 l (3+3 gratis)",
+     "scope": "item",
+     "price": "2,25 zł",
+     "valid_from": "2026-12-29",
+     "valid_to": "2027-01-02",
+     "brand": "Mlekovita",
+     "notes": "3+3 gratis z kartą lub aplikacją, limit 6 gratisów",
+     "size": "1 l"
+    },
+    {
+     "name": "Mleczna Dolina masło ekstra 82% 200 g",
+     "scope": "item",
+     "price": "3,49 zł",
+     "valid_from": "2026-12-29",
+     "valid_to": "2027-01-02",
+     "brand": "Mleczna Dolina",
+     "notes": "przy 2 szt. drugie 60% taniej, z kartą, limit 10 szt.",
+     "size": "200 g"
+    },
+    {
+     "name": "Masło ekstra Mlekovita lub Łaciate 200 g",
+     "scope": "item",
+     "price": "4,00 zł",
+     "valid_from": "2026-12-29",
+     "valid_to": "2027-01-02",
+     "brand": "Mlekovita",
+     "notes": "4+2 gratis z kartą, limit 2 gratisy",
+     "size": "200 g"
+    },
+    {
+     "name": "Światowid gouda w plastrach 1 kg",
+     "scope": "item",
+     "price": "16,99 zł",
+     "valid_from": "2026-12-29",
+     "valid_to": "2027-01-02",
+     "brand": "Światowid",
+     "notes": "z kartą lub aplikacją, limit 4 szt.",
+     "size": "1 kg",
+     "unit_price": "16,99 zł/kg"
+    }
+   ]
+  }
+ ],
+ "leaflet_hits": [
+  {
+   "product_id": "p8d116323",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p1d42cfbf",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "pf30de667",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  },
+  {
+   "product_id": "p9ade931a",
+   "shop": "Aldi",
+   "leaflet_url": "https://iulotka.pl/?gazetka=28f46232798a5029",
+   "leaflet_title": "Gazetka Aldi",
+   "item_name": "Awokado Hass",
+   "alerted": true
+  }
+ ]
+}
